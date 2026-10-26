@@ -1,0 +1,43 @@
+{
+  "command_argv": [
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\.venv-gui\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\pipeline_work\\staged\\tests\\test_pipeline_inventory.py",
+    "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\pipeline_work\\staged\\tests\\test_pipeline_provenance.py",
+    "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\pipeline_work\\staged\\tests\\test_pipeline_model.py",
+    "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\pipeline_work\\staged\\tests\\test_pipeline_file_flow.py",
+    "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\pipeline_work\\staged\\tests\\test_pipeline_execution_flow.py",
+    "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\pipeline_work\\staged\\tests\\test_pipeline_diagram_flow.py",
+    "-q",
+    "--tb=short",
+    "--basetemp",
+    "C:\\Users\\meric\\AppData\\Local\\Temp\\hp22_259ce70",
+    "--junitxml=C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\pipeline_work\\revision_20261022\\pipeline_tests.xml"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 82.85899999999674,
+  "junit": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "119",
+    "time": "80.833",
+    "timestamp": "2026-10-22T00:27:13.896856+02:00",
+    "hostname": "MericThinkpad"
+  },
+  "solver_runs": 0,
+  "module_sha256": {
+    "pipeline_diagram_flow.py": "d214b2fa2bd75a6fd001fe0060a9ce23544b7b1b66eb9406ee6f6850fe9cf5d1",
+    "pipeline_execution_flow.py": "427ce31c946ae2eb52da56fcc05e716ea01536c81c60120e2d44b5f7fcec6063",
+    "pipeline_file_flow.py": "c751d973cd37ba15cbeaff8ce96a3994f5c07b60443d7256efcbac835a689d0b",
+    "pipeline_file_view.py": "dcab5c41e61dc53d6074f746a43d46663b19cc56516d0dffe602c6495f85b82e",
+    "pipeline_inventory.py": "178e16f948bcf6857ab0eeca035c731026ddcd4f435bf758dcd3dfdd08230bc2",
+    "pipeline_model.py": "562e6a33793ce5de43e23eff784a58ef127c4a860c4599d093d03b447a234dd2",
+    "pipeline_provenance.py": "0d774b7b8c90ed33e749c8a3d847aeb3b88e58ce7a0116f1b8693171a4662e56",
+    "pipeline_view.py": "8204b014289c737941f2c3408395c56af5896026666d8ecf65a8fcd0da0c1a08"
+  },
+  "prior_attempt": "36 fixture setup errors in sandbox temp creation; no model/test assertion failed in that attempt; see pipeline_tests_setup_error.xml"
+}

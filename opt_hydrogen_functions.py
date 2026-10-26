@@ -25,6 +25,7 @@ import pandas as pd
 from gurobipy import GRB
 
 from config_h2 import DEFAULT_CONFIG, ModelConfig, Scenario
+from h2_battery import add_battery_block, add_hourly_columns, cost_coefficients, annual_costs as battery_annual_costs
 from h2_input_data import (
     COMPLETE_EMISSIONS_REPORTING,
     REGULATORY_EMISSION_COLUMN,
@@ -243,6 +244,13 @@ def optimize_hydrogen_system(
     pv_capacity_factors = data["pv_capacity_factor"].to_numpy(dtype=float)
     wind_capacity_factors = data["wind_capacity_factor"].to_numpy(dtype=float)
     h2_demand = data["h2_demand"].to_numpy(dtype=float)
+    battery = None
+    if config.battery is not None:
+        battery = add_battery_block(config.battery, number_of_hours, time_step_hours,
+            add_var=lambda name, ub, binary: model.addVar(lb=0, ub=ub, vtype=GRB.BINARY if binary else GRB.CONTINUOUS, name=name),
+            equal=lambda terms, rhs, name: model.addConstr(gp.quicksum(v*c for v,c in terms) == rhs, name=name),
+            upper=lambda terms, rhs, name: model.addConstr(gp.quicksum(v*c for v,c in terms) <= rhs, name=name),
+            track_qualified=config.scenario in RED_TEMPORAL_SCENARIOS)
 
     for hour in hours:
         model.addConstr(
@@ -297,6 +305,7 @@ def optimize_hydrogen_system(
             pv_self_consumption_mwh[hour]
             + wind_self_consumption_mwh[hour]
             + grid_import_mwh[hour]
+            + ((battery["discharge"][hour]-battery["charge"][hour])*time_step_hours if battery else 0)
             == electrolyzer_electricity_mwh[hour]
             + compressor_electricity_mwh[hour],
             name=f"electricity_balance_{hour}",
@@ -320,6 +329,7 @@ def optimize_hydrogen_system(
             model.addConstr(
                 gp.quicksum(
                     pv_generation_mwh[hour] + wind_generation_mwh[hour]
+                    + ((battery["qualified_discharge"][hour]-battery["qualified_charge"][hour])*time_step_hours if battery else 0)
                     for hour in period_hours
                 )
                 >= gp.quicksum(
@@ -333,6 +343,7 @@ def optimize_hydrogen_system(
         for hour in hours:
             model.addConstr(
                 pv_generation_mwh[hour] + wind_generation_mwh[hour]
+                + ((battery["qualified_discharge"][hour]-battery["qualified_charge"][hour])*time_step_hours if battery else 0)
                 >= electrolyzer_electricity_mwh[hour]
                 + compressor_electricity_mwh[hour],
                 name=f"red_iii_hourly_correlation_{hour}",
@@ -352,6 +363,9 @@ def optimize_hydrogen_system(
         grid_import_mwh=grid_import_mwh,
         h2_production_kg=h2_production_kg,
     )
+    if battery:
+        capvars = {'battery_energy_capacity_mwh': battery['energy_capacity'], 'battery_power_capacity_mw': battery['power_capacity']}
+        cost_expressions.update({name: capvars[cap]*coefficient for name,(cap,coefficient) in cost_coefficients(config.battery).items()})
     model.setObjective(gp.quicksum(cost_expressions.values()), GRB.MINIMIZE)
     try:
         model.optimize()
@@ -409,6 +423,8 @@ def optimize_hydrogen_system(
         "compressor_capacity_mw": _clean_number(compressor_capacity_mw.X),
         "h2_storage_capacity_kg": _clean_number(h2_storage_capacity_kg.X),
     }
+    if battery:
+        capacities.update(battery_energy_capacity_mwh=_clean_number(battery['energy_capacity'].X), battery_power_capacity_mw=_clean_number(battery['power_capacity'].X))
     hourly_operation = _build_hourly_result(
         data=data,
         time_step_hours=time_step_hours,
@@ -432,6 +448,9 @@ def optimize_hydrogen_system(
         h2_production_kg=[h2_production_kg[hour].X for hour in hours],
         h2_storage_level_kg=[h2_storage_level_kg[hour].X for hour in hours],
     )
+    if battery:
+        hourly_operation = add_hourly_columns(hourly_operation, config.battery,
+            {k: [v.X for v in vs] for k,vs in battery.items() if isinstance(vs,list)}, time_step_hours)
     hourly_operation = _add_regulatory_emission_columns(
         hourly_operation, config.scenario
     )
@@ -683,6 +702,28 @@ def _optimize_hydrogen_system_scipy(
             equality_values.append(value)
         equality_rhs.append(rhs)
 
+    battery = None
+    battery_bounds = {}
+    binary_columns = []
+    if config.battery is not None:
+        def add_battery_variable(name, ub, binary):
+            nonlocal offset
+            column = offset
+            offset += 1
+            battery_bounds[column] = (0.0, ub)
+            if binary:
+                binary_columns.append(column)
+            return column
+        battery = add_battery_block(config.battery, number_of_hours, time_step_hours,
+            add_var=add_battery_variable,
+            equal=lambda terms,rhs,name: add_equality(terms,rhs),
+            upper=lambda terms,rhs,name: add_inequality(terms,rhs),
+            track_qualified=config.scenario in RED_TEMPORAL_SCENARIOS)
+        number_of_variables = offset
+        objective = np.pad(objective, (0, offset-len(objective)))
+        capvars = {'battery_energy_capacity_mwh': battery['energy_capacity'], 'battery_power_capacity_mw': battery['power_capacity']}
+        for cap, coefficient in cost_coefficients(config.battery).values():
+            objective[capvars[cap]] += coefficient
     pv_capacity_factors = data["pv_capacity_factor"].to_numpy(dtype=float)
     wind_capacity_factors = data["wind_capacity_factor"].to_numpy(dtype=float)
     h2_demand = data["h2_demand"].to_numpy(dtype=float)
@@ -750,6 +791,7 @@ def _optimize_hydrogen_system_scipy(
                 (int(pv_self_consumption_indices[hour]), 1.0),
                 (int(wind_self_consumption_indices[hour]), 1.0),
                 (int(grid_import_indices[hour]), 1.0),
+                *((((battery['discharge'][hour], time_step_hours), (battery['charge'][hour], -time_step_hours))) if battery else ()),
                 (int(electrolyzer_electricity_indices[hour]), -1.0),
                 (int(compressor_electricity_indices[hour]), -1.0),
             )
@@ -787,6 +829,7 @@ def _optimize_hydrogen_system_scipy(
                         (int(compressor_electricity_indices[hour]), 1.0),
                         (int(pv_generation_indices[hour]), -1.0),
                         (int(wind_generation_indices[hour]), -1.0),
+                        *((((battery['qualified_charge'][hour], time_step_hours), (battery['qualified_discharge'][hour], -time_step_hours))) if battery else ()),
                     )
                 )
             add_inequality(entries)
@@ -798,6 +841,7 @@ def _optimize_hydrogen_system_scipy(
                     (int(compressor_electricity_indices[hour]), 1.0),
                     (int(pv_generation_indices[hour]), -1.0),
                     (int(wind_generation_indices[hour]), -1.0),
+                    *((((battery['qualified_charge'][hour], time_step_hours), (battery['qualified_discharge'][hour], -time_step_hours))) if battery else ()),
                 )
             )
 
@@ -816,8 +860,22 @@ def _optimize_hydrogen_system_scipy(
         for index in grid_import_indices:
             bounds[int(index)] = (0.0, 0.0)
 
+    for column, bound in battery_bounds.items():
+        bounds[column] = bound
     start_time = perf_counter()
-    solution = linprog(
+    if battery:
+        from scipy.optimize import milp, Bounds, LinearConstraint
+        from scipy.sparse import vstack
+        integrality = np.zeros(number_of_variables, dtype=int)
+        integrality[binary_columns] = 1
+        lower = np.array([b[0] for b in bounds])
+        upper = np.array([np.inf if b[1] is None else b[1] for b in bounds])
+        solution = milp(objective, integrality=integrality, bounds=Bounds(lower, upper),
+            constraints=LinearConstraint(vstack([inequality_matrix, equality_matrix]).tocsc(),
+                np.r_[np.full(len(inequality_rhs), -np.inf), equality_rhs], np.r_[inequality_rhs, equality_rhs]),
+            options={'disp': solver_output, 'mip_rel_gap': 0.0001})
+    else:
+        solution = linprog(
         objective,
         A_ub=inequality_matrix,
         b_ub=np.asarray(inequality_rhs),
@@ -845,6 +903,8 @@ def _optimize_hydrogen_system_scipy(
         "compressor_capacity_mw": _clean_number(values[compressor_capacity_index]),
         "h2_storage_capacity_kg": _clean_number(values[storage_capacity_index]),
     }
+    if battery:
+        capacities.update(battery_energy_capacity_mwh=_clean_number(values[battery['energy_capacity']]), battery_power_capacity_mw=_clean_number(values[battery['power_capacity']]))
     pv_generation = values[pv_generation_indices]
     wind_generation = values[wind_generation_indices]
     pv_self_consumption = values[pv_self_consumption_indices]
@@ -864,6 +924,8 @@ def _optimize_hydrogen_system_scipy(
         grid_import_mwh=grid_import,
         h2_production_kg=h2_production,
     )
+    if battery:
+        annual_costs.update(battery_annual_costs(config.battery, capacities))
     objective_eur_per_year = _clean_number(float(solution.fun))
     annual_h2_delivered_kg = float(h2_demand.sum() * annualization_factor)
     annual_h2_produced_kg = float(h2_production.sum() * annualization_factor)
@@ -886,6 +948,9 @@ def _optimize_hydrogen_system_scipy(
         h2_production_kg=h2_production,
         h2_storage_level_kg=storage_level,
     )
+    if battery:
+        hourly_operation = add_hourly_columns(hourly_operation, config.battery,
+            {k: values[vs] for k,vs in battery.items() if isinstance(vs,list)}, time_step_hours)
     hourly_operation = _add_regulatory_emission_columns(
         hourly_operation, config.scenario
     )
@@ -911,9 +976,9 @@ def _optimize_hydrogen_system_scipy(
     )
     return HydrogenOptimizationResult(
         solver_status="optimal",
-        solver_name="scipy_highs",
+        solver_name="scipy_highs_milp" if battery else "scipy_highs",
         runtime_seconds=float(runtime_seconds),
-        optimality_gap_fraction=0.0,
+        optimality_gap_fraction=float(solution.mip_gap) if battery else 0.0,
         annualization_factor=float(annualization_factor),
         annual_hours=float(config.study.annual_hours.value),
         modeled_hours=float(modeled_hours),
@@ -1270,7 +1335,7 @@ def _add_regulatory_emission_columns(
     regulatory_factor = result[
         "regulatory_grid_emission_factor_kg_co2e_per_mwh"
     ].to_numpy(dtype=float)
-    rf_nbo_electricity = result["rf_nbo_electricity_mwh"].to_numpy(dtype=float)
+    rf_nbo_electricity = result.get("red_required_electricity_mwh", result["rf_nbo_electricity_mwh"]).to_numpy(dtype=float)
     regulatory_non_renewable = np.zeros(len(result), dtype=float)
 
     if scenario is Scenario.REFERENCE:
@@ -1283,9 +1348,7 @@ def _add_regulatory_emission_columns(
         )
         periods = build_correlation_periods(result["timestamp"], temporal_mode,
             calendar_timezone=result.attrs.get("temporal_correlation_timezone", "UTC"))
-        eligible = result[
-            "eligible_renewable_electricity_mwh"
-        ].to_numpy(dtype=float)
+        eligible = result.get("red_eligible_electricity_mwh", result["eligible_renewable_electricity_mwh"]).to_numpy(dtype=float)
         period_values = periods.to_numpy()
         for period in periods.drop_duplicates().tolist():
             indices = np.flatnonzero(period_values == period)
@@ -1493,6 +1556,8 @@ def calculate_result_diagnostics(
         hourly_operation["electrolyzer_electricity_mwh"]
         + hourly_operation["compressor_electricity_mwh"]
     )
+    electricity_supply = electricity_supply + hourly_operation.get('battery_discharge_mwh', 0.0)
+    electricity_use = electricity_use + hourly_operation.get('battery_charge_mwh', 0.0)
     electricity_residual = electricity_supply - electricity_use
 
     previous_storage = hourly_operation["h2_storage_level_kg"].shift(1)

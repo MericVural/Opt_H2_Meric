@@ -1,0 +1,533 @@
+{
+  "schema_version": "1.7",
+  "input": {
+    "source_path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\verification_runs\\basis_20261004_121938UTC\\evidence\\inputs\\hamburg_moorburg_D0_static_factors.csv",
+    "sha256": "5dcaa47da26c2f9aef89d919e217eeb623656343b72189f7770431fef461d615",
+    "number_of_hours": 8784,
+    "start_timestamp_utc": "2023-12-31T23:00:00+00:00",
+    "end_timestamp_utc": "2024-12-31T22:00:00+00:00",
+    "time_zone": "UTC",
+    "frequency": "1h",
+    "emission_factor_mode": "explicit_separate_factors",
+    "emissions_reporting": "complete",
+    "emission_factor_sources": {
+      "regulatory": {
+        "source_description": "Delegated Regulation (EU) 2023/1185, Annex C Table A, electricity values for 2020; gCO2e/MJ multiplied by 3.6",
+        "source_url": "https://eur-lex.europa.eu/eli/reg_del/2023/1185/oj",
+        "reference_year": 2020,
+        "spatial_scope": "DE",
+        "unit": "kg_CO2e/MWh",
+        "emissions_basis": "Regulatory electricity partial diagnostic; not historical operational emissions or complete RFNBO certification"
+      },
+      "operational": {
+        "source_description": "EEA 2024 early-estimate national CO2e/gross-generation intensity; own Eurostat 2024 gross/net denominator conversion",
+        "source_url": "https://www.eea.europa.eu/en/analysis/indicators/greenhouse-gas-emission-intensity-of-1",
+        "reference_year": 2024,
+        "application_year": 2024,
+        "temporal_year_transfer_proxy": false,
+        "spatial_scope": "DE",
+        "application_spatial_scope": "Hamburg-Moorburg; national DE reference",
+        "unit": "kg_CO2e/MWh",
+        "emissions_basis": "Annual national net-generation reference proxy, EEA inventory convention; excludes imports, grid losses, fuel upstream and plant construction; EEA assigns nuclear/renewables zero, including biomass. Not a measured consumption, marginal or hourly factor.",
+        "temporal_resolution": "annual_constant",
+        "method": "static_annual_national_net_generation_proxy",
+        "factor_kg_co2e_per_mwh": 304.65034889546985,
+        "eea_gross_factor_kg_co2e_per_mwh": 291.0,
+        "gross_generation_gwh": 514009.0,
+        "net_generation_gwh": 490978.0,
+        "data_vintage_alignment": "not_verified",
+        "provisional_status": "EEA early estimate for 2024",
+        "source_catalog_sha256": "bf9c459b90977f739537377198f2c3715f6736a13b543a7f5ec73dbfd3460f97",
+        "source_files": {
+          "eea_csv": {
+            "file": "outputs_h2/eu_case_studies/historical_2024/step19/static_factors_20261003/sources/eea_country_intensity_data.csv",
+            "sha256": "0a2668e4d109ca83e62412b94e987df6f5dce967fcc3616d602979b57eb9866e",
+            "url": "https://www.eea.europa.eu/en/analysis/indicators/greenhouse-gas-emission-intensity-of-1/greenhouse-gas-emission-intensity-of-electricity-generation/@@download/file",
+            "retrieved_at_utc": "2026-10-03T11:03:38.425422+00:00",
+            "bytes": 4261,
+            "previous_archive_file": "outputs_h2/eu_case_studies/historical_2025/step19/static_factors_20261003/sources/eea_country_intensity_data.csv"
+          },
+          "eea_chart": {
+            "file": "outputs_h2/eu_case_studies/historical_2024/step19/static_factors_20261003/sources/eea_country_indicator.html",
+            "sha256": "c86f9bc0bf01bdd22984a9802fab4cacd62055ea9f5344f8a40869a55729419a",
+            "url": "https://www.eea.europa.eu/en/analysis/indicators/greenhouse-gas-emission-intensity-of-1/greenhouse-gas-emission-intensity-of-electricity-generation",
+            "retrieved_at_utc": "2026-10-03T11:02:45.213740+00:00",
+            "bytes": 1012934,
+            "previous_archive_file": "outputs_h2/eu_case_studies/historical_2025/step19/static_factors_20261003/sources/eea_country_indicator.html"
+          },
+          "eea_methodology": {
+            "file": "outputs_h2/eu_case_studies/historical_2024/step19/static_factors_20261003/sources/eea_indicator_methodology.html",
+            "sha256": "e6466fb5bca00baa7627b47cf007b736c70e3a4ec76164ff68acdbf39fc1544a",
+            "url": "https://www.eea.europa.eu/en/analysis/indicators/greenhouse-gas-emission-intensity-of-1",
+            "retrieved_at_utc": "2026-10-03T11:05:37.279868+00:00",
+            "bytes": 1036061,
+            "previous_archive_file": "outputs_h2/eu_case_studies/historical_2025/step19/static_factors_20261003/sources/eea_indicator_methodology.html"
+          },
+          "eurostat_peh": {
+            "file": "outputs_h2/eu_case_studies/historical_2024/step19/static_factors_20261003/sources/eurostat_nrg_ind_peh_DE_ES_2024.json",
+            "sha256": "e68dfba2eee127ef112f34b2015be9c615c71a080e2a72f131d45f8255070990",
+            "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_peh?lang=en&geo=DE&geo=ES&time=2024",
+            "retrieved_at_utc": "2026-10-03T01:35:28.3374425+02:00",
+            "bytes": 18445,
+            "previous_archive_file": "outputs_h2/eu_case_studies/historical_2025/step19/static_factors_20261003/sources/eurostat_nrg_ind_peh_DE_ES_2024.json"
+          }
+        },
+        "uncertainties": [
+          "EEA 2024 early estimate, rounded integer source values; no numerical uncertainty supplied",
+          "EEA and Eurostat data revision alignment not verified; own gross/net conversion is an approximate production-denominator proxy",
+          "Spanish national reference including islands transferred to Huelva/mainland; no site-specific grid measurement",
+          "Generation reference applied to physical model grid imports; imports/exports attribution, grid losses, upstream and plant construction excluded",
+          "EEA nuclear/renewables zero and CHP allocation are adopted inventory conventions, not proof of physical zero, biomass sustainability or complete lifecycle emissions",
+          "Static annual2024 factor has no hourly intensity information; no chronological emission benefit can be inferred"
+        ],
+        "uncertainty_quantified": false
+      }
+    },
+    "emission_factor_metadata": {
+      "source_path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\verification_runs\\basis_20261004_121938UTC\\evidence\\inputs\\hamburg_moorburg_D0_static_factors.metadata.json",
+      "sha256": "0284148dd0c3abe6420f4091f4f4dee2db862bbd68178fe912a3a337a63a8705"
+    },
+    "legacy_shared_factor": false,
+    "eu_site_configuration": {
+      "schema_version": "1.1",
+      "site_id": "hamburg_moorburg",
+      "country_code": "DE",
+      "calendar_timezone": "Europe/Berlin",
+      "design_path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\verification_runs\\basis_20261004_121938UTC\\evidence\\h2_eu_case_studies_run_design.json",
+      "design_sha256": "514b85e998655d824201491ccf704d66bd1c78afb048fbf59d115dcaa91ce87d",
+      "historical_year": 2024,
+      "source_weather_year": 2024,
+      "source_market_year": 2024,
+      "annualization": {
+        "basis": "historical_calendar_year",
+        "annual_hours": 8784,
+        "annual_h2_delivery_kg": 3650000.0
+      },
+      "temporal_correlation": {
+        "monthly_basis": "site_local_timezone",
+        "timezone": "Europe/Berlin",
+        "hourly_basis": "physical_utc_hour"
+      },
+      "time_contract": {
+        "historical_year": 2024,
+        "year_basis": "local calendar year at each site",
+        "resolution_hours": 1,
+        "storage_timezone": "UTC",
+        "interval_semantics": "start, [t,t+1h)",
+        "start_utc_inclusive": "2023-12-31T23:00:00Z",
+        "end_utc_exclusive": "2024-12-31T23:00:00Z",
+        "expected_hours": 8784,
+        "monthly_grouping": "site local timezone",
+        "demand_profile_grouping": "site local timezone",
+        "dst": "Preserve distinct UTC hours; local spring day23h and autumn day25h",
+        "leap_years": "All real local-year hours retained; historical calendar annualization uses actual calendar hours, 8784 in 2024",
+        "reject_positional_year_remapping": true,
+        "foresight": "Perfect knowledge of historical full-year exogenous inputs; no operational market forecast",
+        "S2_interpretation": "Policy what-if with historical 2024 data; not a 2030 forecast or retrospective certification",
+        "source_weather_year": 2024,
+        "source_market_year": 2024,
+        "dst_start_local_date": "2024-03-31",
+        "dst_end_local_date": "2024-10-27",
+        "annualization_basis": "historical_calendar_year",
+        "annual_hours": 8784
+      },
+      "coordinate": {
+        "crs": "EPSG:4326",
+        "latitude": 53.488,
+        "longitude": 9.949,
+        "provenance": "Representative analyst-selected point on former Moorburg power plant land; not an official surveyed electrolyzer pad",
+        "source_ids": [
+          "moorburg_project"
+        ]
+      },
+      "wacc": {
+        "rate_type": "real after-tax annual discount-rate proxy",
+        "reference_year": 2021,
+        "appendix_publication_year": 2023,
+        "real_wacc_fraction_per_year": {
+          "pv": 0.013,
+          "wind_onshore": 0.013,
+          "electrolyzer": 0.033,
+          "compressor": 0.033,
+          "h2_storage": 0.033
+        },
+        "H2_rule": "(country_PV_real_WACC+country_onshore_wind_real_WACC)/2+0.02",
+        "H2_premium_fraction": 0.02,
+        "mean_convention": "Unweighted and fixed before optimization",
+        "no_additional_inflation_conversion": true,
+        "no_second_tax_shield": true,
+        "cost_price_year": 2023,
+        "rates_invariant_across_scenarios": true,
+        "tax_scope": "Real after-tax WACC is adopted as an effective discount / capital-recovery proxy for every component. Corporate income tax, depreciation tax shields, VAT and levered cash flows are not modelled. Therefore the result is a technical-economic annualized LCOH, not a tax-consistent investor cash-flow valuation or quoted financing offer. No second tax shield or blanket WACC/(1-tax) gross-up is applied.",
+        "interpretation": "Historical2021 national real after-tax technology benchmarks transferred to2024; not observed2024 local project finance. New2024 alternatives reviewed but not adopted where real/nominal definition or exact values remain unverified. Brandt H2premium is a documented assumption.",
+        "sources": {
+          "WACC": "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2023/May/IRENA_Cost_of_financing_renewable_power_Appendix_2023.pdf",
+          "hydrogen_risk_premium": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41560-024-01511-z/MediaObjects/41560_2024_1511_MOESM1_ESM.pdf"
+        }
+      },
+      "weather_sources": {
+        "weather_api": "https://open-meteo.com/en/docs/historical-weather-api",
+        "weather_underlying": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-timeseries?tab=download"
+      },
+      "hourly_input_verified_by_this_function": false
+    },
+    "declared_input_context": {
+      "site_id": "hamburg_moorburg",
+      "country_code": "DE",
+      "calendar_timezone": "Europe/Berlin",
+      "historical_year": 2024,
+      "price_year": 2023,
+      "annualization_basis": "historical_calendar_year",
+      "annual_hours": 8784,
+      "expected_hours": 8784,
+      "demand_profile": {
+        "profile": "D0",
+        "historical_year": 2024,
+        "calendar_timezone": "Europe/Berlin",
+        "annual_kg": 3650000.0,
+        "actual_calendar_hours": 8784,
+        "active_delivery_hours": 8784,
+        "kg_per_active_hour": 415.528233151184,
+        "zero_demand_hours": 0,
+        "normalization": "annual_kg*weight_t/sum(weight)",
+        "synthetic_prescribed_comparison": true,
+        "holiday_adjustment": false,
+        "interval_unit": "kg/h",
+        "demand_optimized_or_shiftable": false
+      }
+    },
+    "site_id": "hamburg_moorburg",
+    "country_code": "DE",
+    "calendar_timezone": "Europe/Berlin",
+    "historical_year": 2024,
+    "price_year": 2023,
+    "annualization_basis": "historical_calendar_year",
+    "annual_hours": 8784,
+    "expected_hours": 8784,
+    "demand_profile": {
+      "profile": "D0",
+      "historical_year": 2024,
+      "calendar_timezone": "Europe/Berlin",
+      "annual_kg": 3650000.0,
+      "actual_calendar_hours": 8784,
+      "active_delivery_hours": 8784,
+      "kg_per_active_hour": 415.528233151184,
+      "zero_demand_hours": 0,
+      "normalization": "annual_kg*weight_t/sum(weight)",
+      "synthetic_prescribed_comparison": true,
+      "holiday_adjustment": false,
+      "interval_unit": "kg/h",
+      "demand_optimized_or_shiftable": false
+    }
+  },
+  "model_parameters": {
+    "study.h2_demand_kg_per_day": {
+      "value": 9972.677595628415,
+      "unit": "kg_H2/day",
+      "source": "Fixed prescribed annual delivery from approved EU design",
+      "reference_year": 2024,
+      "note": "Calendar-average rate; annual delivery stays 3650000 kg in either year."
+    },
+    "study.time_step_hours": {
+      "value": 1.0,
+      "unit": "h",
+      "source": "Brandt et al. (2024), Nature Energy 9, 703-713, doi:10.1038/s41560-024-01511-z, System set-up",
+      "reference_year": 2023,
+      "note": ""
+    },
+    "study.number_of_time_steps": {
+      "value": 8784.0,
+      "unit": "time_steps/year",
+      "source": "Historical 2024 ECMWF ERA5 processed through Open-Meteo; https://open-meteo.com/en/docs/historical-weather-api; https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-timeseries?tab=download",
+      "reference_year": 2024,
+      "note": "Complete local calendar year, including every leap-day hour; hourly UTC interval starts."
+    },
+    "study.annual_hours": {
+      "value": 8784.0,
+      "unit": "h/year",
+      "source": "Explicit historical calendar year; Gregorian leap-year rule",
+      "reference_year": 2024,
+      "note": ""
+    },
+    "study.functional_unit_kg_h2": {
+      "value": 1.0,
+      "unit": "kg_H2",
+      "source": "Eigene Modellfestlegung dieser Forschungsarbeit",
+      "reference_year": null,
+      "note": "Ein Kilogramm gasförmiger Wasserstoff am Ausgang des Druckspeichers."
+    },
+    "study.delivery_pressure_bar": {
+      "value": 300.0,
+      "unit": "bar",
+      "source": "Brandt et al. (2024), Nature Energy 9, 703-713, doi:10.1038/s41560-024-01511-z, Supplementary Tables 2-4",
+      "reference_year": 2023,
+      "note": "Nenndruck des modellierten Druckgastanks; Transport und Nutzung folgen außerhalb der Systemgrenze."
+    },
+    "study.weather_start_year": {
+      "value": 2024.0,
+      "unit": "calendar_year",
+      "source": "Historical 2024 ECMWF ERA5 processed through Open-Meteo; https://open-meteo.com/en/docs/historical-weather-api; https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-timeseries?tab=download",
+      "reference_year": 2024,
+      "note": "Historical local calendar year; not TMY and no positional year remapping. Hourly source contract validated separately."
+    },
+    "study.weather_end_year": {
+      "value": 2024.0,
+      "unit": "calendar_year",
+      "source": "Historical 2024 ECMWF ERA5 processed through Open-Meteo; https://open-meteo.com/en/docs/historical-weather-api; https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-timeseries?tab=download",
+      "reference_year": 2024,
+      "note": "Historical local calendar year; not TMY and no positional year remapping. Hourly source contract validated separately."
+    },
+    "study.profile_calendar_year": {
+      "value": 2024.0,
+      "unit": "calendar_year",
+      "source": "Historical 2024 ECMWF ERA5 processed through Open-Meteo; https://open-meteo.com/en/docs/historical-weather-api; https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-timeseries?tab=download",
+      "reference_year": 2024,
+      "note": "Historical local calendar year; not TMY and no positional year remapping. Hourly source contract validated separately."
+    },
+    "technologies.pv.capex_eur_per_kw": {
+      "value": 921.0,
+      "unit": "EUR_2023/kW",
+      "source": "Brandt et al. (2024), Nature Energy 9, 703-713, doi:10.1038/s41560-024-01511-z, Supplementary Tables 2-4",
+      "reference_year": 2023,
+      "note": ""
+    },
+    "technologies.pv.fixed_opex_eur_per_kw_year": {
+      "value": 15.1,
+      "unit": "EUR_2023/(kW*year)",
+      "source": "Brandt et al. (2024), Nature Energy 9, 703-713, doi:10.1038/s41560-024-01511-z, Supplementary Tables 2-4",
+      "reference_year": 2023,
+      "note": ""
+    },
+    "technologies.pv.variable_opex_eur_per_mwh": {
+      "value": 0.0,
+      "unit": "EUR_2023/MWh",
+      "source": "Brandt et al. (2024), Nature Energy 9, 703-713, doi:10.1038/s41560-024-01511-z, Supplementary Tables 2-4",
+      "reference_year": 2023,
+      "note": "Keine separaten variablen PV-OPEX in Brandt et al.; im Basisfall auf null gesetzt."
+    },
+    "technologies.pv.lifetime_years": {
+      "value": 30.0,
+      "unit": "year",
+      "source": "Brandt et al. (2024), Nature Energy 9, 703-713, doi:10.1038/s41560-024-01511-z, Supplementary Tables 2-4",
+      "reference_year": 2023,
+      "note": ""
+    },
+    "technologies.pv.real_wacc_fraction": {
+      "value": 0.013,
+      "unit": "fraction",
+      "source": "IRENA Cost of financing renewable power, Appendix 2023, Figure A1 (2021); https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2023/May/IRENA_Cost_of_financing_renewable_power_Appendix_2023.pdf",
+      "reference_year": 2021,
+      "note": "Historical 2021 DE real after-tax benchmark; effective capital-recovery proxy. No further inflation adjustment, tax shield or WACC gross-up."
+    },
+    "technologies.wind_onshore.capex_eur_per_kw": {
+      "value": 1779.5,
+      "unit": "EUR_2023/kW",
+      "source": "Brandt et al. (2024), Nature Energy 9, 703-713, doi:10.1038/s41560-024-01511-z, Supplementary Tables 2-4",
+      "reference_year": 2023,
+      "note": ""
+    },
+    "technologies.wind_onshore.fixed_opex_eur_per_kw_year": {
+      "value": 22.64,
+      "unit": "EUR_2023/(kW*year)",
+      "source": "Brandt et al. (2024), Nature Energy 9, 703-713, doi:10.1038/s41560-024-01511-z, Supplementary Tables 2-4",
+      "reference_year": 2023,
+      "note": ""
+    },
+    "technologies.wind_onshore.variable_opex_eur_per_mwh": {
+      "value": 9.0,
+      "unit": "EUR_2023/MWh",
+      "source": "Brandt et al. (2024), Nature Energy 9, 703-713, doi:10.1038/s41560-024-01511-z, Supplementary Tables 2-4",
+      "reference_year": 2023,
+      "note": "Umrechnung aus 0,009 EUR_2023/kWh."
+    },
+    "technologies.wind_onshore.lifetime_years": {
+      "value": 25.0,
+      "unit": "year",
+      "source": "Brandt et al. (2024), Nature Energy 9, 703-713, doi:10.1038/s41560-024-01511-z, Supplementary Tables 2-4",
+      "reference_year": 2023,
+      "note": ""
+    },
+    "technologies.wind_onshore.real_wacc_fraction": {
+      "value": 0.013,
+      "unit": "fraction",
+      "source": "IRENA Cost of financing renewable power, Appendix 2023, Figure A1 (2021); https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2023/May/IRENA_Cost_of_financing_renewable_power_Appendix_2023.pdf",
+      "reference_year": 2021,
+      "note": "Historical 2021 DE real after-tax benchmark; effective capital-recovery proxy. No further inflation adjustment, tax shield or WACC gross-up."
+    },
+    "technologies.electrolyzer.capex_eur_per_kw": {
+      "value": 1297.0,
+      "unit": "EUR_2023/kW",
+      "source": "Brandt et al. (2024), Nature Energy 9, 703-713, doi:10.1038/s41560-024-01511-z, Supplementary Tables 2-4",
+      "reference_year": 2023,
+      "note": ""
+    },
+    "technologies.electrolyzer.fixed_opex_eur_per_kw_year": {
+      "value": 20.2,
+      "unit": "EUR_2023/(kW*year)",
+      "source": "Brandt et al. (2024), Nature Energy 9, 703-713, doi:10.1038/s41560-024-01511-z, Supplementary Tables 2-4",
+      "reference_year": 2023,
+      "note": ""
+    },
+    "technologies.electrolyzer.lifetime_years": {
+      "value": 30.0,
+      "unit": "year",
+      "source": "Brandt et al. (2024), Nature Energy 9, 703-713, doi:10.1038/s41560-024-01511-z, Supplementary Tables 2-4",
+      "reference_year": 2023,
+      "note": ""
+    },
+    "technologies.electrolyzer.real_wacc_fraction": {
+      "value": 0.033,
+      "unit": "fraction",
+      "source": "IRENA Cost of financing renewable power, Appendix 2023, Figure A1 (2021); https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2023/May/IRENA_Cost_of_financing_renewable_power_Appendix_2023.pdf; Brandt et al. 2024 Supplementary Tables 2-4; https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41560-024-01511-z/MediaObjects/41560_2024_1511_MOESM1_ESM.pdf",
+      "reference_year": 2021,
+      "note": "Historical 2021 DE real after-tax benchmark; effective capital-recovery proxy. No further inflation adjustment, tax shield or WACC gross-up. H2 rate = unweighted PV/wind mean + 0.02, fixed before optimization; modelling assumption."
+    },
+    "technologies.electrolyzer.specific_electricity_kwh_per_kg_h2": {
+      "value": 52.5,
+      "unit": "kWh/kg_H2",
+      "source": "Brandt et al. (2024), Nature Energy 9, 703-713, doi:10.1038/s41560-024-01511-z, Supplementary Tables 2-4",
+      "reference_year": 2023,
+      "note": "Nominaler Anlagenstrombedarf einschließlich Peripherie; konstante Effizienz im vereinfachten Kern."
+    },
+    "technologies.electrolyzer.water_consumption_kg_per_kg_h2": {
+      "value": 14.0,
+      "unit": "kg_H2O/kg_H2",
+      "source": "Brandt et al. (2024), Nature Energy 9, 703-713, doi:10.1038/s41560-024-01511-z, Supplementary Tables 2-4",
+      "reference_year": 2023,
+      "note": ""
+    },
+    "technologies.electrolyzer.outlet_pressure_bar": {
+      "value": 30.0,
+      "unit": "bar",
+      "source": "Brandt et al. (2024), Nature Energy 9, 703-713, doi:10.1038/s41560-024-01511-z, Supplementary Tables 2-4",
+      "reference_year": 2023,
+      "note": ""
+    },
+    "technologies.compressor.capex_eur_per_kw": {
+      "value": 4577.5,
+      "unit": "EUR_2023/kW",
+      "source": "Brandt et al. (2024), Nature Energy 9, 703-713, doi:10.1038/s41560-024-01511-z, Supplementary Tables 2-4",
+      "reference_year": 2023,
+      "note": ""
+    },
+    "technologies.compressor.fixed_opex_fraction_per_year": {
+      "value": 0.04,
+      "unit": "fraction/year",
+      "source": "Brandt et al. (2024), Nature Energy 9, 703-713, doi:10.1038/s41560-024-01511-z, Supplementary Tables 2-4",
+      "reference_year": 2023,
+      "note": ""
+    },
+    "technologies.compressor.lifetime_years": {
+      "value": 15.0,
+      "unit": "year",
+      "source": "Brandt et al. (2024), Nature Energy 9, 703-713, doi:10.1038/s41560-024-01511-z, Supplementary Tables 2-4",
+      "reference_year": 2023,
+      "note": ""
+    },
+    "technologies.compressor.real_wacc_fraction": {
+      "value": 0.033,
+      "unit": "fraction",
+      "source": "IRENA Cost of financing renewable power, Appendix 2023, Figure A1 (2021); https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2023/May/IRENA_Cost_of_financing_renewable_power_Appendix_2023.pdf; Brandt et al. 2024 Supplementary Tables 2-4; https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41560-024-01511-z/MediaObjects/41560_2024_1511_MOESM1_ESM.pdf",
+      "reference_year": 2021,
+      "note": "Historical 2021 DE real after-tax benchmark; effective capital-recovery proxy. No further inflation adjustment, tax shield or WACC gross-up. H2 rate = unweighted PV/wind mean + 0.02, fixed before optimization; modelling assumption."
+    },
+    "technologies.compressor.isentropic_energy_kwh_per_kg_h2": {
+      "value": 1.287,
+      "unit": "kWh/kg_H2",
+      "source": "Brandt et al. (2024), Nature Energy 9, 703-713, doi:10.1038/s41560-024-01511-z, Supplementary Tables 2-4",
+      "reference_year": 2023,
+      "note": ""
+    },
+    "technologies.compressor.isentropic_efficiency_fraction": {
+      "value": 0.8,
+      "unit": "fraction",
+      "source": "Brandt et al. (2024), Nature Energy 9, 703-713, doi:10.1038/s41560-024-01511-z, Supplementary Tables 2-4",
+      "reference_year": 2023,
+      "note": ""
+    },
+    "technologies.compressor.mechanical_efficiency_fraction": {
+      "value": 0.9,
+      "unit": "fraction",
+      "source": "Brandt et al. (2024), Nature Energy 9, 703-713, doi:10.1038/s41560-024-01511-z, Supplementary Tables 2-4",
+      "reference_year": 2023,
+      "note": ""
+    },
+    "technologies.compressor.h2_loss_fraction": {
+      "value": 0.005,
+      "unit": "fraction",
+      "source": "Brandt et al. (2024), Nature Energy 9, 703-713, doi:10.1038/s41560-024-01511-z, Supplementary Tables 2-4",
+      "reference_year": 2023,
+      "note": ""
+    },
+    "technologies.compressor.inlet_pressure_bar": {
+      "value": 30.0,
+      "unit": "bar",
+      "source": "Brandt et al. (2024), Nature Energy 9, 703-713, doi:10.1038/s41560-024-01511-z, Supplementary Tables 2-4",
+      "reference_year": 2023,
+      "note": ""
+    },
+    "technologies.compressor.outlet_pressure_bar": {
+      "value": 350.0,
+      "unit": "bar",
+      "source": "Brandt et al. (2024), Nature Energy 9, 703-713, doi:10.1038/s41560-024-01511-z, Supplementary Tables 2-4",
+      "reference_year": 2023,
+      "note": ""
+    },
+    "technologies.h2_storage.capex_eur_per_kg_h2": {
+      "value": 733.5,
+      "unit": "EUR_2023/kg_H2",
+      "source": "Brandt et al. (2024), Nature Energy 9, 703-713, doi:10.1038/s41560-024-01511-z, Supplementary Tables 2-4",
+      "reference_year": 2023,
+      "note": ""
+    },
+    "technologies.h2_storage.fixed_opex_fraction_per_year": {
+      "value": 0.02,
+      "unit": "fraction/year",
+      "source": "Brandt et al. (2024), Nature Energy 9, 703-713, doi:10.1038/s41560-024-01511-z, Supplementary Tables 2-4",
+      "reference_year": 2023,
+      "note": ""
+    },
+    "technologies.h2_storage.lifetime_years": {
+      "value": 25.0,
+      "unit": "year",
+      "source": "Brandt et al. (2024), Nature Energy 9, 703-713, doi:10.1038/s41560-024-01511-z, Supplementary Tables 2-4",
+      "reference_year": 2023,
+      "note": ""
+    },
+    "technologies.h2_storage.real_wacc_fraction": {
+      "value": 0.033,
+      "unit": "fraction",
+      "source": "IRENA Cost of financing renewable power, Appendix 2023, Figure A1 (2021); https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2023/May/IRENA_Cost_of_financing_renewable_power_Appendix_2023.pdf; Brandt et al. 2024 Supplementary Tables 2-4; https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41560-024-01511-z/MediaObjects/41560_2024_1511_MOESM1_ESM.pdf",
+      "reference_year": 2021,
+      "note": "Historical 2021 DE real after-tax benchmark; effective capital-recovery proxy. No further inflation adjustment, tax shield or WACC gross-up. H2 rate = unweighted PV/wind mean + 0.02, fixed before optimization; modelling assumption."
+    },
+    "technologies.h2_storage.nominal_pressure_bar": {
+      "value": 300.0,
+      "unit": "bar",
+      "source": "Brandt et al. (2024), Nature Energy 9, 703-713, doi:10.1038/s41560-024-01511-z, Supplementary Tables 2-4",
+      "reference_year": 2023,
+      "note": ""
+    },
+    "technologies.water.price_eur_per_m3": {
+      "value": 3.74,
+      "unit": "EUR_2023/m3_H2O",
+      "source": "Brandt et al. (2024), Nature Energy 9, 703-713, doi:10.1038/s41560-024-01511-z, Supplementary Tables 2-4",
+      "reference_year": 2023,
+      "note": ""
+    },
+    "technologies.water.density_kg_per_m3": {
+      "value": 1000.0,
+      "unit": "kg_H2O/m3_H2O",
+      "source": "Eigene Modellfestlegung dieser Forschungsarbeit",
+      "reference_year": null,
+      "note": "Gerundete Dichte zur Umrechnung des Wasserbedarfs."
+    }
+  },
+  "configuration_only": true,
+  "retained_fields": [
+    "schema_version",
+    "input",
+    "model_parameters"
+  ],
+  "original_metadata_canonical_sha256": "5a340827bb6deefec5b4627b426833220909557467f596b51aab515e9999fffd"
+}

@@ -1,0 +1,2655 @@
+{
+  "schema_version": "h2-scientific-pipeline-catalogue-1",
+  "inspected_date": "2026-10-21",
+  "purpose": "presentation_reference_only_no_second_optimization",
+  "key_pattern_syntax": "case-insensitive regex search over flattened field path",
+  "language": "de",
+  "nodes": [
+    {
+      "id": "context",
+      "title": "Fall, Forschungsfrage und Ausführung",
+      "what": "Die Auswahl verbindet einen registrierten Standort, ein Lieferprofil, ein Szenario, gegebenenfalls eine Sensitivitätsvariante und genau eine gespeicherte Ausführung.",
+      "why": "Gleiche Standort- oder Szenarionamen können verschiedene Inputs, Zeitgrundlagen, Versionen und Wiederholungen bezeichnen.",
+      "influences": "Bestimmt den Kontext sämtlicher Knoten, Zahlen, Quellen, Diagramme und Downloads.",
+      "formulas": [],
+      "key_patterns": [
+        "study",
+        "site",
+        "case_id",
+        "execution",
+        "scenario",
+        "profile",
+        "sensitivity",
+        "result_directory"
+      ],
+      "input_fields": [
+        "registry study/site/profile",
+        "selected result_directory or configured plan",
+        "sensitivity case and baseline"
+      ],
+      "output_fields": [
+        "context identity",
+        "year_roles",
+        "execution_id",
+        "view_mode"
+      ],
+      "code_refs": [
+        {
+          "path": "gui/result_loader.py",
+          "function": "load_result_directory",
+          "line": 577,
+          "sha256": "914265d01d45e1abc7b4c5e9d462cac5c638eb5be220399c374c4aa706ba2b38",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "gui/model_adapter.py",
+          "function": "build_plan",
+          "line": 172,
+          "sha256": "1547284d306f598104cf1e0fc19ef572e33ea5c89a26745d809894020d9ba1b3",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        }
+      ],
+      "source_refs": [],
+      "limitations": [
+        "Konfigurierter Modellweg bedeutet eine vorhandene Möglichkeit; er belegt keinen ausgeführten Solverlauf.",
+        "OAT-Sensitivitäten sind weder Konfidenzintervalle noch Prognosen. Standortvergleiche isolieren ohne geeignetes Design keine Länderursachen.",
+        "Funktionelle Referenz ist 1 kg gasförmiger H₂ am Ausgang des 300-bar-Druckspeichers; Transport und Nutzung dahinter sind außerhalb des Kerns."
+      ],
+      "condition": "always",
+      "values_policy": "selected_evidence_only_no_catalog_defaults",
+      "execution_policy": "derive_from_selected_execution_evidence_not_from_this_catalogue"
+    },
+    {
+      "id": "sources",
+      "title": "Originalquellen und Nachweiskette",
+      "what": "Jeder Daten- und Parameterpfad beginnt mit dem konkret genannten Anbieter, Datensatz, Literaturwert oder ausdrücklich dokumentierten Modellbeschluss.",
+      "why": "Die Herkunft erklärt, welche Messgröße, Annahme und Bilanzgrenze tatsächlich verwendet wurden.",
+      "influences": "Beeinflusst die wissenschaftliche Einordnung aller folgenden Größen, nicht allein ihre numerische Integrität.",
+      "formulas": [],
+      "key_patterns": [
+        "source",
+        "provenance",
+        "reference_year",
+        "release_id",
+        "assessment_scope"
+      ],
+      "input_fields": [
+        "selected source contract",
+        "source register entry",
+        "raw source file and receipt"
+      ],
+      "output_fields": [
+        "source ID or missing-register flag",
+        "original locator",
+        "scope and review limitations"
+      ],
+      "code_refs": [],
+      "source_refs": [],
+      "limitations": [
+        "Ein Hash bestätigt Dateibytes, keine fachliche Eignung der Quelle.",
+        "Quellen-ID, bibliografische Identität, bestätigter Tabellenwert und reproduzierte Übernahmerechnung sind getrennte Nachweise.",
+        "Für PVGIS/Namibia-Preis/ECB-Faktor und einzelne ältere Bestände fehlen teilweise Q-IDs im heutigen zentralen Register. Originalangaben aus dem ausgewählten Vertrag zeigen; keine ID erfinden.",
+        "Quellenprüfung in einem älteren Bericht gilt nur für dessen konkret genannten Prüfumfang."
+      ],
+      "condition": "always",
+      "values_policy": "selected_evidence_only_no_catalog_defaults",
+      "execution_policy": "derive_from_selected_execution_evidence_not_from_this_catalogue"
+    },
+    {
+      "id": "raw_data",
+      "title": "Rohdaten und historische Beschaffung",
+      "what": "Unveränderte Anbieterantworten und Originaldateien bilden den Ausgangspunkt der Aufbereitung. Wetter, Marktpreis, Faktoren und Nachfrage können verschiedene Herkunftspfade haben.",
+      "why": "Nur mit Originaldatei, Abruf-/Versionsnachweis und späterer Auswahl lässt sich eine Modellstunde zurückverfolgen.",
+      "influences": "Legt die zeitliche und räumliche Abdeckung sowie die Qualität der Eingangsdaten fest.",
+      "formulas": [],
+      "key_patterns": [
+        "raw",
+        "receipt",
+        "source_files",
+        "weather",
+        "country",
+        "coordinate",
+        "bidding_zone"
+      ],
+      "input_fields": [
+        "archived API response or original CSV/XLSX",
+        "receipt URL/date/status/hash",
+        "weather cell and market/emission zone"
+      ],
+      "output_fields": [
+        "verified archived bytes",
+        "source coverage",
+        "raw-to-prepared references"
+      ],
+      "code_refs": [
+        {
+          "path": "acquire_eu_historical_sources.py",
+          "function": "archive_response",
+          "line": 32,
+          "sha256": "0cd44add076088c09a9332694d799814e64b76d553e4da9a49044c2167e9c2f9",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "acquire_eu_historical_sources.py",
+          "function": "acquire",
+          "line": 70,
+          "sha256": "0cd44add076088c09a9332694d799814e64b76d553e4da9a49044c2167e9c2f9",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "prepare_eu_historical_data.py",
+          "function": "verified_bytes",
+          "line": 24,
+          "sha256": "b14d23d0d77c2665622a5bcf3a544effe51a79330db93ada5b6a5fc7eb62b809",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "prepare_single_site_h2_input.py",
+          "function": "fetch_pvgis_tmy",
+          "line": 328,
+          "sha256": "921b75f56353a1be352e099f899522db1c4284889999813492a97e701613804b",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        }
+      ],
+      "source_refs": [
+        {
+          "id": "Q032",
+          "register": "docs/Quellen.md",
+          "locator": "Vier Originaldateien snapshots_2026-02-10_{DE,ES}-{2023,2024}-hourly.csv; docs/DYNAMISCHE_EMISSIONEN.md §5a",
+          "use": "Originale der vorbereiteten Electricity-Maps-Faktoren",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        },
+        {
+          "id": "Q033",
+          "register": "docs/Quellen.md",
+          "locator": "SMARD Day-Ahead, Indikator 4169; Quellen.md Strompreisquellen",
+          "use": "Deutscher historischer Großhandelspreis",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        },
+        {
+          "id": "Q034",
+          "register": "docs/Quellen.md",
+          "locator": "REData mercados/precios-mercados-tiempo-real, Indikator 600",
+          "use": "Spanischer historischer Spotpreis",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        }
+      ],
+      "limitations": [
+        "Der normale GUI-Berechnenknopf beschafft Rohdaten nicht erneut. Ohne Ausführungsbeleg heißt dieser Schritt für den Lauf wiederverwendet.",
+        "Anlagenkoordinate, Wetterzelle, Gebotszone, Emissionszone und Finanzierungsregion sind unterschiedliche Raumbezüge.",
+        "Vorhandene historische Dateien können in heutigen Ordnern fehlen; ihr alter Bericht ersetzt die fehlende Datei nicht."
+      ],
+      "condition": "always",
+      "values_policy": "selected_evidence_only_no_catalog_defaults",
+      "execution_policy": "derive_from_selected_execution_evidence_not_from_this_catalogue"
+    },
+    {
+      "id": "calendar",
+      "title": "Zeit, Intervalle und Jahresrollen",
+      "what": "Quellintervalle werden auf einen eindeutigen UTC-Stundenindex bezogen. Lokale Jahresgrenzen und Monatsgruppen werden aus dem ausgewählten Kalendervertrag gelesen.",
+      "why": "Sommerzeit, Schalttag, Stundenanfang und Quellenzeit dürfen keine falsche Zuordnung zwischen Preis, Wetter, Nachfrage und Faktoren erzeugen.",
+      "influences": "Beeinflusst Lieferfenster, S1-Monate, S2-Stunden, Jahressummen und alle annualisierten Kennzahlen.",
+      "formulas": [
+        {
+          "expression": "a = H_ref / (N × Δt)",
+          "variables": {
+            "a": "Annualisierungsfaktor [1]",
+            "H_ref": "aus Laufvertrag geprüfte Referenzstunden [h/a]",
+            "N": "Anzahl modellierter Intervalle [1]",
+            "Δt": "Intervalllänge [h]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        },
+        {
+          "expression": "E_t = P_t × Δt",
+          "variables": {
+            "E_t": "Energie je Intervall [MWh]",
+            "P_t": "mittlere Leistung [MW]",
+            "Δt": "Intervalllänge [h]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        }
+      ],
+      "key_patterns": [
+        "calendar",
+        "time_zone",
+        "timezone",
+        "timestamp",
+        "annual_hours",
+        "annualization",
+        "modeled_hours",
+        "year",
+        "interval"
+      ],
+      "input_fields": [
+        "timestamp",
+        "calendar_scope",
+        "model_calendar",
+        "model_parameters.study.*",
+        "input.declared_input_context"
+      ],
+      "output_fields": [
+        "UTC interval coverage",
+        "local month groups",
+        "annualization_factor",
+        "separate year_roles"
+      ],
+      "code_refs": [
+        {
+          "path": "eu_historical_data.py",
+          "function": "local_year_index",
+          "line": 40,
+          "sha256": "3fec80fcb1798716236fd5f47cc2419340e192d231659eba95bb5c849be0960f",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "h2_input_data.py",
+          "function": "_parse_utc_timestamps",
+          "line": 277,
+          "sha256": "f2d0855f84d91060d3ff17fa1983abca5e36d06a1d3f3f223142b1aca41f26d5",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "h2_input_data.py",
+          "function": "_validate_time_axis",
+          "line": 289,
+          "sha256": "f2d0855f84d91060d3ff17fa1983abca5e36d06a1d3f3f223142b1aca41f26d5",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "opt_hydrogen_functions.py",
+          "function": "_monthly_hour_groups",
+          "line": 1440,
+          "sha256": "52fd75e73ecf2b436cc497b9dd0825078efd7e647e08da4c36efa22fd6761ce5",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "validate_h2_results.py",
+          "function": "_check_annualization_contract",
+          "line": 1072,
+          "sha256": "3862d14a5e0c1218d259c5f81cea7539a52fe2ba22d60c3060605ed4a6de9d4e",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        }
+      ],
+      "source_refs": [],
+      "limitations": [
+        "Historisches Kalenderjahr und Legacy-365-Tage-Referenz getrennt lesen; kein pauschales 8.784/8.760-Default für alle Fälle.",
+        "EU 2024, EUR 2023, vorläufige Batterie EUR 2025, Finanzierungsproxy 2021 und Rechts-/Methodenstände sind unterschiedliche Rollen, wenn der gewählte Vertrag diese tatsächlich festlegt.",
+        "Namibia kann TMY-Monate 2007–2016 mit technischem Indexjahr 2025 haben; Indexjahr ist kein beobachtetes Wetter-/Marktjahr.",
+        "Naive Eingangszeitstempel behandelt der native Validator als UTC. Das ist keine nachträgliche Bestätigung ihrer ursprünglichen Zeitsemantik.",
+        "Bei vollständigem historischen Jahr beträgt a=1 auch im Schaltjahr. Eine kurze Batterieperiode besitzt die Original-Endbedingung und ist kein nachgewiesen zyklisch wiederholbares Jahr."
+      ],
+      "condition": "always",
+      "values_policy": "selected_evidence_only_no_catalog_defaults",
+      "execution_policy": "derive_from_selected_execution_evidence_not_from_this_catalogue"
+    },
+    {
+      "id": "weather_profiles",
+      "title": "Wetter zu PV- und Windprofilen",
+      "what": "Strahlung, Temperatur, Wind und Druck werden durch die vorhandenen PV-/Windfunktionen in normierte verfügbare Erzeugungsanteile umgerechnet.",
+      "why": "Der Optimierer benötigt das stündliche Erzeugungspotenzial je installierter Leistung statt rohe Wettergrößen.",
+      "influences": "Kapazitätsfaktoren bestimmen nutzbare Erzeugungsmöglichkeiten, optimale Kapazitäten, Netzbezug und Speicherbedarf.",
+      "formulas": [
+        {
+          "expression": "A_j,t = K_j × CF_j,t × Δt",
+          "variables": {
+            "A_jt": "verfügbare EE-Energie [MWh/Intervall]",
+            "K_j": "installierte PV-/Windleistung [MW]",
+            "CF_jt": "Kapazitätsfaktor [1]",
+            "Δt": "Intervalllänge [h]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        }
+      ],
+      "key_patterns": [
+        "pv_capacity_factor",
+        "wind_capacity_factor",
+        "weather",
+        "pv_available",
+        "wind_available",
+        "turbine",
+        "module",
+        "irradiance"
+      ],
+      "input_fields": [
+        "temp_air",
+        "ghi",
+        "dni",
+        "dhi",
+        "wind_speed",
+        "pressure",
+        "coordinates",
+        "profile model/version/config"
+      ],
+      "output_fields": [
+        "pv_capacity_factor [1]",
+        "wind_capacity_factor [1]"
+      ],
+      "code_refs": [
+        {
+          "path": "calculate_renewable_yield.py",
+          "function": "pv_profile_generator_tmy",
+          "line": 10,
+          "sha256": "48edaebb1f3165f2f130be037b9ebfd33a18bef8454f217f7af7e29107b9863a",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "calculate_renewable_yield.py",
+          "function": "wind_profile_generator_tmy",
+          "line": 98,
+          "sha256": "48edaebb1f3165f2f130be037b9ebfd33a18bef8454f217f7af7e29107b9863a",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "prepare_eu_historical_data.py",
+          "function": "renewable_profiles",
+          "line": 154,
+          "sha256": "b14d23d0d77c2665622a5bcf3a544effe51a79330db93ada5b6a5fc7eb62b809",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "prepare_single_site_h2_input.py",
+          "function": "generate_renewable_profiles",
+          "line": 419,
+          "sha256": "921b75f56353a1be352e099f899522db1c4284889999813492a97e701613804b",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        }
+      ],
+      "source_refs": [
+        {
+          "id": "Q005",
+          "register": "docs/Quellen.md",
+          "locator": "Übernommene Profilberechnung; MODELL_UND_METHODIK.md §1",
+          "use": "Herkunft des Profilverfahrens, kein pauschaler Rohdatenbeleg",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        },
+        {
+          "id": "Q036",
+          "register": "docs/Quellen.md",
+          "locator": "Open-Meteo Licence / Data Sources",
+          "use": "Lizenz- und Herkunftshinweis bei diesem Wetterpfad",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        }
+      ],
+      "limitations": [
+        "Der EU-Adapter bewertet die Sonnengeometrie am vorbereiteten UTC-Wetterindex t+30 min und gibt Stundenprofile auf Intervallanfänge; nur bei belegtem EU-Pfad so beschriften.",
+        "Heutige PV-/Turbinen-Defaults sind keine historischen Laufparameter. Modul, Nabenhöhe, Turbine und Codefassung aus gespeicherter Vorbereitung lesen.",
+        "TMY und historische Jahresreihe sind verschiedene Datenarten. Normierte Verfügbarkeit ist weder installierte Leistung noch tatsächlich optimierte Erzeugung."
+      ],
+      "condition": "always",
+      "values_policy": "selected_evidence_only_no_catalog_defaults",
+      "execution_policy": "derive_from_selected_execution_evidence_not_from_this_catalogue"
+    },
+    {
+      "id": "price_conversion",
+      "title": "Strompreis, Auflösung und Geldbasis",
+      "what": "Die ausgewählte Preisquelle wird mit ihrem Zeitbezug übernommen und, soweit belegt, auf die im Fall verwendete Geldbasis umgerechnet.",
+      "why": "Zeitreihe, Tarifumfang und Kaufkraftbezug müssen zu den angesetzten Kosten passen.",
+      "influences": "Der Stundenpreis gewichtet physischen Netzimport in der Zielfunktion und beeinflusst den Dispatch.",
+      "formulas": [
+        {
+          "expression": "p_real,t = p_nominal,t × I_basis / I_source",
+          "variables": {
+            "p_real_t": "umgerechneter Stundenpreis [EUR_Basis/MWh]",
+            "p_nominal_t": "Originalpreis [EUR_Quelljahr/MWh]",
+            "I_basis": "HICP im Preisbasisjahr [Index]",
+            "I_source": "HICP im Quellpreisjahr [Index]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        },
+        {
+          "expression": "p_hour = Σ_i(p_i × Δt_i) / Σ_i Δt_i",
+          "variables": {
+            "p_hour": "dauergewichteter Stundenpreis [EUR/MWh]",
+            "p_i": "Preis im nativen Quellintervall [EUR/MWh]",
+            "Δt_i": "Dauer des Quellintervalls [h]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        }
+      ],
+      "key_patterns": [
+        "electricity_price",
+        "price_year",
+        "cost_price_year",
+        "hicp",
+        "deflat",
+        "price_basis",
+        "grid_electricity"
+      ],
+      "input_fields": [
+        "archived price series",
+        "native interval duration",
+        "HICP original indices and receipt if used",
+        "legacy price proxy if used"
+      ],
+      "output_fields": [
+        "electricity_price [EUR per declared money basis/MWh]",
+        "conversion factor or explicit missing basis"
+      ],
+      "code_refs": [
+        {
+          "path": "prepare_eu_historical_data.py",
+          "function": "national_hicp_deflators",
+          "line": 40,
+          "sha256": "b14d23d0d77c2665622a5bcf3a544effe51a79330db93ada5b6a5fc7eb62b809",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "prepare_eu_historical_data.py",
+          "function": "load_smard",
+          "line": 95,
+          "sha256": "b14d23d0d77c2665622a5bcf3a544effe51a79330db93ada5b6a5fc7eb62b809",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "prepare_eu_historical_data.py",
+          "function": "load_spanish_prices",
+          "line": 118,
+          "sha256": "b14d23d0d77c2665622a5bcf3a544effe51a79330db93ada5b6a5fc7eb62b809",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "eu_historical_data.py",
+          "function": "aggregate_interval_series",
+          "line": 199,
+          "sha256": "3fec80fcb1798716236fd5f47cc2419340e192d231659eba95bb5c849be0960f",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "prepare_single_site_h2_input.py",
+          "function": "_build_electricity_prices",
+          "line": 647,
+          "sha256": "921b75f56353a1be352e099f899522db1c4284889999813492a97e701613804b",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        }
+      ],
+      "source_refs": [
+        {
+          "id": "Q009",
+          "register": "docs/Quellen.md",
+          "locator": "Eurostat prc_hicp_ainr; freq=A, unit=INX_A_AVG, coicop18=TOTAL, DE/ES",
+          "use": "Eigene Deflation historischer Preise",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        },
+        {
+          "id": "Q033",
+          "register": "docs/Quellen.md",
+          "locator": "SMARD 4169",
+          "use": "Day-Ahead DE/LU",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        },
+        {
+          "id": "Q034",
+          "register": "docs/Quellen.md",
+          "locator": "REData Indikator 600; Quellen.md Strompreisquellen",
+          "use": "Spotpreis Spanien",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        }
+      ],
+      "limitations": [
+        "Negative historische Preise bleiben erhalten.",
+        "Im dokumentierten EU-Großhandelspfad fehlen Netzentgelte, Steuern/Abgaben, Beschaffungsmarge und feste Leistungsentgelte; kein tatsächlicher Standort-Endkundentarif.",
+        "Namibias historischer Konstantpreis besitzt keinen vollständig belegten Beobachtungs-/Preisjahrnachweis und keine nachgewiesene Deflation. Kein EUR-2023-Etikett ohne Beleg ergänzen."
+      ],
+      "condition": "always",
+      "values_policy": "selected_evidence_only_no_catalog_defaults",
+      "execution_policy": "derive_from_selected_execution_evidence_not_from_this_catalogue"
+    },
+    {
+      "id": "demand",
+      "title": "Vorgegebenes H₂-Lieferprofil",
+      "what": "Die stündliche Pflichtlieferung ist ein exogener Input. Im EU-Profiladapter verteilt ein dokumentiertes Zeitfenster die festgelegte Jahresmenge auf aktive lokale Stunden.",
+      "why": "Kosten und Speicherbedarf sind nur zusammen mit Lieferzeitpunkt und Liefermenge interpretierbar.",
+      "influences": "Bestimmt H₂-Bilanz, Lastfenster, Speicherauslegung und Nenner des LCOH.",
+      "formulas": [
+        {
+          "expression": "D_t = Q_period × w_t / Σ_t w_t",
+          "variables": {
+            "D_t": "geforderte Menge im Stundenintervall [kg H₂]",
+            "Q_period": "vorgegebene Jahres-/Periodenlieferung [kg H₂]",
+            "w_t": "Gewicht des belegten Lieferfensters [1]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        }
+      ],
+      "key_patterns": [
+        "h2_demand",
+        "demand_profile",
+        "annual_h2_delivered",
+        "active_delivery_hours",
+        "normalization",
+        "annual_kg"
+      ],
+      "input_fields": [
+        "h2_demand [kg/h]",
+        "profile contract and local timezone",
+        "demand intervention/base contract"
+      ],
+      "output_fields": [
+        "h2_demand_kg [kg/Intervall]",
+        "annual_h2_delivered_kg [kg/a]",
+        "active hours and normalization"
+      ],
+      "code_refs": [
+        {
+          "path": "eu_demand_profiles.py",
+          "function": "demand_profile",
+          "line": 12,
+          "sha256": "dafd447c613ce3ff085f6c346ef6076d6451ad5361005a90f3e6151434c2337f",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "run_h2_sensitivity.py",
+          "function": "_apply_case",
+          "line": 480,
+          "sha256": "d8d70590aee89b8f355df536c64e1c7b3c1c34d339f6f9aee17bba8181ae31b1",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        }
+      ],
+      "source_refs": [],
+      "limitations": [
+        "D0: jede lokale Stunde; D1: täglich 08:00≤Stunde<20:00; D2: dieselben Stunden Montag–Freitag, falls der ausgewählte EU-Vertrag diese Profile verwendet.",
+        "EU-Profile sind synthetische vorgeschriebene Versuchsparameter, keine gemessene Raffinerienachfrage. Keine Feiertagskorrektur im aktuellen Adapter.",
+        "Legacy-/Namibia-Nachfrage aus deren eigenem Input lesen. Jahresmenge und Profilkennung nicht aus heutigem EU-Default ergänzen.",
+        "Nachfrage ist weder optimiert noch frei verschiebbar. Mengen-Sensitivität ist eine Neuauslegung des bestehenden homogenen Modells, kein empirischer Skaleneffekt."
+      ],
+      "condition": "always",
+      "values_policy": "selected_evidence_only_no_catalog_defaults",
+      "execution_policy": "derive_from_selected_execution_evidence_not_from_this_catalogue"
+    },
+    {
+      "id": "emission_inputs",
+      "title": "Getrennte Emissionsfaktoren und Quellenverträge",
+      "what": "Betrieblicher Faktor und regulatorischer Faktor werden mit ihren eigenen Quellen, Einheiten, Jahren und Bilanzgrenzen eingebunden.",
+      "why": "Ein physischer Netzstrombeitrag und eine regulatorische Mengenbewertung beantworten unterschiedliche Fragen.",
+      "influences": "Bestimmt die nachgelagerte betriebliche und regulatorische Emissionskennzahl, nicht einen zusätzlichen dynamischen CO₂-Preis im Optimierer.",
+      "formulas": [
+        {
+          "expression": "1 g CO₂e/kWh = 1 kg CO₂e/MWh",
+          "variables": {
+            "left": "Originalfaktoreinheit",
+            "right": "Modelleinheit; Zahlenwert unverändert"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        }
+      ],
+      "key_patterns": [
+        "emission_factor",
+        "factor_mode",
+        "emissions_reporting",
+        "dynamic_emission",
+        "source_zone",
+        "assessment_scope",
+        "quality",
+        "normalized_sha256"
+      ],
+      "input_fields": [
+        "grid_emission_factor [kg CO₂e/MWh] if assessed",
+        "regulatory_grid_emission_factor [kg CO₂e/MWh] if separate",
+        "emission_factor_metadata and file hash",
+        "dynamic release binding when used"
+      ],
+      "output_fields": [
+        "explicit_separate_factors or legacy_shared_factor",
+        "complete or regulatory_only",
+        "provider/zone/interval/version/quality binding"
+      ],
+      "code_refs": [
+        {
+          "path": "h2_input_data.py",
+          "function": "_validate_emission_factor_contract",
+          "line": 206,
+          "sha256": "f2d0855f84d91060d3ff17fa1983abca5e36d06a1d3f3f223142b1aca41f26d5",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "h2_dynamic_emissions.py",
+          "function": "validate_dynamic_input",
+          "line": 92,
+          "sha256": "efa7ab0651226ae0fecdcf7ff527ea513a6e492227baacf7d1d9739673d25105",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "h2_dynamic_emissions.py",
+          "function": "operational_source",
+          "line": 74,
+          "sha256": "efa7ab0651226ae0fecdcf7ff527ea513a6e492227baacf7d1d9739673d25105",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "prepare_electricitymaps_emission_factors.py",
+          "function": "prepare_csvs",
+          "line": 123,
+          "sha256": "193b5bee41cb5026afd8fee76a48aa683dfd58c98d3698096fc77787acc67ce8",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        }
+      ],
+      "source_refs": [
+        {
+          "id": "Q028",
+          "register": "docs/Quellen.md",
+          "locator": "API v4 temporal-granularity/emission-factors/flow-tracing",
+          "use": "Zeit- und Methodenbeschreibung",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        },
+        {
+          "id": "Q029",
+          "register": "docs/Quellen.md",
+          "locator": "Datasets and CSV downloads / Academic access",
+          "use": "Datensatz-/Zugangsgrenzen",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        },
+        {
+          "id": "Q030",
+          "register": "docs/Quellen.md",
+          "locator": "Methodology I/II/V/VI/VIII und Coverage",
+          "use": "Verbrauchsbilanz und Raumbezug",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        },
+        {
+          "id": "Q031",
+          "register": "docs/Quellen.md",
+          "locator": "Emission Factors PDF, gezielt PDF-S.8/12/20 geprüft",
+          "use": "Gas-, Verlust- und KWK-Grenzen",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        },
+        {
+          "id": "Q032",
+          "register": "docs/Quellen.md",
+          "locator": "Vier unveränderte CSV-Originale; konkrete ausgewählte Zeilen im Vorbereitungsbericht",
+          "use": "Reale Direct-Faktoren und Rohflags",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        },
+        {
+          "id": "Q007",
+          "register": "docs/Quellen.md",
+          "locator": "Historischer EEA-Faktorvertrag",
+          "use": "Nur bei tatsächlich gewählter statischer EEA-Altbilanz",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        },
+        {
+          "id": "Q008",
+          "register": "docs/Quellen.md",
+          "locator": "Eurostat GEP_TOTAL / NEP_TOTAL laut konkretem Altvertrag",
+          "use": "Eigene Brutto-/Netto-Umrechnung der statischen Altbilanz",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        }
+      ],
+      "limitations": [
+        "Electricity Maps DE-Emissionszone ist nicht automatisch DE_LU-Marktzone.",
+        "Bei ausgewählten EU-Releases kommen 1+8.783 reale Stunden aus 2023/2024 für das lokale Kalenderjahr; keine Imputation. Diese Zahlen sind kein globaler Pipeline-Default.",
+        "Snapshotdatum laut Dateiname und Methodenversionsbindung separat zeigen. Vorhandene Rohflags sind keine unabhängige empirische Anbieterprüfung.",
+        "regulatory_only bedeutet betriebliche Bewertung nicht ausgewertet und Kennzahl null/fehlend im Datenschema, niemals 0 kg CO₂e.",
+        "legacy_shared_factor erhält die tatsächlich gemeinsame historische Faktorverwendung, statt nachträglich getrennte Quellen zu behaupten."
+      ],
+      "condition": "always",
+      "values_policy": "selected_evidence_only_no_catalog_defaults",
+      "execution_policy": "derive_from_selected_execution_evidence_not_from_this_catalogue"
+    },
+    {
+      "id": "model_inputs",
+      "title": "Geprüfte Stundeninputs und Konfiguration",
+      "what": "Die tatsächlich gewählte Stunden-CSV verbindet Kapazitätsfaktoren, Preis, Nachfrage und die vorhandenen Faktoren. Eine explizite Modellkonfiguration liefert Technik, Kosten und Kalender.",
+      "why": "Der native Kern akzeptiert nur vollständige endliche Reihen und konsistente Einheiten-/Quellenverträge.",
+      "influences": "Diese Eingaben definieren das Optimierungsproblem und sind die direkte Rückverfolgung des Ergebnisexports.",
+      "formulas": [],
+      "key_patterns": [
+        "validated_input",
+        "input.sha256",
+        "input.source_path",
+        "declared_input_context",
+        "model_parameters",
+        "emission_factor_metadata"
+      ],
+      "input_fields": [
+        "timestamp",
+        "pv_capacity_factor",
+        "wind_capacity_factor",
+        "electricity_price",
+        "h2_demand",
+        "required factors for selected mode",
+        "ModelConfig"
+      ],
+      "output_fields": [
+        "validated native DataFrame",
+        "validated_input.csv",
+        "actual model parameter snapshot"
+      ],
+      "code_refs": [
+        {
+          "path": "h2_input_data.py",
+          "function": "validate_hourly_input",
+          "line": 58,
+          "sha256": "f2d0855f84d91060d3ff17fa1983abca5e36d06a1d3f3f223142b1aca41f26d5",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "run_single_site_h2.py",
+          "function": "_load_emission_factor_metadata",
+          "line": 214,
+          "sha256": "a9e8f5e2617cacec835f822f0f436692ebe4759f298a35332812257216c5454b",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "eu_site_configuration.py",
+          "function": "load_eu_site_configuration",
+          "line": 60,
+          "sha256": "41e276b34ae2cb56e784fb7ef68d6a04d69927cd8f58994d31fb9fc1048668b9",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        }
+      ],
+      "source_refs": [],
+      "limitations": [
+        "NaN, unendliche Werte, Duplikate und Zeitlücken sind ungültig. Fehlende Faktoren werden nicht durch null ersetzt.",
+        "Zusätzliche CSV-Spalten bleiben erhalten, werden dadurch aber nicht automatisch vom Optimierer genutzt.",
+        "expected_hours allein ist kein vollständiger Kalender-/Quellenbeleg. Parameterwerte aus run_metadata.json verwenden, nicht heutige Defaults.",
+        "Ein Aufbereitungs-Metadokument ist nur dann tatsächlicher numerischer Input, wenn der gewählte Ausführungspfad es konsumiert."
+      ],
+      "condition": "always",
+      "values_policy": "selected_evidence_only_no_catalog_defaults",
+      "execution_policy": "derive_from_selected_execution_evidence_not_from_this_catalogue"
+    },
+    {
+      "id": "technology",
+      "title": "Technische Komponenten und Parameterherkunft",
+      "what": "PV, Wind, PEM, Verdichtung, Druckspeicher und Wasser werden durch dokumentierte Parameter beschrieben; die Batterie besitzt einen eigenen optionalen Vertrag.",
+      "why": "Parameter verbinden Literatur-/Originalwerte mit Gleichungen, Kapazitätsgrenzen und Kostenkoeffizienten.",
+      "influences": "Wirkungsgrade und spezifische Bedarfe beeinflussen Strom- und H₂-Mengen; CAPEX/OPEX/Lebensdauern beeinflussen Auslegung und LCOH.",
+      "formulas": [
+        {
+          "expression": "e_c = e_isentrop / (η_isentrop × η_mech) / 1000",
+          "variables": {
+            "e_c": "effektiver Verdichtungsbedarf [MWh/kg H₂]",
+            "e_isentrop": "isentropischer Parameter [kWh/kg H₂]",
+            "η_isentrop": "isentropischer Wirkungsgrad [1]",
+            "η_mech": "mechanischer Wirkungsgrad [1]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        }
+      ],
+      "key_patterns": [
+        "technologies",
+        "capex",
+        "opex",
+        "lifetime",
+        "specific_electricity",
+        "efficiency",
+        "pressure",
+        "water_consumption",
+        "h2_loss_fraction"
+      ],
+      "input_fields": [
+        "model_parameters.technologies.* value/unit/source/reference_year/note",
+        "battery when present"
+      ],
+      "output_fields": [
+        "native coefficients and units",
+        "source-versus-conversion-versus-assumption labels"
+      ],
+      "code_refs": [
+        {
+          "path": "config_h2.py",
+          "function": "ElectrolyzerConfig",
+          "line": 282,
+          "sha256": "bcc0524bcbe282c8b4a83bb4fddafee0808273409474a0ec9c064b2a787a25fc",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "config_h2.py",
+          "function": "CompressorConfig",
+          "line": 324,
+          "sha256": "bcc0524bcbe282c8b4a83bb4fddafee0808273409474a0ec9c064b2a787a25fc",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "config_h2.py",
+          "function": "HydrogenStorageConfig",
+          "line": 383,
+          "sha256": "bcc0524bcbe282c8b4a83bb4fddafee0808273409474a0ec9c064b2a787a25fc",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "config_h2.py",
+          "function": "default_technology_config",
+          "line": 458,
+          "sha256": "bcc0524bcbe282c8b4a83bb4fddafee0808273409474a0ec9c064b2a787a25fc",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        }
+      ],
+      "source_refs": [
+        {
+          "id": "Q004",
+          "register": "docs/Quellen.md",
+          "locator": "Brandt et al. 2024, Supplementary Tables 2–4; genaue Einzelparameterstelle nur soweit Vertrag belegt",
+          "use": "Technologie-/Kostenpaket und Finanzierungsregel",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        }
+      ],
+      "limitations": [
+        "Die heutige Standardkonfiguration erklärt nur heutige Referenzwerte. Historische Laufwerte und Sensitivitätswerte können davon abweichen.",
+        "PEM-spezifischer Bedarf ist konstant. Mindestlast, Anfahrkosten, Rampen und Teillastwirkungsgrad sind im aktuellen Kern nicht implementiert.",
+        "Die Druckwerte gehören zum gewählten Literaturpaket; kein dynamisches Druck-/Kompressormodell.",
+        "Wasser wird proportional bepreist; keine lokale Wasserverfügbarkeitsrestriktion."
+      ],
+      "condition": "always",
+      "values_policy": "selected_evidence_only_no_catalog_defaults",
+      "execution_policy": "derive_from_selected_execution_evidence_not_from_this_catalogue"
+    },
+    {
+      "id": "financing",
+      "title": "Finanzierung, Annuität und Batteriekosten",
+      "what": "Der konkrete reale Kalkulationszins und die jeweilige Lebensdauer wandeln Investitionen in jährliche Kosten um. Die optionale Batterie nutzt die übernommenen Originalkostenfunktionen für Energie und Leistung getrennt.",
+      "why": "Ein Investitionswert ist nicht direkt mit Jahresbetriebskosten vergleichbar; Preisbasis und Finanzierungsdefinition müssen sichtbar bleiben.",
+      "influences": "Bestimmt jährliche Kapitalkosten, Ersatz-/Restwertbeträge der Batterie, fixe OPEX und den Kostenanteil je geliefertem kg H₂.",
+      "formulas": [
+        {
+          "expression": "CRF(r,n) = r(1+r)^n / ((1+r)^n−1); CRF(0,n)=1/n",
+          "variables": {
+            "r": "reale jährliche Rate [1/a]",
+            "n": "Lebensdauer [a]",
+            "CRF": "Kapitalwiedergewinnungsfaktor [1/a]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        },
+        {
+          "expression": "C_i,cap = K_i × c_i × CRF_i",
+          "variables": {
+            "K_i": "Kapazität [MW oder kg H₂]",
+            "c_i": "einheitenangepasste Investition [EUR/MW oder EUR/kg]",
+            "C_icap": "annualisierte Kapitalkosten [EUR/a]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        },
+        {
+          "expression": "I_bat = c_E × E_cap + c_P × P_cap",
+          "variables": {
+            "c_E": "Energie-CAPEX [EUR/MWh]",
+            "E_cap": "nominale Batteriekapazität [MWh]",
+            "c_P": "Leistungs-CAPEX [EUR/MW]",
+            "P_cap": "Batterieleistung [MW]",
+            "I_bat": "additive Investition [EUR]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        },
+        {
+          "expression": "C_bat,j = K_j × (c_j × CRF(r,n_project) + rep_annual_int(c_j,n_project,r,n_j) + c_j × f_OM,j)",
+          "variables": {
+            "j": "Energie- oder Leistungsteil",
+            "K_j": "MWh beziehungsweise MW",
+            "c_j": "CAPEX [EUR/MWh beziehungsweise EUR/MW]",
+            "f_OMj": "fixer OPEX-Anteil [1/a]",
+            "n_project": "Projektzeit [a]",
+            "n_j": "Komponentenlebensdauer [a]",
+            "C_batj": "je drei getrennte Jahreskosten [EUR/a]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        }
+      ],
+      "key_patterns": [
+        "wacc",
+        "finance",
+        "financing",
+        "capital",
+        "replacement",
+        "fixed_opex",
+        "project_lifetime",
+        "price_year",
+        "price_conversion",
+        "battery.*capex"
+      ],
+      "input_fields": [
+        "actual component WACC/source/reference_year",
+        "actual CAPEX and money basis",
+        "component lifetime",
+        "battery project lifetime and provenance if present"
+      ],
+      "output_fields": [
+        "capital/fixed OPEX coefficients",
+        "six separate battery annual cost positions",
+        "mixed-money-basis flag if present"
+      ],
+      "code_refs": [
+        {
+          "path": "opt_hydrogen_functions.py",
+          "function": "capital_recovery_factor",
+          "line": 102,
+          "sha256": "52fd75e73ecf2b436cc497b9dd0825078efd7e647e08da4c36efa22fd6761ce5",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "eu_site_configuration.py",
+          "function": "load_eu_site_configuration",
+          "line": 60,
+          "sha256": "41e276b34ae2cb56e784fb7ef68d6a04d69927cd8f58994d31fb9fc1048668b9",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "h2_battery.py",
+          "function": "calc_crf",
+          "line": 60,
+          "sha256": "3650c71e59db3eefd90b8d590f218e5c48bc20bbceadfa365904a3821f1ac273",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "h2_battery.py",
+          "function": "rep_annual_int",
+          "line": 65,
+          "sha256": "3650c71e59db3eefd90b8d590f218e5c48bc20bbceadfa365904a3821f1ac273",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "h2_battery.py",
+          "function": "cost_coefficients",
+          "line": 90,
+          "sha256": "3650c71e59db3eefd90b8d590f218e5c48bc20bbceadfa365904a3821f1ac273",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        }
+      ],
+      "source_refs": [
+        {
+          "id": "Q004",
+          "register": "docs/Quellen.md",
+          "locator": "Brandt Supplementary Tables 2–4; konkreter WACC-Aufschlag laut Standortvertrag",
+          "use": "H₂-Finanzierungsregel",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        },
+        {
+          "id": "Q006",
+          "register": "docs/Quellen.md",
+          "locator": "IRENA 2023, The cost of financing for renewable power; exakte Ländertabellenbindung laut Quellenregister teilweise offen",
+          "use": "Dokumentierter EU-Finanzierungsproxy",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        },
+        {
+          "id": "Q005",
+          "register": "docs/Quellen.md",
+          "locator": "Tabelle 2, S.4763/PDF-S.5; Tabellenkopf EUR 2025; Batterie-CAPEX 560 EUR/kWh und 100 EUR/kW",
+          "use": "Unmittelbare vorläufige Batterie-CAPEX",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        },
+        {
+          "id": "Q015",
+          "register": "docs/Quellen.md",
+          "locator": "Agora Industry 2025, Tabelle A.3 S.38: 655 USD/kWh; Review 20.10.2026",
+          "use": "Vorgelagerter Energiepreis, Übernahmerundung offen",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        },
+        {
+          "id": "Q046",
+          "register": "docs/Quellen.md",
+          "locator": "Terlouw et al. 2022, Tabelle 1 S.3588/PDF-S.6; Alias Q016",
+          "use": "Vorgelagerte Batterieannahmen; 100 EUR/kW dort nicht unmittelbar bestätigt",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        },
+        {
+          "id": "Q062",
+          "register": "docs/Quellen.md",
+          "locator": "ATB 2021 Commercial Battery Storage, Tabellen 1/2 und CAPEX-/Base-Year-Abschnitt",
+          "use": "Mögliche Überschneidung Energie-/Leistungskosten als offene Prüffrage",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        }
+      ],
+      "limitations": [
+        "Geldbasis der gewählten Werte und Jahresrollen getrennt anzeigen. Vorläufige Batterie EUR 2025 und übrige EUR 2023 sind nicht vereinheitlicht.",
+        "Die Übernahme des realen H₂-Standortzinssatzes für die aktive EU-Batterie ist eine genehmigte Modellannahme, kein empirisch bestimmter Batterie-WACC.",
+        "Original rep_annual_int verwendet Ersatzanteil 0,75 mit diskontierten Ersatzzeitpunkten und Restwertregel. Exakte Laufversion belegen; nicht durch vereinfachte H₂-Annuität ersetzen.",
+        "Die unmittelbaren Q005-Werte sind belegt; ursprüngliche Rundung/Umrechnung und mögliche Komponentenüberlappung sind weiter offen. Ein möglicher Doppelzählungsmechanismus ist kein nachgewiesener Fehler.",
+        "Namibias regionaler WACC-Proxy besitzt keinen nachgewiesenen projektspezifischen Finanzierungsjahresbezug; keine EU-Sätze übertragen."
+      ],
+      "condition": "always",
+      "values_policy": "selected_evidence_only_no_catalog_defaults",
+      "execution_policy": "derive_from_selected_execution_evidence_not_from_this_catalogue"
+    },
+    {
+      "id": "preflight",
+      "title": "Vorprüfung und Eingabevertrag",
+      "what": "Der vorhandene Modelladapter prüft den konfigurierten Auftrag mit nativen Kernfunktionen, bevor ein Auftrag eingereicht werden kann.",
+      "why": "Nicht unterstützte Parameter, widersprüchliche Kalender- und Quellenverträge sollen vor dem Solver auffallen.",
+      "influences": "Legt technische Ausführbarkeit fest, liefert aber noch keine optimierten Kapazitäten oder Kosten.",
+      "formulas": [],
+      "key_patterns": [
+        "preflight",
+        "check",
+        "supported",
+        "input.*sha256",
+        "plan"
+      ],
+      "input_fields": [
+        "selected configured plan",
+        "input/source/config contracts",
+        "requested solver"
+      ],
+      "output_fields": [
+        "preflight report",
+        "accepted plan or explicit errors"
+      ],
+      "code_refs": [
+        {
+          "path": "gui/model_adapter.py",
+          "function": "preflight_plan",
+          "line": 205,
+          "sha256": "1547284d306f598104cf1e0fc19ef572e33ea5c89a26745d809894020d9ba1b3",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "gui/model_adapter.py",
+          "function": "_native_action",
+          "line": 223,
+          "sha256": "1547284d306f598104cf1e0fc19ef572e33ea5c89a26745d809894020d9ba1b3",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "h2_input_data.py",
+          "function": "validate_hourly_input",
+          "line": 58,
+          "sha256": "f2d0855f84d91060d3ff17fa1983abca5e36d06a1d3f3f223142b1aca41f26d5",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        }
+      ],
+      "source_refs": [],
+      "limitations": [
+        "Ein Vorprüfplan mit voller Stundenzahl ist keine Jahresoptimierung.",
+        "Beim Anzeigen/Filtern/Exportieren der Pipeline keine Vorprüfung starten, wenn sie Prozesse oder Mutationen auslöst; vorhandenen Bericht lesen oder technische reine Leselogik verwenden.",
+        "Software-Vertragsprüfung bestätigt keine empirische Eignung aller Literatur- und Datenannahmen."
+      ],
+      "condition": "always",
+      "values_policy": "selected_evidence_only_no_catalog_defaults",
+      "execution_policy": "derive_from_selected_execution_evidence_not_from_this_catalogue"
+    },
+    {
+      "id": "frozen_job",
+      "title": "Eingefrorener GUI-Auftrag",
+      "what": "Der GUI-Auftragsdienst kopiert die ausgewählten Inputs, Quellenbelege und ausführbaren Code in eine fallgebundene Auftragsstruktur.",
+      "why": "Eine spätere Änderung aktueller Dateien darf die Erklärung eines früheren Laufs nicht still verändern.",
+      "influences": "Verbindet Konfiguration, tatsächlichen Befehl, Lauf-ID und reproduzierbaren Ausführungsstand.",
+      "formulas": [],
+      "key_patterns": [
+        "job",
+        "frozen",
+        "snapshot",
+        "command",
+        "code",
+        "sha256",
+        "created_at"
+      ],
+      "input_fields": [
+        "accepted plan and preflight",
+        "selected input/config/source files",
+        "native executable code"
+      ],
+      "output_fields": [
+        "plan.json/input_manifest/code snapshot as present",
+        "execution ID",
+        "frozen source/config bindings"
+      ],
+      "code_refs": [
+        {
+          "path": "gui/jobs.py",
+          "function": "prepare_job",
+          "line": 66,
+          "sha256": "bab768b6fed3b31ab8db771242fe19dc92aa7d55cb250592bbffc94f49ff76df",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "gui/jobs.py",
+          "function": "_freeze_dynamic_sources",
+          "line": 40,
+          "sha256": "bab768b6fed3b31ab8db771242fe19dc92aa7d55cb250592bbffc94f49ff76df",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "gui/jobs.py",
+          "function": "_command",
+          "line": 211,
+          "sha256": "bab768b6fed3b31ab8db771242fe19dc92aa7d55cb250592bbffc94f49ff76df",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        }
+      ],
+      "source_refs": [],
+      "limitations": [
+        "Nur bei einem gespeicherten GUI-Auftrag als eingefroren ausweisen; ältere CLI-/Legacy-Läufe besitzen andere, teilweise unvollständige Versionsbindungen.",
+        "Aktueller Codehash wird nicht als historischer Codehash ausgegeben. Fehlender Commit/Code-Snapshot bleibt als Nachweislücke sichtbar.",
+        "Ein gespeicherter running-Status beweist keine aktuelle Prozessaktivität. Vorhandenen zentralen Zustandsdienst verwenden."
+      ],
+      "condition": "always",
+      "values_policy": "selected_evidence_only_no_catalog_defaults",
+      "execution_policy": "derive_from_selected_execution_evidence_not_from_this_catalogue"
+    },
+    {
+      "id": "runners",
+      "title": "Nativer Runner und Sensitivitätsintervention",
+      "what": "Der GUI-Auftrag ruft den vorhandenen Sensitivitätsrunner auch für eine Basis ohne Varianten auf. Szenarien- und Einzelrunner übergeben dieselben gebundenen Eingaben an den Modellkern.",
+      "why": "Jeder Variantenfall muss zu seiner eigenen Basis, tatsächlichen Parameteränderung und konkreten Ausführung gehören.",
+      "influences": "Bestimmt Szenariomenge, optionalen S3-Fall und genau die Intervention, aus der eine Ergebnisdifferenz abgeleitet wird.",
+      "formulas": [
+        {
+          "expression": "Δy = y_variant − y_baseline; δy = Δy / y_baseline",
+          "variables": {
+            "y_variant": "tatsächlich gespeicherte Ergebniskennzahl der Variante [jeweilige Einheit]",
+            "y_baseline": "Kennzahl der zugehörigen gespeicherten Basis [gleiche Einheit]",
+            "Δy": "absolute Ergebnisänderung [gleiche Einheit]",
+            "δy": "relative Änderung [1], nur bei von null verschiedenem Nenner"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        }
+      ],
+      "key_patterns": [
+        "sensitivity",
+        "baseline",
+        "parameter",
+        "intervention",
+        "override",
+        "changed",
+        "case_id",
+        "variant",
+        "delta"
+      ],
+      "input_fields": [
+        "run command and scenario list",
+        "sensitivity case table",
+        "actual baseline config/input identity",
+        "variant parameter old/new/unit"
+      ],
+      "output_fields": [
+        "native per-case invocation",
+        "sensitivity contract and changed input/config",
+        "baseline/result delta binding"
+      ],
+      "code_refs": [
+        {
+          "path": "run_h2_sensitivity.py",
+          "function": "run_h2_sensitivity",
+          "line": 227,
+          "sha256": "d8d70590aee89b8f355df536c64e1c7b3c1c34d339f6f9aee17bba8181ae31b1",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "run_h2_sensitivity.py",
+          "function": "_apply_case",
+          "line": 480,
+          "sha256": "d8d70590aee89b8f355df536c64e1c7b3c1c34d339f6f9aee17bba8181ae31b1",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "run_h2_sensitivity.py",
+          "function": "_base_parameter_values",
+          "line": 520,
+          "sha256": "d8d70590aee89b8f355df536c64e1c7b3c1c34d339f6f9aee17bba8181ae31b1",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "run_h2_sensitivity.py",
+          "function": "_add_baseline_deltas",
+          "line": 558,
+          "sha256": "d8d70590aee89b8f355df536c64e1c7b3c1c34d339f6f9aee17bba8181ae31b1",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "run_h2_scenarios.py",
+          "function": "run_h2_scenarios",
+          "line": 75,
+          "sha256": "0d5ffeba21cdd09861ac6f3ce1581e1cc3930b7988ee9a2d7fcc889adb8869d8",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "run_single_site_h2.py",
+          "function": "run_single_site_h2",
+          "line": 79,
+          "sha256": "a9e8f5e2617cacec835f822f0f436692ebe4759f298a35332812257216c5454b",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        }
+      ],
+      "source_refs": [],
+      "limitations": [
+        "Keine kartesischen Kombinationen aus Menüoptionen erzeugen; nur registrierte/konfigurierte/gespeicherte Unterstützung zeigen.",
+        "Basiswiederverwendung ist keine neue Optimierung. Reale Baseline-Datei, Konfiguration und Identität erhalten.",
+        "Gemeinsame WACC-Variationen können bei Batterie auch deren Rate verändern, wenn der konkrete Variantenvertrag das so festlegt.",
+        "Konstant gehaltene Größen aus Intervention und Snapshotvergleich belegen, nicht nur aus dem Namen OAT ableiten."
+      ],
+      "condition": "always",
+      "values_policy": "selected_evidence_only_no_catalog_defaults",
+      "execution_policy": "derive_from_selected_execution_evidence_not_from_this_catalogue"
+    },
+    {
+      "id": "electricity",
+      "title": "Physische Strombilanz und EE-Mengen",
+      "what": "Die Optimierung verteilt verfügbare PV-/Windenergie und physischen Netzimport auf Elektrolyse, Verdichtung und optional Batterieladung. Batterieentladung speist denselben Strombus.",
+      "why": "Jedes Stundenintervall muss elektrisch ausgeglichen sein; Potenzial, tatsächliche Erzeugung und regulatorischer Überschuss haben verschiedene Bedeutungen.",
+      "influences": "Bestimmt Betrieb, Abregelung, Netzimport, Anlagenkapazitäten und Speicherflüsse.",
+      "formulas": [
+        {
+          "expression": "0 ≤ U_j,t ≤ G_j,t ≤ A_j,t = K_j CF_j,t Δt",
+          "variables": {
+            "U_jt": "EE-Zufuhr an den lokalen Mischbus [MWh]",
+            "G_jt": "modellierte EE-Erzeugung [MWh]",
+            "A_jt": "Erzeugungspotenzial [MWh]",
+            "K_j": "Kapazität [MW]",
+            "CF_jt": "Kapazitätsfaktor [1]",
+            "Δt": "Intervalllänge [h]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        },
+        {
+          "expression": "U_PV,t + U_W,t + E_grid,t + B_dis,t = E_el,t + E_c,t + B_ch,t",
+          "variables": {
+            "U": "lokale EE-Buszufuhr [MWh]",
+            "E_grid": "physischer Netzimport [MWh]",
+            "B_dis": "Batterieentladung [MWh; 0 nur bei deaktiviertem oder tatsächlich Nullfluss]",
+            "E_el": "Elektrolysestrom [MWh]",
+            "E_c": "Verdichtungsstrom [MWh]",
+            "B_ch": "Batterieladung [MWh]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        },
+        {
+          "expression": "curtailment_j,t = A_j,t − G_j,t; allocated_surplus_t = Σ_j(G_j,t−U_j,t)",
+          "variables": {
+            "curtailment": "Abregelung [MWh]",
+            "allocated_surplus": "zugeordneter Überschuss [MWh]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        }
+      ],
+      "key_patterns": [
+        "pv_.*mwh",
+        "wind_.*mwh",
+        "grid_import",
+        "renewable_surplus",
+        "electricity_balance",
+        "available_mwh",
+        "curtailment",
+        "self_consumption"
+      ],
+      "input_fields": [
+        "validated capacity factors",
+        "capacities",
+        "physical hourly decisions",
+        "battery flows when present"
+      ],
+      "output_fields": [
+        "pv/wind available/generation/self_consumption/curtailment_mwh",
+        "renewable_surplus_mwh",
+        "grid_import_mwh",
+        "electricity balance residual"
+      ],
+      "code_refs": [
+        {
+          "path": "opt_hydrogen_functions.py",
+          "function": "optimize_hydrogen_system",
+          "line": 135,
+          "sha256": "52fd75e73ecf2b436cc497b9dd0825078efd7e647e08da4c36efa22fd6761ce5",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "opt_hydrogen_functions.py",
+          "function": "_optimize_hydrogen_system_scipy",
+          "line": 575,
+          "sha256": "52fd75e73ecf2b436cc497b9dd0825078efd7e647e08da4c36efa22fd6761ce5",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "opt_hydrogen_functions.py",
+          "function": "_build_hourly_result",
+          "line": 1224,
+          "sha256": "52fd75e73ecf2b436cc497b9dd0825078efd7e647e08da4c36efa22fd6761ce5",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "opt_hydrogen_functions.py",
+          "function": "calculate_result_diagnostics",
+          "line": 1516,
+          "sha256": "52fd75e73ecf2b436cc497b9dd0825078efd7e647e08da4c36efa22fd6761ce5",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        }
+      ],
+      "source_refs": [],
+      "limitations": [
+        "S0/S3 setzen G=U. S1/S2 erlauben zusätzliche vereinfachte Erzeugungsallokation; sie ist keine physische Speicherung.",
+        "Zugeordneter Überschuss und Abregelung sind verschieden. Es gibt keine Exportvergütung oder explizite Exportkapazität im Kern.",
+        "Mit Batterie ist lokale EE-Zufuhr auf den gesamten Busverbrauch einschließlich Ladung bezogen; kein nachgewiesener direkter EE-Anteil ausschließlich am Elektrolyseur.",
+        "MW ist Leistung; MWh ist Energie pro Intervall. Numerische Gleichheit bei einer Stunde rechtfertigt keine falsche Einheit."
+      ],
+      "condition": "always",
+      "values_policy": "selected_evidence_only_no_catalog_defaults",
+      "execution_policy": "derive_from_selected_execution_evidence_not_from_this_catalogue"
+    },
+    {
+      "id": "hydrogen",
+      "title": "Elektrolyse, Verdichtung, H₂-Speicher und Lieferung",
+      "what": "Elektrolysestrom erzeugt H₂ vor Verdichtungsverlust. Der Kompressor benötigt proportionalen Strom; das verbleibende H₂ deckt Lieferung und Änderung des Druckspeicherfüllstands.",
+      "why": "Eine zeitlich verbindliche Lieferung erfordert gleichzeitig ausreichend Produktion, Strom und H₂-Inventar.",
+      "influences": "Bestimmt PEM-/Kompressorkapazität, H₂-Speicherkapazität, Strombedarf und Kosten je geliefertem kg.",
+      "formulas": [
+        {
+          "expression": "H_t = E_el,t/e_el; E_el,t ≤ K_el Δt",
+          "variables": {
+            "H_t": "H₂-Produktion vor Verdichtungsverlust [kg]",
+            "E_elt": "Elektrolysestrom [MWh]",
+            "e_el": "spezifischer Strombedarf [MWh/kg]",
+            "K_el": "Elektrolyseurleistung [MW]",
+            "Δt": "Intervalllänge [h]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        },
+        {
+          "expression": "E_c,t = H_t e_c; E_c,t ≤ K_c Δt",
+          "variables": {
+            "E_ct": "Verdichtungsstrom [MWh]",
+            "e_c": "effektiver spezifischer Verdichtungsbedarf [MWh/kg]",
+            "K_c": "Kompressorleistung [MW]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        },
+        {
+          "expression": "S_t = S_prev + (1−λ)H_t − D_t; 0 ≤ S_t ≤ K_s; S_before_first = S_after_last",
+          "variables": {
+            "S_t": "H₂-Speicher nach Intervall [kg]",
+            "S_prev": "H₂-Speicher vor Intervall [kg]",
+            "λ": "Verdichtungsverlust vor Speichereintritt [1]",
+            "H_t": "Produktion [kg]",
+            "D_t": "verbindliche Lieferung [kg]",
+            "K_s": "nutzbare H₂-Speicherkapazität [kg]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        }
+      ],
+      "key_patterns": [
+        "h2_produc",
+        "h2_after_compression",
+        "h2_loss",
+        "h2_storage",
+        "h2_demand",
+        "electrolyzer",
+        "compressor",
+        "hydrogen_balance"
+      ],
+      "input_fields": [
+        "specific PEM and compressor consumption",
+        "compressor H₂ loss",
+        "h2_demand",
+        "capacities and hourly decisions"
+      ],
+      "output_fields": [
+        "h2_production_kg",
+        "h2_after_compression_kg",
+        "h2_loss_kg",
+        "h2_storage_level_kg",
+        "h2_demand_kg",
+        "hydrogen balance residual"
+      ],
+      "code_refs": [
+        {
+          "path": "opt_hydrogen_functions.py",
+          "function": "optimize_hydrogen_system",
+          "line": 135,
+          "sha256": "52fd75e73ecf2b436cc497b9dd0825078efd7e647e08da4c36efa22fd6761ce5",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "opt_hydrogen_functions.py",
+          "function": "_optimize_hydrogen_system_scipy",
+          "line": 575,
+          "sha256": "52fd75e73ecf2b436cc497b9dd0825078efd7e647e08da4c36efa22fd6761ce5",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "opt_hydrogen_functions.py",
+          "function": "_build_hourly_result",
+          "line": 1224,
+          "sha256": "52fd75e73ecf2b436cc497b9dd0825078efd7e647e08da4c36efa22fd6761ce5",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        }
+      ],
+      "source_refs": [
+        {
+          "id": "Q004",
+          "register": "docs/Quellen.md",
+          "locator": "Gewähltes Technikpaket, Supplementary Tables 2–4",
+          "use": "PEM, Verdichtung und Druckspeicherparameter",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        }
+      ],
+      "limitations": [
+        "H₂-Speicher ist zyklisch; die Batterie besitzt eine andere Original-Randbedingung.",
+        "Der mitoptimierte H₂-Anfangsbestand muss am Ende wiederhergestellt werden. Es gibt keine Tankselbstentladung.",
+        "Keine unerfüllte Pflichtlieferung, zusätzlichen H₂-Verkäufe oder separate Entnahmeleistungsgrenze.",
+        "kg produziert vor Verlust und kg geliefert am Speicherausgang sind verschiedene Bezugsgrößen."
+      ],
+      "condition": "always",
+      "values_policy": "selected_evidence_only_no_catalog_defaults",
+      "execution_policy": "derive_from_selected_execution_evidence_not_from_this_catalogue"
+    },
+    {
+      "id": "battery",
+      "title": "Optionale Batterie: physikalisches Modell und Zustand",
+      "what": "Bei vorhandener Batteriekonfiguration bestimmt der native Kern Energie- und Leistungskapazität sowie Ladung, Entladung und Füllstand gemeinsam kostenoptimal.",
+      "why": "Stromspeicherung verschiebt Energie unter Verlusten; die Binärentscheidung verhindert gleichzeitiges Laden und Entladen.",
+      "influences": "Beeinflusst MILP-Klasse, Strombilanz, Kapazitäten, Kosten und die beiden getrennten Herkunfts-/CO₂-Konten.",
+      "formulas": [
+        {
+          "expression": "E_0 = (1−σΔt)E_0 + η_ch P_ch,0 Δt − P_dis,0 Δt/η_dis",
+          "variables": {
+            "E_0": "selbstbezogener erster Energieinhalt des Originals [MWh]",
+            "σ": "Standbyverlust [1/h]",
+            "η_ch": "Ladewirkungsgrad [1]",
+            "η_dis": "Entladewirkungsgrad [1]",
+            "P_ch": "Ladeleistung [MW]",
+            "P_dis": "Entladeleistung [MW]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        },
+        {
+          "expression": "E_t = (1−σΔt)E_(t−1) + η_ch P_ch,t Δt − P_dis,t Δt/η_dis, t≥1; E_last ≥ E_0",
+          "variables": {
+            "E_t": "Batterieinhalt [MWh]",
+            "Δt": "Intervalllänge [h]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        },
+        {
+          "expression": "SOC_min E_cap ≤ E_t ≤ SOC_max E_cap; 0≤P_ch,t,P_dis,t≤P_cap; P_ch,t≤M z_t; P_dis,t≤M(1−z_t)",
+          "variables": {
+            "E_cap": "nominale Energie-Kapazität [MWh]",
+            "P_cap": "Leistungskapazität [MW]",
+            "M": "konfigurierte Leistungsobergrenze [MW]",
+            "z_t": "Binärmodus [0/1]",
+            "SOC_min": "unterer Ladestandsanteil [1]",
+            "SOC_max": "oberer Ladestandsanteil [1]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        },
+        {
+          "expression": "L_t = σΔt E_prev + (1−η_ch)C_t + (1/η_dis−1)D_t",
+          "variables": {
+            "L_t": "gesamte Batterieenergieverluste [MWh]",
+            "E_prev": "vorheriger Inhalt, in erster Stunde E_0 [MWh]",
+            "C_t": "Ladeenergie am Bus [MWh]",
+            "D_t": "Entladeenergie am Bus [MWh]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        }
+      ],
+      "key_patterns": [
+        "battery",
+        "optimization_class",
+        "mip_gap",
+        "optimality_gap"
+      ],
+      "input_fields": [
+        "run_metadata.battery entire contract",
+        "energy/power capacity and bounds",
+        "battery hourly decisions"
+      ],
+      "output_fields": [
+        "battery_energy_capacity_mwh",
+        "battery_power_capacity_mw",
+        "battery_charge/discharge/energy/loss_mwh",
+        "battery_charge_mode",
+        "distinct battery state"
+      ],
+      "code_refs": [
+        {
+          "path": "h2_battery.py",
+          "function": "BatteryConfig",
+          "line": 15,
+          "sha256": "3650c71e59db3eefd90b8d590f218e5c48bc20bbceadfa365904a3821f1ac273",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "h2_battery.py",
+          "function": "add_battery_block",
+          "line": 108,
+          "sha256": "3650c71e59db3eefd90b8d590f218e5c48bc20bbceadfa365904a3821f1ac273",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "h2_battery.py",
+          "function": "add_hourly_columns",
+          "line": 155,
+          "sha256": "3650c71e59db3eefd90b8d590f218e5c48bc20bbceadfa365904a3821f1ac273",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "h2_battery_validation.py",
+          "function": "check_battery_export",
+          "line": 9,
+          "sha256": "717617af647e77c1d538ba8c76cde61053040462ef47c44686f2d5e42d7bbe15",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        }
+      ],
+      "source_refs": [
+        {
+          "id": "Q005",
+          "register": "docs/Quellen.md",
+          "locator": "Original opt_ammonia_functions.py Batterieabschnitt und Tabelle 2; Batterieparameterreview 19.–20.10.2026",
+          "use": "Übernommene Originalgleichungen und Kosten",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        },
+        {
+          "id": "Q046",
+          "register": "docs/Quellen.md",
+          "locator": "Tabelle 1; Q016 historischer Alias",
+          "use": "Herkunft technischer Batterieannahmen soweit bestätigt",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        }
+      ],
+      "limitations": [
+        "Keine zyklische Batteriegleichheit. Selbstbezug der ersten Stunde und E_last≥E_0 nicht durch H₂-Randbedingungen ersetzen.",
+        "Bei optimalen 0 MWh/0 MW: Batterie als Option berücksichtigt, optimale Größe null. Das ist verschieden von deaktiviert, Daten fehlen, nicht unterstützt, noch nicht berechnet und fehlgeschlagen.",
+        "Nullauslegung erlaubt keinen bestimmten Batterie-Grenzpreis oder isolierte wirtschaftliche Ursache ohne gesonderte Sensitivitätsrechnung.",
+        "Batterieparameter ausschließlich aus gewähltem Laufvertrag lesen. Vorhandener EU-Anschluss belegt keine Integration in alle Namibia-/Legacy-Fälle.",
+        "Künstliche kurze Batterietests sind Softwarefixtures und keine realen Jahresergebnisse."
+      ],
+      "condition": "always_show_state; detailed_values_only_when_selected_battery_contract_exists",
+      "values_policy": "selected_evidence_only_no_catalog_defaults",
+      "execution_policy": "derive_from_selected_execution_evidence_not_from_this_catalogue"
+    },
+    {
+      "id": "qualification",
+      "title": "EE-Herkunfts- und Zeitkorrelationskonto",
+      "what": "S1/S2 führen zusätzlich zur unveränderten Batteriephysik qualifizierte Ladung, qualifizierten Speicherinhalt und qualifizierte Entladung mit denselben Verlusten.",
+      "why": "Eine spätere EE-Gutschrift braucht zuvor zeitlich zugeordnete Ladung; unbelegte Anfangsenergie darf nicht als erneuerbar gelten.",
+      "influences": "Erweitert die monatliche bzw. stündliche Strommengenrestriktion um belegte Speicherübertragung.",
+      "formulas": [
+        {
+          "expression": "Q_0=C_qual,0=D_qual,0=0; Q_t=(1−σΔt)Q_(t−1)+η_ch C_qual,t−D_qual,t/η_dis",
+          "variables": {
+            "Q_t": "qualifizierter Bestand [MWh]",
+            "C_qual": "qualifizierte Ladeenergie [MWh]",
+            "D_qual": "qualifizierte Entladeenergie [MWh]",
+            "σ": "Standbyverlust [1/h]",
+            "η_ch": "Ladewirkungsgrad [1]",
+            "η_dis": "Entladewirkungsgrad [1]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        },
+        {
+          "expression": "Σ_period(G_PV,t+G_W,t+D_qual,t) ≥ Σ_period(E_el,t+E_c,t+C_qual,t)",
+          "variables": {
+            "period": "lokaler konfigurierter Monat für S1; physische UTC-Stunde für S2",
+            "G": "modellierte EE-Erzeugung [MWh]",
+            "E_el": "Prozessstrom Elektrolyse [MWh]",
+            "E_c": "Verdichtungsstrom [MWh]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        }
+      ],
+      "key_patterns": [
+        "battery_qualified",
+        "red_required_electricity",
+        "red_eligible_electricity",
+        "qualified_initial",
+        "temporal"
+      ],
+      "input_fields": [
+        "physical battery values and efficiencies",
+        "S1/S2 correlation calendar",
+        "renewable generation",
+        "process electricity"
+      ],
+      "output_fields": [
+        "battery_qualified_charge/discharge/energy_mwh",
+        "red_required_electricity_mwh",
+        "red_eligible_electricity_mwh"
+      ],
+      "code_refs": [
+        {
+          "path": "h2_battery.py",
+          "function": "add_battery_block",
+          "line": 108,
+          "sha256": "3650c71e59db3eefd90b8d590f218e5c48bc20bbceadfa365904a3821f1ac273",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "h2_battery.py",
+          "function": "add_hourly_columns",
+          "line": 155,
+          "sha256": "3650c71e59db3eefd90b8d590f218e5c48bc20bbceadfa365904a3821f1ac273",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "h2_battery_validation.py",
+          "function": "check_battery_export",
+          "line": 9,
+          "sha256": "717617af647e77c1d538ba8c76cde61053040462ef47c44686f2d5e42d7bbe15",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        }
+      ],
+      "source_refs": [
+        {
+          "id": "Q002",
+          "register": "docs/Quellen.md",
+          "locator": "Art.6 im dokumentierten Rechtsstand, Speicherbezug",
+          "use": "Zeitliche Mengenkorrelation",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        },
+        {
+          "id": "Q060",
+          "register": "docs/Quellen.md",
+          "locator": "VO 2024/1408 Art.1 Nr.7; begrenzte gezielte Prüfung",
+          "use": "Änderung des Speicher-/Zeitbezugs",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        }
+      ],
+      "limitations": [
+        "Qualifizierte Mengen sind rechnerische Herkunftszuordnung; keine Messung von Elektronenherkunft am Mischbus.",
+        "Die drei qualifizierten Größen sind durch physische Pendants begrenzt und in der ersten Stunde null.",
+        "S0/S3 erheben über dieses Konto keinen Anspruch. Fehlen bei altem Lauf ist kein Nullnachweis.",
+        "Neue Speicher, gemeinsamer Netzanschlusspunkt, Zusätzlichkeit, Geografie und Vertragsnachweise werden dadurch nicht vollständig geprüft."
+      ],
+      "condition": "battery_contract_and_scenario_red_monthly_or_red_hourly; otherwise_explicit_not_applicable",
+      "values_policy": "selected_evidence_only_no_catalog_defaults",
+      "execution_policy": "derive_from_selected_execution_evidence_not_from_this_catalogue"
+    },
+    {
+      "id": "objective",
+      "title": "Kostenminimierung und jährliche Kostenpositionen",
+      "what": "Der native Optimierer minimiert die Summe annualisierter Kapitalkosten, fixer OPEX und zeitbezogener Strom-, Wasser- und variabler EE-Kosten bei vollständiger Pflichtlieferung.",
+      "why": "Die Zielfunktion macht Auslegung und Betrieb wirtschaftlich vergleichbar unter den gewählten Modellbedingungen.",
+      "influences": "Liefert kostenoptimale Anlagenkapazitäten und Jahreskosten als Zähler des LCOH.",
+      "formulas": [
+        {
+          "expression": "min C_a = Σ_i C_cap,i + Σ_i C_fixed,i + a[Σ_t,j G_j,t VOM_j + Σ_t E_grid,t p_t + Σ_t H_t (w/ρ_water) p_water] + C_battery,a",
+          "variables": {
+            "C_a": "Jahreskosten [EUR/a laut jeweiliger Geldbasis]",
+            "C_cap": "Kapitalannuität [EUR/a]",
+            "C_fixed": "fixe OPEX [EUR/a]",
+            "a": "Annualisierung [1]",
+            "G": "modellierte EE-Erzeugung [MWh]",
+            "VOM": "variable EE-OPEX [EUR/MWh]",
+            "E_grid": "Netzimport [MWh]",
+            "p": "Stundenpreis [EUR/MWh]",
+            "H": "H₂-Produktion vor Verlust [kg]",
+            "w": "Wasserverbrauch [kg Wasser/kg H₂]",
+            "ρ_water": "Wasserdichte [kg/m³]",
+            "p_water": "Wasserpreis [EUR/m³]",
+            "C_battery_a": "sechs Batterie-Jahreskosten, nur falls konfiguriert [EUR/a]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        }
+      ],
+      "key_patterns": [
+        "objective",
+        "annual_cost",
+        "_eur_per_year",
+        "water",
+        "variable_opex",
+        "capital",
+        "fixed_opex",
+        "replacement"
+      ],
+      "input_fields": [
+        "actual cost coefficients, WACC and lifetimes",
+        "physical capacities and dispatch",
+        "actual annualization factor"
+      ],
+      "output_fields": [
+        "objective_eur_per_year",
+        "annual_costs",
+        "annual_cost_balance_residual_eur_per_year"
+      ],
+      "code_refs": [
+        {
+          "path": "opt_hydrogen_functions.py",
+          "function": "_build_annual_cost_expressions",
+          "line": 1133,
+          "sha256": "52fd75e73ecf2b436cc497b9dd0825078efd7e647e08da4c36efa22fd6761ce5",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "opt_hydrogen_functions.py",
+          "function": "_calculate_annual_costs_from_values",
+          "line": 1045,
+          "sha256": "52fd75e73ecf2b436cc497b9dd0825078efd7e647e08da4c36efa22fd6761ce5",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "h2_battery.py",
+          "function": "annual_costs",
+          "line": 104,
+          "sha256": "3650c71e59db3eefd90b8d590f218e5c48bc20bbceadfa365904a3821f1ac273",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        }
+      ],
+      "source_refs": [],
+      "limitations": [
+        "Kapitalannuität und fixe OPEX sind bereits Jahreskosten und werden nicht nochmals annualisiert.",
+        "Variable EE-OPEX beziehen sich auf modellierte Erzeugung einschließlich zugeordneten Überschusses.",
+        "Betriebliche dynamische Emissionen und Batterie-CO₂-Konto bewerten den Dispatch; kein dadurch neu eingeführter CO₂-Preis oder dynamischer Emissionsdeckel.",
+        "Kostenminimierung und LCOH sind kein Investitionsrentabilitätsnachweis."
+      ],
+      "condition": "always",
+      "values_policy": "selected_evidence_only_no_catalog_defaults",
+      "execution_policy": "derive_from_selected_execution_evidence_not_from_this_catalogue"
+    },
+    {
+      "id": "solver",
+      "title": "Optimierungsproblem und tatsächlicher Solver",
+      "what": "Der bestehende Modellkern bildet ein deterministisches LP ohne Batterie oder ein MILP mit Batterie und löst es über den gespeicherten Backendpfad.",
+      "why": "Status, Toleranzen, Laufzeit und gegebenenfalls Optimalitätslücke sind nötig, um das berechnete Ergebnis numerisch einzuordnen.",
+      "influences": "Bestimmt die tatsächlich gefundene zulässige oder optimale Lösung des implementierten Problems.",
+      "formulas": [],
+      "key_patterns": [
+        "solver",
+        "optimization_class",
+        "optimality_gap",
+        "mip_gap",
+        "runtime",
+        "software"
+      ],
+      "input_fields": [
+        "frozen model code",
+        "actual model data/config",
+        "requested solver and command"
+      ],
+      "output_fields": [
+        "actual solver_name/status/runtime",
+        "optimization_class",
+        "optimality_gap_fraction",
+        "software versions"
+      ],
+      "code_refs": [
+        {
+          "path": "opt_hydrogen_functions.py",
+          "function": "optimize_hydrogen_system",
+          "line": 135,
+          "sha256": "52fd75e73ecf2b436cc497b9dd0825078efd7e647e08da4c36efa22fd6761ce5",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "opt_hydrogen_functions.py",
+          "function": "_optimize_hydrogen_system_scipy",
+          "line": 575,
+          "sha256": "52fd75e73ecf2b436cc497b9dd0825078efd7e647e08da4c36efa22fd6761ce5",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "run_single_site_h2.py",
+          "function": "_build_metadata",
+          "line": 434,
+          "sha256": "a9e8f5e2617cacec835f822f0f436692ebe4759f298a35332812257216c5454b",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        }
+      ],
+      "source_refs": [
+        {
+          "id": "Q014",
+          "register": "docs/Quellen.md",
+          "locator": "scipy.optimize.milp API; verwendete installierte Version aus Laufmetadaten",
+          "use": "Technische offene MILP-Schnittstelle",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        }
+      ],
+      "limitations": [
+        "Perfekte Voraussicht über die gesamte Eingabereihe; keine Echtzeitentscheidung oder Markt-/Wetterprognose.",
+        "Der tatsächliche Name kann z.B. gurobi, scipy_highs oder scipy_highs_milp sein. Auswahl und Ausführung getrennt zeigen.",
+        "auto ist nur ein dokumentierter spezieller Fallback bei Gurobi-Größenlizenzgrenze, kein allgemeiner Fehlerfallback.",
+        "Alternative gleichwertige Optima können unterschiedliche Kapazitäten/Dispatchpläne haben. Status optimal belegt keine empirische Modellgültigkeit.",
+        "Gap als gemeldete Solvergröße mit Einheit % ausweisen; fehlend nicht zu 0 ergänzen."
+      ],
+      "condition": "always",
+      "values_policy": "selected_evidence_only_no_catalog_defaults",
+      "execution_policy": "derive_from_selected_execution_evidence_not_from_this_catalogue"
+    },
+    {
+      "id": "export",
+      "title": "Nativer Ergebnisexport und Ladeweg",
+      "what": "Der Einzelrunner speichert den validierten Input, Jahreszusammenfassung, Stundenbetrieb und Metadaten. Die GUI lädt diese an derselben Fall- und Ausführungsidentität.",
+      "why": "Ein Ergebnis muss ohne erneuten Solverlauf aus gespeicherten Dateien erklärbar bleiben.",
+      "influences": "Versorgt Kennzahlen, Diagramme, Tabellen und Exporte mit konsistenten Daten.",
+      "formulas": [],
+      "key_patterns": [
+        "output_files",
+        "summary",
+        "hourly_operation",
+        "validated_input",
+        "metadata",
+        "result_directory"
+      ],
+      "input_fields": [
+        "native optimization result",
+        "validated input",
+        "actual config and software metadata"
+      ],
+      "output_fields": [
+        "validated_input.csv",
+        "summary.csv",
+        "hourly_operation.csv",
+        "run_metadata.json",
+        "scenario/sensitivity comparison files when present"
+      ],
+      "code_refs": [
+        {
+          "path": "run_single_site_h2.py",
+          "function": "_build_summary",
+          "line": 356,
+          "sha256": "a9e8f5e2617cacec835f822f0f436692ebe4759f298a35332812257216c5454b",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "run_single_site_h2.py",
+          "function": "_build_metadata",
+          "line": 434,
+          "sha256": "a9e8f5e2617cacec835f822f0f436692ebe4759f298a35332812257216c5454b",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "gui/result_loader.py",
+          "function": "load_result_directory",
+          "line": 577,
+          "sha256": "914265d01d45e1abc7b4c5e9d462cac5c638eb5be220399c374c4aa706ba2b38",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "gui/result_loader.py",
+          "function": "load_job_results",
+          "line": 446,
+          "sha256": "914265d01d45e1abc7b4c5e9d462cac5c638eb5be220399c374c4aa706ba2b38",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        }
+      ],
+      "source_refs": [],
+      "limitations": [
+        "Ein gespeicherter erfolgreicher Export ist keine neu durchgeführte unabhängige Prüfung.",
+        "Historische Exporte bleiben unverändert. Fehlende Datei, fehlerhafter Hash und fehlende historische Codebindung separat anzeigen.",
+        "GUI-Neubewertung kann zusätzliche Bewertungsfelder liefern; Originalkennzahlen und native CO₂-Spalten zusätzlich erhalten."
+      ],
+      "condition": "always",
+      "values_policy": "selected_evidence_only_no_catalog_defaults",
+      "execution_policy": "derive_from_selected_execution_evidence_not_from_this_catalogue"
+    },
+    {
+      "id": "operational_emissions",
+      "title": "Betrieblicher Netzstrombeitrag",
+      "what": "Jeder tatsächliche physische Netzimport wird mit dem betrieblichen Faktor derselben Modellstunde multipliziert. Jahressumme und H₂-bezogene Kennzahl folgen aus dem gespeicherten Dispatch.",
+      "why": "Dynamische Faktoren bewerten den tatsächlichen zeitlichen Netzbezug mit der gewählten, dokumentierten Quellenmethode.",
+      "influences": "Liefert betrieblichen Netzstrombeitrag pro Stunde, pro Jahr und je geliefertem kg H₂.",
+      "formulas": [
+        {
+          "expression": "GHG_op,t = E_grid,t × EF_op,t; GHG_op,a = a Σ_t GHG_op,t; I_op = GHG_op,a/Q_a",
+          "variables": {
+            "E_grid": "physischer Netzimport [MWh]",
+            "EF_op": "Faktor derselben Stunde [kg CO₂e/MWh]",
+            "GHG_opt": "Stundenbeitrag [kg CO₂e]",
+            "GHG_opa": "annualisierte Emissionen [kg CO₂e/a]",
+            "a": "Annualisierungsfaktor [1]",
+            "Q_a": "gelieferter H₂ [kg/a]",
+            "I_op": "Intensität [kg CO₂e/kg geliefertem H₂]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        }
+      ],
+      "key_patterns": [
+        "operational",
+        "annual_grid_emissions",
+        "grid_emission_factor",
+        "assessment",
+        "native_",
+        "parent_",
+        "metric_id"
+      ],
+      "input_fields": [
+        "grid_import_mwh",
+        "grid_emission_factor_kg_co2e_per_mwh",
+        "factor source/time/spatial binding",
+        "annualization and delivery"
+      ],
+      "output_fields": [
+        "operational_grid_emissions_kg_co2e",
+        "annual_grid_emissions_kg_co2e",
+        "operational_emission_intensity_kg_co2e_per_kg_h2",
+        "original optimization versus later assessment identity"
+      ],
+      "code_refs": [
+        {
+          "path": "opt_hydrogen_functions.py",
+          "function": "_add_regulatory_emission_columns",
+          "line": 1320,
+          "sha256": "52fd75e73ecf2b436cc497b9dd0825078efd7e647e08da4c36efa22fd6761ce5",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "gui/result_loader.py",
+          "function": "_native_direct_assessment",
+          "line": 79,
+          "sha256": "914265d01d45e1abc7b4c5e9d462cac5c638eb5be220399c374c4aa706ba2b38",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "gui/result_loader.py",
+          "function": "_active_operational_assessment",
+          "line": 180,
+          "sha256": "914265d01d45e1abc7b4c5e9d462cac5c638eb5be220399c374c4aa706ba2b38",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        }
+      ],
+      "source_refs": [
+        {
+          "id": "Q028",
+          "register": "docs/Quellen.md",
+          "locator": "Zeit- und Faktorbegriffe laut ausgewähltem Vertrag",
+          "use": "Direct-Faktorinterpretation",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        },
+        {
+          "id": "Q030",
+          "register": "docs/Quellen.md",
+          "locator": "Electricity Maps Methodology und Coverage",
+          "use": "Verbrauchsbezogener Quellenpfad",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        },
+        {
+          "id": "Q031",
+          "register": "docs/Quellen.md",
+          "locator": "Emission Factors PDF ausgewählte Abschnitte; Grenzen laut Release",
+          "use": "Gas-/KWK-/Verlustgrenzen",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        },
+        {
+          "id": "Q032",
+          "register": "docs/Quellen.md",
+          "locator": "Tatsächlich verwendete CSV-Quelldateien/Zeilen",
+          "use": "Konkreter Stundenfaktor",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        }
+      ],
+      "limitations": [
+        "Quelle, Verbrauchs-/Produktionsbezug, direkte/Lifecycle-Grenze, Geografie, Methoden-/Datenjahr und Rohflags immer mitführen.",
+        "Quellenspezifischer Direct-Netzstrombeitrag ist keine vollständige Multi-Gas- oder H₂-LCA; Batterieherstellung und übrige Anlagenvorketten fehlen.",
+        "Statische Legacy-Quellen werden entsprechend ihrem eigenen Vertrag erklärt; Electricity-Maps-Methodik nicht rückwirkend als Optimierungsinput behaupten.",
+        "Historische Neubewertung: ursprüngliche Optimierung/Dispatch und spätere Bewertung als getrennte Ereignisse mit eigenen Code-/Faktorbelegen zeigen.",
+        "Regulatorische Nullwerte und bekannte Batterie-Emissionszuordnung werden nicht als zusätzliche physische Emissionsfreiheit oder zusätzliche Anlagenemissionen interpretiert."
+      ],
+      "condition": "always",
+      "values_policy": "selected_evidence_only_no_catalog_defaults",
+      "execution_policy": "derive_from_selected_execution_evidence_not_from_this_catalogue"
+    },
+    {
+      "id": "regulatory_emissions",
+      "title": "Regulatorische Mengen- und elektrische Teilbewertung",
+      "what": "S0 enthält keine modellierte Zeitkorrelation, S1 korreliert Mengen monatlich, S2 stündlich und S3 untersagt Netzimport. Die elektrische regulatorische Teilrechnung bewertet nur nicht zugeordnete Strommengen mit ihrem eigenen Faktor.",
+      "why": "Physischer Netzimport und regulatorische EE-Mengenzuordnung müssen getrennt beurteilt werden.",
+      "influences": "Beeinflusst S1-/S2-Restriktionen und regulatorische elektrische Kennzahlen auf H₂-LHV-Basis.",
+      "formulas": [
+        {
+          "expression": "deficit_period = max(0, Σ_period E_required − Σ_period E_eligible)",
+          "variables": {
+            "E_required": "Prozessstrom plus qualifizierte Batterieladung [MWh]",
+            "E_eligible": "modellierte EE-Erzeugung plus qualifizierte Entladung [MWh]",
+            "period": "S1 konfigurierter Kalendermonat; S2 UTC-Stunde"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        },
+        {
+          "expression": "E_nonren,t = E_grid,t × deficit_period / Σ_period E_grid (RED); E_nonren,t=E_grid,t (S0); E_nonren,t=0 (S3)",
+          "variables": {
+            "E_nonren": "regulatorisch nicht erneuerbare Strommenge [MWh]",
+            "E_grid": "physischer Netzimport [MWh]",
+            "deficit_period": "nicht zugeordnete Strommenge der Periode [MWh]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        },
+        {
+          "expression": "GHG_reg,a=a Σ_t E_nonren,t EF_reg,t; I_reg,kg=GHG_reg,a/Q_a; I_reg,MJ=1000 I_reg,kg/LHV_H2",
+          "variables": {
+            "EF_reg": "regulatorischer Stromfaktor [kg CO₂e/MWh]",
+            "I_regkg": "elektrischer Teilbeitrag [kg CO₂e/kg H₂]",
+            "I_regMJ": "elektrischer Teilbeitrag [g CO₂e/MJ H₂ LHV]",
+            "LHV_H2": "unterer Heizwert aus tatsächlich gebundener Regelversion [MJ/kg]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        }
+      ],
+      "key_patterns": [
+        "regulatory",
+        "red_iii",
+        "temporal",
+        "non_renewable",
+        "eligible",
+        "rf_nbo",
+        "off_grid"
+      ],
+      "input_fields": [
+        "scenario",
+        "matching calendar",
+        "required and eligible hourly electricity",
+        "regulatory factor and rule snapshot"
+      ],
+      "output_fields": [
+        "red temporal mode/check",
+        "regulatory_non_renewable_electricity_mwh",
+        "regulatory_emissions_kg_co2e",
+        "regulatory kg/kg and g/MJ LHV metrics"
+      ],
+      "code_refs": [
+        {
+          "path": "opt_hydrogen_functions.py",
+          "function": "_add_regulatory_emission_columns",
+          "line": 1320,
+          "sha256": "52fd75e73ecf2b436cc497b9dd0825078efd7e647e08da4c36efa22fd6761ce5",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "opt_hydrogen_functions.py",
+          "function": "_calculate_regulatory_emission_diagnostics",
+          "line": 1396,
+          "sha256": "52fd75e73ecf2b436cc497b9dd0825078efd7e647e08da4c36efa22fd6761ce5",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "opt_hydrogen_functions.py",
+          "function": "_calculate_red_temporal_diagnostics",
+          "line": 1454,
+          "sha256": "52fd75e73ecf2b436cc497b9dd0825078efd7e647e08da4c36efa22fd6761ce5",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        }
+      ],
+      "source_refs": [
+        {
+          "id": "Q001",
+          "register": "docs/Quellen.md",
+          "locator": "Richtlinie 2023/2413; dokumentierter Projekt-Rechtsstand",
+          "use": "Rechtlicher Rahmen, keine neue Aktualitätsprüfung",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        },
+        {
+          "id": "Q002",
+          "register": "docs/Quellen.md",
+          "locator": "VO 2023/1184 Art.4(4)/Art.6 laut dokumentiertem Regelpfad",
+          "use": "Vereinfachte Strommengen-Zuordnung",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        },
+        {
+          "id": "Q003",
+          "register": "docs/Quellen.md",
+          "locator": "VO 2023/1185, elektrische THG-Teilbewertung laut Projektmethodik",
+          "use": "Regulatorische Faktoren und LHV-Bezug",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        }
+      ],
+      "limitations": [
+        "Diese Teilbedingungen beweisen keine vollständige RED-III-/RFNBO-Konformität oder Zertifizierung.",
+        "Zusätzlichkeit, geografische Korrelation, Projekt-/Vertragsnachweise und Ausschluss von Doppelzählung liegen teilweise außerhalb des Modells. Interne True-Flags zur isolierten Teilprüfung sind Szenarioannahmen.",
+        "Niedrigpreis-Ausnahme und weitere alternative Rechtswege werden im aktuellen Optimierer nicht aktiviert.",
+        "Der dokumentierte Rechtssnapshot ist historisch; ohne neue Primärprüfung keine aktuelle Rechtsgeltung behaupten.",
+        "Bei RED-konformer modellierter Mengenrestriktion ist der elektrische Teilbeitrag typischerweise null. Das ist kein Beleg physisch emissionsfreier Produktion und keine vollständige Produkt-LCA.",
+        "S3 besitzt kein zeitliches RED-Prüfflag. Nicht anwendbar ist verschieden von bestanden."
+      ],
+      "condition": "always",
+      "values_policy": "selected_evidence_only_no_catalog_defaults",
+      "execution_policy": "derive_from_selected_execution_evidence_not_from_this_catalogue"
+    },
+    {
+      "id": "battery_carbon",
+      "title": "Separates stündliches Batterie-CO₂-Konto",
+      "what": "Das Konto ordnet der Netzladung den Faktor ihrer Ladestunde zu und verfolgt diesen bekannten Emissionsbeitrag proportional am Bus und im Speicher einschließlich Entladung und Verlusten.",
+      "why": "Zeitverschobener Stromverbrauch soll mit seinem tatsächlichen Ladestundenbeitrag nachvollziehbar sein; unbekannte Anfangsenergie darf keine erfundene Nullintensität erhalten.",
+      "influences": "Erklärt bekannte CO₂-Bestände, Zuordnung bei Entladung/Verlusten und verbleibende unbekannte Anfangsenergie; ändert die Kostenoptimierung nicht.",
+      "formulas": [
+        {
+          "expression": "G_bat,t = C_t × G_t/(G_t+R_t); A_t=G_bat,t EF_t",
+          "variables": {
+            "G_bat": "proportional zugeordnete Netzladeenergie [MWh]",
+            "C": "Batterieladung am Bus [MWh]",
+            "G": "Netzimport [MWh]",
+            "R": "PV-/Wind-Buszufuhr [MWh]",
+            "A": "bekannter Emissionszugang vor Ladeverlust [kg CO₂e]",
+            "EF": "Netzfaktor der Ladestunde [kg CO₂e/MWh]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        },
+        {
+          "expression": "k_t=K_prev/E_prev; O_t=D_t k_t; L_CO2,t=(1−η_ch)A_t+σΔt K_prev+(1/η_dis−1)O_t; K_t=K_prev+A_t−O_t−L_CO2,t",
+          "variables": {
+            "K": "nachgewiesener Emissionsanteil im Bestand [kg CO₂e]",
+            "E_prev": "vorheriger physischer Inhalt; erste Stunde E_0 [MWh]",
+            "k": "bekannte anteilige Intensität [kg CO₂e/MWh]",
+            "O": "bekannter Entladungsbeitrag am Bus [kg CO₂e]",
+            "D": "Entladeenergie am Bus [MWh]",
+            "L_CO2": "separat zugeordnete Lade-/Standby-/Entladeverluste [kg CO₂e]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        },
+        {
+          "expression": "U_t=(1−σΔt−D_t/(η_dis E_prev))U_prev; U_before_first=E_0; K_before_first=0 known only",
+          "variables": {
+            "U": "unbekannte Anfangsenergie [MWh]",
+            "E_0": "physischer ursprünglicher Anfangsinhalt [MWh]",
+            "K": "nachgewiesener CO₂-Anteil [kg CO₂e]; null bekannt bedeutet nicht emissionsfreier Gesamtbestand"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        }
+      ],
+      "key_patterns": [
+        "battery_co2",
+        "battery_carbon",
+        "battery_grid_charge",
+        "battery_unknown_origin",
+        "battery_grid_origin"
+      ],
+      "input_fields": [
+        "full chronological battery energy/charge/discharge",
+        "grid/PV/wind bus supply",
+        "actual hour grid factor",
+        "battery efficiency/loss contract"
+      ],
+      "output_fields": [
+        "battery_co2_charge_kg_co2e",
+        "battery_co2_known_stock_kg_co2e",
+        "battery_co2_discharge_known_kg_co2e",
+        "battery_co2_loss_known_kg_co2e",
+        "battery_unknown_origin_energy_mwh",
+        "battery_co2_stock_complete",
+        "total stock/intensity only if complete"
+      ],
+      "code_refs": [
+        {
+          "path": "h2_battery_carbon.py",
+          "function": "add_carbon_account",
+          "line": 29,
+          "sha256": "c0a6a9516dd68a9db4a71612eba6d92a7c31909ca6ad36c561b2830a96d4878d",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "h2_battery_carbon.py",
+          "function": "carbon_account_metadata",
+          "line": 15,
+          "sha256": "c0a6a9516dd68a9db4a71612eba6d92a7c31909ca6ad36c561b2830a96d4878d",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "h2_battery_validation.py",
+          "function": "check_battery_carbon_export",
+          "line": 85,
+          "sha256": "717617af647e77c1d538ba8c76cde61053040462ef47c44686f2d5e42d7bbe15",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        }
+      ],
+      "source_refs": [
+        {
+          "id": "Q011",
+          "register": "docs/Quellen.md",
+          "locator": "Autorenfassung v3 §2.2, gleichmäßige Mischung",
+          "use": "Methodische Einordnung proportionaler Busmischung; Speicherrekursion ist eigene Umsetzung",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        },
+        {
+          "id": "Q028",
+          "register": "docs/Quellen.md",
+          "locator": "Flow-tracing-Konzept; Faktoren laut gebundenem Release",
+          "use": "Verbrauchsbezogener Faktorpfad",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        },
+        {
+          "id": "Q032",
+          "register": "docs/Quellen.md",
+          "locator": "Originalfaktor der jeweiligen Ladestunde",
+          "use": "Konkrete Emissionszahl ohne neue Faktorannahme",
+          "condition": "only_if_selected_evidence_identifies_this_source",
+          "review": "project_documented_review_only_no_new_external_review_in_this_task"
+        }
+      ],
+      "limitations": [
+        "Das Konto ist eine eigene Zuordnungskonvention, keine gemessene Elektronenherkunft.",
+        "Berechnung über die gesamte gespeicherte Reihe vor GUI-Zeitausschnitt; Tageswechsel setzt keinen Bestand zurück.",
+        "Vollständiger Bestand und vollständige Intensität bleiben fehlend, solange unbekannte Anfangsenergie verbleibt. Bekannter Anteil separat ausweisen.",
+        "Die Zuordnungen werden nicht nochmals zu Σ(Netzimport×Netzfaktor) addiert.",
+        "Keine Batterieherstellungs-LCA, kein CO₂-Preis, kein zusätzlicher dynamischer Emissionsgrenzwert. Methodische Entscheidungen nur in docs/DYNAMISCHE_EMISSIONEN.md pflegen."
+      ],
+      "condition": "battery_contract_and_operational_factors_present; otherwise_explicit_not_assessed",
+      "values_policy": "selected_evidence_only_no_catalog_defaults",
+      "execution_policy": "derive_from_selected_execution_evidence_not_from_this_catalogue"
+    },
+    {
+      "id": "validation_kpis",
+      "title": "Unabhängige Prüfung, LCOH und Interpretation",
+      "what": "Der unabhängige Validator rekonstruiert Bilanzen, Kalender-, Quellen-, Kosten-, Batterie- und Sensitivitätsverträge aus gespeicherten Exporten. Kennzahlen verwenden dieselben Ausführungsdaten.",
+      "why": "Numerische Konsistenz und eindeutige Nenner sind nötig, damit Diagramme tatsächlich das gespeicherte Ergebnis erklären.",
+      "influences": "Belegt Prüfstatus und Herleitung wesentlicher Ergebnisgrößen samt verbleibenden wissenschaftlichen Grenzen.",
+      "formulas": [
+        {
+          "expression": "Q_a = a Σ_t D_t; LCOH=C_a/Q_a; contribution_i=C_a,i/Q_a",
+          "variables": {
+            "Q_a": "jährlich gelieferter H₂ [kg/a]",
+            "a": "Annualisierungsfaktor [1]",
+            "D_t": "gelieferte Menge [kg/Intervall]",
+            "C_a": "jährliche Gesamtkosten [EUR/a]",
+            "C_ai": "jährliche Kostenposition [EUR/a]",
+            "LCOH": "Kosten pro geliefertem H₂ [EUR/kg]",
+            "contribution_i": "LCOH-Kostenbeitrag [EUR/kg]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        },
+        {
+          "expression": "capacity_factor_el = Σ_t E_el,t/(K_el N Δt)",
+          "variables": {
+            "capacity_factor_el": "Auslastung über modellierten Zeitraum [1]",
+            "E_el": "Elektrolysestrom [MWh]",
+            "K_el": "Elektrolyseurleistung [MW]",
+            "N": "Intervallanzahl [1]",
+            "Δt": "Intervalllänge [h]"
+          },
+          "binding": "current_native_core_reference; claim historical use only with matching saved code evidence"
+        }
+      ],
+      "key_patterns": [
+        "validat",
+        "check",
+        "passed",
+        "tolerance",
+        "residual",
+        "lcoh",
+        "annual_h2_delivered",
+        "utilization",
+        "capacity_factor"
+      ],
+      "input_fields": [
+        "exact selected exports and source contracts",
+        "saved validation report and its target hashes",
+        "sensitivity baseline identity"
+      ],
+      "output_fields": [
+        "independent check table/report",
+        "annual capacities/flows/costs/emissions",
+        "LCOH and cost contributions",
+        "scientific limitations and missing evidence"
+      ],
+      "code_refs": [
+        {
+          "path": "validate_h2_results.py",
+          "function": "validate_h2_results",
+          "line": 57,
+          "sha256": "3862d14a5e0c1218d259c5f81cea7539a52fe2ba22d60c3060605ed4a6de9d4e",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "validate_h2_results.py",
+          "function": "_check_dynamic_emission_source_chain",
+          "line": 660,
+          "sha256": "3862d14a5e0c1218d259c5f81cea7539a52fe2ba22d60c3060605ed4a6de9d4e",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "validate_h2_results.py",
+          "function": "_check_sensitivity_contract",
+          "line": 817,
+          "sha256": "3862d14a5e0c1218d259c5f81cea7539a52fe2ba22d60c3060605ed4a6de9d4e",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "validate_h2_results.py",
+          "function": "_check_parameter_documentation",
+          "line": 1181,
+          "sha256": "3862d14a5e0c1218d259c5f81cea7539a52fe2ba22d60c3060605ed4a6de9d4e",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "h2_battery_validation.py",
+          "function": "check_battery_export",
+          "line": 9,
+          "sha256": "717617af647e77c1d538ba8c76cde61053040462ef47c44686f2d5e42d7bbe15",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "gui/result_loader.py",
+          "function": "derived_operational_metrics",
+          "line": 666,
+          "sha256": "914265d01d45e1abc7b4c5e9d462cac5c638eb5be220399c374c4aa706ba2b38",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        },
+        {
+          "path": "gui/result_loader.py",
+          "function": "validation_for_result",
+          "line": 528,
+          "sha256": "914265d01d45e1abc7b4c5e9d462cac5c638eb5be220399c374c4aa706ba2b38",
+          "version_role": "current_reference_requires_selected_run_code_binding"
+        }
+      ],
+      "source_refs": [],
+      "limitations": [
+        "Dateiintegrität, Quellenreview, technische Implementierung, tatsächliche Laufverwendung, Solverstatus, unabhängige Ergebnisprüfung und wissenschaftliche Aussagegrenzen sind getrennte Statusdimensionen.",
+        "Alter Prüfbericht ist keine beim Anzeigen durchgeführte Neuberechnung. Prüfversion, Zeitpunkt, geprüfte Zielhashes und fehlende Prüfteile anzeigen.",
+        "Bestandene Softwaretests beweisen keine empirische Modellgültigkeit. Optimalität bezieht sich auf das implementierte Modell.",
+        "LCOH-Nenner ist gelieferter H₂, nicht Produktion vor Verdichtungsverlust; MW-/MWh-/kg-Größen nicht vermischen.",
+        "Interpretationen und Hypothesen von beobachteten gespeicherten Ergebnissen trennen. Fehlende Kombinationen und Quellen ergeben keine erfundenen Ergebnisse."
+      ],
+      "condition": "always",
+      "values_policy": "selected_evidence_only_no_catalog_defaults",
+      "execution_policy": "derive_from_selected_execution_evidence_not_from_this_catalogue"
+    }
+  ],
+  "edges": [
+    {
+      "source": "context",
+      "target": "sources",
+      "relation": "context_binding",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "sources",
+      "target": "raw_data",
+      "relation": "source_evidence",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "raw_data",
+      "target": "calendar",
+      "relation": "data_transfer",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "calendar",
+      "target": "weather_profiles",
+      "relation": "time_alignment",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "calendar",
+      "target": "price_conversion",
+      "relation": "time_alignment",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "calendar",
+      "target": "demand",
+      "relation": "calendar_assignment",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "calendar",
+      "target": "emission_inputs",
+      "relation": "time_alignment",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "weather_profiles",
+      "target": "model_inputs",
+      "relation": "data_transfer",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "price_conversion",
+      "target": "model_inputs",
+      "relation": "unit_money_conversion",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "demand",
+      "target": "model_inputs",
+      "relation": "data_transfer",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "emission_inputs",
+      "target": "model_inputs",
+      "relation": "source_bound_data_transfer",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "sources",
+      "target": "technology",
+      "relation": "parameter_provenance",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "sources",
+      "target": "financing",
+      "relation": "parameter_provenance",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "technology",
+      "target": "financing",
+      "relation": "cost_annualization",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "model_inputs",
+      "target": "preflight",
+      "relation": "contract_check",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "technology",
+      "target": "preflight",
+      "relation": "configuration_check",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "preflight",
+      "target": "frozen_job",
+      "relation": "accepted_input_freezing",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "frozen_job",
+      "target": "runners",
+      "relation": "execution_dispatch",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "runners",
+      "target": "electricity",
+      "relation": "native_model_construction",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "runners",
+      "target": "hydrogen",
+      "relation": "native_model_construction",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "runners",
+      "target": "battery",
+      "relation": "optional_native_model_construction",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "electricity",
+      "target": "hydrogen",
+      "relation": "physical_balance",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "electricity",
+      "target": "battery",
+      "relation": "physical_balance",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "battery",
+      "target": "qualification",
+      "relation": "source_account_constraint",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "qualification",
+      "target": "regulatory_emissions",
+      "relation": "regulatory_quantity_assignment",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "financing",
+      "target": "objective",
+      "relation": "cost_derivation",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "electricity",
+      "target": "objective",
+      "relation": "dispatch_cost",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "hydrogen",
+      "target": "objective",
+      "relation": "water_cost",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "battery",
+      "target": "objective",
+      "relation": "optional_capacity_cost",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "objective",
+      "target": "solver",
+      "relation": "optimization_objective",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "electricity",
+      "target": "solver",
+      "relation": "constraint",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "hydrogen",
+      "target": "solver",
+      "relation": "constraint",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "battery",
+      "target": "solver",
+      "relation": "optional_milp_constraint",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "qualification",
+      "target": "solver",
+      "relation": "optional_matching_constraint",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "solver",
+      "target": "export",
+      "relation": "solution_export",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "export",
+      "target": "operational_emissions",
+      "relation": "dispatch_assessment",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "emission_inputs",
+      "target": "operational_emissions",
+      "relation": "factor_binding",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "export",
+      "target": "regulatory_emissions",
+      "relation": "electrical_partial_assessment",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "export",
+      "target": "battery_carbon",
+      "relation": "full_series_post_dispatch_assessment",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "emission_inputs",
+      "target": "battery_carbon",
+      "relation": "charging_hour_factor_binding",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "export",
+      "target": "validation_kpis",
+      "relation": "independent_reconstruction",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "operational_emissions",
+      "target": "validation_kpis",
+      "relation": "metric_derivation",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "regulatory_emissions",
+      "target": "validation_kpis",
+      "relation": "metric_derivation",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    },
+    {
+      "source": "battery_carbon",
+      "target": "validation_kpis",
+      "relation": "account_validation",
+      "evidence_policy": "bind_selected_artifact_or_mark_missing; no_execution_claim_from_diagram"
+    }
+  ],
+  "provenance_policy": {
+    "configured": "Explain existing selected configuration; do not imply any solver execution.",
+    "executed": "Read own saved input/config/code/solver/evidence. Current catalogue equations are references unless historical code binding is demonstrated.",
+    "missing_values": "No replacement with defaults; show missing/not_assessed/not_applicable explicitly.",
+    "source_refs": "Catalogue refs are candidates conditional on selected source contract; they are not proof of source use in this run.",
+    "current_code_refs": "Hash and line belong to the inspected current repository only. Rebind to frozen code for an executed GUI job.",
+    "status_dimensions": [
+      "artifact_integrity",
+      "source_review",
+      "technical_implementation",
+      "actual_use_in_run",
+      "execution",
+      "solver",
+      "independent_validation",
+      "scientific_limits"
+    ]
+  },
+  "inspected_inputs": {
+    "docs/AGENTS.md": "f1638016b19d3f81df5bdf528e85fa90637c6b3acbf1cf5bb0b91b39ee497cde",
+    "docs/Quellen.md": "58a7b173f117af70d66090f10a22e36cd4ce12bf9c850e51ec499dddf1c455e2",
+    "docs/MODELL_UND_METHODIK.md": "a393a16f85ad9a41be8cfa21ea36b5e1e3e9d5f268135777b6188d61aa34e788",
+    "docs/DYNAMISCHE_EMISSIONEN.md": "61f5a431aeb7fb9217b33516c80b21a234d2e3926756d46096e53d6d5aabd278",
+    "docs/ERWEITERUNGSPLAN_CO2_BATTERIE_PIPELINE.md": "a72a4a6de52de0e52c48b896c91b5783cbcbd392934367c78dd314215bdf16c0",
+    "opt_hydrogen_functions.py": "52fd75e73ecf2b436cc497b9dd0825078efd7e647e08da4c36efa22fd6761ce5",
+    "h2_battery.py": "3650c71e59db3eefd90b8d590f218e5c48bc20bbceadfa365904a3821f1ac273",
+    "h2_battery_carbon.py": "c0a6a9516dd68a9db4a71612eba6d92a7c31909ca6ad36c561b2830a96d4878d",
+    "h2_battery_validation.py": "717617af647e77c1d538ba8c76cde61053040462ef47c44686f2d5e42d7bbe15",
+    "validate_h2_results.py": "3862d14a5e0c1218d259c5f81cea7539a52fe2ba22d60c3060605ed4a6de9d4e",
+    "input_data/h2_battery_cost_basis.json": "b5aa39323de7d511e8c4a80a6add6c4f7b144af34d3ab8625f06f720c62eb408",
+    "input_data/h2_eu_case_studies_battery_dynamic.json": "73a2fd7c1094ca1c0832be89a76712c2c66f635c75c950aeaffb57459658690e"
+  }
+}

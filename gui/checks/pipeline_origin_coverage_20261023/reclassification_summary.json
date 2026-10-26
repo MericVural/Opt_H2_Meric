@@ -1,0 +1,61 @@
+{
+  "schema_version": "origin-reclassification-1",
+  "checked_at_utc": "2026-10-23T16:56:34.212807+00:00",
+  "read_only": true,
+  "pipeline_builder_calls": 0,
+  "solver_calls": 0,
+  "network_calls": 0,
+  "baseline_inventory": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\pipeline_work\\revision_20261022_origin_coverage\\inventory\\displayed_origin_inventory.json",
+  "baseline_inventory_sha256": "344e2284b8f02d64fa94adb86613fcef23828116c4dcba42f0fcefb5249f7c2a",
+  "baseline_imported_classifier_sha256": "983e493023f2191dcc4075896e06445776f87490b690c6f90bcd9952462c35f6",
+  "baseline_disk_end_classifier_sha256_not_imported": "bd6dfdc988cdf0e1dd37f8b045410ff5e465c2e98497f26e5ca934a3eaefc75b",
+  "final_imported_classifier": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\pipeline_work\\staged\\gui\\pipeline_origins.py",
+  "final_imported_classifier_sha256": "247637b38f9da509f6e47c4f86c949762ae07fb84fcb0ef0a8c6502e202109aa",
+  "state": "Final stable-classifier reclassification of captured baseline items; no pipeline rebuild",
+  "final_disk_end_classifier_sha256": "247637b38f9da509f6e47c4f86c949762ae07fb84fcb0ef0a8c6502e202109aa",
+  "duration_seconds": 29.55279619999999,
+  "summary": {
+    "captured_configurations": 7,
+    "captured_saved_executions": 87,
+    "captured_artifact_signatures": 730,
+    "visible_signatures_total": 566,
+    "staged_ui_signatures_separate": 14,
+    "production_visible_signatures": 552,
+    "baseline_production_gray": 384,
+    "final_production_gray": 13,
+    "production_origin_counts": {
+      "unproven": 13,
+      "external_data_or_library": 84,
+      "h2_project": 440,
+      "adapted_from_ammonia": 9,
+      "original_copy": 6
+    },
+    "remaining_production_gray_by_reason": {
+      "no_file_path": 12,
+      "no_specific_origin_evidence": 1
+    },
+    "remaining_production_gray_by_availability": {
+      "file_path_not_recorded": 2,
+      "historical_code_not_archived": 10,
+      "present_in_repository": 1
+    },
+    "remaining_production_gray_by_extension": {
+      "no_path": 12,
+      ".csv": 1
+    },
+    "production_gray_resolved": 371,
+    "production_newly_open": 0,
+    "historical_executions_without_code_archive_unchanged": 67,
+    "baseline_concrete_missing_paths_unchanged": [],
+    "classification_errors": 0,
+    "intermediate_production_gray": 37,
+    "intermediate_classifier_sha256": "6b5ca437d1253bd60e6445615c40772b5e72275fec566724a9092aceba38b830"
+  },
+  "errors": [],
+  "limits": [
+    "Reclassification uses the captured baseline items, not newly added flow-source artifacts.",
+    "Four recovered PDF originals remain a separate recovery_addendum.json; no historical path or run is changed.",
+    "Fourteen staged UI runtime signatures are separated from production coverage.",
+    "No historical code reconstruction, raw-data replacement, or scientific source-validity inference."
+  ]
+}

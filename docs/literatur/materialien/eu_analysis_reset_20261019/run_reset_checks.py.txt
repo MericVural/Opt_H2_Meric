@@ -1,0 +1,22 @@
+from pathlib import Path
+import hashlib
+import json
+import os
+import subprocess
+
+stage=Path(__file__).resolve().parent
+repo=Path(r'C:\Forschungsarbeit\Opt_H2_Meric-h2')
+python=repo/'.venv-gui/Scripts/python.exe'
+env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',PYTHONIOENCODING='utf-8',H2_REPO_ROOT=str(repo))
+tests=[stage/'tests/test_snapshot_retirement.py']
+argv=[str(python),'-m','pytest',*[str(path) for path in tests],'-q','-p','no:cacheprovider',
+      '--basetemp',str(stage/'.test_final_restore'),'--tb=short']
+process=subprocess.run(argv,cwd=stage,env=env,capture_output=True,encoding='utf-8')
+output=process.stdout+process.stderr
+receipt={'client_date':'2026-10-19','argv':argv,'exit_code':process.returncode,'output':output,
+         'scope':'Seven snapshot retirement software tests. Registry/path/Namibia/source integrity are independently checked by finalize_reset.py. Optional broader Streamlit/historical revaluation attempts interrupted while concurrent new annual user jobs ran; no completed UI test claimed.',
+         'optimizer_calls':0,'code_sha256':{relative:hashlib.sha256((repo/relative).read_bytes()).hexdigest()
+             for relative in ('gui/restore_shared_data.py','gui/case_study_registry.py','gui/case_studies.json')}}
+(stage/'verification_tests.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8')
+print(output[-6000:])
+raise SystemExit(process.returncode)

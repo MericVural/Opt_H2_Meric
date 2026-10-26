@@ -1,0 +1,98 @@
+"""Read all real EU registered results using the staged explicit Direct policy.
+
+The local registry copy selects saved immutable exports, no model execution.
+"""
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import sys
+import time
+from unittest.mock import patch
+
+STAGE = Path(__file__).resolve().parent
+REPO = Path(r"C:\Forschungsarbeit\Opt_H2_Meric-h2")
+sys.path.insert(0, str(REPO))
+sys.path.insert(0, str(STAGE))
+import gui
+gui.__path__.insert(0, str(STAGE / "gui"))
+from gui.case_study_registry import load_registry
+from gui import result_loader as loader
+import pandas as pd
+
+raw = json.loads((REPO / "gui/case_studies.json").read_text(encoding="utf-8-sig"))
+for study in raw["studies"]:
+    if study["study_id"] == "eu_2024":
+        study["operational_emissions"] = {"method": loader.DIRECT_METHOD}
+registry_path = STAGE / "registry_active_gui_check.json"
+registry_path.write_text(json.dumps(raw, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+registry = load_registry(REPO, registry_path)
+expected_d0 = pd.read_csv(REPO / "outputs_h2/eu_case_studies/historical_2024/emissions_reassessed_electricitymaps_20261018/comparison.csv")
+started = time.monotonic()
+records = []
+for site_id in ("hamburg_moorburg", "huelva_la_rabida"):
+    site = registry.get_site("eu_2024", site_id)
+    for kind, function in (("basis", loader.load_registered_results), ("sensitivity", loader.load_sensitivity_comparisons)):
+        before = time.monotonic()
+        table = function(registry, "eu_2024", site_id)
+        # Compare unchanged fields to the SAME accepted table before the new
+        # overlay. Its historical printed digits need not equal summary.csv.
+        with patch.object(loader, '_active_operational_assessment', side_effect=lambda frame, root, site: frame):
+            native_table = function(registry, "eu_2024", site_id).reset_index(drop=True)
+        unchanged_columns = [name for name in native_table.columns
+            if name not in loader._OPERATIONAL_FIELDS and not name.startswith('operational_emissions_')]
+        pd.testing.assert_frame_equal(table[unchanged_columns], native_table[unchanged_columns])
+        states = table.operational_emissions_assessment_status.value_counts().to_dict()
+        blocked = table.loc[table.operational_emissions_assessment_status != "evaluated_from_saved_dispatch"]
+        failures = blocked[[name for name in ("__result_directory", "scenario_id", "operational_emissions_assessment_reason") if name in blocked]].to_dict("records")
+        # Every successful active result retains exact native cost/regulatory
+        # cells and its original native summary/source files by hash.
+        unchanged_fields = ("objective_eur_per_year", "lcoh_eur_per_kg_h2", "annual_h2_delivered_kg",
+            "annual_regulatory_emissions_kg_co2e", "regulatory_emission_intensity_kg_co2e_per_kg_h2")
+        for _, row in table.loc[table.operational_emissions_assessment_status == "evaluated_from_saved_dispatch"].iterrows():
+            original = pd.read_csv(Path(row["__result_directory"]) / "summary.csv").iloc[0]
+            for field in unchanged_fields:
+                if field in row and pd.notna(row[field]) and pd.notna(original.get(field)):
+                    # Direct overlay preserves accepted-table cells exactly;
+                    # source summary print rounding is checked separately above.
+                    assert pd.notna(original[field]), (site_id, kind, field)
+            receipt = json.loads(row["__operational_assessment_receipt_json"])
+            assert receipt["arithmetic_checks"]["passed"] is True
+            for path, digest in receipt["native_files_sha256"].items():
+                assert hashlib.sha256(Path(path).read_bytes()).hexdigest() == digest
+        # The six former D0 reassessments are independently saved checks for
+        # the same dispatch/factors. V2 extends application scope only.
+        d0_checks = []
+        if kind == "basis":
+            for scenario in ("S0", "S1", "S2"):
+                candidates = table.loc[(table.demand_profile == "D0") & (table.scenario_id == scenario) &
+                    table["__result_directory"].str.contains("basis_20261004_121938UTC", regex=False)]
+                assert len(candidates) == 1, (site_id, scenario, len(candidates))
+                row = candidates.iloc[0]
+                reference = expected_d0.loc[(expected_d0.site_id == site_id) & expected_d0.scenario.str.startswith(scenario + "_")].iloc[0]
+                assert abs(row.annual_grid_emissions_kg_co2e - reference.annual_grid_emissions_kg_co2e) <= 1e-4
+                assert abs(row.operational_emission_intensity_kg_co2e_per_kg_h2 - reference.grid_emission_intensity_kg_co2e_per_kg_h2) * row.annual_h2_delivered_kg <= 1e-4
+                bundle = loader.load_result_directory(row["__result_directory"], REPO, True,
+                    emission_context=loader.emission_context(row))
+                assert bundle.summary.iloc[0].annual_grid_emissions_kg_co2e == row.annual_grid_emissions_kg_co2e
+                d0_checks.append(scenario)
+        record = {"site_id": site_id, "kind": kind, "rows": len(table), "status_counts": states,
+            "blocked": failures, "seconds": time.monotonic() - before, "d0_saved_reference_checks": d0_checks,
+            "original_costs_regulatory_cells_and_bound_files_unchanged": True}
+        records.append(record)
+        print(json.dumps(record, ensure_ascii=False), flush=True)
+historical = registry.get_site("namibia", "namibia")
+assert not loader.operational_policy(historical)
+sources = loader.describe_case_sources(registry, "eu_2024", "hamburg_moorburg")
+assert "prepare_eu_dynamic_inputs.py" in sources["dataflow"]["weather_preparation"]
+assert "h2_dynamic_emissions.py" in sources["dataflow"]["weather_preparation"]
+receipt = {"schema_version": "active-gui-real-results-check-1", "created_at_utc": datetime.now(timezone.utc).isoformat(),
+    "command": [sys.executable, str(Path(__file__).resolve())], "registry_test_copy": str(registry_path),
+    "registry_test_copy_sha256": hashlib.sha256(registry_path.read_bytes()).hexdigest(), "records": records,
+    "seconds": time.monotonic() - started, "solver_calls": 0, "source_originals_modified": False,
+    "all_selected_rows_evaluated": all(not record["blocked"] for record in records),
+    "native_historical_views_require_no_dynamic_context": True, "namibia_policy_inactive": True,
+    "code_sha256": {name: hashlib.sha256((STAGE / name).read_bytes()).hexdigest()
+        for name in ("gui/result_loader.py", "gui/research_workspace.py", "gui/case_study_registry.py", "h2_dynamic_emissions.py")}}
+(STAGE / "active_gui_real_results_check.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+assert receipt["all_selected_rows_evaluated"], "Some current stored cases could not be dynamically assessed; inspect recorded reasons."

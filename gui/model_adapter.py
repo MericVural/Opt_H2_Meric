@@ -65,6 +65,19 @@ def _source(path, *, required=False):
     return {"path": str(selected), "sha256": sha256(selected)}
 
 
+def select_battery_design(repo_root, site, enabled):
+    if not enabled:
+        return site.design_path
+    if site.runner_kind != "eu":
+        raise ValueError("Das Batteriepaket ist für die EU-Standorte festgelegt.")
+    year = site.metadata.get("design", {}).get("time", {}).get("historical_year")
+    name = "h2_eu_case_studies_2023_battery_dynamic.json" if year == 2023 else "h2_eu_case_studies_battery_dynamic.json"
+    path = Path(repo_root) / "input_data" / name
+    if not path.is_file():
+        raise ValueError("Das dokumentierte Batterieparameterpaket fehlt.")
+    return path
+
+
 def build_single_plan(repo_root, input_csv, scenarios=("reference", "red_monthly", "red_hourly"),
                       solver="scipy-highs", *, site_id=None, design_json=None,
                       source_metadata=None, uniform_wacc_percent=None, uniform_wacc_source=None,
@@ -272,7 +285,8 @@ def _native_action(action: str, repo_root: str, payload: dict) -> dict:
         annual_active_delivery_hours=int((pd.to_numeric(validated["h2_demand"]) > 0).sum()),
         temporal_correlation_timezone=config.study.temporal_correlation_timezone)
     return {"ok": True, "input_context": context, "expected_hours": len(validated),
-            "parameter_units": sensitivity.PARAMETER_UNITS}
+            "parameter_units": sensitivity.PARAMETER_UNITS,
+            "dynamic_source_files": {**frame.attrs.get("dynamic_emission_binding", {}).get("bound_files", {}), **frame.attrs.get("local_input_binding", {})}}
 
 
 if __name__ == "__main__":

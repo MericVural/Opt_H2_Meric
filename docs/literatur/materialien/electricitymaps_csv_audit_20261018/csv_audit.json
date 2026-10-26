@@ -1,0 +1,194 @@
+{
+  "checked_utc": "2026-10-18T11:27:30.268665+00:00",
+  "scope": "Actual supplied CSV structure, values, provider flags and exact model-hour coverage. No factor substitution or emissions calculation.",
+  "source_id": "Q032",
+  "model_contract": {
+    "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\verification_runs\\basis_20261004_121938UTC\\run_contract.json",
+    "sha256": "4bc403894855035632499686a68986883f35dcc6489c3c6ec65f8eb696eaa3b2"
+  },
+  "schema": [
+    "Datetime (UTC)",
+    "Country",
+    "Zone name",
+    "Zone id",
+    "Carbon intensity gCO₂eq/kWh (direct)",
+    "Carbon intensity gCO₂eq/kWh (Life cycle)",
+    "Carbon-free energy percentage (CFE%)",
+    "Renewable energy percentage (RE%)",
+    "Data source",
+    "Data estimated",
+    "Data estimation method"
+  ],
+  "source_time_definition": {
+    "timezone_evidence": "CSV header Datetime (UTC)",
+    "timestamp_lexemes_have_offset": false,
+    "normalization_for_audit": "Attach explicitly header-declared UTC for comparison; preserve original strings and bytes.",
+    "interval_start_evidence": "Q028 official temporal-granularity documentation; API definition, CSV product binding checked separately."
+  },
+  "files": [
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\Csv_Daten_Elekricitymaps\\snapshots_2026-02-10_DE-2024-hourly.csv",
+      "sha256": "300a82a9433299c993053c15b8890f7dc0cc76c0281a153dd869a16ba1c9c493",
+      "bytes": 795917,
+      "snapshot_date_from_filename_only": "2026-02-10",
+      "download_observed_by_agent": false,
+      "encoding": "UTF-8",
+      "delimiter": ",",
+      "data_rows": 8784,
+      "zone_ids": [
+        "DE"
+      ],
+      "zone_names": [
+        "Germany"
+      ],
+      "first_timestamp_raw": "2024-01-01T00:00:00.000000",
+      "last_timestamp_raw": "2024-12-31T23:00:00.000000",
+      "first_utc": "2024-01-01T00:00:00+00:00",
+      "last_utc": "2024-12-31T23:00:00+00:00",
+      "duplicates": 0,
+      "complete_utc_2024_hourly": true,
+      "direct_factor": {
+        "finite_count": 8784,
+        "empty_lines": [],
+        "invalid_or_nonfinite_lines": [],
+        "negative_lines": [],
+        "minimum": "72.08",
+        "maximum": "566.69"
+      },
+      "lifecycle_factor": {
+        "finite_count": 8784,
+        "empty_lines": [],
+        "invalid_or_nonfinite_lines": [],
+        "negative_lines": [],
+        "minimum": "114.54",
+        "maximum": "658.46"
+      },
+      "source_factor_unit": "g_CO2eq/kWh",
+      "model_factor_unit": "kg_CO2eq/MWh",
+      "unit_conversion_multiplier": "1",
+      "numeric_factor_values_not_changed": true,
+      "quality": {
+        "data_estimated_counts": {
+          "false": 8784
+        },
+        "data_estimation_method_counts": {
+          "": 8784
+        },
+        "data_source_counts": {
+          "entsoe.eu": 8784
+        },
+        "interpretation": "Provider marks rows not estimated. No independent measurement or general scientific validation inferred. CFE/RE columns are energy shares, not quality percentages."
+      },
+      "consumption_or_flow_traced_field_in_csv": false,
+      "model_input": {
+        "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\verification_runs\\basis_20261004_121938UTC\\evidence\\inputs\\hamburg_moorburg_D0_static_factors.csv",
+        "sha256": "5dcaa47da26c2f9aef89d919e217eeb623656343b72189f7770431fef461d615",
+        "data_rows": 8784,
+        "first_utc": "2023-12-31T23:00:00+00:00",
+        "last_utc": "2024-12-31T22:00:00+00:00"
+      },
+      "model_hour_overlap": 8783,
+      "missing_model_intervals": [
+        {
+          "start_utc": "2023-12-31T23:00:00+00:00",
+          "end_utc": "2024-01-01T00:00:00+00:00",
+          "model_csv_line": 2
+        }
+      ],
+      "outside_model_intervals": [
+        {
+          "start_utc": "2024-12-31T23:00:00+00:00",
+          "source_csv_line": 8785
+        }
+      ],
+      "calendar_coverage_ready": false
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\Csv_Daten_Elekricitymaps\\snapshots_2026-02-10_ES-2024-hourly.csv",
+      "sha256": "d380368021fbbb73e8758a85302abd14d36e39b275c5bbcdc61ad122f718b68c",
+      "bytes": 752053,
+      "snapshot_date_from_filename_only": "2026-02-10",
+      "download_observed_by_agent": false,
+      "encoding": "UTF-8",
+      "delimiter": ",",
+      "data_rows": 8784,
+      "zone_ids": [
+        "ES"
+      ],
+      "zone_names": [
+        "Spain"
+      ],
+      "first_timestamp_raw": "2024-01-01T00:00:00.000000",
+      "last_timestamp_raw": "2024-12-31T23:00:00.000000",
+      "first_utc": "2024-01-01T00:00:00+00:00",
+      "last_utc": "2024-12-31T23:00:00+00:00",
+      "duplicates": 0,
+      "complete_utc_2024_hourly": true,
+      "direct_factor": {
+        "finite_count": 8784,
+        "empty_lines": [],
+        "invalid_or_nonfinite_lines": [],
+        "negative_lines": [],
+        "minimum": "30.8",
+        "maximum": "260.91"
+      },
+      "lifecycle_factor": {
+        "finite_count": 8784,
+        "empty_lines": [],
+        "invalid_or_nonfinite_lines": [],
+        "negative_lines": [],
+        "minimum": "55.79",
+        "maximum": "332.83"
+      },
+      "source_factor_unit": "g_CO2eq/kWh",
+      "model_factor_unit": "kg_CO2eq/MWh",
+      "unit_conversion_multiplier": "1",
+      "numeric_factor_values_not_changed": true,
+      "quality": {
+        "data_estimated_counts": {
+          "false": 8784
+        },
+        "data_estimation_method_counts": {
+          "": 8784
+        },
+        "data_source_counts": {
+          "entsoe.eu": 8784
+        },
+        "interpretation": "Provider marks rows not estimated. No independent measurement or general scientific validation inferred. CFE/RE columns are energy shares, not quality percentages."
+      },
+      "consumption_or_flow_traced_field_in_csv": false,
+      "model_input": {
+        "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\verification_runs\\basis_20261004_121938UTC\\evidence\\inputs\\huelva_la_rabida_D0_static_factors.csv",
+        "sha256": "05c900078b146db8c52ba08307b2ca70a5d87d67b49b0ef72b769a2e22a9c504",
+        "data_rows": 8784,
+        "first_utc": "2023-12-31T23:00:00+00:00",
+        "last_utc": "2024-12-31T22:00:00+00:00"
+      },
+      "model_hour_overlap": 8783,
+      "missing_model_intervals": [
+        {
+          "start_utc": "2023-12-31T23:00:00+00:00",
+          "end_utc": "2024-01-01T00:00:00+00:00",
+          "model_csv_line": 2
+        }
+      ],
+      "outside_model_intervals": [
+        {
+          "start_utc": "2024-12-31T23:00:00+00:00",
+          "source_csv_line": 8785
+        }
+      ],
+      "calendar_coverage_ready": false
+    }
+  ],
+  "scientific_release": false,
+  "model_or_result_modified": false,
+  "all_originals_and_parent_inputs_unchanged": true,
+  "open_items": [
+    "Exact first model-hour factor from DE and ES 2023 files, ideally same snapshot",
+    "Explicit applicable dataset description for consumption/flow tracing",
+    "Geographical aggregation and historical factor-version applicability",
+    "Method and gas-boundary acceptance before scientific release"
+  ],
+  "script_sha256": "01bc3b50f40d60f6dc90f5d4ad73b1bf38778ff52e2b993041cfb6c2f9debc03"
+}

@@ -1,0 +1,165 @@
+{
+  "info": {
+    "author": null,
+    "author_email": "Sabina Bedn\u00e1\u0159ov\u00e1 <sabina.bednarova@list.lu>",
+    "bugtrack_url": null,
+    "classifiers": [
+      "Development Status :: 4 - Beta",
+      "Natural Language :: English",
+      "Operating System :: OS Independent",
+      "Programming Language :: Python",
+      "Programming Language :: Python :: 3",
+      "Programming Language :: Python :: 3.10",
+      "Programming Language :: Python :: 3.11",
+      "Programming Language :: Python :: 3.12",
+      "Programming Language :: Python :: 3.13",
+      "Topic :: Scientific/Engineering"
+    ],
+    "description": "# SHRECC\n\nSimple Hourly Resolution Electricity Consumption Calculation\n\n## Description\n\nSHRECC creates time-resolved electricity-consumption databases for Brightway.\nIt uses measured Energy Charts data for historical years and ENTSO-E TYNDP\nscenario data for prospective years, while exposing the same workflow for both.\n\n## Features\n\n- Hourly production, trade, consumption-volume, and consumption-mix results.\n- One reduced country-network solver shared by Energy Charts and TYNDP data.\n- Historical ecoinvent allocation and prospective premise/IAM mapping.\n- Annual or monthly Brightway inventories from range-based or explicit\n  timestamp selections, plus hourly LCIA without hourly foreground activities.\n- Inspectable intermediate results before any Brightway database is changed.\n- Resumable source acquisition and compressed, time-chunked result caches.\n- Brightway 2 and 2.5 database writing through `NewDatabase`.\n- Multi-year runs with a separate, year-labelled foreground database for each\n  requested year.\n\n## Documentation\n\nThe full documentation is hosted at [Read the Docs page for shrecc](https://shrecc.readthedocs.io/en/latest/)\n\nThe internal data flow and module responsibilities are summarized in\n[docs/architecture.md](https://git.list.lu/shrecc_project/SHRECC/-/blob/main/docs/architecture.md).\n\n## Installation\n\n`shrecc` can be installed from pypi or from source.\n\n### From pypi\n\nThe package is published at [pypi.org/projects/shrecc](https://pypi.org/project/shrecc).\nYou can install it with pip (or any other pypi compatible util like `uv` or `poetry` as follows:\n\n```\npip install shrecc\n```\n\nInstall optional premise geography support or the notebook environment with:\n\n```\npip install \"shrecc[premise,notebooks]\"\n```\n\n### From source \n\nTo install shrecc from source, clone the code and then install the package and if necessary the dependencies manually.\n\n\n## Usage\n\nThe repository contains a minimal\n[getting-started notebook](https://git.list.lu/shrecc_project/shrecc/-/blob/develop/notebooks/1_shrecc_get_started.ipynb)\nand a more detailed\n[analysis notebook](https://git.list.lu/shrecc_project/SHRECC/-/blob/develop/notebooks/2_shrecc_analysis.ipynb).\nBoth are also available in the documentation (only for main releases) at\n[read the docs](https://shrecc.readthedocs.io/en/latest/content/notebooks/).\n\nThe harmonized historical/prospective workflow is available through\n`NewDatabase`:\n\n```python\nfrom shrecc import NewDatabase\n\nelectricity = NewDatabase(\n    scenario=\"DE\",\n    years=[2035, 2040, 2050],\n    climate_year=2009,\n    bg_db_name={\n        2035: \"premise-remind-eu-2035\",\n        2040: \"premise-remind-eu-2040\",\n        2050: \"premise-remind-eu-2050\",\n    },\n    my_db_name=\"shrecc_tyndp_DE_june_noon\",\n    countries=[\"ES\", \"FR\", \"DE\", \"IT\", \"PT\", \"BE\", \"NL\", \"LU\", \"AT\", \"CH\"],\n    time_range=[\"2040-06-01 00:00:00\", \"2040-06-30 23:00:00\"],\n    hour_range=[10, 14],\n    project_name=\"SHRECCei311\",\n    source=\"auto\",\n    inventory_resolution=\"annual\",\n)\n\nelectricity.create()\nelectricity.write()\n```\n\nFor a multi-year run, the month/day/time selection is reused for each year and\n`write()` creates one foreground database per year. A year suffix is added to\n`my_db_name` automatically unless explicit year-specific names are supplied.\nForeground activity names and metadata also record their modeled period.\n\n`inventory_resolution` controls how many foreground activities are written:\n`\"annual\"` creates one activity per country and year, `\"monthly\"` creates one\nper country and selected calendar month. Both resolutions apply\n`consumption_profile` within each period. Hourly inventories are not written\nas Brightway activities.\n\nHourly LCIA is calculated directly from the retained hourly mixes. By default,\nSHRECC selects every installed EF v3.1 impact category, scores each unique\nbackground input once, and combines those scores with the hourly coefficients:\n\n```python\nlcia_results = electricity.lcia()\nhourly_intensity = lcia_results.hourly(2040)[\"intensity\"]\nannual_intensity = lcia_results.annual()\n```\n\nUse `electricity.lcia(methods=..., engine=\"multilca\")` to validate the\noptimized calculation with composite Brightway MultiLCA functional units.\nNeither engine writes hourly foreground activities.\n\nIntermediate canonical results and annual/monthly mapped tables remain\navailable on the class instance through `results(year)` and `table(year)`. Use\n`mapping_report(year)` to inspect any historical technologies assigned to a\ncountry-specific high-voltage fallback activity.\n\n\n## Contributing\n\nPlease take a look at the [DEVELOPPING.md](https://git.list.lu/shrecc_project/shrecc/-/blob/main/DEVELOPPING.md) file for details on how to contribute code to the repository.\n\n## License\n\nCopyright \u00a9 2025 Luxembourg Institute of Science and Technology\nLicensed under the MIT License.\n\n## Authors\n\n* Sabina Bedn\u00e1\u0159ov\u00e1 (<sabina.bednarova@list.lu>)\n* Thomas Gibon (<thomas.gibon@list.lu>)\n",
+    "description_content_type": "text/markdown",
+    "docs_url": null,
+    "download_url": null,
+    "downloads": {
+      "last_day": -1,
+      "last_month": -1,
+      "last_week": -1
+    },
+    "dynamic": [
+      "License-File"
+    ],
+    "home_page": null,
+    "keywords": null,
+    "license": null,
+    "license_expression": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "maintainer": null,
+    "maintainer_email": "Sabina Bedn\u00e1\u0159ov\u00e1 <sabina.bednarova@list.lu>",
+    "name": "shrecc",
+    "package_url": "https://pypi.org/project/shrecc/",
+    "platform": null,
+    "project_url": "https://pypi.org/project/shrecc/",
+    "project_urls": {
+      "homepage": "https://git.list.lu/shrecc_project/SHRECC",
+      "source": "https://git.list.lu/shrecc_project/SHRECC",
+      "tracker": "https://git.list.lu/shrecc_project/SHRECC/issues"
+    },
+    "provides_extra": [
+      "testing",
+      "dev",
+      "premise",
+      "notebooks",
+      "docs"
+    ],
+    "release_url": "https://pypi.org/project/shrecc/0.1.1/",
+    "requires_dist": [
+      "bw2calc",
+      "bw2data>=4.4.2",
+      "pypardiso",
+      "pandas<3,>=2",
+      "numpy<3",
+      "numpy>2; python_version >= \"3.13\"",
+      "requests>=2.32",
+      "scipy",
+      "appdirs",
+      "packaging",
+      "tqdm",
+      "xarray",
+      "python-calamine>=0.6.2",
+      "pytest>=8; extra == \"testing\"",
+      "pytest-cov; extra == \"testing\"",
+      "python-coveralls; extra == \"testing\"",
+      "build; extra == \"dev\"",
+      "pre-commit; extra == \"dev\"",
+      "pylint; extra == \"dev\"",
+      "pytest; extra == \"dev\"",
+      "pytest-cov; extra == \"dev\"",
+      "pytest-randomly; extra == \"dev\"",
+      "setuptools; extra == \"dev\"",
+      "ruff>=0.11.12; extra == \"dev\"",
+      "black>=25.1.0; extra == \"dev\"",
+      "premise; extra == \"premise\"",
+      "jupyterlab; extra == \"notebooks\"",
+      "jupyter-black>=0.4.0; extra == \"notebooks\"",
+      "matplotlib>=3.10.9; extra == \"notebooks\"",
+      "furo==2024.1.29; extra == \"docs\"",
+      "myst_parser==2.0.0; extra == \"docs\"",
+      "sphinx==7.2.6; extra == \"docs\"",
+      "sphinx-autobuild>=2024.10.3; extra == \"docs\"",
+      "ipython>=8.37.0; extra == \"docs\"",
+      "sphinx-rtd-theme>=3.0.2; extra == \"docs\"",
+      "myst-parser>=2.0.0; extra == \"docs\"",
+      "sphinx-design>=0.6.1; extra == \"docs\"",
+      "sphinx-copybutton>=0.5.2; extra == \"docs\"",
+      "sphinx-autoapi>=3.5.0; extra == \"docs\"",
+      "astroid<4; extra == \"docs\"",
+      "sphinx-notfound-page>=1.1.0; extra == \"docs\"",
+      "myst-nb>=1.2.0; extra == \"docs\""
+    ],
+    "requires_python": ">=3.10",
+    "summary": "SHRECC: Smooth Hourly Resolution Electricity Consumption Calculation",
+    "version": "0.1.1",
+    "yanked": false,
+    "yanked_reason": null
+  },
+  "last_serial": 41735138,
+  "ownership": {
+    "organization": null,
+    "roles": [
+      {
+        "role": "Owner",
+        "user": "tomas.navarrete"
+      }
+    ]
+  },
+  "urls": [
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "44f6a466a47e4d29c5d5e761677d7fe21ffdbd44d4ab72ca91865d054de556ac"
+      },
+      "digests": {
+        "blake2b_256": "38411c5b01070e17aee11619cd35be1a3117a91853c45102188244f4d01e5930",
+        "md5": "8ba7c99a2f516eb0240bca0fa52b7e13",
+        "sha256": "6722c01964b32a72e74b1b9d661f40125ef73bc4ca52db4dfd643418e2e993d6"
+      },
+      "downloads": -1,
+      "filename": "shrecc-0.1.1-py3-none-any.whl",
+      "has_sig": false,
+      "md5_digest": "8ba7c99a2f516eb0240bca0fa52b7e13",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.10",
+      "size": 255743,
+      "upload_time": "2026-07-30T07:50:26",
+      "upload_time_iso_8601": "2026-07-30T07:50:26.532289Z",
+      "url": "https://files.pythonhosted.org/packages/38/41/1c5b01070e17aee11619cd35be1a3117a91853c45102188244f4d01e5930/shrecc-0.1.1-py3-none-any.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": false,
+      "digests": {
+        "blake2b_256": "c42806ab136ce64ef428a6f45969a1e25ebe9b85e82ebc1df076938ce294aa5e",
+        "md5": "836e40fc5aca8bd2b95a5dab8b774cd0",
+        "sha256": "135ed6d17d09ef5c8727e30bcd2f08b1d71226ee673fca8be7538c9a4286d5af"
+      },
+      "downloads": -1,
+      "filename": "shrecc-0.1.1.tar.gz",
+      "has_sig": false,
+      "md5_digest": "836e40fc5aca8bd2b95a5dab8b774cd0",
+      "packagetype": "sdist",
+      "python_version": "source",
+      "requires_python": ">=3.10",
+      "size": 204873,
+      "upload_time": "2026-07-30T07:50:28",
+      "upload_time_iso_8601": "2026-07-30T07:50:28.030383Z",
+      "url": "https://files.pythonhosted.org/packages/c4/28/06ab136ce64ef428a6f45969a1e25ebe9b85e82ebc1df076938ce294aa5e/shrecc-0.1.1.tar.gz",
+      "yanked": false,
+      "yanked_reason": null
+    }
+  ],
+  "vulnerabilities": []
+}

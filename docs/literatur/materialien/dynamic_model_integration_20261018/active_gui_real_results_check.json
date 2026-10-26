@@ -1,0 +1,80 @@
+{
+  "schema_version": "active-gui-real-results-check-1",
+  "created_at_utc": "2026-10-19T01:05:02.928453+00:00",
+  "command": [
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\.venv-gui\\Scripts\\python.exe",
+    "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\dynamic_active_20261018\\check_active_gui_results.py"
+  ],
+  "registry_test_copy": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\dynamic_active_20261018\\registry_active_gui_check.json",
+  "registry_test_copy_sha256": "32cc9ea6de85b94ff43c9fbddfd9991feda8e792817f75962f40d4655e77376c",
+  "records": [
+    {
+      "site_id": "hamburg_moorburg",
+      "kind": "basis",
+      "rows": 28,
+      "status_counts": {
+        "evaluated_from_saved_dispatch": 28
+      },
+      "blocked": [],
+      "seconds": 48.61000000000058,
+      "d0_saved_reference_checks": [
+        "S0",
+        "S1",
+        "S2"
+      ],
+      "original_costs_regulatory_cells_and_bound_files_unchanged": true
+    },
+    {
+      "site_id": "hamburg_moorburg",
+      "kind": "sensitivity",
+      "rows": 141,
+      "status_counts": {
+        "evaluated_from_saved_dispatch": 141
+      },
+      "blocked": [],
+      "seconds": 125.78100000000086,
+      "d0_saved_reference_checks": [],
+      "original_costs_regulatory_cells_and_bound_files_unchanged": true
+    },
+    {
+      "site_id": "huelva_la_rabida",
+      "kind": "basis",
+      "rows": 16,
+      "status_counts": {
+        "evaluated_from_saved_dispatch": 16
+      },
+      "blocked": [],
+      "seconds": 29.764999999999418,
+      "d0_saved_reference_checks": [
+        "S0",
+        "S1",
+        "S2"
+      ],
+      "original_costs_regulatory_cells_and_bound_files_unchanged": true
+    },
+    {
+      "site_id": "huelva_la_rabida",
+      "kind": "sensitivity",
+      "rows": 120,
+      "status_counts": {
+        "evaluated_from_saved_dispatch": 120
+      },
+      "blocked": [],
+      "seconds": 101.875,
+      "d0_saved_reference_checks": [],
+      "original_costs_regulatory_cells_and_bound_files_unchanged": true
+    }
+  ],
+  "seconds": 306.0470000000005,
+  "solver_calls": 0,
+  "source_originals_modified": false,
+  "all_selected_rows_evaluated": true,
+  "native_historical_views_require_no_dynamic_context": true,
+  "namibia_policy_inactive": true,
+  "code_sha256": {
+    "gui/result_loader.py": "9cc1b7fba2b04dc8c92fadb3562e08cffbbf994e7a7b463f2b071defb38c61a3",
+    "gui/research_workspace.py": "8c3cefd9fc31ae7bdbe064b4cc6a292e7588cbab68fe8b573e3726a37b6a03d1",
+    "gui/case_study_registry.py": "3a096aa19b38d2ffef352e1a8bbd874c0a2a286fd08ef4a195b7d585fd02acd2",
+    "h2_dynamic_emissions.py": "efa7ab0651226ae0fecdcf7ff527ea513a6e492227baacf7d1d9739673d25105"
+  }
+}

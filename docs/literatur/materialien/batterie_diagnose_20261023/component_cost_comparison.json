@@ -1,0 +1,22 @@
+[
+  {
+    "site": "hamburg_moorburg",
+    "h2_electricity_mwh_per_kg_produced": 0.054287499999999995,
+    "kg_deliverable_per_mwh_process_electricity": 18.328344462353215,
+    "h2_tank_annual_eur_per_kg": 58.21379962396687,
+    "h2_tank_annual_eur_for_1mwh_process_equivalent": 1066.962571970473,
+    "battery_annual_eur_per_nominal_mwh": 59242.96785887383,
+    "battery_annual_eur_per_mw": 8628.271700368245,
+    "note": "Capacity cost comparison only. No equal full system cost comparison; different stored carriers and excludes extra electrolyzer/power/dispatched losses."
+  },
+  {
+    "site": "huelva_la_rabida",
+    "h2_electricity_mwh_per_kg_produced": 0.054287499999999995,
+    "kg_deliverable_per_mwh_process_electricity": 18.328344462353215,
+    "h2_tank_annual_eur_per_kg": 68.55415469461285,
+    "h2_tank_annual_eur_for_1mwh_process_equivalent": 1256.484161568313,
+    "battery_annual_eur_per_nominal_mwh": 66739.81666086827,
+    "battery_annual_eur_per_mw": 10025.232730523989,
+    "note": "Capacity cost comparison only. No equal full system cost comparison; different stored carriers and excludes extra electrolyzer/power/dispatched losses."
+  }
+]

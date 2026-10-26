@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "site_id": "hamburg_moorburg",
+      "cli_and_gui_design": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_eu_case_studies_dynamic.json",
+      "profiles": [
+        "D0",
+        "D1",
+        "D2"
+      ],
+      "historical_year": 2024
+    },
+    {
+      "site_id": "huelva_la_rabida",
+      "cli_and_gui_design": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_eu_case_studies_dynamic.json",
+      "profiles": [
+        "D0",
+        "D1",
+        "D2"
+      ],
+      "historical_year": 2024
+    }
+  ]
+}

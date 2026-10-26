@@ -1,0 +1,24 @@
+{
+  "command": [
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\.venv-gui\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\gui\\checks\\research_workspace_regression.py::test_default_starts_with_research_question_and_consistent_scenarios",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\gui\\checks\\research_workspace_regression.py::test_emissions_keep_native_reference_and_exact_context",
+    "-q",
+    "--tb=short",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp",
+    "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\dynamic_active_20261018\\pytest-real-ui-smoke"
+  ],
+  "exit_code": 0,
+  "seconds": 49.78099999999904,
+  "output": "..                                                                       [100%]\n============================== warnings summary ===============================\ngui/checks/research_workspace_regression.py::test_default_starts_with_research_question_and_consistent_scenarios\n  C:\\Users\\meric\\anaconda3\\envs\\h2-model\\Lib\\site-packages\\matplotlib\\_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'\n    prop = Group((name + Suppress(\"=\") + comma_separated(value)) | oneOf(_CONSTANTS))\n\ngui/checks/research_workspace_regression.py::test_default_starts_with_research_question_and_consistent_scenarios\ngui/checks/research_workspace_regression.py::test_default_starts_with_research_question_and_consistent_scenarios\ngui/checks/research_workspace_regression.py::test_default_starts_with_research_question_and_consistent_scenarios\ngui/checks/research_workspace_regression.py::test_default_starts_with_research_question_and_consistent_scenarios\ngui/checks/research_workspace_regression.py::test_default_starts_with_research_question_and_consistent_scenarios\ngui/checks/research_workspace_regression.py::test_default_starts_with_research_question_and_consistent_scenarios\n  C:\\Users\\meric\\anaconda3\\envs\\h2-model\\Lib\\site-packages\\matplotlib\\_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'\n    parse = parser.parseString(pattern)\n\ngui/checks/research_workspace_regression.py::test_default_starts_with_research_question_and_consistent_scenarios\ngui/checks/research_workspace_regression.py::test_default_starts_with_research_question_and_consistent_scenarios\ngui/checks/research_workspace_regression.py::test_default_starts_with_research_question_and_consistent_scenarios\ngui/checks/research_workspace_regression.py::test_default_starts_with_research_question_and_consistent_scenarios\ngui/checks/research_workspace_regression.py::test_default_starts_with_research_question_and_consistent_scenarios\ngui/checks/research_workspace_regression.py::test_default_starts_with_research_question_and_consistent_scenarios\n  C:\\Users\\meric\\anaconda3\\envs\\h2-model\\Lib\\site-packages\\matplotlib\\_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'\n    parser.resetCache()\n\ngui/checks/research_workspace_regression.py::test_default_starts_with_research_question_and_consistent_scenarios\n  C:\\Users\\meric\\anaconda3\\envs\\h2-model\\Lib\\site-packages\\matplotlib\\_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'\n    ParserElement.enablePackrat()\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n2 passed, 14 warnings in 47.63s\n",
+  "scope": "Actual Streamlit default rules view and active dynamic-emissions view; job submission forbidden by fixture.",
+  "code_sha256": {
+    "gui/research_workspace.py": "d8caaeda897aaaf56482f2a19a5ed0beb0ffb3ec48092c0562df687c66abf2e3",
+    "gui/result_loader.py": "9cc1b7fba2b04dc8c92fadb3562e08cffbbf994e7a7b463f2b071defb38c61a3",
+    "gui/case_study_registry.py": "3a096aa19b38d2ffef352e1a8bbd874c0a2a286fd08ef4a195b7d585fd02acd2"
+  }
+}

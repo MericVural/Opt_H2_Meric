@@ -1,0 +1,143 @@
+{
+  "reader_sha256": "d289ebaf0472f7a600f741242b8aa29249e9ec7aec7a4cf2e187cf211596087f",
+  "runner_sha256": "c9b3ca98a828b03cd80bb72ca3b91123d67a637d951f738a690c2c22a909fdb0",
+  "archive_manifest_sha256": "ef04b12bc2950cd2de46130898f135f450e6ece001e5b6432be59fc3659e0890",
+  "cases": [
+    {
+      "site": "hamburg_moorburg",
+      "scenario": "S0_reference",
+      "parent": {
+        "zone": "DE_LU",
+        "site_id": "hamburg_moorburg",
+        "scenario": "reference",
+        "hours": 8784,
+        "archive_files_verified": 85,
+        "original_input_sha256": "5dcaa47da26c2f9aef89d919e217eeb623656343b72189f7770431fef461d615",
+        "historical_validation_binding_verified": true,
+        "new_parent_validation_performed": false,
+        "archived_code_binding_verified": true,
+        "current_model_code_equality_not_assumed": true
+      },
+      "blocker": {
+        "code": "unreleased_preparation",
+        "message": "GGC preparation output is diagnostic. This route always stops before multiplication, including zero-import cases or manually changed release flags."
+      },
+      "report": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\emissions_runner_20261018\\preflight_v4\\hamburg_moorburg\\S0_reference\\reassessment_report.json",
+      "report_sha256": "22b6dc3aee7cf556bd9faf4287054849d12e01fc7d4233593f65c863c5abb45b"
+    },
+    {
+      "site": "hamburg_moorburg",
+      "scenario": "S1_red_monthly",
+      "parent": {
+        "zone": "DE_LU",
+        "site_id": "hamburg_moorburg",
+        "scenario": "red_monthly",
+        "hours": 8784,
+        "archive_files_verified": 85,
+        "original_input_sha256": "5dcaa47da26c2f9aef89d919e217eeb623656343b72189f7770431fef461d615",
+        "historical_validation_binding_verified": true,
+        "new_parent_validation_performed": false,
+        "archived_code_binding_verified": true,
+        "current_model_code_equality_not_assumed": true
+      },
+      "blocker": {
+        "code": "unreleased_preparation",
+        "message": "GGC preparation output is diagnostic. This route always stops before multiplication, including zero-import cases or manually changed release flags."
+      },
+      "report": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\emissions_runner_20261018\\preflight_v4\\hamburg_moorburg\\S1_red_monthly\\reassessment_report.json",
+      "report_sha256": "7922a0e56b60190de15e7d273b1719c0cccb4857cba99dcb6d75e2863ba116a8"
+    },
+    {
+      "site": "hamburg_moorburg",
+      "scenario": "S2_red_hourly",
+      "parent": {
+        "zone": "DE_LU",
+        "site_id": "hamburg_moorburg",
+        "scenario": "red_hourly",
+        "hours": 8784,
+        "archive_files_verified": 85,
+        "original_input_sha256": "5dcaa47da26c2f9aef89d919e217eeb623656343b72189f7770431fef461d615",
+        "historical_validation_binding_verified": true,
+        "new_parent_validation_performed": false,
+        "archived_code_binding_verified": true,
+        "current_model_code_equality_not_assumed": true
+      },
+      "blocker": {
+        "code": "unreleased_preparation",
+        "message": "GGC preparation output is diagnostic. This route always stops before multiplication, including zero-import cases or manually changed release flags."
+      },
+      "report": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\emissions_runner_20261018\\preflight_v4\\hamburg_moorburg\\S2_red_hourly\\reassessment_report.json",
+      "report_sha256": "2271b4e4f2b618074d7d57009a37c5ad56bd8c612fdfe0935313962c0af51da6"
+    },
+    {
+      "site": "huelva_la_rabida",
+      "scenario": "S0_reference",
+      "parent": {
+        "zone": "ES",
+        "site_id": "huelva_la_rabida",
+        "scenario": "reference",
+        "hours": 8784,
+        "archive_files_verified": 85,
+        "original_input_sha256": "05c900078b146db8c52ba08307b2ca70a5d87d67b49b0ef72b769a2e22a9c504",
+        "historical_validation_binding_verified": true,
+        "new_parent_validation_performed": false,
+        "archived_code_binding_verified": true,
+        "current_model_code_equality_not_assumed": true
+      },
+      "blocker": {
+        "code": "unreleased_preparation",
+        "message": "GGC preparation output is diagnostic. This route always stops before multiplication, including zero-import cases or manually changed release flags."
+      },
+      "report": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\emissions_runner_20261018\\preflight_v4\\huelva_la_rabida\\S0_reference\\reassessment_report.json",
+      "report_sha256": "a5f8859c57258463b09f29cf6f5428a6de7876ff2c48e8509624f728ba880f98"
+    },
+    {
+      "site": "huelva_la_rabida",
+      "scenario": "S1_red_monthly",
+      "parent": {
+        "zone": "ES",
+        "site_id": "huelva_la_rabida",
+        "scenario": "red_monthly",
+        "hours": 8784,
+        "archive_files_verified": 85,
+        "original_input_sha256": "05c900078b146db8c52ba08307b2ca70a5d87d67b49b0ef72b769a2e22a9c504",
+        "historical_validation_binding_verified": true,
+        "new_parent_validation_performed": false,
+        "archived_code_binding_verified": true,
+        "current_model_code_equality_not_assumed": true
+      },
+      "blocker": {
+        "code": "unreleased_preparation",
+        "message": "GGC preparation output is diagnostic. This route always stops before multiplication, including zero-import cases or manually changed release flags."
+      },
+      "report": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\emissions_runner_20261018\\preflight_v4\\huelva_la_rabida\\S1_red_monthly\\reassessment_report.json",
+      "report_sha256": "44a582cf8a22d800db62cf5d01050e1bcf1ea43437aa1bab083bcc1d523a54c1"
+    },
+    {
+      "site": "huelva_la_rabida",
+      "scenario": "S2_red_hourly",
+      "parent": {
+        "zone": "ES",
+        "site_id": "huelva_la_rabida",
+        "scenario": "red_hourly",
+        "hours": 8784,
+        "archive_files_verified": 85,
+        "original_input_sha256": "05c900078b146db8c52ba08307b2ca70a5d87d67b49b0ef72b769a2e22a9c504",
+        "historical_validation_binding_verified": true,
+        "new_parent_validation_performed": false,
+        "archived_code_binding_verified": true,
+        "current_model_code_equality_not_assumed": true
+      },
+      "blocker": {
+        "code": "unreleased_preparation",
+        "message": "GGC preparation output is diagnostic. This route always stops before multiplication, including zero-import cases or manually changed release flags."
+      },
+      "report": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\emissions_runner_20261018\\preflight_v4\\huelva_la_rabida\\S2_red_hourly\\reassessment_report.json",
+      "report_sha256": "94acc923fdb4793f47dc4831cd88ba9d2728d90eed1c8e5548569e2a7d75f6c5"
+    }
+  ],
+  "arithmetic_calls": 0,
+  "scope": "Technical read-only preflight only; no scientific parent-case selection or new emissions result",
+  "scientific_factor_release_created": false,
+  "solver_run": false
+}

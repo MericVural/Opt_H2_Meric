@@ -1,0 +1,76 @@
+{
+  "scope": "First-row read of six existing baseline exports; no emissions calculation or run selection approval",
+  "auditor_sha256": "980ef1ed60a6d4be38baa15b3b8c18c037bc873785770362def5b75710d837f8",
+  "records": [
+    {
+      "site_id": "hamburg_moorburg",
+      "profile": "D0",
+      "scenario": "reference",
+      "timestamp_utc": "2023-12-31T23:00:00Z",
+      "grid_import_mwh": 44.599368561881356,
+      "hourly_path": "outputs_h2/eu_case_studies/historical_2024/verification_runs/basis_20261004_121938UTC/runs/hamburg_moorburg/D0/S0_reference/hourly_operation.csv",
+      "hourly_sha256": "6de6167b68c831186320d109751e31f924cf9231e51c19d132f51c6d400ce634",
+      "metadata_path": "outputs_h2/eu_case_studies/historical_2024/verification_runs/basis_20261004_121938UTC/runs/hamburg_moorburg/D0/S0_reference/run_metadata.json",
+      "metadata_sha256": "04deb333c8d4ddc8340160e05c2ac84330b7aaa2cd6bac4dbc34294c309a6e1e"
+    },
+    {
+      "site_id": "hamburg_moorburg",
+      "profile": "D0",
+      "scenario": "red_monthly",
+      "timestamp_utc": "2023-12-31T23:00:00Z",
+      "grid_import_mwh": 0.0,
+      "hourly_path": "outputs_h2/eu_case_studies/historical_2024/verification_runs/basis_20261004_121938UTC/runs/hamburg_moorburg/D0/S1_red_monthly/hourly_operation.csv",
+      "hourly_sha256": "3615ae83d817663024121c40cf001957ad441d385394098a6671ab501c152e2c",
+      "metadata_path": "outputs_h2/eu_case_studies/historical_2024/verification_runs/basis_20261004_121938UTC/runs/hamburg_moorburg/D0/S1_red_monthly/run_metadata.json",
+      "metadata_sha256": "ec8b8f23dd7d8b7690b7592456f3f1d82f7730d69088c34b20474fbcc5d92b73"
+    },
+    {
+      "site_id": "hamburg_moorburg",
+      "profile": "D0",
+      "scenario": "red_hourly",
+      "timestamp_utc": "2023-12-31T23:00:00Z",
+      "grid_import_mwh": 0.0,
+      "hourly_path": "outputs_h2/eu_case_studies/historical_2024/verification_runs/basis_20261004_121938UTC/runs/hamburg_moorburg/D0/S2_red_hourly/hourly_operation.csv",
+      "hourly_sha256": "4debfbd8ee0352cf2975f5790ecd6af8924b007586494a8ec7db02c5b7239615",
+      "metadata_path": "outputs_h2/eu_case_studies/historical_2024/verification_runs/basis_20261004_121938UTC/runs/hamburg_moorburg/D0/S2_red_hourly/run_metadata.json",
+      "metadata_sha256": "43e7339b79734597c5e69af25ee7bb148f749c0802574c3de43fd56f70479f3c"
+    },
+    {
+      "site_id": "huelva_la_rabida",
+      "profile": "D0",
+      "scenario": "reference",
+      "timestamp_utc": "2023-12-31T23:00:00Z",
+      "grid_import_mwh": 22.671345685623017,
+      "hourly_path": "outputs_h2/eu_case_studies/historical_2024/verification_runs/basis_20261004_121938UTC/runs/huelva_la_rabida/D0/S0_reference/hourly_operation.csv",
+      "hourly_sha256": "a3fa97b24e6a5d566c9f39683e6bcac2e91d5a96988313e0069f4de8a0507a97",
+      "metadata_path": "outputs_h2/eu_case_studies/historical_2024/verification_runs/basis_20261004_121938UTC/runs/huelva_la_rabida/D0/S0_reference/run_metadata.json",
+      "metadata_sha256": "57da1f586a8f03d915848d55b6219f42244a1553ba36ddb2101e0a8f9e07804c"
+    },
+    {
+      "site_id": "huelva_la_rabida",
+      "profile": "D0",
+      "scenario": "red_monthly",
+      "timestamp_utc": "2023-12-31T23:00:00Z",
+      "grid_import_mwh": 0.0,
+      "hourly_path": "outputs_h2/eu_case_studies/historical_2024/verification_runs/basis_20261004_121938UTC/runs/huelva_la_rabida/D0/S1_red_monthly/hourly_operation.csv",
+      "hourly_sha256": "ea6d349c3a32e234deada02285a0f3d46ec607e3d1d0fdd9e42338bcb1260d70",
+      "metadata_path": "outputs_h2/eu_case_studies/historical_2024/verification_runs/basis_20261004_121938UTC/runs/huelva_la_rabida/D0/S1_red_monthly/run_metadata.json",
+      "metadata_sha256": "798e96cba530bd71239d1f3b92a5654b92d6a1004f37fa5cce61260946c63902"
+    },
+    {
+      "site_id": "huelva_la_rabida",
+      "profile": "D0",
+      "scenario": "red_hourly",
+      "timestamp_utc": "2023-12-31T23:00:00Z",
+      "grid_import_mwh": 0.0,
+      "hourly_path": "outputs_h2/eu_case_studies/historical_2024/verification_runs/basis_20261004_121938UTC/runs/huelva_la_rabida/D0/S2_red_hourly/hourly_operation.csv",
+      "hourly_sha256": "8c7d843bc8bd1cdd4c034b1bc12fe24b2d733a16749a2a40ba0b1828545dddab",
+      "metadata_path": "outputs_h2/eu_case_studies/historical_2024/verification_runs/basis_20261004_121938UTC/runs/huelva_la_rabida/D0/S2_red_hourly/run_metadata.json",
+      "metadata_sha256": "d89d9bc06db5affa248a4629c493f866e2a57af1c45daf46b4929e8fefabe328"
+    }
+  ],
+  "interpretation_limit": "Model UTC-label diagnostic only; GGC interval position remains unproved",
+  "new_emission_results": false,
+  "model_input_changed": false,
+  "solver_run": false
+}

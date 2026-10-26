@@ -1,0 +1,221 @@
+{
+  "cases": [
+    {
+      "case": "Huelva raw weather",
+      "source": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\raw\\weather\\huelva_la_rabida_era5_2024_padded.json",
+      "kind": "jsonraw",
+      "passed": true,
+      "downloads": [
+        {
+          "file": "huelva_la_rabida_era5_2024_padded.lesbare_ansicht.csv",
+          "sha256": "c0bd93d33a11a91eedf53830d52d80d5e8af578c16a7a4597ab101168d9db88e",
+          "bytes": 435605
+        }
+      ]
+    },
+    {
+      "case": "German raw price",
+      "source": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\raw\\smard\\price\\4169_DE_hour_1703458800000.json",
+      "kind": "jsonraw",
+      "passed": true,
+      "downloads": [
+        {
+          "file": "4169_DE_hour_1703458800000.lesbare_ansicht.csv",
+          "sha256": "99d34d20fd8bfefd60a5a3469e3488f2c8e1540b61a40c83ca87da63f729635b",
+          "bytes": 7868
+        }
+      ]
+    },
+    {
+      "case": "Spanish raw price",
+      "source": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\raw\\redata\\price\\spot600_202401.json",
+      "kind": "jsonraw",
+      "passed": true,
+      "downloads": [
+        {
+          "file": "spot600_202401.lesbare_ansicht.csv",
+          "sha256": "0264b78ed1719b906ca986d9b6caa22889f08c334114461ed83eebb4a4a38a37",
+          "bytes": 118201
+        }
+      ]
+    },
+    {
+      "case": "Original battery cost worksheet",
+      "source": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\technology_costs.xlsx",
+      "kind": "table",
+      "passed": true,
+      "downloads": [
+        {
+          "file": "technology_costs.costs.lesbare_arbeitsblattansicht.csv",
+          "sha256": "7ceec49796cb5dddfdb83570e7477638b8dd218396756d899cb929bcb67776bf",
+          "bytes": 5703
+        },
+        {
+          "file": "technology_costs.xlsx",
+          "sha256": "19bdf7beb9e1722928ab029f6e8aab3a1ed5e455210e6cb1d3101356b6f06194",
+          "bytes": 20905
+        }
+      ]
+    },
+    {
+      "case": "Inherited original battery cost function",
+      "source": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\evidence\\code\\h2_battery.py",
+      "kind": "script",
+      "passed": true,
+      "downloads": [
+        {
+          "file": "h2_battery.py",
+          "sha256": "3650c71e59db3eefd90b8d590f218e5c48bc20bbceadfa365904a3821f1ac273",
+          "bytes": 9686
+        },
+        {
+          "file": "opt_ammonia_functions.py",
+          "sha256": "7752507ebdfae96c917870312ddc90958447134570d3b50f897d2657dc582726",
+          "bytes": 37533
+        }
+      ]
+    },
+    {
+      "case": "Selected configuration as actual parameter table",
+      "source": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_eu_case_studies_battery_dynamic.json",
+      "kind": "json_details",
+      "passed": true,
+      "downloads": [
+        {
+          "file": "h2_eu_case_studies_battery_dynamic_lesbare_werte.csv",
+          "sha256": "fba9edf3dc30e1a1ddafc9a1f40a4da9b9a5a589183e46224a50f4b11dd2221b",
+          "bytes": 49568
+        },
+        {
+          "file": "h2_parameter_6f8a503780e9.csv",
+          "sha256": "a47ac6dd174f564af1efc9cf4a9da57deb5503827dc4b8ddc0e8acaa60e22a48",
+          "bytes": 31636
+        },
+        {
+          "file": "h2_eu_case_studies_battery_dynamic.json",
+          "sha256": "73a2fd7c1094ca1c0832be89a76712c2c66f635c75c950aeaffb57459658690e",
+          "bytes": 40778
+        }
+      ]
+    },
+    {
+      "case": "Original parameter record remains separate from run values",
+      "source": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_battery_cost_basis.json",
+      "kind": "json_details",
+      "passed": true,
+      "downloads": [
+        {
+          "file": "h2_battery_cost_basis_lesbare_werte.csv",
+          "sha256": "5e0829e031dd4a8c811c7f966224814c31a187ddf86cf2e2d23b2a625181986d",
+          "bytes": 4570
+        },
+        {
+          "file": "h2_parameter_6f8a503780e9.csv",
+          "sha256": "a47ac6dd174f564af1efc9cf4a9da57deb5503827dc4b8ddc0e8acaa60e22a48",
+          "bytes": 31636
+        },
+        {
+          "file": "h2_battery_cost_basis.json",
+          "sha256": "b5aa39323de7d511e8c4a80a6add6c4f7b144af34d3ab8625f06f720c62eb408",
+          "bytes": 3629
+        }
+      ]
+    },
+    {
+      "case": "Software guard: conflicting fingerprint of unchanged real weather",
+      "source": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\raw\\weather\\huelva_la_rabida_era5_2024_padded.json",
+      "kind": "jsonraw",
+      "passed": true,
+      "downloads": [
+        {
+          "file": "abweichender_stand_huelva_la_rabida_era5_2024_padded.lesbare_ansicht.csv",
+          "sha256": "c0bd93d33a11a91eedf53830d52d80d5e8af578c16a7a4597ab101168d9db88e",
+          "bytes": 435605
+        }
+      ]
+    },
+    {
+      "case": "Installed wind turbine power curves",
+      "source": "C:\\Users\\meric\\anaconda3\\envs\\h2-model\\Lib\\site-packages\\windpowerlib\\oedb\\power_curves.csv",
+      "kind": "table",
+      "passed": true,
+      "downloads": [
+        {
+          "file": "power_curves.csv",
+          "sha256": "7d91ddde701ce6d0ac4cacb31fac04b38f0664921b75ca44c174ca26cd394add",
+          "bytes": 26042
+        }
+      ]
+    },
+    {
+      "case": "Recovered IRENA original PDF",
+      "source": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\pipeline_quellen_wiederfund_20261022\\IRENA_WACC_appendix_2023_real2021.pdf",
+      "kind": "original_file",
+      "passed": true,
+      "downloads": [
+        {
+          "file": "IRENA_WACC_appendix_2023_real2021.pdf",
+          "sha256": "04b5c2e2960de8b0fd9d672fb5a9157df70bb9158636e5321b78c08d5811fef5",
+          "bytes": 442755
+        }
+      ]
+    },
+    {
+      "case": "Recovered Brandt original PDF",
+      "source": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\pipeline_quellen_wiederfund_20261022\\Brandt2024_supplement.pdf",
+      "kind": "original_file",
+      "passed": true,
+      "downloads": [
+        {
+          "file": "Brandt2024_supplement.pdf",
+          "sha256": "95f0b2220ace88fd1d840d21ad60229507a02fb22ace99186654b06d84939220",
+          "bytes": 4666080
+        }
+      ]
+    },
+    {
+      "case": "Existing regulatory text extract",
+      "source": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\parameter_consistency_review\\EU2023_1185_original_2023_relevant_extracted.txt",
+      "kind": "text",
+      "passed": true,
+      "downloads": [
+        {
+          "file": "EU2023_1185_original_2023_relevant_extracted.txt",
+          "sha256": "f9cf92272857c4f8b19b83a3c1873b164ecf1e46605b3d50e1e280b8549dbab5",
+          "bytes": 19580
+        }
+      ]
+    }
+  ],
+  "process_launch_attempts": [],
+  "solver_calls": 0,
+  "passed": true,
+  "original_files_unchanged": true,
+  "before": {
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\raw\\weather\\huelva_la_rabida_era5_2024_padded.json": "130b35ea74212bbe8076347af8b196192b57a30b9a51ea12f4e68ab738118e97",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\raw\\smard\\price\\4169_DE_hour_1703458800000.json": "ae8c1327a5f50a1f88829302654390d6f2e001fdb3873f3c494d7fafb4d57a2c",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\raw\\redata\\price\\spot600_202401.json": "78c82fda75647ff112dd5d04737b90587cfd45fb23bbf98421b9cbb2d5ac72dd",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\technology_costs.xlsx": "19bdf7beb9e1722928ab029f6e8aab3a1ed5e455210e6cb1d3101356b6f06194",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\evidence\\code\\h2_battery.py": "3650c71e59db3eefd90b8d590f218e5c48bc20bbceadfa365904a3821f1ac273",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_eu_case_studies_battery_dynamic.json": "73a2fd7c1094ca1c0832be89a76712c2c66f635c75c950aeaffb57459658690e",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_battery_cost_basis.json": "b5aa39323de7d511e8c4a80a6add6c4f7b144af34d3ab8625f06f720c62eb408",
+    "C:\\Users\\meric\\anaconda3\\envs\\h2-model\\Lib\\site-packages\\windpowerlib\\oedb\\power_curves.csv": "7d91ddde701ce6d0ac4cacb31fac04b38f0664921b75ca44c174ca26cd394add",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\pipeline_quellen_wiederfund_20261022\\IRENA_WACC_appendix_2023_real2021.pdf": "04b5c2e2960de8b0fd9d672fb5a9157df70bb9158636e5321b78c08d5811fef5",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\pipeline_quellen_wiederfund_20261022\\Brandt2024_supplement.pdf": "95f0b2220ace88fd1d840d21ad60229507a02fb22ace99186654b06d84939220",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\parameter_consistency_review\\EU2023_1185_original_2023_relevant_extracted.txt": "f9cf92272857c4f8b19b83a3c1873b164ecf1e46605b3d50e1e280b8549dbab5"
+  },
+  "after": {
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\raw\\weather\\huelva_la_rabida_era5_2024_padded.json": "130b35ea74212bbe8076347af8b196192b57a30b9a51ea12f4e68ab738118e97",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\raw\\smard\\price\\4169_DE_hour_1703458800000.json": "ae8c1327a5f50a1f88829302654390d6f2e001fdb3873f3c494d7fafb4d57a2c",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\raw\\redata\\price\\spot600_202401.json": "78c82fda75647ff112dd5d04737b90587cfd45fb23bbf98421b9cbb2d5ac72dd",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\technology_costs.xlsx": "19bdf7beb9e1722928ab029f6e8aab3a1ed5e455210e6cb1d3101356b6f06194",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\evidence\\code\\h2_battery.py": "3650c71e59db3eefd90b8d590f218e5c48bc20bbceadfa365904a3821f1ac273",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_eu_case_studies_battery_dynamic.json": "73a2fd7c1094ca1c0832be89a76712c2c66f635c75c950aeaffb57459658690e",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_battery_cost_basis.json": "b5aa39323de7d511e8c4a80a6add6c4f7b144af34d3ab8625f06f720c62eb408",
+    "C:\\Users\\meric\\anaconda3\\envs\\h2-model\\Lib\\site-packages\\windpowerlib\\oedb\\power_curves.csv": "7d91ddde701ce6d0ac4cacb31fac04b38f0664921b75ca44c174ca26cd394add",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\pipeline_quellen_wiederfund_20261022\\IRENA_WACC_appendix_2023_real2021.pdf": "04b5c2e2960de8b0fd9d672fb5a9157df70bb9158636e5321b78c08d5811fef5",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\pipeline_quellen_wiederfund_20261022\\Brandt2024_supplement.pdf": "95f0b2220ace88fd1d840d21ad60229507a02fb22ace99186654b06d84939220",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\parameter_consistency_review\\EU2023_1185_original_2023_relevant_extracted.txt": "f9cf92272857c4f8b19b83a3c1873b164ecf1e46605b3d50e1e280b8549dbab5"
+  },
+  "elapsed_seconds": 52.39099999999996
+}

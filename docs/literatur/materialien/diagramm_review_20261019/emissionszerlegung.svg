@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="396pt" viewBox="0 0 576 396" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-10-19T20:37:04.766404</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.4, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 396 
+L 576 396 
+L 576 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 75.46025 293.096 
+L 565.2 293.096 
+L 565.2 74.4 
+L 75.46025 74.4 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="md76ae4487b" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#md76ae4487b" x="161.323713" y="293.096" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font: 10px 'DejaVu Sans'" transform="translate(118.118244 307.694437)">Netzstrommenge</text>
+      <text style="font: 10px 'DejaVu Sans'" transform="translate(141.845588 318.89225)">je kg H₂</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#md76ae4487b" x="320.330125" y="293.096" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font: 10px 'DejaVu Sans'" transform="translate(272.475437 307.694437)">Bezugsgewichteter</text>
+      <text style="font: 10px 'DejaVu Sans'" transform="translate(280.685594 318.89225)">Emissionsfaktor</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#md76ae4487b" x="479.336537" y="293.096" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font: 10px 'DejaVu Sans'; text-anchor: middle" x="479.336537" y="307.694437" transform="rotate(-0 479.336537 307.694437)">Gesamtdifferenz</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_4">
+      <path d="M 75.46025 255.525242 
+L 565.2 255.525242 
+" clip-path="url(#p9a70af2e18)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_5">
+      <defs>
+       <path id="m2e9e68235d" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m2e9e68235d" x="75.46025" y="255.525242" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font: 10px 'DejaVu Sans'; text-anchor: end" x="68.46025" y="259.32446" transform="rotate(-0 68.46025 259.32446)">−2.0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6">
+      <path d="M 75.46025 210.243931 
+L 565.2 210.243931 
+" clip-path="url(#p9a70af2e18)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m2e9e68235d" x="75.46025" y="210.243931" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font: 10px 'DejaVu Sans'; text-anchor: end" x="68.46025" y="214.04315" transform="rotate(-0 68.46025 214.04315)">−1.5</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8">
+      <path d="M 75.46025 164.962621 
+L 565.2 164.962621 
+" clip-path="url(#p9a70af2e18)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m2e9e68235d" x="75.46025" y="164.962621" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font: 10px 'DejaVu Sans'; text-anchor: end" x="68.46025" y="168.76184" transform="rotate(-0 68.46025 168.76184)">−1.0</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_10">
+      <path d="M 75.46025 119.68131 
+L 565.2 119.68131 
+" clip-path="url(#p9a70af2e18)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m2e9e68235d" x="75.46025" y="119.68131" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font: 10px 'DejaVu Sans'; text-anchor: end" x="68.46025" y="123.480529" transform="rotate(-0 68.46025 123.480529)">−0.5</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_12">
+      <path d="M 75.46025 74.4 
+L 565.2 74.4 
+" clip-path="url(#p9a70af2e18)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m2e9e68235d" x="75.46025" y="74.4" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font: 10px 'DejaVu Sans'; text-anchor: end" x="68.46025" y="78.199219" transform="rotate(-0 68.46025 78.199219)">0.0</text>
+     </g>
+    </g>
+    <g id="text_9">
+     <text style="font: 10px 'DejaVu Sans'" transform="translate(26.899938 283.298) rotate(-90)">Änderung des Direct-Netzstrombeitrags</text>
+     <text style="font: 10px 'DejaVu Sans'" transform="translate(38.09775 250.603469) rotate(-90)">[kg CO₂e/kg gelieferter H₂]</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 97.721148 74.4 
+L 224.926278 74.4 
+L 224.926278 158.962916 
+L 97.721148 158.962916 
+z
+" clip-path="url(#p9a70af2e18)" style="fill: #0072b2"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 256.72756 74.4 
+L 383.93269 74.4 
+L 383.93269 172.08375 
+L 256.72756 172.08375 
+z
+" clip-path="url(#p9a70af2e18)" style="fill: #e69f00"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 415.733972 74.4 
+L 542.939102 74.4 
+L 542.939102 256.646667 
+L 415.733972 256.646667 
+z
+" clip-path="url(#p9a70af2e18)" style="fill: #636363"/>
+   </g>
+   <g id="line2d_14">
+    <path d="M 75.46025 74.4 
+L 565.2 74.4 
+" clip-path="url(#p9a70af2e18)" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 75.46025 293.096 
+L 75.46025 74.4 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 565.2 293.096 
+L 565.2 74.4 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 75.46025 293.096 
+L 565.2 293.096 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 75.46025 74.4 
+L 565.2 74.4 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_10">
+    <text style="font: 10px 'DejaVu Sans'; text-anchor: middle" x="161.323713" y="172.962916" transform="rotate(-0 161.323713 172.962916)">-0.934</text>
+   </g>
+   <g id="text_11">
+    <text style="font: 10px 'DejaVu Sans'; text-anchor: middle" x="320.330125" y="186.08375" transform="rotate(-0 320.330125 186.08375)">-1.079</text>
+   </g>
+   <g id="text_12">
+    <text style="font: 10px 'DejaVu Sans'; text-anchor: middle" x="479.336537" y="270.646667" transform="rotate(-0 479.336537 270.646667)">-2.012</text>
+   </g>
+   <g id="text_13">
+    <text style="font: 12px 'DejaVu Sans'; text-anchor: middle" x="320.330125" y="68.4" transform="rotate(-0 320.330125 68.4)">Hamburg–Moorburg</text>
+   </g>
+  </g>
+  <g id="text_14">
+   <text style="font: 700 12px 'DejaVu Sans'; text-anchor: middle" x="288" y="17.038125" transform="rotate(-0 288 17.038125)">S2 minus S1: rechnerische Zerlegung des Emissionsunterschieds</text>
+  </g>
+  <g id="text_15">
+   <text style="font: 8px 'DejaVu Sans'" transform="translate(11.52 369.941)">D0 · 2024 · gleiche stündliche Faktorreihe je Standort; symmetrische Produktzerlegung I = q × f̄_bezug.</text>
+   <text style="font: 8px 'DejaVu Sans'" transform="translate(11.52 379.12175)">Deskriptive Identität, keine kausale Wirkung und keine vermiedenen Stromsystememissionen.</text>
+   <text style="font: 8px 'DejaVu Sans'" transform="translate(11.52 388.08)">Quelle: gespeicherte GUI-Aufträge vom 19.10.2026; 1 kg H₂ am Ausgang des 300-bar-Speichers.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p9a70af2e18">
+   <rect x="75.46025" y="74.4" width="489.73975" height="218.696"/>
+  </clipPath>
+ </defs>
+</svg>

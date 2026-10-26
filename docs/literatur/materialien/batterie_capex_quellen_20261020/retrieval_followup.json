@@ -1,0 +1,20 @@
+[
+  {
+    "name": "terlouw_2022.pdf",
+    "url": "https://www.dora.lib4ri.ch/psi/islandora/object/psi%3A45102/datastream/PDF/Terlouw-2022-Large-scale_hydrogen_production_via_water_electrolysis-%28published_version%29.pdf",
+    "final_url": "https://www.dora.lib4ri.ch/psi/dload/psi:45102/PDF/Terlouw-2022-Large-scale_hydrogen_production_via_water_electrolysis-(published_version).pdf",
+    "http_status": 200,
+    "content_type": "application/pdf",
+    "bytes": 4779996,
+    "sha256": "235ddff90a6e12c24c3fdb5e058376088ebee1477db4e4f1e8983700eef7108f"
+  },
+  {
+    "name": "nlr_atb_2021.html",
+    "url": "https://atb.nlr.gov/electricity/2021/commercial_battery_storage",
+    "final_url": "https://atb.nlr.gov/electricity/2021/commercial_battery_storage",
+    "http_status": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 53811,
+    "sha256": "f29d098c51226c0b70887f65abaeecf56956acf2c44df5fc29b5b14d0b9ccfc2"
+  }
+]

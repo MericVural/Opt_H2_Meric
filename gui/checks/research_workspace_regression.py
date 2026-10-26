@@ -65,12 +65,35 @@ def test_cost_components_have_no_arbitrary_metric_selector(app):
     assert not any(x.label=='Kennzahl' for x in app.selectbox)
 
 
+def test_all_four_rules_and_readded_s0_reach_chart_and_export(app):
+    page(app, 'Analyse')
+    app.radio(key=A+':goal').set_value('rules')
+    app.multiselect(key=A+':rules').set_value(['S0','S1','S2']);run(app)
+    for scenarios in (['S1','S2','S3','S0'], ['S1','S2','S3'], ['S1','S2','S3','S0']):
+        app.multiselect(key=A+':rules').set_value(scenarios);run(app)
+        frame=data(app)
+        assert list(frame.scenario_id)==sorted(scenarios)
+        assert len(frame)==len(scenarios)
+        assert {m.label for m in app.metric}=={s+' · LCOH' for s in scenarios}
+        for field in ('__native_input_sha256','__native_configuration_sha256',
+                      '__native_calendar_sha256','__native_software_sha256','solver_name'):
+            assert frame[field].nunique()==1
+        assert not any('gewählten Szenarien verfügbar' in w.value for w in app.warning)
+    app.multiselect(key=A+':rules').set_value(['S0','S1','S2']);run(app)
+
+
 def test_emissions_keep_native_reference_and_exact_context(app):
     app.radio(key=A+':result:view').set_value('Netz & Emissionen');run(app)
     frame=data(app)
     assert frame['red_iii_maximum_product_intensity_kg_co2e_per_kg_h2'].nunique()==1
     assert len(frame)==3
-    assert any('statischer Länderfaktor' in x.value for x in app.caption)
+    if 'operational_emissions_method' in frame and frame.operational_emissions_method.eq(result_loader.DIRECT_METHOD).all():
+        assert frame.operational_emissions_assessment_status.eq('evaluated_from_saved_dispatch').all()
+        assert frame.operational_emissions_release_id.notna().all()
+        assert any('Electricity Maps Direct' in x.value for x in app.caption)
+        assert not any('statischer Länderfaktor' in x.value for x in app.caption)
+    else:
+        assert any('statischer Länderfaktor' in x.value for x in app.caption)
     app.multiselect(key=A+':rules').set_value([]);run(app)
     assert 'last_chart_data' not in app.session_state
     app.multiselect(key=A+':rules').set_value(['S0','S1','S2']);run(app)

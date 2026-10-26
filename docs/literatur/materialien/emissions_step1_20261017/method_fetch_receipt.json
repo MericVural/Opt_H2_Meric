@@ -1,0 +1,33 @@
+{
+  "url": "https://www.greengrid-compass.eu/assets/doc/20250825_Methodology%20report_v3_en.pdf",
+  "resolved_url": "https://www.greengrid-compass.eu/assets/doc/20250825_Methodology%20report_v3_en.pdf",
+  "status": 200,
+  "content_type": "application/pdf",
+  "bytes": 1268424,
+  "sha256": "535e6508134d121efc21e47ae4b6a2301fadac97e1787b7da3f249b51c85f4c0",
+  "is_pdf": true,
+  "retrieved_utc": "2026-10-17T15:05:04.850415+00:00",
+  "archived_in_repository": false,
+  "checked_pdf_pages": [
+    3,
+    6,
+    7,
+    8,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    35,
+    38
+  ],
+  "review_scope": "targeted original text and selected visual checks; not all 39 pages or current server implementation"
+}

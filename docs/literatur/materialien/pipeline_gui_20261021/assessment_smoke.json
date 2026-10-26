@@ -1,0 +1,344 @@
+{
+  "cases": [
+    {
+      "site": "hamburg_moorburg",
+      "directory": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_020603UTC_afc269fd5fec\\runs\\000_D0\\runs\\baseline\\reference",
+      "native_preserved": true,
+      "assessment": {
+        "kind": "explicit_current_gui_revaluation_of_saved_dispatch",
+        "solver_run": false,
+        "native_result_modified": false,
+        "context": {
+          "method": "electricitymaps_provider_direct_grid_contribution",
+          "study_id": "eu_2024",
+          "site_id": "hamburg_moorburg",
+          "release_id": "electricitymaps-direct-consumption-2024-de-snapshot-20260210-v2"
+        },
+        "receipt": [
+          {
+            "schema_version": "gui-operational-assessment-1",
+            "method": "electricitymaps_provider_direct_grid_contribution",
+            "release_id": "electricitymaps-direct-consumption-2024-de-snapshot-20260210-v2",
+            "provider": "Electricity Maps",
+            "source_zone": "DE",
+            "model_calendar_zone": "DE_LU",
+            "assessment_scope": "Electricity Maps provider-reported Direct, flow-traced grid contribution; regional EU CO2-source limits disclosed; not full H2 LCA, regulatory certification or method-identical GGC comparison.",
+            "limitations": [
+              "Provider-reported Direct metric in published gCO2eq/kWh units; European regional factors use EU-ETS CO2 data and do not establish a fully complete multi-gas inventory.",
+              "No full H2 product LCA: own renewable infrastructure, plant construction and upstream pathways are outside this grid-only assessment; no regulatory certification inferred.",
+              "Transmission/distribution loss and CHP treatment follow provider limits; no unprovided correction factor added.",
+              "DE source zone is not relabelled DE_LU; provider-reference geography is not a plant measurement.",
+              "Comparisons with existing EEA-static or GGC values combine method/source and temporal differences; they do not isolate a pure time-resolution effect.",
+              "Snapshot naming is preserved but internal provider factor/version details are not independently supplied; interpretation is limited accordingly."
+            ],
+            "factor_binding": {
+              "release_id": "electricitymaps-direct-consumption-2024-de-snapshot-20260210-v2",
+              "provider": "Electricity Maps",
+              "source_zone": "DE",
+              "model_calendar_zone": "DE_LU",
+              "receipt_sha256": "8bcfbf3d1775730c225cdab0922955832e9f30d6cce48a390ba1d0da24530f1b",
+              "csv_sha256": "f3b68b39e8d0f2305d9f52004620731610faf1e80bfb85407c7ba60fecf2c6ea",
+              "preparation_report_sha256": "0e3c227a0e52c23b9e52e1e28c9fde2ebd78d1579824786f5ab3f6c6bf1061db",
+              "prepared_csv_sha256": "f3b68b39e8d0f2305d9f52004620731610faf1e80bfb85407c7ba60fecf2c6ea",
+              "method_version": "Bound provider Direct CSV snapshot labelled2026-02-10; exact raw hashes below; no claim of an internally supplied provider algorithm revision.",
+              "metric_id": "electricitymaps_provider_direct_grid_contribution",
+              "quality_counts": {
+                "SourceNotEstimated": 8784
+              },
+              "limitations": [
+                "Provider-reported Direct metric in published gCO2eq/kWh units; European regional factors use EU-ETS CO2 data and do not establish a fully complete multi-gas inventory.",
+                "No full H2 product LCA: own renewable infrastructure, plant construction and upstream pathways are outside this grid-only assessment; no regulatory certification inferred.",
+                "Transmission/distribution loss and CHP treatment follow provider limits; no unprovided correction factor added.",
+                "DE source zone is not relabelled DE_LU; provider-reference geography is not a plant measurement.",
+                "Comparisons with existing EEA-static or GGC values combine method/source and temporal differences; they do not isolate a pure time-resolution effect.",
+                "Snapshot naming is preserved but internal provider factor/version details are not independently supplied; interpretation is limited accordingly."
+              ],
+              "assessment_scope": "Electricity Maps provider-reported Direct, flow-traced grid contribution; regional EU CO2-source limits disclosed; not full H2 LCA, regulatory certification or method-identical GGC comparison.",
+              "binding_only_not_automated_scientific_review": true,
+              "site_id": "hamburg_moorburg",
+              "method": "electricitymaps_provider_direct_grid_contribution",
+              "model_year": 2024,
+              "interval_start_utc": "2023-12-31T23:00:00Z",
+              "interval_end_utc_exclusive": "2024-12-31T23:00:00Z",
+              "interval_minutes": 60,
+              "source_files": [
+                {
+                  "file": "docs/Csv_Daten_Elekricitymaps/snapshots_2026-02-10_DE-2023-hourly.csv",
+                  "sha256": "086d430fd0e89756f18399b92e62afc9829697cb85ba36002f3f34c479c19ed7"
+                },
+                {
+                  "file": "docs/Csv_Daten_Elekricitymaps/snapshots_2026-02-10_DE-2024-hourly.csv",
+                  "sha256": "300a82a9433299c993053c15b8890f7dc0cc76c0281a153dd869a16ba1c9c493"
+                }
+              ],
+              "normalized_sha256": "f3b68b39e8d0f2305d9f52004620731610faf1e80bfb85407c7ba60fecf2c6ea",
+              "bound_files": {
+                "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_dynamic_factor_releases.json": "27c201278b2c8df9e1f50d7e823896df01e98dc5c63e3d205aa4284777f21fec",
+                "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\dynamic_model_integration_20261018\\release_DE_v2.json": "8bcfbf3d1775730c225cdab0922955832e9f30d6cce48a390ba1d0da24530f1b",
+                "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\dynamic_model_integration_20261018\\source_specific_review.json": "cbb0348b77b2581445d6beaa85c8b07716821c6835dac9cf45e4c969aa4c3f3d",
+                "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\prepare_electricitymaps_emission_factors.py": "193b5bee41cb5026afd8fee76a48aa683dfd58c98d3698096fc77787acc67ce8",
+                "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\electricitymaps_prepared_20261018\\hamburg_moorburg\\preparation_report.json": "0e3c227a0e52c23b9e52e1e28c9fde2ebd78d1579824786f5ab3f6c6bf1061db",
+                "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\electricitymaps_prepared_20261018\\hamburg_moorburg\\electricitymaps_factors_unreleased.csv": "f3b68b39e8d0f2305d9f52004620731610faf1e80bfb85407c7ba60fecf2c6ea",
+                "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\Csv_Daten_Elekricitymaps\\snapshots_2026-02-10_DE-2023-hourly.csv": "086d430fd0e89756f18399b92e62afc9829697cb85ba36002f3f34c479c19ed7",
+                "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\Csv_Daten_Elekricitymaps\\snapshots_2026-02-10_DE-2024-hourly.csv": "300a82a9433299c993053c15b8890f7dc0cc76c0281a153dd869a16ba1c9c493",
+                "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\verification_runs\\basis_20261004_121938UTC\\evidence\\inputs\\hamburg_moorburg_D0_static_factors.csv": "5dcaa47da26c2f9aef89d919e217eeb623656343b72189f7770431fef461d615"
+              }
+            },
+            "source_result_directory": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_020603UTC_afc269fd5fec\\runs\\000_D0\\runs\\baseline\\reference",
+            "native_files_sha256": {
+              "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_020603UTC_afc269fd5fec\\runs\\000_D0\\runs\\baseline\\reference\\summary.csv": "5633a16552a6404a6b399772c82b894376f6b4980848e78ec8be98f14f251918",
+              "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_020603UTC_afc269fd5fec\\runs\\000_D0\\runs\\baseline\\reference\\run_metadata.json": "3287a5372b24cdf663cef73955e26d90ad4cb7a0d6166b9bca8d7dc0c26be734",
+              "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_020603UTC_afc269fd5fec\\runs\\000_D0\\runs\\baseline\\reference\\hourly_operation.csv": "6919858b2314c4fe7a99ee60b122374adea65b4d19a39208a96b1e6c0118e8e9"
+            },
+            "native_summary": [
+              {
+                "solver_status": "optimal",
+                "solver_name": "scipy_highs",
+                "scenario": "reference",
+                "input_file": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_020603UTC_afc269fd5fec\\runs\\000_D0\\case_inputs\\baseline.csv",
+                "input_sha256": "c00b8e5d413d2470700695657a44e37c516fb79cdae97cf58cae468cc6dc8e5c",
+                "number_of_hours": "8784",
+                "emission_factor_mode": "explicit_separate_factors",
+                "emissions_reporting": "complete",
+                "operational_emissions_status": "evaluated",
+                "start_timestamp_utc": "2023-12-31T23:00:00+00:00",
+                "end_timestamp_utc": "2024-12-31T22:00:00+00:00",
+                "annualization_factor": "1.0",
+                "annual_hours": "8784.0",
+                "modeled_hours": "8784.0",
+                "annualization_basis": "historical_calendar_year",
+                "objective_eur_per_year": "15403958.491144588",
+                "lcoh_eur_per_kg_h2": "4.2202626003135855",
+                "annual_h2_delivered_kg": "3650000.0",
+                "annual_h2_produced_kg": "3668341.7085427144",
+                "annual_grid_emissions_kg_co2e": "46368155.80333133",
+                "operational_emission_intensity_kg_co2e_per_kg_h2": "12.703604329679816",
+                "annual_regulatory_non_renewable_electricity_mwh": "199145.1005025126",
+                "annual_regulatory_emissions_kg_co2e": "71190390.52763821",
+                "regulatory_emission_intensity_kg_co2e_per_kg_h2": "19.50421658291458",
+                "regulatory_emission_intensity_g_co2e_per_mj_h2": "162.53513819095485",
+                "red_iii_ghg_savings_fraction": "-0.729097214797392",
+                "red_iii_ghg_compliant": "False",
+                "red_iii_maximum_product_intensity_kg_co2e_per_kg_h2": "3.3840000000000003",
+                "red_iii_maximum_product_intensity_g_co2e_per_mj": "28.200000000000003",
+                "solver_runtime_seconds": "20.069802199999685",
+                "optimality_gap_fraction": "0.0",
+                "max_electricity_balance_residual_mwh": "0.0",
+                "max_hydrogen_balance_residual_kg": "0.0",
+                "annual_cost_balance_residual_eur_per_year": "2.341344952583313e-06",
+                "red_iii_temporal_mode": "",
+                "red_iii_temporal_compliant": "",
+                "red_iii_correlation_periods": "0",
+                "max_red_iii_temporal_deficit_mwh": "0.0",
+                "pv_capacity_mw": "0.0",
+                "wind_capacity_mw": "0.0",
+                "electrolyzer_capacity_mw": "43.13086529125068",
+                "compressor_capacity_mw": "1.4685032706306775",
+                "h2_storage_capacity_kg": "11062.587715369235",
+                "pv_annualized_capex_eur_per_year": "0.0",
+                "pv_fixed_opex_eur_per_year": "0.0",
+                "pv_variable_opex_eur_per_year": "0.0",
+                "wind_annualized_capex_eur_per_year": "0.0",
+                "wind_fixed_opex_eur_per_year": "0.0",
+                "wind_variable_opex_eur_per_year": "0.0",
+                "electrolyzer_annualized_capex_eur_per_year": "2965836.7890757695",
+                "electrolyzer_fixed_opex_eur_per_year": "871243.4788832637",
+                "compressor_annualized_capex_eur_per_year": "575374.0294235534",
+                "compressor_fixed_opex_eur_per_year": "268882.9488524771",
+                "h2_storage_annualized_capex_eur_per_year": "481707.1028005954",
+                "h2_storage_fixed_opex_eur_per_year": "162288.16178446668",
+                "grid_electricity_eur_per_year": "9886551.608467506",
+                "water_eur_per_year": "192074.37185929652"
+              }
+            ],
+            "hours": 8784,
+            "arithmetic_checks": {
+              "decimal_hourly_max_difference_kg": "5.0468E-12",
+              "decimal_annual_difference_kg": "2.3384206310E-9",
+              "passed": true
+            },
+            "native_dispatch_costs_and_regulatory_results_unchanged": true,
+            "validation_scope": "Separate registered-source, exact UTC calendar, same H2 denominator and Decimal arithmetic checks; historical solver/validator evidence still refers to the original native export."
+          }
+        ],
+        "values": {
+          "annual_grid_emissions_kg_co2e": 46368155.80333133,
+          "operational_emission_intensity_kg_co2e_per_kg_h2": 12.703604329679816
+        },
+        "status": "Beim Anzeigen mit bestehendem Loader separat bewertet; kein neu optimierter Lauf",
+        "validation_scope": "Der historische Validatorbericht gilt für das ursprüngliche native Ergebnis; diese Bewertung besitzt eigene Quellen-/Rechenbelege."
+      }
+    },
+    {
+      "site": "huelva_la_rabida",
+      "directory": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_200910UTC_4d3a15324dc4\\runs\\000_D0\\runs\\baseline\\reference",
+      "native_preserved": true,
+      "assessment": {
+        "kind": "explicit_current_gui_revaluation_of_saved_dispatch",
+        "solver_run": false,
+        "native_result_modified": false,
+        "context": {
+          "method": "electricitymaps_provider_direct_grid_contribution",
+          "study_id": "eu_2024",
+          "site_id": "huelva_la_rabida",
+          "release_id": "electricitymaps-direct-consumption-2024-es-snapshot-20260210-v2"
+        },
+        "receipt": [
+          {
+            "schema_version": "gui-operational-assessment-1",
+            "method": "electricitymaps_provider_direct_grid_contribution",
+            "release_id": "electricitymaps-direct-consumption-2024-es-snapshot-20260210-v2",
+            "provider": "Electricity Maps",
+            "source_zone": "ES",
+            "model_calendar_zone": "ES",
+            "assessment_scope": "Electricity Maps provider-reported Direct, flow-traced grid contribution; regional EU CO2-source limits disclosed; not full H2 LCA, regulatory certification or method-identical GGC comparison.",
+            "limitations": [
+              "Provider-reported Direct metric in published gCO2eq/kWh units; European regional factors use EU-ETS CO2 data and do not establish a fully complete multi-gas inventory.",
+              "No full H2 product LCA: own renewable infrastructure, plant construction and upstream pathways are outside this grid-only assessment; no regulatory certification inferred.",
+              "Transmission/distribution loss and CHP treatment follow provider limits; no unprovided correction factor added.",
+              "DE source zone is not relabelled DE_LU; provider-reference geography is not a plant measurement.",
+              "Comparisons with existing EEA-static or GGC values combine method/source and temporal differences; they do not isolate a pure time-resolution effect.",
+              "Snapshot naming is preserved but internal provider factor/version details are not independently supplied; interpretation is limited accordingly."
+            ],
+            "factor_binding": {
+              "release_id": "electricitymaps-direct-consumption-2024-es-snapshot-20260210-v2",
+              "provider": "Electricity Maps",
+              "source_zone": "ES",
+              "model_calendar_zone": "ES",
+              "receipt_sha256": "ac300c85347c0e0f00780f380c9c1f35bcf01c4c512826c2e1b18cf36a0f4987",
+              "csv_sha256": "0772b2fada478a8acfd2fbab4996b27130a6b47ceb25abf0186c171474ea617f",
+              "preparation_report_sha256": "b8e74de07806b73ed0d03ccd374cd103b7722d9ba040a488764e5652fdb3dfe5",
+              "prepared_csv_sha256": "0772b2fada478a8acfd2fbab4996b27130a6b47ceb25abf0186c171474ea617f",
+              "method_version": "Bound provider Direct CSV snapshot labelled2026-02-10; exact raw hashes below; no claim of an internally supplied provider algorithm revision.",
+              "metric_id": "electricitymaps_provider_direct_grid_contribution",
+              "quality_counts": {
+                "SourceNotEstimated": 8784
+              },
+              "limitations": [
+                "Provider-reported Direct metric in published gCO2eq/kWh units; European regional factors use EU-ETS CO2 data and do not establish a fully complete multi-gas inventory.",
+                "No full H2 product LCA: own renewable infrastructure, plant construction and upstream pathways are outside this grid-only assessment; no regulatory certification inferred.",
+                "Transmission/distribution loss and CHP treatment follow provider limits; no unprovided correction factor added.",
+                "DE source zone is not relabelled DE_LU; provider-reference geography is not a plant measurement.",
+                "Comparisons with existing EEA-static or GGC values combine method/source and temporal differences; they do not isolate a pure time-resolution effect.",
+                "Snapshot naming is preserved but internal provider factor/version details are not independently supplied; interpretation is limited accordingly."
+              ],
+              "assessment_scope": "Electricity Maps provider-reported Direct, flow-traced grid contribution; regional EU CO2-source limits disclosed; not full H2 LCA, regulatory certification or method-identical GGC comparison.",
+              "binding_only_not_automated_scientific_review": true,
+              "site_id": "huelva_la_rabida",
+              "method": "electricitymaps_provider_direct_grid_contribution",
+              "model_year": 2024,
+              "interval_start_utc": "2023-12-31T23:00:00Z",
+              "interval_end_utc_exclusive": "2024-12-31T23:00:00Z",
+              "interval_minutes": 60,
+              "source_files": [
+                {
+                  "file": "docs/Csv_Daten_Elekricitymaps/snapshots_2026-02-10_ES-2023-hourly.csv",
+                  "sha256": "e4b8efd7d120893924b27a1df912e52d7c5d5f390ce318558c00dab80b060a51"
+                },
+                {
+                  "file": "docs/Csv_Daten_Elekricitymaps/snapshots_2026-02-10_ES-2024-hourly.csv",
+                  "sha256": "d380368021fbbb73e8758a85302abd14d36e39b275c5bbcdc61ad122f718b68c"
+                }
+              ],
+              "normalized_sha256": "0772b2fada478a8acfd2fbab4996b27130a6b47ceb25abf0186c171474ea617f",
+              "bound_files": {
+                "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_dynamic_factor_releases.json": "27c201278b2c8df9e1f50d7e823896df01e98dc5c63e3d205aa4284777f21fec",
+                "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\dynamic_model_integration_20261018\\release_ES_v2.json": "ac300c85347c0e0f00780f380c9c1f35bcf01c4c512826c2e1b18cf36a0f4987",
+                "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\dynamic_model_integration_20261018\\source_specific_review.json": "cbb0348b77b2581445d6beaa85c8b07716821c6835dac9cf45e4c969aa4c3f3d",
+                "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\prepare_electricitymaps_emission_factors.py": "193b5bee41cb5026afd8fee76a48aa683dfd58c98d3698096fc77787acc67ce8",
+                "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\electricitymaps_prepared_20261018\\huelva_la_rabida\\preparation_report.json": "b8e74de07806b73ed0d03ccd374cd103b7722d9ba040a488764e5652fdb3dfe5",
+                "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\electricitymaps_prepared_20261018\\huelva_la_rabida\\electricitymaps_factors_unreleased.csv": "0772b2fada478a8acfd2fbab4996b27130a6b47ceb25abf0186c171474ea617f",
+                "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\Csv_Daten_Elekricitymaps\\snapshots_2026-02-10_ES-2023-hourly.csv": "e4b8efd7d120893924b27a1df912e52d7c5d5f390ce318558c00dab80b060a51",
+                "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\Csv_Daten_Elekricitymaps\\snapshots_2026-02-10_ES-2024-hourly.csv": "d380368021fbbb73e8758a85302abd14d36e39b275c5bbcdc61ad122f718b68c",
+                "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\verification_runs\\basis_20261004_121938UTC\\evidence\\inputs\\huelva_la_rabida_D0_static_factors.csv": "05c900078b146db8c52ba08307b2ca70a5d87d67b49b0ef72b769a2e22a9c504"
+              }
+            },
+            "source_result_directory": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_200910UTC_4d3a15324dc4\\runs\\000_D0\\runs\\baseline\\reference",
+            "native_files_sha256": {
+              "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_200910UTC_4d3a15324dc4\\runs\\000_D0\\runs\\baseline\\reference\\summary.csv": "7746d1c5023df7064ac3681ac48784ccff186f16e14251058d4ce105f39b2075",
+              "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_200910UTC_4d3a15324dc4\\runs\\000_D0\\runs\\baseline\\reference\\run_metadata.json": "e26890a9b0dfa3b6b375ff8c981f7424d5205bd5cabbb8ce63d036ec4d23f079",
+              "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_200910UTC_4d3a15324dc4\\runs\\000_D0\\runs\\baseline\\reference\\hourly_operation.csv": "d2f29ddbb06bd444db3bb0dc2c5e6a5048029e3dc6b64362aa55c789c9706ee2"
+            },
+            "native_summary": [
+              {
+                "solver_status": "optimal",
+                "solver_name": "scipy_highs",
+                "scenario": "reference",
+                "input_file": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_200910UTC_4d3a15324dc4\\runs\\000_D0\\case_inputs\\baseline.csv",
+                "input_sha256": "439586d017bdd721077314db3166bf4a72e3dbd2344e2b2d357b7fa3a5f58a9b",
+                "number_of_hours": "8784",
+                "emission_factor_mode": "explicit_separate_factors",
+                "emissions_reporting": "complete",
+                "operational_emissions_status": "evaluated",
+                "start_timestamp_utc": "2023-12-31T23:00:00+00:00",
+                "end_timestamp_utc": "2024-12-31T22:00:00+00:00",
+                "annualization_factor": "1.0",
+                "annual_hours": "8784.0",
+                "modeled_hours": "8784.0",
+                "annualization_basis": "historical_calendar_year",
+                "objective_eur_per_year": "14193372.926631367",
+                "lcoh_eur_per_kg_h2": "3.888595322364758",
+                "annual_h2_delivered_kg": "3650000.0",
+                "annual_h2_produced_kg": "3668341.708542714",
+                "annual_grid_emissions_kg_co2e": "11610363.50975825",
+                "operational_emission_intensity_kg_co2e_per_kg_h2": "3.1809215095228085",
+                "annual_regulatory_non_renewable_electricity_mwh": "137882.41838394233",
+                "annual_regulatory_emissions_kg_co2e": "26853979.804456607",
+                "regulatory_emission_intensity_kg_co2e_per_kg_h2": "7.357254740947016",
+                "regulatory_emission_intensity_g_co2e_per_mj_h2": "61.31045617455847",
+                "red_iii_ghg_savings_fraction": "0.34776110452597375",
+                "red_iii_ghg_compliant": "False",
+                "red_iii_maximum_product_intensity_kg_co2e_per_kg_h2": "3.3840000000000003",
+                "red_iii_maximum_product_intensity_g_co2e_per_mj": "28.200000000000003",
+                "solver_runtime_seconds": "18.729113399999733",
+                "optimality_gap_fraction": "0.0",
+                "max_electricity_balance_residual_mwh": "0.0",
+                "max_hydrogen_balance_residual_kg": "0.0",
+                "annual_cost_balance_residual_eur_per_year": "7.133930921554565e-07",
+                "red_iii_temporal_mode": "",
+                "red_iii_temporal_compliant": "",
+                "red_iii_correlation_periods": "0",
+                "max_red_iii_temporal_deficit_mwh": "0.0",
+                "pv_capacity_mw": "43.46674035532256",
+                "wind_capacity_mw": "0.0",
+                "electrolyzer_capacity_mw": "33.14919358872817",
+                "compressor_capacity_mw": "1.1286511150447922",
+                "h2_storage_capacity_kg": "6116.056613283957",
+                "pv_annualized_capex_eur_per_year": "2203996.5168614304",
+                "pv_fixed_opex_eur_per_year": "656347.7793653706",
+                "pv_variable_opex_eur_per_year": "0.0",
+                "wind_annualized_capex_eur_per_year": "0.0",
+                "wind_fixed_opex_eur_per_year": "0.0",
+                "wind_variable_opex_eur_per_year": "0.0",
+                "electrolyzer_annualized_capex_eur_per_year": "2909420.575105544",
+                "electrolyzer_fixed_opex_eur_per_year": "669613.710492309",
+                "compressor_annualized_capex_eur_per_year": "509587.4192311883",
+                "compressor_fixed_opex_eur_per_year": "206656.01916470146",
+                "h2_storage_annualized_capex_eur_per_year": "329558.5406712027",
+                "h2_storage_fixed_opex_eur_per_year": "89722.55051687565",
+                "grid_electricity_eur_per_year": "6426395.443362733",
+                "water_eur_per_year": "192074.37185929652"
+              }
+            ],
+            "hours": 8784,
+            "arithmetic_checks": {
+              "decimal_hourly_max_difference_kg": "1.39008E-12",
+              "decimal_annual_difference_kg": "1.1936218666610E-9",
+              "passed": true
+            },
+            "native_dispatch_costs_and_regulatory_results_unchanged": true,
+            "validation_scope": "Separate registered-source, exact UTC calendar, same H2 denominator and Decimal arithmetic checks; historical solver/validator evidence still refers to the original native export."
+          }
+        ],
+        "values": {
+          "annual_grid_emissions_kg_co2e": 11610363.50975825,
+          "operational_emission_intensity_kg_co2e_per_kg_h2": 3.1809215095228085
+        },
+        "status": "Beim Anzeigen mit bestehendem Loader separat bewertet; kein neu optimierter Lauf",
+        "validation_scope": "Der historische Validatorbericht gilt für das ursprüngliche native Ergebnis; diese Bewertung besitzt eigene Quellen-/Rechenbelege."
+      }
+    }
+  ],
+  "solver_calls": 0,
+  "all_passed": true
+}

@@ -1,0 +1,78 @@
+{
+  "scenario": "off_grid",
+  "method": "auxiliary_continuous_relaxation",
+  "probe_min_energy_mwh": null,
+  "status": 0,
+  "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "seconds": 118.77967779999926,
+  "shape": [
+    175681,
+    114199
+  ],
+  "nnz": 421633,
+  "integer_variables_relaxed": 8784,
+  "source_sha256": {
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\evidence\\code\\opt_hydrogen_functions.py": "52fd75e73ecf2b436cc497b9dd0825078efd7e647e08da4c36efa22fd6761ce5",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\evidence\\code\\h2_battery.py": "3650c71e59db3eefd90b8d590f218e5c48bc20bbceadfa365904a3821f1ac273",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\evidence\\profile_000\\design.json": "73a2fd7c1094ca1c0832be89a76712c2c66f635c75c950aeaffb57459658690e",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\case_inputs\\baseline.csv": "c00b8e5d413d2470700695657a44e37c516fb79cdae97cf58cae468cc6dc8e5c"
+  },
+  "objective": 26489416.829928905,
+  "saved_milp_objective": 26489416.82993161,
+  "difference_from_saved": -2.7045607566833496e-06,
+  "capacities": {
+    "energy_capacity": {
+      "value": -0.0,
+      "objective_coefficient": 59242.96785887383,
+      "lower_marginal": 0.0,
+      "upper_marginal": 0.0,
+      "bounds": [
+        0.0,
+        3000.0
+      ]
+    },
+    "power_capacity": {
+      "value": -0.0,
+      "objective_coefficient": 8628.271700368245,
+      "lower_marginal": 0.0,
+      "upper_marginal": 0.0,
+      "bounds": [
+        0.0,
+        3000.0
+      ]
+    }
+  },
+  "block": {
+    "energy_capacity": -0.0,
+    "power_capacity": -0.0,
+    "charge": {
+      "sum": 0.0,
+      "max": 0.0
+    },
+    "discharge": {
+      "sum": 0.0,
+      "max": -0.0
+    },
+    "energy": {
+      "sum": 0.0,
+      "max": -0.0
+    },
+    "mode": {
+      "sum": 1.0,
+      "max": 1.0
+    }
+  },
+  "simultaneous_charge_discharge_max": -0.0,
+  "diagnostics": {
+    "max_eq_residual": 2.9744740004389314e-10,
+    "max_inequality_violation": 7.105427357601002e-15,
+    "max_lower_violation": 0.0,
+    "max_upper_violation": 0.0,
+    "max_stationarity_residual": 2.371962182223797e-09,
+    "dual_objective": 26489416.82993159,
+    "primal_dual_difference": -2.68593430519104e-06
+  },
+  "h2_capacity_kg": 126264.01923495837,
+  "h2_capacity_annual_unit_cost": 58.21379962396687,
+  "electrolyzer_capacity_mw": 49.50207293960206
+}

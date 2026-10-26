@@ -1,0 +1,19 @@
+from pathlib import Path
+p=Path(__file__).resolve().parent
+source=(p/'relaxation_diagnostic.py').read_text(encoding='utf-8')
+source=source.replace("('_probe' if args.probe else '_relaxation')", "('_probe_ipm' if args.probe else '_relaxation_ipm')")
+source=source.replace("method='highs',options={'time_limit':240}","method='highs-ipm',options={'time_limit':240}")
+source=source.replace("integer_variables_relaxed=int", "algorithm='highs-ipm', script_sha256=sha(Path(__file__)), integer_variables_relaxed=int")
+source=source.replace("diagnostics=dict(max_eq_residual", "diagnostics=dict(max_dual_sign_violation=float(max(0, np.max(sol.ineqlin.marginals), np.max(-sol.lower.marginals), np.max(sol.upper.marginals))), max_eq_residual")
+source=source.replace("simultaneous=float(np.max(np.minimum(x[block['charge']],x[block['discharge']])))", """simultaneous=float(np.max(np.minimum(x[block['charge']],x[block['discharge']])))
+        integer_x=x.copy()
+        integer_x[block['mode']]=(x[block['charge']]>1e-8).astype(float)
+        lhs=A@integer_x
+        original_violation=float(max(0,np.max(con.lb-lhs),np.max(lhs-con.ub),np.max(bound.lb-integer_x),np.max(integer_x-bound.ub)))
+        diagnostics['original_milp_violation_after_rounding_only_modes']=original_violation
+        diagnostics['integer_feasible_after_rounding_only_modes']=bool(original_violation<1e-6)
+        np.savez_compressed(target.with_suffix('.npz'),x=x,c=c,dual_ineq=sol.ineqlin.marginals,dual_eq=sol.eqlin.marginals,dual_lower=sol.lower.marginals,dual_upper=sol.upper.marginals)""")
+target=p/'relaxation_diagnostic_ipm.py'
+assert not target.exists()
+target.write_text(source,encoding='utf-8')
+print(target)

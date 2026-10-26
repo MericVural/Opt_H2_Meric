@@ -1,0 +1,22 @@
+{
+  "scenario": "red_hourly",
+  "method": "auxiliary_continuous_relaxation",
+  "probe_min_energy_mwh": null,
+  "status": 1,
+  "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+  "seconds": 240.30512329999965,
+  "shape": [
+    202035,
+    140551
+  ],
+  "nnz": 527040,
+  "algorithm": "highs-ipm",
+  "script_sha256": "bcd465ae6574248c7982ff5c6f203716598929fc745df41c344499b7d978646e",
+  "integer_variables_relaxed": 8784,
+  "source_sha256": {
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\evidence\\code\\opt_hydrogen_functions.py": "52fd75e73ecf2b436cc497b9dd0825078efd7e647e08da4c36efa22fd6761ce5",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\evidence\\code\\h2_battery.py": "3650c71e59db3eefd90b8d590f218e5c48bc20bbceadfa365904a3821f1ac273",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\evidence\\profile_000\\design.json": "73a2fd7c1094ca1c0832be89a76712c2c66f635c75c950aeaffb57459658690e",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\case_inputs\\baseline.csv": "c00b8e5d413d2470700695657a44e37c516fb79cdae97cf58cae468cc6dc8e5c"
+  }
+}

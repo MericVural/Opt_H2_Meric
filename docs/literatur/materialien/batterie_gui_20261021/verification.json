@@ -1,0 +1,1427 @@
+{
+  "schema": "battery_gui_technical_verification_v1",
+  "completed_at_utc": "2026-10-21T15:06:13.631767+00:00",
+  "scope": "Technische Batterie-GUI-Integration und stündliches Netzstrom-CO2-Konto; keine Volljahresoptimierung, keine empirische Validierung.",
+  "repository": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2",
+  "implementation_hashes": {
+    "eu_site_configuration.py": "41e276b34ae2cb56e784fb7ef68d6a04d69927cd8f58994d31fb9fc1048668b9",
+    "h2_battery.py": "3650c71e59db3eefd90b8d590f218e5c48bc20bbceadfa365904a3821f1ac273",
+    "h2_battery_carbon.py": "c0a6a9516dd68a9db4a71612eba6d92a7c31909ca6ad36c561b2830a96d4878d",
+    "h2_battery_validation.py": "717617af647e77c1d538ba8c76cde61053040462ef47c44686f2d5e42d7bbe15",
+    "README.md": "093242061fd41e8c569706b47ea23b3796e3bbee06efa92759651e090afe1170",
+    "run_single_site_h2.py": "a9e8f5e2617cacec835f822f0f436692ebe4759f298a35332812257216c5454b",
+    "docs/DYNAMISCHE_EMISSIONEN.md": "9ba99a1b6690001f536a1b0bcdefa172ff9e8b6c76cf0cd55812834ecd8c9c9e",
+    "docs/ERWEITERUNGSPLAN_CO2_BATTERIE_PIPELINE.md": "a72a4a6de52de0e52c48b896c91b5783cbcbd392934367c78dd314215bdf16c0",
+    "docs/FORSCHUNGSARBEITSPLAN.md": "f79343069760dff6474c68e0c8f1bb359b6f84ddac2740fa9af555ac9c3c8db6",
+    "docs/MODELL_UND_METHODIK.md": "a393a16f85ad9a41be8cfa21ea36b5e1e3e9d5f268135777b6188d61aa34e788",
+    "docs/Quellen.md": "6784bfa1207f8a9a6289ecfe832468887f8cc0aa59d00fb9160e7b5e7998b1ec",
+    "docs/gui/GUI_BEDIENUNGSANLEITUNG.md": "9f7c7e3a6ae0d91b2f821d0037c010b0a0e78b7bad1f74866d2f82162ad3435c",
+    "docs/gui/GUI_README.md": "ea2d275b016f476110365d1a28ff7cf9c22e534c1e99c48977754ea481b0235f",
+    "gui/analysis_contracts.py": "8b89e16f6172f9f8af7e36a7d2fcff7a2810d32e9d9f930824e2760c92df2251",
+    "gui/app.py": "5a4d9824a74608827b810a4b661e402cd32c1e85c05e3737d9917a1f1cba1a86",
+    "gui/battery_plotting.py": "5a6413538d89cc760f28ff57ac997d9d80c4870529f4ef598c111eb2a1837ebf",
+    "gui/model_adapter.py": "1547284d306f598104cf1e0fc19ef572e33ea5c89a26745d809894020d9ba1b3",
+    "gui/research_workspace.py": "c0120eb09ab2135872ca8e202a97b470bc4634515f2d769dfd8135467d74c244",
+    "gui/result_loader.py": "914265d01d45e1abc7b4c5e9d462cac5c638eb5be220399c374c4aa706ba2b38",
+    "gui/sensitivity_design.py": "64f60b972b461cde6b9ec5e2ff83426c8bd56662826c1c79fbcea330cf19dada",
+    "input_data/h2_eu_case_studies_battery_dynamic.json": "73a2fd7c1094ca1c0832be89a76712c2c66f635c75c950aeaffb57459658690e",
+    "tests/test_battery_carbon_gui.py": "82b2c42c8cd20c06cd44133cdf76c2b82239358f053e647bde53ea4e6e1e037a",
+    "gui/plotting.py": "cdc9d823b9fbc6752d9c4ccf7fc456e44f4b2df413913c9aebe400d40f9e80d2"
+  },
+  "protected_files": [
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\gpp_2025_country_pages_numeric.json",
+      "before": "1c02bc82860027561a1e8d39080e21fbb4e48010a81732835216ca4a4a00baaa",
+      "after": "1c02bc82860027561a1e8d39080e21fbb4e48010a81732835216ca4a4a00baaa"
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_battery_cost_basis.json",
+      "before": "b5aa39323de7d511e8c4a80a6add6c4f7b144af34d3ab8625f06f720c62eb408",
+      "after": "b5aa39323de7d511e8c4a80a6add6c4f7b144af34d3ab8625f06f720c62eb408"
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_country_factors.json",
+      "before": "667c4c4c05500aa391e2b257c549d5453ae7dd4abbb7de29644995f7fb38f559",
+      "after": "667c4c4c05500aa391e2b257c549d5453ae7dd4abbb7de29644995f7fb38f559"
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_dynamic_factor_releases.json",
+      "before": "27c201278b2c8df9e1f50d7e823896df01e98dc5c63e3d205aa4284777f21fec",
+      "after": "27c201278b2c8df9e1f50d7e823896df01e98dc5c63e3d205aa4284777f21fec"
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_eu_case_studies.json",
+      "before": "8d5b65005b6c23c33d87ddc79512ffbd907cc14489490d397b40429ba06f0827",
+      "after": "8d5b65005b6c23c33d87ddc79512ffbd907cc14489490d397b40429ba06f0827"
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_eu_case_studies_dynamic.json",
+      "before": "0e6d512e000caf5e246e205845c1ac03ecccdffb77725bfd9834fc5b20ea6eb4",
+      "after": "0e6d512e000caf5e246e205845c1ac03ecccdffb77725bfd9834fc5b20ea6eb4"
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_eu_static_factors.json",
+      "before": "bf9c459b90977f739537377198f2c3715f6736a13b543a7f5ec73dbfd3460f97",
+      "after": "bf9c459b90977f739537377198f2c3715f6736a13b543a7f5ec73dbfd3460f97"
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_sensitivity_cases.csv",
+      "before": "f51f84ed8279aed90ebeaf85c2aa14520a9d69760c5dc0f892b6e9d73af9cb7e",
+      "after": "f51f84ed8279aed90ebeaf85c2aa14520a9d69760c5dc0f892b6e9d73af9cb7e"
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\SteffenEtAl2025_WACC_database.csv",
+      "before": "87d960d9a29458a080e12bbe891f64fb1c1d165c563fea0f94e1b8b9e4ec9338",
+      "after": "87d960d9a29458a080e12bbe891f64fb1c1d165c563fea0f94e1b8b9e4ec9338"
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\technology_costs.xlsx",
+      "before": "19bdf7beb9e1722928ab029f6e8aab3a1ed5e455210e6cb1d3101356b6f06194",
+      "after": "19bdf7beb9e1722928ab029f6e8aab3a1ed5e455210e6cb1d3101356b6f06194"
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\gui_configurations\\hamburg_moorburg.json",
+      "before": "3ed441d5e8190b5ee7cc6874e7418a22bebc0ff6d7beda7fac504ff2ef265dad",
+      "after": "3ed441d5e8190b5ee7cc6874e7418a22bebc0ff6d7beda7fac504ff2ef265dad"
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\gui_configurations\\huelva_la_rabida.json",
+      "before": "99ad7fe01b3aa08a2c5923cd0582c75188102c1abd30bba0b1c1b38d19c99f1b",
+      "after": "99ad7fe01b3aa08a2c5923cd0582c75188102c1abd30bba0b1c1b38d19c99f1b"
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\ne_110m_admin_0_countries\\ne_110m_admin_0_countries.cpg",
+      "before": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+      "after": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824"
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\ne_110m_admin_0_countries\\ne_110m_admin_0_countries.dbf",
+      "before": "1fee677cd4e03b367876e03861eb10197e4022a846bf92060e0313432863785b",
+      "after": "1fee677cd4e03b367876e03861eb10197e4022a846bf92060e0313432863785b"
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\ne_110m_admin_0_countries\\ne_110m_admin_0_countries.prj",
+      "before": "3259f0e55290a82b1350646f604e8a7ee1e2136c0320a40fad838ab40819fff8",
+      "after": "3259f0e55290a82b1350646f604e8a7ee1e2136c0320a40fad838ab40819fff8"
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\ne_110m_admin_0_countries\\ne_110m_admin_0_countries.README.html",
+      "before": "38c0d952fd75656e0f40ce6ec6a9a7f450e9f3ff51499328275535f2b95e0cce",
+      "after": "38c0d952fd75656e0f40ce6ec6a9a7f450e9f3ff51499328275535f2b95e0cce"
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\ne_110m_admin_0_countries\\ne_110m_admin_0_countries.shp",
+      "before": "08e341606e8391e458c3f08deb312de664b56bfae376064c5aa0aee6681a5f55",
+      "after": "08e341606e8391e458c3f08deb312de664b56bfae376064c5aa0aee6681a5f55"
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\ne_110m_admin_0_countries\\ne_110m_admin_0_countries.shx",
+      "before": "8b0be2ad97dd484aee5c2ebc98697d5372e832b8ae58a35a661aeef6b985668d",
+      "after": "8b0be2ad97dd484aee5c2ebc98697d5372e832b8ae58a35a661aeef6b985668d"
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\ne_110m_admin_0_countries\\ne_110m_admin_0_countries.VERSION.txt",
+      "before": "548358969090d629b41888f5fe664ac31b7203dfd849f7c1ef820ac055b62191",
+      "after": "548358969090d629b41888f5fe664ac31b7203dfd849f7c1ef820ac055b62191"
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-main-git\\opt_ammonia_functions.py",
+      "before": "7752507ebdfae96c917870312ddc90958447134570d3b50f897d2657dc582726",
+      "after": "7752507ebdfae96c917870312ddc90958447134570d3b50f897d2657dc582726"
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-main-git\\energy_data_processor.py",
+      "before": "fe2e8eb87e9e81211c92c98835972f39a70d88d0c08f27e61cc07aa8b6e3422c",
+      "after": "fe2e8eb87e9e81211c92c98835972f39a70d88d0c08f27e61cc07aa8b6e3422c"
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-main-git\\config.py",
+      "before": "069fdf46d333cf836071fa61f471d27e38e98e4769b93724c6825376cbdade5c",
+      "after": "069fdf46d333cf836071fa61f471d27e38e98e4769b93724c6825376cbdade5c"
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-main-git\\input_data\\technology_costs.xlsx",
+      "before": "19bdf7beb9e1722928ab029f6e8aab3a1ed5e455210e6cb1d3101356b6f06194",
+      "after": "19bdf7beb9e1722928ab029f6e8aab3a1ed5e455210e6cb1d3101356b6f06194"
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-main-git\\input_data\\SteffenEtAl2025_WACC_database.csv",
+      "before": "87d960d9a29458a080e12bbe891f64fb1c1d165c563fea0f94e1b8b9e4ec9338",
+      "after": "87d960d9a29458a080e12bbe891f64fb1c1d165c563fea0f94e1b8b9e4ec9338"
+    }
+  ],
+  "artifacts": {
+    "adapter_tests_08.log": "337b75460633d64defc5da5d2f19d706fe4f12864548cf9ca0930c509544bada",
+    "adapter_tests_08.xml": "b7fec34d6a1d92389e531a52b2365d51c66c6ba310c7c658cde07365468d04ab",
+    "carbon_tests_02.log": "89d9b2e2c2aa4dc6bdcbbb92742ce5d5b8d60842a44836231c7d2fcb10287761",
+    "carbon_tests_02.xml": "7066c44e75ab633f02f9ac90303d3508a5b1343332b66e1606b3753852d38aa2",
+    "core_tests_01.log": "32821645275328f9b9034e34eb1d7bac682cbe5bcb5efb97d17e3654cae0d09a",
+    "core_tests_01.xml": "ce34d3d98e53434a5797078bc8cbf2be70060a052ab2b659ec1de09027dd2b48",
+    "core_tests_03.log": "012a4ae594940e9df053bead0f2e106055d3b2f750ac6baefe83c7899c4dfb05",
+    "core_tests_03.xml": "67863be6421e194329f66640171de8bd4dafa3bad8d553b4ed8afdb9506c0247",
+    "core_tests_04.log": "8993db7b7bcc885779f47a2b998bf40798c44983532dd2bd5a439efdc764667d",
+    "core_tests_04.xml": "3db1eafec376f04d5bce89da847ab773edfd07ce324495f9d11d0447d7d1b99c",
+    "gui_acceptance.py": "2ac9ecf2cbd89b317d609d0af056e1a64322d542e0be0a116c472fc52af2eaff",
+    "gui_battery_live_20261021.png": "75e3b5f077d037ff0a0f9fae28c110bb8d05ace9c3db8c7aac056c183ca2ede3",
+    "gui_tests_05.log": "3c31da88af99f0401480e125fb70fe6b51310aeb62283e73819e4b02a4c3033f",
+    "gui_tests_05.xml": "a76680f6dc272c144c574c8b10b2782ed336f2648b96e49a988f57879c92cee9",
+    "gui_tests_06.log": "6e81bc89e5e2f9ac224f6089b5eadc55a9131134b534bb2118080bb23a6271cf",
+    "gui_tests_06.xml": "0df66c05ef682d1e746eb3e63d5fe82d7d083cc8e5be514da7eddc53b1bab2df",
+    "gui_tests_07.log": "db7ce1893b752e6be6f5047f39c3f42fefcbc6e6d6b8a399252dda18cf4c56f5",
+    "gui_tests_07.xml": "c4deafbf0fe3e2960ac2e9103424fdee1d71f4145226df2dd6e92663f460e70a",
+    "installation_receipt.json": "324b247782f86df39a1f6cd3a350038e0bed279e8a592eff9c2d46a81f108f6f",
+    "installation_receipt_patch02.json": "17722ea731d049d7dfb15cffeeb9ebde30804d7007cb605f9842a9f787861a7f",
+    "protected_hashes.json": "9fe8fcde12ba724db65b3c9e2a7773276b4ebdcd2100a1f9c5e497505a31717b"
+  },
+  "test_suites": [
+    {
+      "file": "adapter_tests_08.xml",
+      "attributes": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "46",
+        "time": "146.653",
+        "timestamp": "2026-10-20T23:07:30.597957+02:00",
+        "hostname": "MericThinkpad"
+      },
+      "cases": [
+        {
+          "classname": "tests.test_model_adapter",
+          "name": "test_requirement04_and05_solver_and_scenarios_forwarded",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_model_adapter",
+          "name": "test_requirement06_demand_profile_selected_from_registry",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_model_adapter",
+          "name": "test_requirement07_wacc_percent_to_fraction[3.30]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_model_adapter",
+          "name": "test_requirement07_wacc_percent_to_fraction[3,30]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_model_adapter",
+          "name": "test_requirement07_wacc_percent_to_fraction[3,30 %]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_model_adapter",
+          "name": "test_requirement07_wacc_percent_to_fraction[3.3]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_model_adapter",
+          "name": "test_wacc_invalid_percent_not_silently_reinterpreted[330]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_model_adapter",
+          "name": "test_wacc_invalid_percent_not_silently_reinterpreted[100]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_model_adapter",
+          "name": "test_wacc_invalid_percent_not_silently_reinterpreted[-1]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_model_adapter",
+          "name": "test_wacc_invalid_percent_not_silently_reinterpreted[nan]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_model_adapter",
+          "name": "test_wacc_invalid_percent_not_silently_reinterpreted[inf]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_model_adapter",
+          "name": "test_wacc_invalid_percent_not_silently_reinterpreted[True]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_model_adapter",
+          "name": "test_requirement08_sensitivity_values_generated_without_grid_drift",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_model_adapter",
+          "name": "test_requirement09_OAT_is_sum_of_cases_not_cartesian_product",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_model_adapter",
+          "name": "test_requirement11_missing_Gurobi_has_message_and_no_silent_fallback",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_model_adapter",
+          "name": "test_invalid_request_rejected_before_solver",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_model_adapter",
+          "name": "test_selected_source_change_invalidates_plan",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_model_adapter",
+          "name": "test_requirement13_actual_native_CLI_vs_GUI_adapter_regression",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_model_adapter",
+          "name": "test_frozen_input_corruption_becomes_failed_job_not_success",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_model_adapter",
+          "name": "test_tampered_plan_receipt_persists_failed_status_before_solver",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_model_adapter",
+          "name": "test_missing_gurobipy_import_is_optional_and_highs_remains_available",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_model_adapter",
+          "name": "test_S0_only_keeps_native_partial_validation_visible",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_model_adapter",
+          "name": "test_frozen_GUI_worker_corruption_rejected_before_solver",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_gui_dynamic_job_snapshot",
+          "name": "test_snapshot_reads_byte_identical_copy_after_original_removed",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_gui_dynamic_job_snapshot",
+          "name": "test_invalid_snapshot_mapping_rejected[unmapped]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_gui_dynamic_job_snapshot",
+          "name": "test_invalid_snapshot_mapping_rejected[escape]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_gui_dynamic_job_snapshot",
+          "name": "test_invalid_snapshot_mapping_rejected[absolute]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_gui_dynamic_job_snapshot",
+          "name": "test_invalid_snapshot_mapping_rejected[copy_changed]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_gui_dynamic_job_snapshot",
+          "name": "test_invalid_snapshot_mapping_rejected[wrong_hash]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_gui_dynamic_job_snapshot",
+          "name": "test_native_file_resolution_without_snapshot_unchanged",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_gui_dynamic_job_snapshot",
+          "name": "test_freeze_rejects_changed_source_without_overwriting_existing_code",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_gui_dynamic_job_snapshot",
+          "name": "test_shared_dependencies_frozen_once",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_gui_dynamic_job_snapshot",
+          "name": "test_actual_two_zone_dynamic_worker_preflight_without_solver",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_grid_charging_keeps_original_hour_and_balances_losses",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_unknown_opening_emissions_never_become_zero_credit",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_independent_validator_rejects_tampering[battery_co2_charge_kg_co2e]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_independent_validator_rejects_tampering[battery_co2_discharge_known_kg_co2e]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_independent_validator_rejects_tampering[battery_co2_known_stock_kg_co2e]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_independent_validator_rejects_tampering[battery_co2_loss_known_kg_co2e]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_independent_validator_rejects_tampering[battery_unknown_origin_energy_mwh]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_unknown_grid_factor_is_rejected",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_figure_uses_carryover_stock_and_keeps_hourly_exports",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_battery_dispatch_affects_cost_optimization_without_recounting_emissions",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_approved_gui_design_preserves_costs_and_finance[hamburg_moorburg-0.033]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_approved_gui_design_preserves_costs_and_finance[huelva_la_rabida-0.0535]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_gui_identity_separates_battery_and_reconstructs_wacc",
+          "state": "passed"
+        }
+      ]
+    },
+    {
+      "file": "carbon_tests_02.xml",
+      "attributes": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "13",
+        "time": "5.241",
+        "timestamp": "2026-10-20T22:58:41.853894+02:00",
+        "hostname": "MericThinkpad"
+      },
+      "cases": [
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_grid_charging_keeps_original_hour_and_balances_losses",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_unknown_opening_emissions_never_become_zero_credit",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_independent_validator_rejects_tampering[battery_co2_charge_kg_co2e]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_independent_validator_rejects_tampering[battery_co2_discharge_known_kg_co2e]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_independent_validator_rejects_tampering[battery_co2_known_stock_kg_co2e]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_independent_validator_rejects_tampering[battery_co2_loss_known_kg_co2e]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_independent_validator_rejects_tampering[battery_unknown_origin_energy_mwh]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_unknown_grid_factor_is_rejected",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_figure_uses_carryover_stock_and_keeps_hourly_exports",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_battery_dispatch_affects_cost_optimization_without_recounting_emissions",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_approved_gui_design_preserves_costs_and_finance[hamburg_moorburg-0.033]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_approved_gui_design_preserves_costs_and_finance[huelva_la_rabida-0.0535]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_gui_identity_separates_battery_and_reconstructs_wacc",
+          "state": "passed"
+        }
+      ]
+    },
+    {
+      "file": "core_tests_01.xml",
+      "attributes": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "17",
+        "time": "20.826",
+        "timestamp": "2026-10-20T22:57:30.412545+02:00",
+        "hostname": "MericThinkpad"
+      },
+      "cases": [
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_battery_physics_and_emissions_each_scenario[reference]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_battery_physics_and_emissions_each_scenario[red_monthly]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_battery_physics_and_emissions_each_scenario[red_hourly]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_battery_physics_and_emissions_each_scenario[off_grid]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_zero_capacity_reproduces_legacy",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_negative_price_does_not_create_simultaneous_charge_discharge",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_both_backends_match_cost_and_physics",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_cost_formula_matches_original_source_function[13]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_cost_formula_matches_original_source_function[20]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_cost_formula_matches_original_source_function[30]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_cost_formula_matches_original_source_function[40]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_complete_export_and_independent_validation",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_saved_battery_gui_flows_and_ratios",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_battery_sensitivity_pipeline_and_source_binding",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_active_eu_design_does_not_enable_unreleased_battery",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_physics_matches_executed_original_source[1]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_physics_matches_executed_original_source[-1]",
+          "state": "passed"
+        }
+      ]
+    },
+    {
+      "file": "core_tests_03.xml",
+      "attributes": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "0",
+        "time": "0.008",
+        "timestamp": "2026-10-20T23:01:09.326093+02:00",
+        "hostname": "MericThinkpad"
+      },
+      "cases": []
+    },
+    {
+      "file": "core_tests_04.xml",
+      "attributes": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "127",
+        "time": "31.591",
+        "timestamp": "2026-10-20T23:01:22.975173+02:00",
+        "hostname": "MericThinkpad"
+      },
+      "cases": [
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_battery_physics_and_emissions_each_scenario[reference]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_battery_physics_and_emissions_each_scenario[red_monthly]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_battery_physics_and_emissions_each_scenario[red_hourly]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_battery_physics_and_emissions_each_scenario[off_grid]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_zero_capacity_reproduces_legacy",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_negative_price_does_not_create_simultaneous_charge_discharge",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_both_backends_match_cost_and_physics",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_cost_formula_matches_original_source_function[13]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_cost_formula_matches_original_source_function[20]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_cost_formula_matches_original_source_function[30]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_cost_formula_matches_original_source_function[40]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_complete_export_and_independent_validation",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_saved_battery_gui_flows_and_ratios",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_battery_sensitivity_pipeline_and_source_binding",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_active_eu_design_does_not_enable_unreleased_battery",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_physics_matches_executed_original_source[1]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_integration",
+          "name": "test_physics_matches_executed_original_source[-1]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_grid_charging_keeps_original_hour_and_balances_losses",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_unknown_opening_emissions_never_become_zero_credit",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_independent_validator_rejects_tampering[battery_co2_charge_kg_co2e]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_independent_validator_rejects_tampering[battery_co2_discharge_known_kg_co2e]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_independent_validator_rejects_tampering[battery_co2_known_stock_kg_co2e]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_independent_validator_rejects_tampering[battery_co2_loss_known_kg_co2e]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_independent_validator_rejects_tampering[battery_unknown_origin_energy_mwh]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_unknown_grid_factor_is_rejected",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_figure_uses_carryover_stock_and_keeps_hourly_exports",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_battery_dispatch_affects_cost_optimization_without_recounting_emissions",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_approved_gui_design_preserves_costs_and_finance[hamburg_moorburg-0.033]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_approved_gui_design_preserves_costs_and_finance[huelva_la_rabida-0.0535]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_battery_carbon_gui",
+          "name": "test_gui_identity_separates_battery_and_reconstructs_wacc",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_regulatory_only_input_preserves_sources_without_inventing_operational_values",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_default_complete_mode_requires_operational_data",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_regulatory_only_rejects_the_contradictory_separate_factor_requirement",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_regulatory_only_rejects_an_operational_placeholder",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_regulatory_only_rejects_an_undocumented_regulatory_factor",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_regulatory_only_still_requires_a_regulatory_factor_column",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_regulatory_only_rejects_wrong_factor_units",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_regulatory_only_rejects_a_contradictory_factor_mode",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_regulatory_only_rejects_undeclared_extra_operational_sources",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_regulatory_only_requires_each_source_field[source_description]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_regulatory_only_requires_each_source_field[reference_year]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_regulatory_only_requires_each_source_field[spatial_scope]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_regulatory_only_requires_each_source_field[unit]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_regulatory_only_requires_each_source_field[emissions_basis]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_regulatory_only_rejects_invalid_source_reference_years[True]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_regulatory_only_rejects_invalid_source_reference_years[2025.0]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_regulatory_only_rejects_invalid_source_reference_years[2025]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_regulatory_only_rejects_invalid_source_reference_years[1899]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_regulatory_only_rejects_invalid_source_reference_years[2101]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_regulatory_only_rejects_invalid_regulatory_hourly_factors[nan]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_regulatory_only_rejects_invalid_regulatory_hourly_factors[inf]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_regulatory_only_rejects_invalid_regulatory_hourly_factors[-1.0]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_regulatory_only_preserves_both_solver_paths_costs_dispatch_and_regulatory_result[gurobi]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_regulatory_only_preserves_both_solver_paths_costs_dispatch_and_regulatory_result[scipy_highs]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_single_runner_exports_null_operational_metrics_and_bound_contract",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_regulatory_only_sidecar_hash_must_match_exact_csv_bytes",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_runners_reject_complete_default_before_solver_or_output_creation[single]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_runners_reject_complete_default_before_solver_or_output_creation[scenarios]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_cli_explicitly_selects_regulatory_only_reporting[single]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_cli_explicitly_selects_regulatory_only_reporting[scenarios]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_independent_validator_accepts_regulatory_only_exports",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_independent_validator_rejects_false_operational_claims_and_missing_sources[summary_zero]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_independent_validator_rejects_false_operational_claims_and_missing_sources[metadata_zero]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_independent_validator_rejects_false_operational_claims_and_missing_sources[hourly_placeholder]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_independent_validator_rejects_false_operational_claims_and_missing_sources[extra_source]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_independent_validator_rejects_false_operational_claims_and_missing_sources[missing_source]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_independent_validator_rejects_false_operational_claims_and_missing_sources[evaluated_status]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_independent_validator_rejects_false_operational_claims_and_missing_sources[source_content_changed]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_independent_validator_rejects_false_operational_claims_and_missing_sources[original_csv_bytes_changed]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_independent_validator_rejects_false_operational_claims_and_missing_sources[sidecar_csv_binding_changed]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_independent_validator_rejects_false_operational_claims_and_missing_sources[sidecar_mode_changed]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_regulatory_only_emissions",
+          "name": "test_independent_validator_rejects_false_operational_claims_and_missing_sources[sidecar_source_changed]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_separate_emission_factors",
+          "name": "test_distinct_factors_keep_identical_dispatch_and_cost[gurobi]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_separate_emission_factors",
+          "name": "test_distinct_factors_keep_identical_dispatch_and_cost[scipy_highs]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_separate_emission_factors",
+          "name": "test_validated_sources_are_preserved_without_aliasing_the_raw_frame",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_separate_emission_factors",
+          "name": "test_explicit_mode_rejects_absent_regulatory_factor",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_separate_emission_factors",
+          "name": "test_invalid_regulatory_factor_is_rejected[nan]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_separate_emission_factors",
+          "name": "test_invalid_regulatory_factor_is_rejected[inf]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_separate_emission_factors",
+          "name": "test_invalid_regulatory_factor_is_rejected[-1.0]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_separate_emission_factors",
+          "name": "test_each_factor_requires_its_own_documented_basis[operational-source_description]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_separate_emission_factors",
+          "name": "test_each_factor_requires_its_own_documented_basis[operational-reference_year]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_separate_emission_factors",
+          "name": "test_each_factor_requires_its_own_documented_basis[operational-spatial_scope]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_separate_emission_factors",
+          "name": "test_each_factor_requires_its_own_documented_basis[operational-unit]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_separate_emission_factors",
+          "name": "test_each_factor_requires_its_own_documented_basis[operational-emissions_basis]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_separate_emission_factors",
+          "name": "test_each_factor_requires_its_own_documented_basis[regulatory-source_description]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_separate_emission_factors",
+          "name": "test_each_factor_requires_its_own_documented_basis[regulatory-reference_year]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_separate_emission_factors",
+          "name": "test_each_factor_requires_its_own_documented_basis[regulatory-spatial_scope]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_separate_emission_factors",
+          "name": "test_each_factor_requires_its_own_documented_basis[regulatory-unit]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_separate_emission_factors",
+          "name": "test_each_factor_requires_its_own_documented_basis[regulatory-emissions_basis]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_separate_emission_factors",
+          "name": "test_separate_column_does_not_silently_accept_missing_sources",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_separate_emission_factors",
+          "name": "test_legacy_mode_cannot_override_a_separate_column",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_separate_emission_factors",
+          "name": "test_runner_exports_both_sources_and_bound_metadata_hash",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_separate_emission_factors",
+          "name": "test_runner_blocks_legacy_eu_mode_before_calling_solver",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_separate_emission_factors",
+          "name": "test_runner_rejects_a_contract_for_different_csv_bytes",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_separate_emission_factors",
+          "name": "test_independent_validator_accepts_separation_and_rejects_swapped_exports",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_separate_emission_factors",
+          "name": "test_independent_validator_rejects_missing_separate_source_documentation",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_separate_emission_factors",
+          "name": "test_scenarios_cli_passes_the_same_factor_contract_to_all_runs",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_separate_emission_factors",
+          "name": "test_scenarios_reject_missing_required_factor_before_creating_outputs",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_separate_emission_factors",
+          "name": "test_sensitivity_runner_clearly_rejects_unsupported_separate_contracts",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_eu_site_configuration",
+          "name": "test_country_and_component_real_benchmarks[hamburg_moorburg-DE-Europe/Berlin-expected0]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_eu_site_configuration",
+          "name": "test_country_and_component_real_benchmarks[huelva_la_rabida-ES-Europe/Madrid-expected1]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_eu_site_configuration",
+          "name": "test_all_scenarios_use_same_financing[hamburg_moorburg]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_eu_site_configuration",
+          "name": "test_all_scenarios_use_same_financing[huelva_la_rabida]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_eu_site_configuration",
+          "name": "test_selected_historical_year_replaces_TMY_metadata[hamburg_moorburg]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_eu_site_configuration",
+          "name": "test_selected_historical_year_replaces_TMY_metadata[huelva_la_rabida]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_eu_site_configuration",
+          "name": "test_defaults_and_technical_overrides_preserved",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_eu_site_configuration",
+          "name": "test_selected_rates_reach_actual_model_annualized_costs[hamburg_moorburg]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_eu_site_configuration",
+          "name": "test_selected_rates_reach_actual_model_annualized_costs[huelva_la_rabida]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_eu_site_configuration",
+          "name": "test_source_metadata_exact_design_hash_and_no_tax_deflation",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_eu_site_configuration",
+          "name": "test_unknown_site_rejected[DE]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_eu_site_configuration",
+          "name": "test_unknown_site_rejected[ES]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_eu_site_configuration",
+          "name": "test_unknown_site_rejected[namibia]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_eu_site_configuration",
+          "name": "test_unknown_site_rejected[Hamburg]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_eu_site_configuration",
+          "name": "test_unknown_site_rejected[]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_eu_site_configuration",
+          "name": "test_unknown_site_rejected[None]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_eu_site_configuration",
+          "name": "test_unknown_site_rejected[True]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_eu_site_configuration",
+          "name": "test_conflicting_scientific_design_rejected[<lambda>-WACC.electrolyzer]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_eu_site_configuration",
+          "name": "test_conflicting_scientific_design_rejected[<lambda>-finite numeric]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_eu_site_configuration",
+          "name": "test_conflicting_scientific_design_rejected[<lambda>-reference_year]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_eu_site_configuration",
+          "name": "test_conflicting_scientific_design_rejected[<lambda>-no_inflation_conversion]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_eu_site_configuration",
+          "name": "test_conflicting_scientific_design_rejected[<lambda>-source_weather_year]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_eu_site_configuration",
+          "name": "test_conflicting_scientific_design_rejected[<lambda>-historical_year]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_eu_site_configuration",
+          "name": "test_conflicting_scientific_design_rejected[<lambda>-country_code]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_eu_site_configuration",
+          "name": "test_conflicting_scientific_design_rejected[<lambda>-calendar_timezone]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_eu_site_configuration",
+          "name": "test_conflicting_scientific_design_rejected[<lambda>-sources.WACC]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_eu_site_configuration",
+          "name": "test_conflicting_scientific_design_rejected[<lambda>-exactly one]",
+          "state": "passed"
+        },
+        {
+          "classname": "tests.test_eu_site_configuration",
+          "name": "test_import_has_no_design_file_IO",
+          "state": "passed"
+        }
+      ]
+    },
+    {
+      "file": "gui_tests_05.xml",
+      "attributes": {
+        "name": "pytest",
+        "errors": "2",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "2",
+        "time": "0.432",
+        "timestamp": "2026-10-20T23:03:36.846851+02:00",
+        "hostname": "MericThinkpad"
+      },
+      "cases": [
+        {
+          "classname": "gui_acceptance",
+          "name": "test_real_gui_battery_toggle_and_sensitivity_forwarding",
+          "state": "error"
+        },
+        {
+          "classname": "gui_acceptance",
+          "name": "test_real_both_sites_all_profiles_frozen_battery_contract",
+          "state": "error"
+        }
+      ]
+    },
+    {
+      "file": "gui_tests_06.xml",
+      "attributes": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "1",
+        "skipped": "0",
+        "tests": "2",
+        "time": "103.524",
+        "timestamp": "2026-10-20T23:03:55.674144+02:00",
+        "hostname": "MericThinkpad"
+      },
+      "cases": [
+        {
+          "classname": "gui_acceptance",
+          "name": "test_real_gui_battery_toggle_and_sensitivity_forwarding",
+          "state": "passed"
+        },
+        {
+          "classname": "gui_acceptance",
+          "name": "test_real_both_sites_all_profiles_frozen_battery_contract",
+          "state": "failure"
+        }
+      ]
+    },
+    {
+      "file": "gui_tests_07.xml",
+      "attributes": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "2",
+        "time": "113.188",
+        "timestamp": "2026-10-20T23:06:53.826794+02:00",
+        "hostname": "MericThinkpad"
+      },
+      "cases": [
+        {
+          "classname": "gui_acceptance",
+          "name": "test_real_both_sites_all_profiles_frozen_battery_contract",
+          "state": "passed"
+        },
+        {
+          "classname": "gui_acceptance",
+          "name": "test_hourly_account_view_has_exact_table_and_csv",
+          "state": "passed"
+        }
+      ]
+    }
+  ],
+  "accepted_results": [
+    {
+      "report": "core_tests_04.xml",
+      "passed": 127,
+      "failures": 0,
+      "errors": 0,
+      "scope": "Batterieintegration, CO2-Konto, getrennte Emissionspfade und EU-Konfiguration; kurze synthetische Solverfälle."
+    },
+    {
+      "report": "adapter_tests_08.xml",
+      "passed": 46,
+      "failures": 0,
+      "errors": 0,
+      "scope": "GUI-Adapter, eingefrorene dynamische Quellen und CO2-Konto; 13 Kontoprüfungen überschneiden sich mit core_tests_04."
+    },
+    {
+      "report": "gui_tests_06.xml",
+      "accepted_test": "test_real_gui_battery_toggle_and_sensitivity_forwarding",
+      "passed": 1,
+      "scope": "Echte Streamlit-Bedienpfade für Aktivieren/Abwählen und Sensitivitätsauftrag; Auftragsstart durch Fixture abgefangen. Zweiter Test in diesem Lauf scheiterte an Windows-Pfadlänge und wurde in gui_tests_07 erfolgreich wiederholt."
+    },
+    {
+      "report": "gui_tests_07.xml",
+      "passed": 2,
+      "failures": 0,
+      "errors": 0,
+      "deselected": 1,
+      "scope": "Beide Standorte, drei Profile, vier Szenarien: sechs eingefrorene Pläne mit je 8784 Stunden vorgeprüft; kein Optimiererstart. Stundenkonto, exakte Tabelle/CSV und Bestandserhalt bei Ausschnittwechsel mit synthetischer Fixture."
+    }
+  ],
+  "resolved_attempts": [
+    {
+      "report": "core_tests_03.xml",
+      "reason": "Falscher Testdateiname; keine Tests ausgeführt. Korrigiert in core_tests_04."
+    },
+    {
+      "report": "gui_tests_05.xml",
+      "reason": "Fehlender Elternordner für pytest-basetemp; Testeinrichtung korrigiert."
+    },
+    {
+      "report": "gui_tests_06.xml",
+      "reason": "Windows-Pfadlängengrenze beim Kopieren eingefrorener Testquellen; kurzer Artefaktpfad in gui_tests_07."
+    }
+  ],
+  "warnings": "Matplotlib/PyParsing-Abkündigungswarnungen; siehe vollständige Ausgaben. Keine fachlichen Ergebniswarnungen daraus abgeleitet.",
+  "live_gui": {
+    "url": "http://127.0.0.1:8510/",
+    "observed_date": "2026-10-21",
+    "selected_view": "Analyse / EU-Vergleich 2024 / Hamburg–Moorburg / Neu berechnen",
+    "battery_checkbox_checked": true,
+    "provisional_cost_and_wacc_caption_visible": true,
+    "annual_run_submitted": false,
+    "screenshot": "gui_battery_live_20261021.png"
+  },
+  "reproducibility": {
+    "python": "C:/Forschungsarbeit/Opt_H2_Meric-h2/.venv-gui/Scripts/python.exe",
+    "original_work_directory": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\output\\battery_gui_20261020",
+    "core_test_files": [
+      "tests/test_battery_integration.py",
+      "tests/test_battery_carbon_gui.py",
+      "tests/test_regulatory_only_emissions.py",
+      "tests/test_separate_emission_factors.py",
+      "tests/test_eu_site_configuration.py"
+    ],
+    "adapter_test_files": [
+      "tests/test_model_adapter.py",
+      "tests/test_gui_dynamic_job_snapshot.py",
+      "tests/test_battery_carbon_gui.py"
+    ],
+    "acceptance_snapshot": "gui_acceptance.py",
+    "pytest_options": [
+      "-p",
+      "no:cacheprovider",
+      "-q"
+    ],
+    "note": "Testausgaben und JUnit-Dateien sind unveränderte Originale. Diese Reproduktionsangaben sind keine wortgetreue Shell-Historie. Für Wiederholung kurze, neue Windows-Artefaktpfade verwenden; H2_GUI_TEST_ARTIFACT_ROOT und H2_BATTERY_TEST_JOB_ROOT begrenzen die Länge der eingefrorenen Auftragsordner. Bestehende Testartefakte nicht überschreiben."
+  },
+  "limitations": [
+    "Keine neue wissenschaftliche Volljahresoptimierung mit Batterie und keine Jahres-Laufzeitbewertung.",
+    "CO2-Konto bewertet den kostenoptimalen Dispatch, ohne zusätzliche Emissionsrestriktion oder CO2-Zielfunktion.",
+    "Nur betrieblicher Netzstrombeitrag; keine Batterieherstellung oder vollständige H2-LCA.",
+    "Vollständiger CO2-Bestand bleibt unbekannt, solange unbekannte Anfangsenergie vorhanden ist.",
+    "Batteriekosten EUR 2025 und übrige Modellkosten EUR 2023 vorläufig gemischt; ursprüngliche Kostenherleitung weiterhin begrenzt belegt.",
+    "Vollständige interaktive Pipeline bleibt gesonderter späterer Arbeitsschritt."
+  ]
+}

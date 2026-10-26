@@ -1,0 +1,41 @@
+{
+  "scope": "Final adapter outputs bound to independently compared CSV bytes",
+  "scientific_release": false,
+  "model_input_written": false,
+  "solver_run": false,
+  "files": [
+    {
+      "case": "DE_LU",
+      "source_sha256": "859d6b03d8f5b2570b621954d2356ed7ec584072667d0479ee738129722a92b5",
+      "final_adapter_sha256": "461d015efbf973321fc6751a64656d0b06023012984c1b01c1d24fd8d07159cc",
+      "csv_sha256": "fc86e55c102af7d7e6f88e28c0278bbccf7a5b97f7a43570126288379ef3e310",
+      "final_report_sha256": "8fb32b516c52030d8fccbb8ada08f9e42eb8caff338e0b24a30f365cf26896d3",
+      "independently_compared_v1_report_sha256": "0bae1830d230d2e447584e2092d23d0d1fd6b7ea8bc08c4ae2c621a775b88b03",
+      "v1_v2_csv_byte_identical": true,
+      "target_labels": 8784,
+      "finite_factors": 8783
+    },
+    {
+      "case": "ES",
+      "source_sha256": "db22915fa72aa720a273f6dc457e112de9a6965001ee80f2d5937a0bc3a2a01a",
+      "final_adapter_sha256": "461d015efbf973321fc6751a64656d0b06023012984c1b01c1d24fd8d07159cc",
+      "csv_sha256": "68e0c450ca13f754c951f0eec4690e2c83d929f41e00c6e94b1bcf0f6591cbed",
+      "final_report_sha256": "049b69edcba33480993daa162d4950196de73a2bda95dc2cb56ce41feeb6c2c8",
+      "independently_compared_v1_report_sha256": "7963336f14a0547675b64e44efb8d8af0bfa3a6a25263c6b36fa2e9bcb1bce36",
+      "v1_v2_csv_byte_identical": true,
+      "target_labels": 8784,
+      "finite_factors": 8783
+    },
+    {
+      "case": "DE_LU_control",
+      "source_sha256": "4e260ca6c8ed512d1001975cf53e8f10f3c0c491e59d0d75aa4657a75ad1e533",
+      "final_adapter_sha256": "461d015efbf973321fc6751a64656d0b06023012984c1b01c1d24fd8d07159cc",
+      "csv_sha256": "2ff2608dca0f4cf47848cfdb83008a13235610e3f243fa1f4a1e5e74b8c44f20",
+      "final_report_sha256": "d08f48e67ff1f67083cdc9a9f86c5306dbc44591ef52c8496660c1740a8cd8e7",
+      "independently_compared_v1_report_sha256": "73d4d8446fae26c034581ebd79f073c28f4d03b99e79f4c2331f308812bd2f36",
+      "v1_v2_csv_byte_identical": true,
+      "target_labels": 8784,
+      "finite_factors": 8783
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "checked_utc": "2026-10-17 21:07:11 UTC",
+  "task": "Targeted read-only primary-source check of GGC export interval semantics, hourly quality status and the Consumption gap at 2023-12-31T23:00:00Z.",
+  "source_ids": [
+    "Q021",
+    "Q022",
+    "Q024"
+  ],
+  "questions": [
+    "Does the original export timestamp label the beginning or end of the hourly interval?",
+    "Where is the measured/estimated/forecast/missing status documented for each exported hourly value?",
+    "Is there an official explanation or data-quality record for the DE_LU and ES Consumption gap at 2023-12-31T23:00:00Z?"
+  ],
+  "attempted_direct_urls": [
+    {
+      "url": "https://www.traxes.io/service/green-grid-compass/1.0.0/technical-documentation",
+      "access_method": "web.open",
+      "result": "Tool reported URL not accessible; no page content returned."
+    },
+    {
+      "url": "https://www.traxes.io/service/green-grid-compass/1.0.0/api-documentation",
+      "access_method": "web.open",
+      "result": "Tool reported URL not accessible; no page content returned."
+    },
+    {
+      "url": "https://www.greengrid-compass.eu/faq",
+      "access_method": "web.open",
+      "result": "Tool reported URL not accessible; no page content returned."
+    }
+  ],
+  "targeted_search_queries": [
+    "site:traxes.io/service/green-grid-compass/1.0.0 \"timestamp\"",
+    "site:traxes.io/service/green-grid-compass/1.0.0 \"UTC\"",
+    "site:greengrid-compass.eu/faq \"estimated\" \"data\"",
+    "site:greengrid-compass.eu \"2023\" \"2024\" missing"
+  ],
+  "search_result": "Only an already-known indexed methodology extract on CHP and Other categories was returned; no new primary evidence answering the three questions.",
+  "local_evidence_read": [
+    "C:/Forschungsarbeit/Opt_H2_Meric-h2/docs/Quellen.md",
+    "C:/Forschungsarbeit/Opt_H2_Meric-h2/docs/DYNAMISCHE_EMISSIONEN.md",
+    "tmp/green_grid_compass_20261017/payload/docs/literatur/materialien/green_grid_compass_20261017/inspection_receipt.json",
+    "tmp/emissions_step2_20261017/public_config_check.json",
+    "tmp/emissions_step2_20261017/public_endpoint_probe.json"
+  ],
+  "conclusion": {
+    "new_primary_evidence": false,
+    "interval_position": "unresolved",
+    "per_hour_quality_status": "unresolved",
+    "cause_of_specific_consumption_gap": "unresolved",
+    "inferred_cause": null,
+    "missing_values_filled": false,
+    "methodological_assumptions_selected": false,
+    "factor_release_granted": false,
+    "note": "These are access results of the listed tool calls, not a claim that the provider or its documentation is generally unavailable."
+  },
+  "actions_not_taken": [
+    "No further access attempts after parent instruction.",
+    "No registration, authentication, token use, provider contact, package installation or model run.",
+    "No Markdown, model-repository or scientific-input changes."
+  ]
+}

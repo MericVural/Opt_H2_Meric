@@ -1,0 +1,69 @@
+{
+  "schema_version": "electricitymaps-direct-consumption-release-1",
+  "release_id": "electricitymaps-direct-consumption-2024-de-snapshot-20260210-v1",
+  "provider": "Electricity Maps",
+  "zone": "DE_LU",
+  "source_zone": "DE",
+  "scope": "Operational",
+  "mix": "Consumption",
+  "unit": "kg_CO2e/MWh",
+  "interval_semantics": "interval_start",
+  "interval_minutes": 60,
+  "local_model_year": 2024,
+  "metric_id": "electricitymaps_provider_direct_grid_contribution",
+  "source_refs": [
+    "Q028",
+    "Q029",
+    "Q030",
+    "Q031",
+    "Q032"
+  ],
+  "accepted_quality_statuses": [
+    "SourceNotEstimated"
+  ],
+  "method_version": "Bound provider Direct CSV snapshot labelled2026-02-10; exact raw hashes below; no claim of an internally supplied provider algorithm revision.",
+  "decision": {
+    "file": "docs/literatur/materialien/electricitymaps_assessment_20261018/source_specific_review.json",
+    "sha256": "ce0fd091a2271ea7aee79f4bc7180d62469e67f2ac1a6cc6435e6b6e63284493"
+  },
+  "evidence": {
+    "interval_semantics": {
+      "file": "docs/literatur/materialien/electricitymaps_assessment_20261018/source_specific_review.json",
+      "sha256": "ce0fd091a2271ea7aee79f4bc7180d62469e67f2ac1a6cc6435e6b6e63284493"
+    },
+    "method_and_scope": {
+      "file": "docs/literatur/materialien/electricitymaps_assessment_20261018/source_specific_review.json",
+      "sha256": "ce0fd091a2271ea7aee79f4bc7180d62469e67f2ac1a6cc6435e6b6e63284493"
+    },
+    "quality_policy": {
+      "file": "docs/literatur/materialien/electricitymaps_assessment_20261018/source_specific_review.json",
+      "sha256": "ce0fd091a2271ea7aee79f4bc7180d62469e67f2ac1a6cc6435e6b6e63284493"
+    },
+    "spatial_scope": {
+      "file": "docs/literatur/materialien/electricitymaps_assessment_20261018/source_specific_review.json",
+      "sha256": "ce0fd091a2271ea7aee79f4bc7180d62469e67f2ac1a6cc6435e6b6e63284493"
+    }
+  },
+  "processing_code": {
+    "file": "prepare_electricitymaps_emission_factors.py",
+    "sha256": "193b5bee41cb5026afd8fee76a48aa683dfd58c98d3698096fc77787acc67ce8"
+  },
+  "preparation_report": {
+    "file": "outputs_h2/eu_case_studies/historical_2024/electricitymaps_prepared_20261018/hamburg_moorburg/preparation_report.json",
+    "sha256": "0e3c227a0e52c23b9e52e1e28c9fde2ebd78d1579824786f5ab3f6c6bf1061db"
+  },
+  "csv": {
+    "file": "outputs_h2/eu_case_studies/historical_2024/electricitymaps_prepared_20261018/hamburg_moorburg/electricitymaps_factors_unreleased.csv",
+    "sha256": "f3b68b39e8d0f2305d9f52004620731610faf1e80bfb85407c7ba60fecf2c6ea"
+  },
+  "source_files": [
+    {
+      "file": "docs/Csv_Daten_Elekricitymaps/snapshots_2026-02-10_DE-2023-hourly.csv",
+      "sha256": "086d430fd0e89756f18399b92e62afc9829697cb85ba36002f3f34c479c19ed7"
+    },
+    {
+      "file": "docs/Csv_Daten_Elekricitymaps/snapshots_2026-02-10_DE-2024-hourly.csv",
+      "sha256": "300a82a9433299c993053c15b8890f7dc0cc76c0281a153dd869a16ba1c9c493"
+    }
+  ]
+}

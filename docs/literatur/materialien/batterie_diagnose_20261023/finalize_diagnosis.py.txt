@@ -1,0 +1,210 @@
+"""Package the performed battery diagnosis; install documentation only with --install.
+
+No solver, model edit, parameter edit, or result replacement is performed here.
+"""
+from pathlib import Path
+from collections import Counter
+from datetime import datetime, timezone
+import argparse
+import hashlib
+import json
+import platform
+import shutil
+import xml.etree.ElementTree as ET
+
+import pandas as pd
+import scipy
+
+HERE = Path(__file__).resolve().parent
+ROOT = Path('C:/Forschungsarbeit/Opt_H2_Meric-h2')
+DEST = ROOT / 'docs/literatur/materialien/batterie_diagnose_20261023'
+JOB = ROOT / 'outputs_h2/gui_runs/20261021_150949UTC_d7d524aa896a'
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def read(name):
+    return json.loads((HERE / name).read_text(encoding='utf-8-sig'))
+
+
+def write_json(path, value):
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+
+def protected_check():
+    expected = read('protected_hashes.json')
+    actual = {p: sha(Path(p)) for p in expected}
+    changed = [p for p in expected if expected[p] != actual[p]]
+    assert not changed, changed
+    return dict(files_checked=len(expected), changed=changed, sha256=actual)
+
+
+DIAGNOSIS = '''
+
+### Vertiefte Diagnose der Batterie-Nullauslegung, 23.10.2026
+
+**Auftrag und Aussagegrenze:** Prüfung, ob eine technische Sperre den Batteriebetrieb verhindert oder ob die Nullauslegung aus dem implementierten Kostenmodell folgt. Die bestehenden Jahresergebnisse, Eingangswerte, Modellgleichungen und das ursprüngliche Ammoniakmodell bleiben unverändert. Neu ausgeführt wurden mathematische Hilfsprüfungen an den exakt eingefrorenen Jahresmatrizen und vorhandene Softwaretests. Die Hilfsprüfungen sind keine neuen wissenschaftlichen Szenarien und werden nicht in die GUI-Ergebnisregistrierung aufgenommen.
+
+**Tatsächlicher Fallbestand:** Das aktuelle Pipelineinventar findet 113 Ausführungsverzeichnisse: 87 auswählbare wissenschaftliche Ergebnispfade und 26 Software-Testfälle. Die 87 Pfade umfassen 20 GUI-Fälle und 67 historische Namibia-Pfade; sie sind keine 87 unabhängigen Batterieexperimente. Nur die vier Hamburg-D0-Fälle S0/S1/S2/S3 des Auftrags `20261021_150949UTC_d7d524aa896a` enthalten wissenschaftliche Ergebnisse mit aktivierter Batterie. Die übrigen 16 GUI-Fälle stammen aus früheren Aufträgen ohne Batterieanschluss: zweimal Hamburg D0, einmal Hamburg D1 und einmal Huelva D0, jeweils vier Szenarien. Alte Namibia-Schemata protokollieren den Batteriezustand nicht; fehlende Metadaten sind kein Beleg einer optimierten Nullauslegung. Die Konfiguration unterstützt Hamburg und Huelva mit D0/D1/D2, aber für Huelva sowie D1/D2 liegen noch keine entsprechenden wissenschaftlichen Batterieberechnungen vor. Konfiguration und ausgeführtes Ergebnis sind zu unterscheiden.
+
+**Nachgewiesene technische Funktion:** In den vier tatsächlichen Batteriefällen sind Energie- und Leistungsgrenzen von jeweils 0 bis 3.000 MWh bzw. MW vorhanden. Batterieinvestition, Ladeverbrauch und Entladeversorgung sind an Zielfunktion und Strombilanz angeschlossen. Für jede der vier exakten jährlichen MILP-Matrizen wurde ein eigener zulässiger Vektor mit positiver Ladung und Entladung konstruiert. Geprüft wurden sämtliche ursprünglichen Matrixzeilen, Variablengrenzen und ganzzahligen Lade-/Entlademodi. Die größte Verletzung liegt bei 2,55e-9 in den jeweiligen Zeileneinheiten, der Ganzzahligkeitsfehler bei null. Damit erzwingen die implementierten Restriktionen keine generell leere Batterie.
+
+Die Normierung auf 1 MWh dient nur dem mathematischen Gegenbeispiel. In S0/S1/S2 wird Netzladung eingefügt und der Netzbezug beim Entladen entsprechend vermindert; in S3 bleibt der Netzbezug null und die Windkapazität wird als bestehende Entscheidungsvariable erhöht. Dieser S3-Zeuge ist absichtlich nicht optimiert und erhöht Wind wegen des gewählten Standbyverlaufs um rund 976 MW. Er ist weder eine sinnvolle Auslegung noch eine Wirtschaftlichkeitsaussage. Die Kosten dieser konstruierten Zeugen dürfen nicht als optimale Kosten positiver Batterien gelesen werden. Exakte Konstruktionen und Prüfwerte: [Netzfälle](literatur/materialien/batterie_diagnose_20261023/feasible_cycles.json), [Inselfall](literatur/materialien/batterie_diagnose_20261023/offgrid_feasible_cycle.json), zugehörige Skripte im selben Ordner.
+
+**Zusätzliche Optimalitätsprüfung:** Die eingefrorenen Originalmatrizen wurden nach dem nativen Quellen-/Inputcheck abgefangen und allein für eine Hilfsrechnung um die Ganzzahligkeitsforderung erleichtert. Alle kontinuierlichen Nebenbedingungen, Kosten und Grenzen bleiben darin identisch. Für S0 und S3 stimmt das Hilfs-LP-Optimum mit dem gespeicherten MILP-Optimum bis auf weniger als 0,000003 EUR/Jahr überein; beide LP-Lösungen wählen ebenfalls null Batterie. Dies schließt für diese Fälle aus, dass allein die binäre Lade-/Entladeentscheidung eine günstigere Batterievariante verdeckt. Primale Residuen, Stationarität und dualer Zielfunktionswert sind protokolliert.
+
+Für S0 beträgt der duale Koeffizient der Energie-Untergrenze 31.720,45 EUR/(MWh·Jahr). Unter den unveränderten Annahmen liefert die duale Lösung damit numerisch die Schranke `J >= 15.403.958,49 + 31.720,45 × K_Bat,E` mit nominalem `K_Bat,E` in MWh, bis auf dokumentierte numerische Toleranzen. Eine vorgeschriebene Kapazität von mindestens 1 MWh würde somit mindestens rund 31.720 EUR/Jahr mehr kosten. Das ist eine Kostenuntergrenze, keine genau optimierte 1-MWh-Variante und kein ermittelter CAPEX-Break-even. Für S3 sind die entsprechenden Kapazitätsmarginalen null; daraus folgt keine positive Mehrkostenuntergrenze und kein Eindeutigkeitsnachweis.
+
+Die Hilfs-LPs für S1/S2 erreichten sowohl mit `highs` als auch mit `highs-ipm` das Zeitlimit von jeweils 240 Sekunden. Auch ein ergänzender S3-LP-Versuch mit einer Mindestkapazität von 1 MWh erreichte sein Zeitlimit. Diese fünf Versuche liefern keinen zusätzlichen Optimalitätsnachweis. Für S1/S2 bleiben die gespeicherten MILP-Statusmeldungen `optimal` mit Gap 0 sowie die neu geprüfte positive Zulässigkeit die verfügbare Evidenz. API-Bezug der Marginalen: Q014; [S0-Prüfung](literatur/materialien/batterie_diagnose_20261023/reference_relaxation.json), [S3-Prüfung](literatur/materialien/batterie_diagnose_20261023/off_grid_relaxation.json), alle Zeitlimit-Belege im [Gesamtnachweis](literatur/materialien/batterie_diagnose_20261023/diagnosis_receipt.json).
+
+**Modellstruktur und wirtschaftliche Einordnung:** Die Anlage liefert H₂. Die Optimierung kann günstigen Strom sofort in Wasserstoff umwandeln und diesen speichern, statt den Strom zuerst in der Batterie zwischenzulagern. Im H₂-Modell fehlen PEM-Mindestlast, Anfahrkosten, Rampen und ein Teillastwirkungsgrad; der Tank besitzt keine zeitabhängige Selbstentladung oder separate Entnahmeleistungsgrenze. Es gibt keine zusätzliche kontinuierlich zu versorgende Haber-Bosch-/ASU-Stromlast. Diese in `MODELL_UND_METHODIK.md`, §5 dokumentierte Flexibilität ist ein relevanter struktureller Unterschied zum ursprünglichen Ammoniakcode mit zusätzlichen Stromverbrauchern, optionalen HB-Betriebsbedingungen und Tankflussgrenzen. Es wurde kein neuer Ammoniaklauf gerechnet und keine Aktivierung sämtlicher Originaloptionen in einer bestimmten Studie behauptet.
+
+Eigene Nachrechnung der bestehenden Kostenansätze, keine neuen externen Parameter:
+
+| Kostenanteil pro Jahr | Hamburg | Huelva, nur Konfiguration |
+|---|---:|---:|
+| Nominale Batterie-Energiekapazität, EUR/(MWh·Jahr) | 59.242,97 | 66.739,82 |
+| Batterie-Leistung, EUR/(MW·Jahr) | 8.628,27 | 10.025,23 |
+| H₂-Tankkapazität, EUR/(kg·Jahr) | 58,21 | 68,55 |
+| Tankkapazität für H₂ aus 1 MWh Prozessstrom, EUR/Jahr | 1.066,96 | 1.256,48 |
+
+Die letzte Zeile verwendet den tatsächlichen PEM-/Verdichtungsbedarf von 0,0542875 MWh/kg erzeugtem H₂ und den vorhandenen Verdichtungsverlust: `(1−0,005)/0,0542875 = 18,32834 kg` speicherbarer bzw. lieferbarer Wasserstoff je MWh Prozessstrom, multipliziert mit den jährlichen Tankkosten. Dies vergleicht nur Kapazitätskosten unterschiedlicher Energieträger. Zusätzliche Elektrolyse-/Verdichtungsleistung, SOC-Bereich und Betriebs-/Umwandlungsverluste müssen für einen vollständigen Systemvergleich mitoptimiert werden. Die Batterie verwendet weiterhin vorläufig EUR 2025, die übrige H₂-Kostenbasis EUR 2023; keine Deflation oder externe CAPEX-Korrektur wurde vorgenommen. Offene vorgelagerte Kostenumfangs-/Quellenfragen aus Q005/Q015/Q046/Q062 bleiben bestehen.
+
+Die Strompreise sind stündlich variabel und enthalten 457 negative Stunden; ein fehlendes Preissignal erklärt die Nullauslegung nicht. Abregelung ist zulässig und eine Speicherung jedes Überschusses wird nicht verlangt. Das CO₂-Konto bewertet den tatsächlichen Batteriedispatch, fügt aber weder CO₂-Preis noch dynamische Emissionsobergrenze zur Kostenoptimierung hinzu. Die gemeinsame Systementscheidung ist belegt; der isolierte kausale Beitrag einzelner Annahmen, der Effizienz oder der H₂-Speicherung wurde nicht mit kontrollierten Sensitivitäten bestimmt. Eine reale Anlage muss daher nicht dieselbe Speicherwahl treffen.
+
+**Softwareprüfung und unveränderte Daten:** Zehn vorhandene Tests für Physik/Emissionsanschluss aller vier Szenarien sowie Gleichungs- und Kostenäquivalenz mit ausgeführtem Original-Ammoniakcode bestanden. Sie verwenden teilweise kurze synthetische Testfälle, keine neuen wissenschaftlichen Jahresresultate. Ein vorheriger Sammelfehler wegen fehlendem `PYTHONPATH` bleibt als fehlgeschlagener Versuch erhalten. Der historische Gesamtvalidierungsbericht des bestehenden Jahreslaufs meldet 344/344; er wurde in dieser Vertiefung nicht vollständig neu ausgeführt. 31 überwachte Code-, Original-Ammoniak-, Input- und Ergebnisdateien wurden abschließend hashidentisch geprüft. Diagnose-Skripte, Rohbelege, Inventar, Quellenverwendung, Versionsangaben und Grenzen: [Gesamtnachweis](literatur/materialien/batterie_diagnose_20261023/diagnosis_receipt.json), [Installations-/Hashprüfung](literatur/materialien/batterie_diagnose_20261023/installation_verification.json).
+
+**Ergebnis:** Keine technische Zwangsnull gefunden; die vier vorhandenen Batterielösungen wählen unter den bestehenden Modellannahmen keine Batterieinvestition. Eine Änderung der realen Anlagenrandbedingungen, eine andere wissenschaftlich begründete Kostenbasis oder eine bereits installierte Batterie wären jeweils gesondert zu definierende Untersuchungen. Keine Mindestkapazität, billigere Batterie, neue Prozessrestriktion oder andere wissenschaftliche Annahme wurde hier in das Modell übernommen.
+'''
+
+SOURCES = '''
+
+## Vertiefte Batterie-Nullauslegungsdiagnose, 23.10.2026
+
+**Q014 erweitert:** SciPy, versionsgebundene [Dokumentation `linprog(method="highs")`, Version 1.17.0](https://docs.scipy.org/doc/scipy-1.17.0/reference/optimize.linprog-highs.html), Abruf 23.10.2026. Geprüft: LP-Form, Ganzzahligkeitsargument, `lower/upper.marginals` und Vorzeichenkonvention in den Notes. Verwendung ausschließlich zur Interpretation der technischen LP-Hilfsprüfung in [DYNAMISCHE_EMISSIONEN.md](DYNAMISCHE_EMISSIONEN.md), Abschnitt „Vertiefte Diagnose der Batterie-Nullauslegung“. Installierte und für die Hilfsrechnung verwendete SciPy-Version: 1.17.1; Dokumentationsfassung 1.17.0 ist separat benannt. Die zusätzlich geöffnete unversionierte `linprog`-Seite zeigte Version 1.18.0 und wird nicht als Projektversion ausgegeben. Keine neue wissenschaftliche Eingangsgröße; API-Dokumentation ersetzt keine Validierung des H₂-Modells. [Quellenverwendungsbeleg](literatur/materialien/batterie_diagnose_20261023/source_review.json).
+
+**Q005 ergänzt, projektintern geprüfter Codebezug:** Originaldatei `C:/Forschungsarbeit/Opt_H2_Meric-main-git/opt_ammonia_functions.py`, Strombilanz um Zeilen 166–174, HB-Betriebsoptionen um 195–266, Batterie um 280–303 und H₂-Tankflussgrenzen um 304–326. Verwendung: Vergleich des implementierten Anlagenumfangs mit dem H₂-Modell. Code-SHA-256 und ausgeführte Originalgleichungs-/Kostenvergleiche im [Gesamtnachweis](literatur/materialien/batterie_diagnose_20261023/diagnosis_receipt.json). Kein neuer Ammoniaklauf und keine Behauptung, dass jede optionale Restriktion in einem konkreten Originalexperiment aktiv war. Der Codebezug bestätigt keine offene upstream Kostenherleitung.
+
+**Q004/Q005/Q006/Q015/Q046/Q062, bestehende Parameterbezüge:** Eigene Nachrechnung der bereits dokumentierten und verwendeten H₂-/Batterie-Kostenkoeffizienten; keine erneute vollständige Prüfung dieser Originalpublikationen und kein geänderter Parameter. Die gemischte Preisbasis sowie offene Batterie-Kostenumfangsfragen bleiben bestehen. Fachliche Ergebnisse und Aussagegrenzen ausschließlich in [DYNAMISCHE_EMISSIONEN.md](DYNAMISCHE_EMISSIONEN.md); technische Rechnungswerte im [Komponentenvergleich](literatur/materialien/batterie_diagnose_20261023/component_cost_comparison.json). Die Diagnose ist eine eigene Modellprüfung und wird nicht als zusätzliche externe Literatur gezählt.
+'''
+
+
+def prepare():
+    assert not (HERE / 'documentation_plan.json').exists(), 'Already prepared; do not replace evidence.'
+    inventory = read('inventory.json')
+    full = read('full_inventory.json')
+    protected = protected_check()
+    attempts = []
+    for name in ('reference_relaxation.json', 'red_monthly_relaxation.json',
+                 'red_hourly_relaxation.json', 'off_grid_relaxation.json',
+                 'red_monthly_relaxation_ipm.json', 'red_hourly_relaxation_ipm.json',
+                 'off_grid_probe_ipm.json'):
+        r = read(name)
+        attempts.append(dict(file=name, scenario=r['scenario'], status=r['status'],
+                             message=r['message'], seconds=r['seconds'],
+                             scientific_production_run=False))
+    prices = pd.read_csv(JOB / 'runs/000_D0/case_inputs/baseline.csv')['electricity_price']
+    passed = ET.parse(HERE / 'original_equations_tests_02.xml').getroot()[0]
+    first = ET.parse(HERE / 'original_equations_tests.xml').getroot()[0]
+    receipt = dict(
+        schema='battery-zero-diagnosis-1', created_at_utc=datetime.now(timezone.utc).isoformat(),
+        scope='All registered scientific result paths inventoried; exact frozen Hamburg D0 S0-S3 annual matrices inspected.',
+        baseline_job=str(JOB), python=platform.python_version(), scipy=scipy.__version__,
+        production_model_changed=False, new_scientific_assumptions=False,
+        native_optimization_results_created=False,
+        inventory_counts=full['counts'],
+        selectable_sites=dict(Counter(e['site_id'] for e in full['executions'] if e['selectable'])),
+        gui_inventory=inventory,
+        positive_witnesses=read('feasible_cycles.json') + [read('offgrid_feasible_cycle.json')],
+        auxiliary_attempts=attempts,
+        auxiliary_scope='Relaxations and normalized feasible vectors only; never new empirical scenarios or native result files.',
+        s0_lower_bound=dict(annual_intercept_eur=read('reference_relaxation.json')['diagnostics']['dual_objective'],
+                            annual_eur_per_nominal_mwh=read('reference_relaxation.json')['capacities']['energy_capacity']['lower_marginal'],
+                            interpretation='Numerical dual lower bound for original feasible set, not exact 1 MWh optimum or CAPEX break-even.'),
+        component_costs=read('component_cost_comparison.json'),
+        cost_comparison_formula='Tank annual cost per kg * (1 - 0.005) / 0.0542875; capacity-only comparison; no new empirical value.',
+        cost_comparison_limitations=['Extra PEM/compressor capacity excluded from component comparison.',
+                                    'Battery nominal and H2 process-equivalent energy differ; losses/SOC require whole-system comparison.',
+                                    'Original battery EUR2025 and other costs EUR2023 remain provisional mixed basis.'],
+        price_statistics=dict(hours=len(prices), negative_hours=int((prices < 0).sum()),
+                              min_eur_per_mwh=float(prices.min()), max_eur_per_mwh=float(prices.max()),
+                              mean_eur_per_mwh=float(prices.mean()), sample_std_eur_per_mwh=float(prices.std())),
+        software_tests=dict(successful_report='original_equations_tests_02.xml', successful_counts=passed.attrib,
+                            failed_report='original_equations_tests.xml', first_counts=first.attrib,
+                            first_failure='Collection failed because config_h2 was not on PYTHONPATH; repeated with repo path available.',
+                            scope='Existing selected tests only, synthetic regression and executed original source equivalence.',
+                            tested_source=str(ROOT / 'tests/test_battery_integration.py'),
+                            tested_source_sha256=sha(ROOT / 'tests/test_battery_integration.py')),
+        protected_before_documentation=protected,
+        source_use='source_review.json',
+        scientific_limits=['Only Hamburg D0 has actual scientific battery runs in this inventory.',
+                           'S1/S2 auxiliary LP attempts and S3 minimum-capacity LP timed out.',
+                           'No isolated causal effect from altering costs, H2 flexibility or process constraints measured.',
+                           'Hourly CO2 ledger is reporting, not a new CO2 objective or dynamic emissions cap.',
+                           'S3 feasibility witness is deliberately inefficient; added wind is not a proposed design.',
+                           'Software checks and optimality of this model are not empirical or full RED validation.'])
+    assert receipt['price_statistics']['negative_hours'] == 457
+    assert passed.attrib['tests'] == '10' and passed.attrib['errors'] == '0' and passed.attrib['failures'] == '0'
+    write_json(HERE / 'diagnosis_receipt.json', receipt)
+    staged = []
+    for filename, addition in [('DYNAMISCHE_EMISSIONEN.md', DIAGNOSIS), ('Quellen.md', SOURCES)]:
+        target = ROOT / 'docs' / filename
+        original = target.read_bytes()
+        assert 'Vertiefte Diagnose der Batterie-Nullauslegung, 23.10.2026' not in original.decode('utf-8-sig')
+        before = HERE / (filename + '.before.txt')
+        after = HERE / (filename + '.prepared.txt')
+        before.write_bytes(original)
+        # Preserve original bytes, including line endings; append only.
+        newline = '\r\n' if b'\r\n' in original else '\n'
+        after.write_bytes(original + addition.replace('\n', newline).encode('utf-8'))
+        staged.append(dict(target=str(target), before_sha256=sha(before), prepared_path=str(after), prepared_sha256=sha(after)))
+    artifact_names = [p.name for p in HERE.iterdir()
+                      if p.is_file() and p.suffix in ('.json', '.py', '.xml')
+                      and p.name not in ('documentation_plan.json', 'installation_verification.json')]
+    manifest = []
+    for name in sorted(artifact_names):
+        output_name = name + '.txt' if name.endswith('.py') else name
+        manifest.append(dict(source=str(HERE / name), destination=str(DEST / output_name), sha256=sha(HERE / name)))
+    write_json(HERE / 'documentation_plan.json', dict(documents=staged, artifacts=manifest, destination=str(DEST)))
+    print(json.dumps(dict(prepared_documents=[d['target'] for d in staged], artifacts=len(manifest), protected=protected['files_checked'])))
+
+
+def install():
+    plan = read('documentation_plan.json')
+    protected = protected_check()
+    assert not DEST.exists(), 'Evidence destination already exists; will not replace it.'
+    for d in plan['documents']:
+        assert sha(Path(d['target'])) == d['before_sha256'], 'Concurrent documentation edit: ' + d['target']
+        assert sha(Path(d['prepared_path'])) == d['prepared_sha256']
+    for a in plan['artifacts']:
+        assert sha(Path(a['source'])) == a['sha256']
+    DEST.mkdir()
+    for a in plan['artifacts']:
+        shutil.copyfile(a['source'], a['destination'])
+    for d in plan['documents']:
+        Path(d['target']).write_bytes(Path(d['prepared_path']).read_bytes())
+    verified_artifacts = [dict(path=a['destination'], sha256=sha(Path(a['destination'])),
+                               unchanged_copy=sha(Path(a['destination'])) == a['sha256']) for a in plan['artifacts']]
+    assert all(a['unchanged_copy'] for a in verified_artifacts)
+    documents = []
+    for d in plan['documents']:
+        p = Path(d['target'])
+        assert sha(p) == d['prepared_sha256']
+        assert p.read_bytes().startswith((HERE / (p.name + '.before.txt')).read_bytes())
+        documents.append(dict(path=str(p), before_sha256=d['before_sha256'], after_sha256=sha(p), change='append only'))
+    verification = dict(created_at_utc=datetime.now(timezone.utc).isoformat(), documents=documents,
+                        artifacts=verified_artifacts, protected=protected_check(),
+                        new_model_runs=False, production_code_changes=False)
+    write_json(HERE / 'installation_verification.json', verification)
+    shutil.copyfile(HERE / 'installation_verification.json', DEST / 'installation_verification.json')
+    print(json.dumps(dict(installed=True, documents=len(documents), artifacts=len(verified_artifacts),
+                          protected_files=protected['files_checked'], changed_protected_files=0)))
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--install', action='store_true')
+    args = parser.parse_args()
+    install() if args.install else prepare()

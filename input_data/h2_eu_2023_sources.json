@@ -1,0 +1,49 @@
+{
+  "schema_version": "eu-local-2023-sources-1",
+  "supplied_by": "user",
+  "retrieval_date": "not supplied",
+  "local_inspection_date": "2026-10-25",
+  "downloads_performed": false,
+  "files": {
+    "emissions_DE_2022": {
+      "file": "docs/2023 Wetter_Netz_Emmissionen/Dynamische Emmisionen/Deutschland/snapshots_2026-02-10_DE-2022-hourly.csv",
+      "sha256": "7dd1e60e9ba44fe650b7ca2f77000c1058f26dc11c427a1bc1a5d76c2a301e25"
+    },
+    "emissions_DE_2023": {
+      "file": "docs/2023 Wetter_Netz_Emmissionen/Dynamische Emmisionen/Deutschland/snapshots_2026-02-10_DE-2023-hourly.csv",
+      "sha256": "086d430fd0e89756f18399b92e62afc9829697cb85ba36002f3f34c479c19ed7"
+    },
+    "emissions_ES_2022": {
+      "file": "docs/2023 Wetter_Netz_Emmissionen/Dynamische Emmisionen/Spanien/snapshots_2026-02-10_ES-2022-hourly.csv",
+      "sha256": "60770d5b22faa70cf97d21d75982be483e8af37f230ea83ca6429b5c87d30158"
+    },
+    "emissions_ES_2023": {
+      "file": "docs/2023 Wetter_Netz_Emmissionen/Dynamische Emmisionen/Spanien/snapshots_2026-02-10_ES-2023-hourly.csv",
+      "sha256": "e4b8efd7d120893924b27a1df912e52d7c5d5f390ce318558c00dab80b060a51"
+    },
+    "weather_DE": {
+      "file": "docs/2023 Wetter_Netz_Emmissionen/Wetterdaten/ERA5_Hamburg/open-meteo-53.50N10.00E10m.csv",
+      "sha256": "d480f2bd55ad1d8ed09e6a15b8436fc79cd0c703017de292e940a473566d0139"
+    },
+    "weather_ES": {
+      "file": "docs/2023 Wetter_Netz_Emmissionen/Wetterdaten/ERA5_Huelva/open-meteo-37.25N7.00W17m.csv",
+      "sha256": "187b07c5a0852f2c94de37f7025fffb47e8c96836083283a0ff294ed54bceacc"
+    },
+    "prices_DE": {
+      "file": "docs/2023 Wetter_Netz_Emmissionen/Strompreise/Smard_DE_LU/Gro_handelspreise_202301010000_202401010000_Stunde (3).csv",
+      "sha256": "1ce4fc7302a23cb91d03549af59dc5b7426daf22ce37ea45223788b84eb35fd0"
+    },
+    "prices_ES": {
+      "file": "docs/2023 Wetter_Netz_Emmissionen/Strompreise/Ember_Ispanya/Spain_Strompreise_2023_lokales_Kalenderjahr.csv",
+      "sha256": "07b263584430453dbffe8516d4f8399197bf095d262def6e2938be871f25f214"
+    },
+    "prices_ES_parent": {
+      "file": "docs/2023 Wetter_Netz_Emmissionen/Strompreise/Ember_Ispanya/Spain_gesamter_Zeitraum.csv",
+      "sha256": "2c9a1384239a223617aa2c37f345894441cd0232ed8145302f82cbc0bbfcb34c"
+    }
+  },
+  "limitations": [
+    "CSV weather headers specify coordinates, UTC and units; ERA5 model selection is supplied by the user/folder, not encoded in the CSV.",
+    "Ember export is a user-supplied secondary price series; exact original retrieval URL/version not supplied. No independent OMIE comparison."
+  ]
+}

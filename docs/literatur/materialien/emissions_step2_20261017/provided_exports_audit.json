@@ -1,0 +1,172 @@
+{
+  "checked_utc": "2026-10-17T20:05:41.740554+00:00",
+  "scope": "Data audit of two daily exports; no factor/model release",
+  "source_refs": [
+    "Q021"
+  ],
+  "independent_readers": [
+    "ZIP/XML standard library",
+    "openpyxl 3.1.5 read_only"
+  ],
+  "reader_agreement": "Row counts, timestamps, metadata and raw file hashes agree",
+  "auditor_sha256": "6b32f297fd4c9b02feeb6d02f9a9bc7ee9bf38e256356dc7c4db11be503cb3fd",
+  "files": [
+    {
+      "source_file": "DE_LU_GhgEmissionIntensity_Hour_10_17_2026 3_43_21 PM.xlsx",
+      "source_ref": "Q021",
+      "source_sha256": "8f4e6e4a0f57b02d71edd6df8804f0075d9ae8c884781ec7fb4e5e1bfe5b57fe",
+      "source_bytes": 21191,
+      "format": "XLSX",
+      "excel_epoch": "1899-12-30T00:00:00",
+      "schema_range": "Data!A1:AB97",
+      "metadata_range": "Metadata!A1:B15",
+      "metadata": {
+        "dataset": "GHG_Emission_Intensity",
+        "generated_utc": "2026-10-17T15:43:14Z",
+        "period_start_utc": "2024-12-31T00:00:00Z",
+        "period_end_utc": "2024-12-31T23:59:59Z",
+        "latest_data_update_utc": "2026-07-02T16:56:50Z",
+        "row_count": "96",
+        "bidding_zone": "DE_LU",
+        "electricity_flow": "Consumption, Production",
+        "emission_type": "Lifecycle, Operational",
+        "aggregation_level": "Hourly",
+        "unit": "gCO2eqPerkWh",
+        "numeric_format": "0,0000",
+        "rounding_rule": "4 decimals, midpoint away from zero",
+        "timestamp_timezone": "UTC"
+      },
+      "data_rows": 96,
+      "unique_composite_keys": 96,
+      "distinct_timestamps": 24,
+      "first_timestamp_utc_declared": "2024-12-31T00:00:00Z",
+      "last_timestamp_utc_declared": "2024-12-31T23:00:00Z",
+      "groups": [
+        {
+          "electricity_flow": "Consumption",
+          "emission_type": "Lifecycle",
+          "rows": 24
+        },
+        {
+          "electricity_flow": "Consumption",
+          "emission_type": "Operational",
+          "rows": 24
+        },
+        {
+          "electricity_flow": "Production",
+          "emission_type": "Lifecycle",
+          "rows": 24
+        },
+        {
+          "electricity_flow": "Production",
+          "emission_type": "Operational",
+          "rows": 24
+        }
+      ],
+      "numeric_cells_checked": 2016,
+      "invalid_numeric_cells": [],
+      "negative_numeric_cells": [],
+      "sum_source_columns_max_absolute_difference": 5.684341886080802e-14,
+      "sum_diagnostic_unit": "gCO2eqPerkWh",
+      "sum_diagnostic_is_rounded_export_consistency_only": true,
+      "rounding_rule_declared": "4 decimals, midpoint away from zero",
+      "selected_consumption_rows": 24,
+      "selected_scope": "Operational",
+      "quality_fields": [],
+      "quality_status": "NotReported",
+      "quality_status_not_inferred_from_filled_totals": true,
+      "interval_start_semantics_verified": false,
+      "calendar_label_comparison_only": {
+        "expected_target_labels": 8784,
+        "source_labels_in_target": 23,
+        "missing_target_labels": 8761,
+        "source_labels_outside_target": 1,
+        "interpretation": "Set comparison of UTC timestamp labels only; does not assume interval-start semantics"
+      },
+      "scientific_release": false,
+      "operational_consumption_total_range": {
+        "min": 174.98,
+        "max": 335.7063,
+        "unit": "gCO2eqPerkWh"
+      },
+      "total_dictionary_definition": "Sum of all source columns for the row; empty when any source value is missing or the intensity is estimated.",
+      "original_unchanged": true
+    },
+    {
+      "source_file": "DE_LU_PowerBySource_Hour_10_17_2026 3_44_19 PM.xlsx",
+      "source_ref": "Q021",
+      "source_sha256": "d2865c4b36492449411045d3cf42fb29da45d05a718174aa03afc8733186f38e",
+      "source_bytes": 15291,
+      "format": "XLSX",
+      "excel_epoch": "1899-12-30T00:00:00",
+      "schema_range": "Data!A1:AA49",
+      "metadata_range": "Metadata!A1:B15",
+      "metadata": {
+        "dataset": "Electricity_Mix",
+        "generated_utc": "2026-10-17T15:44:12Z",
+        "period_start_utc": "2024-12-31T00:00:00Z",
+        "period_end_utc": "2024-12-31T23:59:59Z",
+        "latest_data_update_utc": "2026-07-02T16:56:50Z",
+        "row_count": "48",
+        "bidding_zone": "DE_LU",
+        "electricity_flow": "Consumption, Production",
+        "emission_type": "",
+        "aggregation_level": "Hourly",
+        "unit": "MW",
+        "numeric_format": "0,0000",
+        "rounding_rule": "4 decimals, midpoint away from zero",
+        "timestamp_timezone": "UTC"
+      },
+      "data_rows": 48,
+      "unique_composite_keys": 48,
+      "distinct_timestamps": 24,
+      "first_timestamp_utc_declared": "2024-12-31T00:00:00Z",
+      "last_timestamp_utc_declared": "2024-12-31T23:00:00Z",
+      "groups": [
+        {
+          "electricity_flow": "Consumption",
+          "emission_type": "",
+          "rows": 24
+        },
+        {
+          "electricity_flow": "Production",
+          "emission_type": "",
+          "rows": 24
+        }
+      ],
+      "numeric_cells_checked": 1008,
+      "invalid_numeric_cells": [],
+      "negative_numeric_cells": [],
+      "sum_source_columns_max_absolute_difference": 7.275957614183426e-12,
+      "sum_diagnostic_unit": "MW",
+      "sum_diagnostic_is_rounded_export_consistency_only": true,
+      "rounding_rule_declared": "4 decimals, midpoint away from zero",
+      "selected_consumption_rows": 24,
+      "selected_scope": null,
+      "quality_fields": [],
+      "quality_status": "NotReported",
+      "quality_status_not_inferred_from_filled_totals": true,
+      "interval_start_semantics_verified": false,
+      "calendar_label_comparison_only": {
+        "expected_target_labels": 8784,
+        "source_labels_in_target": 23,
+        "missing_target_labels": 8761,
+        "source_labels_outside_target": 1,
+        "interpretation": "Set comparison of UTC timestamp labels only; does not assume interval-start semantics"
+      },
+      "scientific_release": false,
+      "original_unchanged": true
+    }
+  ],
+  "cross_file_timestamp_zone_flow_keys_match": true,
+  "release_blockers": [
+    "Only one DE_LU day; full local-year 2024 series absent",
+    "ES file absent",
+    "No explicit per-row quality status",
+    "Interval start/end semantics unproven",
+    "Method/version specification questions from step 1 remain open"
+  ],
+  "scientific_release": false,
+  "model_inputs_changed": false,
+  "solver_run": false
+}

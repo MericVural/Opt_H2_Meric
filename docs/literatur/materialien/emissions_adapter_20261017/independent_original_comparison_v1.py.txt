@@ -1,0 +1,198 @@
+"""Standalone read-only comparison of three unreleased GGC CSVs with original XLSX cells.
+
+Uses only the Python standard library and openpyxl, never the adapter or model.
+The UTC labels below are compared as labels; interval position is not inferred.
+Run once: the evidence JSON is opened with mode 'x' and cannot be overwritten.
+"""
+from pathlib import Path
+from datetime import datetime, timedelta, timezone
+from decimal import Decimal, InvalidOperation
+from collections import Counter
+import csv
+import hashlib
+import json
+import math
+import sys
+
+import openpyxl
+from openpyxl.utils import get_column_letter
+
+WORK = Path(r"C:\Users\meric\OneDrive - Students RWTH Aachen University\Dokumente\ChatGPT\Forschungsarbeit\tmp\emissions_adapter_20261017")
+ORIGINALS = Path(r"C:\Forschungsarbeit\Opt_H2_Meric-h2\docs\csv_werte_GGC")
+OUTPUT = WORK / "independent_original_comparison_v1.json"
+CASES = [
+    ("DE_LU", "DE_LU", "DE_LU_GhgEmissionIntensity_Hour_10_17_2026 8_31_54 PM.xlsx"),
+    ("ES", "ES", "ES_GhgEmissionIntensity_Hour_10_17_2026 8_31_07 PM.xlsx"),
+    ("DE_LU_control", "DE_LU", "DE_LU_GhgEmissionIntensity_Hour_10_17_2026 8_46_19 PM.xlsx"),
+]
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def label(stamp):
+    return stamp.isoformat(timespec="seconds").replace("+00:00", "Z")
+
+def check(condition, message, errors):
+    if not condition:
+        errors.append(message)
+
+def compare_case(case_id, zone, filename, labels):
+    original = ORIGINALS / filename
+    folder = WORK / "runs_v1" / case_id
+    csv_path = folder / "ggc_source_labels_unreleased.csv"
+    report_path = folder / "preparation_report.json"
+    before = {"original": sha(original), "csv": sha(csv_path), "report": sha(report_path)}
+    errors = []
+    original_rows = {}
+    wb = openpyxl.load_workbook(original, read_only=True, data_only=True)
+    try:
+        metadata = {r[0]: r[1] for r in wb["Metadata"].iter_rows(min_row=2, values_only=True)}
+        check(metadata.get("timestamp_timezone") == "UTC", "Original metadata does not state UTC", errors)
+        check(metadata.get("bidding_zone") == zone, "Original metadata zone differs", errors)
+        check(metadata.get("aggregation_level") == "Hourly", "Original metadata is not Hourly", errors)
+        check(metadata.get("unit") == "gCO2eqPerkWh", "Original metadata unit differs", errors)
+        rows = wb["Data"].iter_rows(values_only=True)
+        header = next(rows)
+        fields = {name: pos for pos, name in enumerate(header)}
+        needed = ("timestamp_utc", "bidding_zone_code", "electricity_flow", "emission_type",
+                  "total_ghg_emission_intensity", "unit", "aggregation_level")
+        if not all(k in fields for k in needed):
+            raise ValueError("Original Data header lacks required named fields")
+        targets = set(labels)
+        for excel_row, values in enumerate(rows, 2):
+            if values[fields["electricity_flow"]] != "Consumption" or values[fields["emission_type"]] != "Operational":
+                continue
+            stamp = values[fields["timestamp_utc"]]
+            if not isinstance(stamp, datetime):
+                errors.append(f"Original row {excel_row}: timestamp is not datetime")
+                continue
+            if stamp.tzinfo is None:
+                stamp = stamp.replace(tzinfo=timezone.utc)
+            else:
+                stamp = stamp.astimezone(timezone.utc)
+            utc_label = label(stamp)
+            if utc_label not in targets:
+                continue
+            check(utc_label not in original_rows, f"Original duplicate label {utc_label}", errors)
+            original_rows[utc_label] = {
+                "zone": values[fields["bidding_zone_code"]],
+                "factor": values[fields["total_ghg_emission_intensity"]],
+                "source_row": excel_row,
+                "source_cell": f"Data!{get_column_letter(fields['total_ghg_emission_intensity'] + 1)}{excel_row}",
+                "unit": values[fields["unit"]],
+                "aggregation_level": values[fields["aggregation_level"]],
+            }
+    finally:
+        wb.close()
+
+    with csv_path.open("r", encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream)
+        csv_header = reader.fieldnames or []
+        prepared = list(reader)
+    check(len(labels) == 8784, "Independent target calendar not 8784 labels", errors)
+    check(set(original_rows) == set(labels), "Original target label coverage differs", errors)
+    check([row.get("source_utc_label") for row in prepared] == labels,
+          "Prepared labels differ from the exact ordered target label list", errors)
+    check(not any(name.startswith("interval") or name in {"timestamp", "timestamp_utc", "start", "end"}
+                  for name in csv_header), "Prepared CSV introduces an interval timestamp field", errors)
+    required_csv = {"source_utc_label", "zone", "mix", "scope", "factor_kg_co2e_per_mwh",
+                    "source_factor_raw", "source_row", "source_cell", "quality_status"}
+    check(required_csv.issubset(csv_header), "Prepared CSV lacks comparison fields", errors)
+
+    nonblank = 0
+    blanks = []
+    quality = Counter()
+    for pos, row in enumerate(prepared, 2):
+        utc_label = row.get("source_utc_label")
+        if utc_label not in original_rows:
+            errors.append(f"CSV row {pos}: no matching original label")
+            continue
+        src = original_rows[utc_label]
+        check(row.get("zone") == zone == src["zone"], f"{utc_label}: zone differs", errors)
+        check(row.get("mix") == "Consumption" and row.get("scope") == "Operational",
+              f"{utc_label}: mix/scope differs", errors)
+        check(row.get("source_row") == str(src["source_row"]), f"{utc_label}: source_row differs", errors)
+        check(row.get("source_cell") == src["source_cell"], f"{utc_label}: source_cell differs", errors)
+        check(src["unit"] == "gCO2eqPerkWh" and src["aggregation_level"] == "Hourly",
+              f"{utc_label}: original row unit/granularity differs", errors)
+        quality[row.get("quality_status")] += 1
+        check(row.get("quality_status") == "NotReported", f"{utc_label}: invented quality status", errors)
+        if src["factor"] is None:
+            check(row.get("factor_kg_co2e_per_mwh") == "" and row.get("source_factor_raw") == "",
+                  f"{utc_label}: original None was not preserved as blank", errors)
+            blanks.append({"source_utc_label": utc_label, "source_cell": src["source_cell"]})
+        else:
+            check(isinstance(src["factor"], (int, float)) and not isinstance(src["factor"], bool),
+                  f"{utc_label}: unexpected original numeric type", errors)
+            try:
+                factor = float(Decimal(row["factor_kg_co2e_per_mwh"]))
+                raw = float(Decimal(row["source_factor_raw"]))
+            except (ValueError, InvalidOperation, KeyError) as exc:
+                errors.append(f"{utc_label}: factor parse failed: {exc}")
+                continue
+            check(math.isfinite(factor), f"{utc_label}: nonfinite factor", errors)
+            check(factor == float(src["factor"]), f"{utc_label}: diagnostic factor differs from original float", errors)
+            check(raw == float(src["factor"]), f"{utc_label}: source raw value differs from original float", errors)
+            nonblank += 1
+
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    check(report.get("scientific_release") is False, "Report scientific_release is not false", errors)
+    check(report.get("interval_position_verified") is False, "Report infers interval position", errors)
+    check(report.get("model_input_written") is False, "Report claims model input written", errors)
+    check(report.get("solver_run") is False, "Report claims solver run", errors)
+    check(report.get("output", {}).get("usable_as_model_input") is False, "Report marks output usable", errors)
+    check(report.get("calendar_comparison_is_label_only") is True, "Report lacks label-only comparison status", errors)
+    check(report.get("target_label_count") == 8784 and report.get("selected_label_count") == 8784,
+          "Report target/selection count differs", errors)
+    check(report.get("missing_factor_values") == blanks, "Report missing factors differs from original cells", errors)
+    check(report.get("quality_status_counts") == dict(quality), "Report quality counts differ", errors)
+    check(report.get("source", {}).get("sha256") == before["original"], "Report original hash differs", errors)
+    check(report.get("source", {}).get("expected_sha256") == before["original"], "Report expected hash differs", errors)
+    check(Path(report.get("source", {}).get("path", "")).resolve() == original.resolve(), "Report original path differs", errors)
+    check(report.get("output", {}).get("sha256") == before["csv"], "Report CSV hash differs", errors)
+    after = {"original": sha(original), "csv": sha(csv_path), "report": sha(report_path)}
+    check(before == after, "Original or prepared evidence changed during independent read", errors)
+    return {
+        "case": case_id, "zone": zone, "original_file": str(original),
+        "prepared_csv": str(csv_path), "preparation_report": str(report_path),
+        "target_rows": len(labels), "original_selected_rows": len(original_rows),
+        "csv_selected_rows": len(prepared), "exact_float_comparisons": nonblank,
+        "original_none_preserved_as_blank": blanks, "quality_status_counts": dict(quality),
+        "source_row_and_cell_checked_for_every_row": True,
+        "interval_timestamp_created": False, "scientific_release": report.get("scientific_release"),
+        "hashes_before": before, "hashes_after": after,
+        "files_unchanged": before == after, "passed": not errors,
+        "error_count": len(errors), "errors": errors[:20],
+    }
+
+def main():
+    if OUTPUT.exists():
+        raise FileExistsError(f"Refusing a second evidence write: {OUTPUT}")
+    start = datetime(2023, 12, 31, 23, tzinfo=timezone.utc)
+    end = datetime(2024, 12, 31, 23, tzinfo=timezone.utc)
+    labels = [label(start + timedelta(hours=i)) for i in range(int((end - start).total_seconds() // 3600))]
+    cases = [compare_case(*case, labels) for case in CASES]
+    result = {
+        "schema_version": "independent-original-comparison-1",
+        "checked_utc": datetime.now(timezone.utc).isoformat(),
+        "read_only_comparison": True, "adapter_or_model_imported": False,
+        "script": str(Path(__file__).resolve()), "script_sha256": sha(Path(__file__)),
+        "python_version": sys.version, "openpyxl_version": openpyxl.__version__,
+        "label_comparison_only": True, "interval_semantics_inferred": False,
+        "target_start_inclusive": label(start), "target_end_exclusive": label(end),
+        "target_label_count": len(labels), "cases": cases,
+        "passed": all(case["passed"] for case in cases),
+        "model_runs": 0, "scientific_factor_release": False,
+    }
+    with OUTPUT.open("x", encoding="utf-8") as stream:
+        json.dump(result, stream, indent=2, ensure_ascii=False, allow_nan=False)
+        stream.write("\n")
+    print(json.dumps({"evidence": str(OUTPUT), "passed": result["passed"],
+                      "case_counts": [{"case": c["case"], "rows": c["csv_selected_rows"],
+                                       "nonblank": c["exact_float_comparisons"], "blanks": len(c["original_none_preserved_as_blank"]),
+                                       "errors": c["error_count"]} for c in cases]}, ensure_ascii=False))
+    return 0 if result["passed"] else 1
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+

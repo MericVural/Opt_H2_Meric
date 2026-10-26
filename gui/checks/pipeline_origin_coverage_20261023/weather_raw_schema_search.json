@@ -1,0 +1,71 @@
+{
+  "searched_roots": [
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-main-git"
+  ],
+  "counts": {
+    "csv_headers_checked": 741,
+    "small_json_candidates_checked": 6
+  },
+  "candidates": [
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\CSV_Datein_WETTER_NETZ\\csv_netzbezug_wetter_2024_20261018\\Hamburg_Moorburg\\01_Wetter\\hamburg_moorburg_weather_midpoints.csv",
+      "type": "weather_fields_csv",
+      "fixture": false,
+      "header": "timestamp,temp_air,ghi,dni,dhi,wind_speed,pressure",
+      "size_bytes": 469060
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\CSV_Datein_WETTER_NETZ\\csv_netzbezug_wetter_2024_20261018\\Huelva_La_Rabida\\01_Wetter\\huelva_la_rabida_weather_midpoints.csv",
+      "type": "weather_fields_csv",
+      "fixture": false,
+      "header": "timestamp,temp_air,ghi,dni,dhi,wind_speed,pressure",
+      "size_bytes": 477331
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\prepared\\hamburg_moorburg_weather_midpoints.csv",
+      "type": "weather_fields_csv",
+      "fixture": false,
+      "header": "timestamp,temp_air,ghi,dni,dhi,wind_speed,pressure",
+      "size_bytes": 469060
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\prepared\\huelva_la_rabida_weather_midpoints.csv",
+      "type": "weather_fields_csv",
+      "fixture": false,
+      "header": "timestamp,temp_air,ghi,dni,dhi,wind_speed,pressure",
+      "size_bytes": 477331
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\reproduction_prepared_final_contract\\hamburg_moorburg_weather_midpoints.csv",
+      "type": "weather_fields_csv",
+      "fixture": false,
+      "header": "timestamp,temp_air,ghi,dni,dhi,wind_speed,pressure",
+      "size_bytes": 469060
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\reproduction_prepared_final_contract\\huelva_la_rabida_weather_midpoints.csv",
+      "type": "weather_fields_csv",
+      "fixture": false,
+      "header": "timestamp,temp_air,ghi,dni,dhi,wind_speed,pressure",
+      "size_bytes": 477331
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2025\\step19\\prepared\\hamburg_moorburg_weather_midpoints.csv",
+      "type": "weather_fields_csv",
+      "fixture": false,
+      "header": "timestamp,temp_air,ghi,dni,dhi,wind_speed,pressure",
+      "size_bytes": 469099
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2025\\step19\\prepared\\huelva_la_rabida_weather_midpoints.csv",
+      "type": "weather_fields_csv",
+      "fixture": false,
+      "header": "timestamp,temp_air,ghi,dni,dhi,wind_speed,pressure",
+      "size_bytes": 475694
+    }
+  ],
+  "notes": [
+    "Only concrete file headers/schema signatures inspected. EU ERA5 data and test fixtures are not Namibia PVGIS provenance. No source attribution by coordinates or basename alone."
+  ]
+}

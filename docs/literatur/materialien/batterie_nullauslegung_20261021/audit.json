@@ -1,0 +1,392 @@
+{
+  "scope": "Read-only audit of Hamburg D0 2024 S0-S3; no new optimization or parameter change",
+  "job": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a",
+  "date": "2026-10-21",
+  "cases": [
+    {
+      "scenario": "reference",
+      "hours": 8784,
+      "solver_status": "optimal",
+      "gap": 0.0,
+      "battery_capacity_mwh": 0.0,
+      "battery_capacity_mw": 0.0,
+      "hourly_absolute_maxima": {
+        "battery_charge_mwh": 0.0,
+        "battery_discharge_mwh": 0.0,
+        "battery_energy_mwh": 0.0
+      },
+      "lcoh": 4.220262600314226,
+      "h2_storage_kg": 11062.587715369236,
+      "h2_production_range_kg_per_hour": [
+        0.0,
+        821.5402912619177
+      ],
+      "battery_validation_checks": 48,
+      "battery_validation_passed": true,
+      "battery_bounds": {
+        "energy_mwh": [
+          0,
+          3000.0
+        ],
+        "power_mw": [
+          0,
+          3000.0
+        ]
+      },
+      "battery_cost_coefficients": {
+        "battery_energy_capital_eur_per_year": [
+          "battery_energy_capacity_mwh",
+          29689.79014231668
+        ],
+        "battery_energy_replacement_eur_per_year": [
+          "battery_energy_capacity_mwh",
+          18353.177716557155
+        ],
+        "battery_energy_fixed_opex_eur_per_year": [
+          "battery_energy_capacity_mwh",
+          11200.0
+        ],
+        "battery_power_capital_eur_per_year": [
+          "battery_power_capacity_mw",
+          5301.748239699407
+        ],
+        "battery_power_replacement_eur_per_year": [
+          "battery_power_capacity_mw",
+          1326.5234606688384
+        ],
+        "battery_power_fixed_opex_eur_per_year": [
+          "battery_power_capacity_mw",
+          2000.0
+        ]
+      },
+      "roundtrip_efficiency_excluding_standby": 0.9101159999999999,
+      "cost_price_basis": {
+        "source": "Q005: original ammonia battery equations and technology_costs.xlsx costs rows 2,9-21; Q015/Q046 upstream trace",
+        "source_ids": [
+          "Q005",
+          "Q015",
+          "Q046"
+        ],
+        "original_workbook_sha256": "19bdf7beb9e1722928ab029f6e8aab3a1ed5e455210e6cb1d3101356b6f06194",
+        "parameter_record": "input_data/h2_battery_cost_basis.json",
+        "source_review": "docs/literatur/materialien/batterie_capex_quellen_20261020/review.json",
+        "status": "user_approved_provisional_mixed_price_basis",
+        "price_year": 2025,
+        "other_model_cost_price_year": 2023,
+        "finance_basis": "real",
+        "price_conversion_applied": false,
+        "wacc_basis": "user_approved_h2_site_rate",
+        "decision_date": "2026-10-20",
+        "financing_reference_year": 2021,
+        "limitations": [
+          "Provisional combination of battery EUR 2025 and remaining model EUR 2023; no harmonized purchasing-power cost result.",
+          "Upstream CAPEX conversion and overlap of energy/power cost scope remain unresolved.",
+          "H2 financing rate applied to battery by explicit user decision; not a measured battery financing quote."
+        ]
+      }
+    },
+    {
+      "scenario": "red_monthly",
+      "hours": 8784,
+      "solver_status": "optimal",
+      "gap": 0.0,
+      "battery_capacity_mwh": 0.0,
+      "battery_capacity_mw": 0.0,
+      "hourly_absolute_maxima": {
+        "battery_charge_mwh": 0.0,
+        "battery_discharge_mwh": 0.0,
+        "battery_energy_mwh": 0.0
+      },
+      "lcoh": 5.56407032840695,
+      "h2_storage_kg": 15641.026628871206,
+      "h2_production_range_kg_per_hour": [
+        0.0,
+        736.292878193891
+      ],
+      "battery_validation_checks": 48,
+      "battery_validation_passed": true,
+      "battery_bounds": {
+        "energy_mwh": [
+          0,
+          3000.0
+        ],
+        "power_mw": [
+          0,
+          3000.0
+        ]
+      },
+      "battery_cost_coefficients": {
+        "battery_energy_capital_eur_per_year": [
+          "battery_energy_capacity_mwh",
+          29689.79014231668
+        ],
+        "battery_energy_replacement_eur_per_year": [
+          "battery_energy_capacity_mwh",
+          18353.177716557155
+        ],
+        "battery_energy_fixed_opex_eur_per_year": [
+          "battery_energy_capacity_mwh",
+          11200.0
+        ],
+        "battery_power_capital_eur_per_year": [
+          "battery_power_capacity_mw",
+          5301.748239699407
+        ],
+        "battery_power_replacement_eur_per_year": [
+          "battery_power_capacity_mw",
+          1326.5234606688384
+        ],
+        "battery_power_fixed_opex_eur_per_year": [
+          "battery_power_capacity_mw",
+          2000.0
+        ]
+      },
+      "roundtrip_efficiency_excluding_standby": 0.9101159999999999,
+      "cost_price_basis": {
+        "source": "Q005: original ammonia battery equations and technology_costs.xlsx costs rows 2,9-21; Q015/Q046 upstream trace",
+        "source_ids": [
+          "Q005",
+          "Q015",
+          "Q046"
+        ],
+        "original_workbook_sha256": "19bdf7beb9e1722928ab029f6e8aab3a1ed5e455210e6cb1d3101356b6f06194",
+        "parameter_record": "input_data/h2_battery_cost_basis.json",
+        "source_review": "docs/literatur/materialien/batterie_capex_quellen_20261020/review.json",
+        "status": "user_approved_provisional_mixed_price_basis",
+        "price_year": 2025,
+        "other_model_cost_price_year": 2023,
+        "finance_basis": "real",
+        "price_conversion_applied": false,
+        "wacc_basis": "user_approved_h2_site_rate",
+        "decision_date": "2026-10-20",
+        "financing_reference_year": 2021,
+        "limitations": [
+          "Provisional combination of battery EUR 2025 and remaining model EUR 2023; no harmonized purchasing-power cost result.",
+          "Upstream CAPEX conversion and overlap of energy/power cost scope remain unresolved.",
+          "H2 financing rate applied to battery by explicit user decision; not a measured battery financing quote."
+        ]
+      }
+    },
+    {
+      "scenario": "red_hourly",
+      "hours": 8784,
+      "solver_status": "optimal",
+      "gap": 0.0,
+      "battery_capacity_mwh": 0.0,
+      "battery_capacity_mw": 0.0,
+      "hourly_absolute_maxima": {
+        "battery_charge_mwh": 0.0,
+        "battery_discharge_mwh": 0.0,
+        "battery_energy_mwh": 0.0
+      },
+      "lcoh": 7.185871159468758,
+      "h2_storage_kg": 126536.64048753728,
+      "h2_production_range_kg_per_hour": [
+        0.0,
+        945.9894545788776
+      ],
+      "battery_validation_checks": 48,
+      "battery_validation_passed": true,
+      "battery_bounds": {
+        "energy_mwh": [
+          0,
+          3000.0
+        ],
+        "power_mw": [
+          0,
+          3000.0
+        ]
+      },
+      "battery_cost_coefficients": {
+        "battery_energy_capital_eur_per_year": [
+          "battery_energy_capacity_mwh",
+          29689.79014231668
+        ],
+        "battery_energy_replacement_eur_per_year": [
+          "battery_energy_capacity_mwh",
+          18353.177716557155
+        ],
+        "battery_energy_fixed_opex_eur_per_year": [
+          "battery_energy_capacity_mwh",
+          11200.0
+        ],
+        "battery_power_capital_eur_per_year": [
+          "battery_power_capacity_mw",
+          5301.748239699407
+        ],
+        "battery_power_replacement_eur_per_year": [
+          "battery_power_capacity_mw",
+          1326.5234606688384
+        ],
+        "battery_power_fixed_opex_eur_per_year": [
+          "battery_power_capacity_mw",
+          2000.0
+        ]
+      },
+      "roundtrip_efficiency_excluding_standby": 0.9101159999999999,
+      "cost_price_basis": {
+        "source": "Q005: original ammonia battery equations and technology_costs.xlsx costs rows 2,9-21; Q015/Q046 upstream trace",
+        "source_ids": [
+          "Q005",
+          "Q015",
+          "Q046"
+        ],
+        "original_workbook_sha256": "19bdf7beb9e1722928ab029f6e8aab3a1ed5e455210e6cb1d3101356b6f06194",
+        "parameter_record": "input_data/h2_battery_cost_basis.json",
+        "source_review": "docs/literatur/materialien/batterie_capex_quellen_20261020/review.json",
+        "status": "user_approved_provisional_mixed_price_basis",
+        "price_year": 2025,
+        "other_model_cost_price_year": 2023,
+        "finance_basis": "real",
+        "price_conversion_applied": false,
+        "wacc_basis": "user_approved_h2_site_rate",
+        "decision_date": "2026-10-20",
+        "financing_reference_year": 2021,
+        "limitations": [
+          "Provisional combination of battery EUR 2025 and remaining model EUR 2023; no harmonized purchasing-power cost result.",
+          "Upstream CAPEX conversion and overlap of energy/power cost scope remain unresolved.",
+          "H2 financing rate applied to battery by explicit user decision; not a measured battery financing quote."
+        ]
+      }
+    },
+    {
+      "scenario": "off_grid",
+      "hours": 8784,
+      "solver_status": "optimal",
+      "gap": 0.0,
+      "battery_capacity_mwh": 0.0,
+      "battery_capacity_mw": 0.0,
+      "hourly_absolute_maxima": {
+        "battery_charge_mwh": 0.0,
+        "battery_discharge_mwh": 0.0,
+        "battery_energy_mwh": 0.0
+      },
+      "lcoh": 7.257374473953866,
+      "h2_storage_kg": 126264.0192349564,
+      "h2_production_range_kg_per_hour": [
+        0.0,
+        942.8966274209812
+      ],
+      "battery_validation_checks": 48,
+      "battery_validation_passed": true,
+      "battery_bounds": {
+        "energy_mwh": [
+          0,
+          3000.0
+        ],
+        "power_mw": [
+          0,
+          3000.0
+        ]
+      },
+      "battery_cost_coefficients": {
+        "battery_energy_capital_eur_per_year": [
+          "battery_energy_capacity_mwh",
+          29689.79014231668
+        ],
+        "battery_energy_replacement_eur_per_year": [
+          "battery_energy_capacity_mwh",
+          18353.177716557155
+        ],
+        "battery_energy_fixed_opex_eur_per_year": [
+          "battery_energy_capacity_mwh",
+          11200.0
+        ],
+        "battery_power_capital_eur_per_year": [
+          "battery_power_capacity_mw",
+          5301.748239699407
+        ],
+        "battery_power_replacement_eur_per_year": [
+          "battery_power_capacity_mw",
+          1326.5234606688384
+        ],
+        "battery_power_fixed_opex_eur_per_year": [
+          "battery_power_capacity_mw",
+          2000.0
+        ]
+      },
+      "roundtrip_efficiency_excluding_standby": 0.9101159999999999,
+      "cost_price_basis": {
+        "source": "Q005: original ammonia battery equations and technology_costs.xlsx costs rows 2,9-21; Q015/Q046 upstream trace",
+        "source_ids": [
+          "Q005",
+          "Q015",
+          "Q046"
+        ],
+        "original_workbook_sha256": "19bdf7beb9e1722928ab029f6e8aab3a1ed5e455210e6cb1d3101356b6f06194",
+        "parameter_record": "input_data/h2_battery_cost_basis.json",
+        "source_review": "docs/literatur/materialien/batterie_capex_quellen_20261020/review.json",
+        "status": "user_approved_provisional_mixed_price_basis",
+        "price_year": 2025,
+        "other_model_cost_price_year": 2023,
+        "finance_basis": "real",
+        "price_conversion_applied": false,
+        "wacc_basis": "user_approved_h2_site_rate",
+        "decision_date": "2026-10-20",
+        "financing_reference_year": 2021,
+        "limitations": [
+          "Provisional combination of battery EUR 2025 and remaining model EUR 2023; no harmonized purchasing-power cost result.",
+          "Upstream CAPEX conversion and overlap of energy/power cost scope remain unresolved.",
+          "H2 financing rate applied to battery by explicit user decision; not a measured battery financing quote."
+        ]
+      }
+    }
+  ],
+  "files": {
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\reference\\summary.csv": "4e4fbb039ed2e36b50513f11f8ed8a166c6bd7f5b3a04c77cb0fc0a0eedafea5",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\reference\\hourly_operation.csv": "444333984dcd5a7fcde16c55193b21033c442d9b41b90e8cb548f7859c909bb3",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\reference\\run_metadata.json": "4259f35aacc4ad727b88f7494255fc4889295dcd787718002e7e1e9194b896b2",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\red_monthly\\summary.csv": "8ea535d66e3dda4f9a9330fddca28328c261cebb7ef357ac7a938ae642ee79f3",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\red_monthly\\hourly_operation.csv": "0e923d3f130354b49f23d0a33210ac7d9594a8a00e0cc4c307d2eb26d53d75f4",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\red_monthly\\run_metadata.json": "b5e9c9b93b30a9ab0ca924f15e38f8af8dad89d3bb42b1fd5893ab71ff30be8f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\red_hourly\\summary.csv": "6d9238e0f30f74e2960ae9ed66b0aeb19b62bbc09344cc3279ec4e084a44b841",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\red_hourly\\hourly_operation.csv": "0c3a70801ae36959f0ce41763b891cd98a2a2f5d7a7db69fd7554631abe2b67f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\red_hourly\\run_metadata.json": "c7235c1ac6b206f97e1ae2c26a7d965149c7d41f16f10da35098c5f0c5a88e2e",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\off_grid\\summary.csv": "663925b87311ea57e7cbf9c6a9db1d7409676a657eb3ff604129c4ef6d4d9f17",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\off_grid\\hourly_operation.csv": "e82ae8ff31a6209c5e22a13a09ffbaed3e135be9aa7ed0c2769d0f4d85b5a93a",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\off_grid\\run_metadata.json": "e6fc59d9ec08194746e9a3d9379389a63a97cd2f504b6bd7824569f6b7f96211",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\validation\\validation_report.json": "8bd4d82a4f017e5dc236d7f6ab3802f615e04252c8aff2cf37bc018195f75ffe"
+  },
+  "interpretation_limit": "Individual causal contributions of CAPEX, H2 flexibility and efficiency have not been isolated by sensitivity runs.",
+  "saved_validation": {
+    "schema_version": "1.1",
+    "created_at_utc": "2026-10-21T15:34:20.940182+00:00",
+    "method": "UnabhÃ¤ngige Ex-post-Nachrechnung aus exportierten CSV- und JSON-Dateien",
+    "source_comparison": {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\scenario_comparison.csv",
+      "sha256": "ae54200c9bd5eddc1e7b958b25a2a27269d72777c3ebb8738198904d32166fc7"
+    },
+    "expected_hours_per_scenario": 8784,
+    "number_of_scenarios": 4,
+    "number_of_checks": 344,
+    "passed_checks": 344,
+    "failed_checks": 0,
+    "all_checks_passed": true,
+    "tolerances": {
+      "electricity_mwh": 1e-06,
+      "hydrogen_kg": 0.0001,
+      "annual_cost_eur": 0.05,
+      "relative": 1e-08
+    },
+    "scope_note": "Die PrÃ¼fung validiert numerische Modellbilanzen, Ergebnisexport, monatliche beziehungsweise stÃ¼ndliche Strommengen-Korrelation und den implementierten THG-Teil. Im regulatory_only-Modus bestÃ¤tigt sie auÃŸerdem das explizite Nichtbewerten betrieblicher Emissionen; fehlende Werte sind kein Nullergebnis. Externe Nachweise zu ZusÃ¤tzlichkeit, geografischer Korrelation, Gebotszone, Vertrag und Allokation bleiben auÃŸerhalb dieser technischen Validierung.",
+    "output_files": {
+      "checks": "validation_checks.csv",
+      "samples": "validation_samples.csv",
+      "report": "validation_report.json"
+    }
+  },
+  "frozen_code_matches_current": {
+    "h2_battery.py": true,
+    "h2_battery_carbon.py": true,
+    "h2_battery_validation.py": true,
+    "opt_hydrogen_functions.py": true
+  },
+  "code_sha256": {
+    "h2_battery.py": "3650c71e59db3eefd90b8d590f218e5c48bc20bbceadfa365904a3821f1ac273",
+    "h2_battery_carbon.py": "c0a6a9516dd68a9db4a71612eba6d92a7c31909ca6ad36c561b2830a96d4878d",
+    "h2_battery_validation.py": "717617af647e77c1d538ba8c76cde61053040462ef47c44686f2d5e42d7bbe15",
+    "opt_hydrogen_functions.py": "52fd75e73ecf2b436cc497b9dd0825078efd7e647e08da4c36efa22fd6761ce5"
+  },
+  "audited_results_unchanged": true,
+  "audit_script_sha256": "9cfecc0ae4c06f6449ad9fa7cb3f418ab426f541dae210b4f94600c4c557a913"
+}

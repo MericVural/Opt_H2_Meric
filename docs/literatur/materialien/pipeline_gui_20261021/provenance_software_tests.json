@@ -1,0 +1,30 @@
+{
+  "created_at_utc": "2026-10-21T20:05:57.045127+00:00",
+  "scope": "SYNTHETIC SOFTWARE FIXTURES ONLY; no scientific model calculations",
+  "solver_calls": 0,
+  "argv": [
+    "C:\\Users\\meric\\anaconda3\\envs\\h2-model\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\pipeline_work\\staged\\tests\\test_pipeline_provenance.py",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp",
+    "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\pipeline_work\\qa\\pea835bff",
+    "--tb=short",
+    "--junitxml",
+    "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\pipeline_work\\qa\\provenance_pytest.xml"
+  ],
+  "exit_code": 0,
+  "stdout": "...................                                                      [100%]\n19 passed in 4.15s\n",
+  "stderr": "",
+  "module_sha256": "0d774b7b8c90ed33e749c8a3d847aeb3b88e58ce7a0116f1b8693171a4662e56",
+  "tests_sha256": "d548eb49ac1b5095a7898fcdd8257b1f94ad7a95cf2ade20a5d0a79f2365f94a",
+  "initial_environment_failures": [
+    "Default pytest temp root could not be created in sandbox, before any test body ran.",
+    "First explicit workspace temp path exceeded Windows legacy path length; fixed by short dedicated basetemp and short test directories."
+  ],
+  "real_project_report": "provenance_real_cases.json"
+}

@@ -1,0 +1,56 @@
+{
+  "work_step": "dynamic_emissions_step2_access_check",
+  "checked_on": "2026-10-17",
+  "source_refs": [
+    "Q021",
+    "Q022"
+  ],
+  "download_page": "https://www.greengrid-compass.eu/download",
+  "observed_portal_selection": {
+    "zone": "DE_LU",
+    "format": "CSV",
+    "resolution": "Hourly",
+    "indicator": "GHG emission intensity",
+    "calculation_type": "Consumption",
+    "emission_type": "Operational",
+    "start_date_ui": "31/12/2023",
+    "end_date_ui": "01/01/2025",
+    "date_inclusivity_and_timezone_verified": false
+  },
+  "portal_message": "Download complete",
+  "csv_bytes_received": false,
+  "csv_schema_verified": false,
+  "factor_dataset_sha256": null,
+  "de_lu_2024_completeness_audited": false,
+  "es_2024_completeness_audited": false,
+  "public_config_check": {
+    "url": "https://www.greengrid-compass.eu/appsettings.Prd.json",
+    "status": 200,
+    "retrieved_utc": "2026-10-17T15:26:45.660241+00:00",
+    "bytes": 213,
+    "sha256": "e03b108ab9fe4aa347ee2bc7d936977e47c4860127b8e2ec44545aa70e76956f",
+    "public_endpoints_only": [
+      {
+        "field": "ServiceUrls.BackendUrl",
+        "public_url_without_query": "https://www.greengrid-compass.eu/api"
+      }
+    ],
+    "credentials_extracted_or_used": false
+  },
+  "single_unconfirmed_public_route_probe": {
+    "url": "https://www.greengrid-compass.eu/api/v1/co2-intensity?start=2023-12-31T23%3A00%3A00Z&end=2024-01-01T00%3A00%3A00Z&zone=DE_LU&time-resolution=Hourly&calculation-type=Consumption&emission-type=Operational",
+    "retrieved_utc": "2026-10-17T15:27:14.810166+00:00",
+    "status": 200,
+    "content_type": "text/html",
+    "bytes": 3846,
+    "sha256": "19511bc407789b1570b59b6f5f7c8d8efcad1df00bbe144f6679899b3dc548b4",
+    "authentication_used": false,
+    "route_confirmed_by_provider": false,
+    "not_a_verified_factor_response": true
+  },
+  "probe_interpretation": "HTML application fallback; not a data response and not a verified public factor endpoint",
+  "api_account_created": false,
+  "api_terms_accepted": false,
+  "credentials_extracted_or_used": false,
+  "scientific_release": false
+}

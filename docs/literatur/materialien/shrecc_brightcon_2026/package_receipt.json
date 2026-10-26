@@ -1,0 +1,112 @@
+{
+  "metadata_url": "https://pypi.org/pypi/shrecc/0.1.1/json",
+  "package": "shrecc",
+  "version": "0.1.1",
+  "retrieved_utc": "2026-10-17T11:06:45.940153+00:00",
+  "url": "https://files.pythonhosted.org/packages/38/41/1c5b01070e17aee11619cd35be1a3117a91853c45102188244f4d01e5930/shrecc-0.1.1-py3-none-any.whl",
+  "bytes": 255743,
+  "sha256": "6722c01964b32a72e74b1b9d661f40125ef73bc4ca52db4dfd643418e2e993d6",
+  "uploaded": "2026-07-30T07:50:26.532289Z",
+  "members": [
+    {
+      "path": "shrecc/__init__.py",
+      "sha256": "1e505765a6c469663547a018f6c63be3676df6e563af307b547b92b3371c2986",
+      "lines": 22
+    },
+    {
+      "path": "shrecc/_legacy_database.py",
+      "sha256": "7c88577692d46e00cf30249dd57a970ca3a3ff682806880ac40584f1f3c6b4b9",
+      "lines": 156
+    },
+    {
+      "path": "shrecc/_legacy_treatment.py",
+      "sha256": "a2dd72fbd38532917367ec48c06865539396f063e40fad3e195d10d9f85ae0fd",
+      "lines": 404
+    },
+    {
+      "path": "shrecc/_legacy_tyndp.py",
+      "sha256": "2e11fd3562924eaed3e027de1aa8d30099ca220019eabc8a8e5ef41031b36b7e",
+      "lines": 258
+    },
+    {
+      "path": "shrecc/activity_mapping.py",
+      "sha256": "4999430d65290da5c631c68a277ef9fae95ffb20100f4f211a25fb79834d25d1",
+      "lines": 30
+    },
+    {
+      "path": "shrecc/analysis.py",
+      "sha256": "702e43a5aab4f89da61ad4c3d1197e10146332f320e8a102036c7e455762295a",
+      "lines": 482
+    },
+    {
+      "path": "shrecc/database.py",
+      "sha256": "bcaada2d55d379aa808738bea365d4b82ed306b76b36bc9773a65185c280abab",
+      "lines": 623
+    },
+    {
+      "path": "shrecc/download.py",
+      "sha256": "91f4a31c1d7eb3f14a74e1213528a7250cd496f9b5b757d76a1f0b6522f390ba",
+      "lines": 34
+    },
+    {
+      "path": "shrecc/energy_charts.py",
+      "sha256": "e2559f8287fb27abb3f9d7adf24cbe830084e710651628e86fcf43f428b92f3d",
+      "lines": 774
+    },
+    {
+      "path": "shrecc/lcia.py",
+      "sha256": "02352207302426310e11700dc1c561a9531ee6e3a9b387d729b985ee04ba2374",
+      "lines": 421
+    },
+    {
+      "path": "shrecc/mapping.py",
+      "sha256": "7521edb6f67737bc6225fef407c67e72bdbf015cfafd479d97ac91f27b74030b",
+      "lines": 859
+    },
+    {
+      "path": "shrecc/pipeline.py",
+      "sha256": "d893750691c7c4b71e066cf2f59f5c496151f2c20a7c330aad2a04ae9e95c5fc",
+      "lines": 1184
+    },
+    {
+      "path": "shrecc/premise_mapping.py",
+      "sha256": "c07f471bcd678d9a5bf628ca286ab6a99d88bccac9a8f7a56fe38fc4474705cd",
+      "lines": 1056
+    },
+    {
+      "path": "shrecc/result_store.py",
+      "sha256": "fb365ea48fd74603a6c8804b103b7ae9a8e0fe7e6542101aef354a827a341511",
+      "lines": 263
+    },
+    {
+      "path": "shrecc/solver.py",
+      "sha256": "a0770470c24c8e3a14eea59893e51cd20ca15629911f7466908c3c1c029ffda8",
+      "lines": 438
+    },
+    {
+      "path": "shrecc/treatment.py",
+      "sha256": "aa7932277911b63760fd3d2889de5a5172af8b32ee2019381442f4ebb9fe9d8a",
+      "lines": 35
+    },
+    {
+      "path": "shrecc/treatment_fiona.py",
+      "sha256": "041a1241ac47b92ddc4ace715771dc70b46ab291dfe58dfe5c474fad384b3dc6",
+      "lines": 69
+    },
+    {
+      "path": "shrecc/tyndp.py",
+      "sha256": "e047388493870396e97221d840e55075d4b40cf78a6d2f9e60e948238bea834a",
+      "lines": 1538
+    },
+    {
+      "path": "shrecc/data/__init__.py",
+      "sha256": "defa160076cd731b54306be78698c806cd8e8e3a78db2aa9fbc59ad35011752e",
+      "lines": 1
+    },
+    {
+      "path": "shrecc/data/tyndp/__init__.py",
+      "sha256": "556907135eee6dbd333bb6f991a9c5115146859bede627fcb9a09a83d93c97a9",
+      "lines": 1
+    }
+  ]
+}

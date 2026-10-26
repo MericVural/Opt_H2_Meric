@@ -1,0 +1,73 @@
+{
+  "checked_utc": "2026-10-18T10:18:13.518736+00:00",
+  "scope": "Read-only timestamp comparison of the three user-specified Hamburg files; no emissions calculation.",
+  "files": {
+    "profiles": {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\CSV_Datein_WETTER_NETZ\\csv_netzbezug_wetter_2024_20261018\\Hamburg_Moorburg\\02_Profile_Strompreise\\hamburg_moorburg_profiles_prices_unreleased.csv",
+      "sha256": "01727f4a1e46750193fc5e07195e93e7e791f6b83daa128566069d71415c771b"
+    },
+    "weather": {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\CSV_Datein_WETTER_NETZ\\csv_netzbezug_wetter_2024_20261018\\Hamburg_Moorburg\\01_Wetter\\hamburg_moorburg_weather_midpoints.csv",
+      "sha256": "38c836edbdcab5a320cdc158d743fb69012c18445e0db3519f0d2ad806a91ec1"
+    },
+    "ggc": {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\csv_werte_GGC\\DE_LU_GhgEmissionIntensity_Hour_10_17_2026 8_46_19 PM.xlsx",
+      "sha256": "4e260ca6c8ed512d1001975cf53e8f10f3c0c491e59d0d75aa4657a75ad1e533"
+    }
+  },
+  "profiles": {
+    "rows": 8784,
+    "first_utc": "2023-12-31T23:00:00+00:00",
+    "last_utc": "2024-12-31T22:00:00+00:00",
+    "meaning": "interval_start",
+    "first_cell": "A2"
+  },
+  "weather": {
+    "rows": 8784,
+    "first_utc": "2023-12-31T23:30:00+00:00",
+    "last_utc": "2024-12-31T22:30:00+00:00",
+    "meaning": "interval_midpoint",
+    "first_cell": "A2",
+    "all_timestamps_equal_profile_plus_30min": true
+  },
+  "ggc_consumption_operational": {
+    "rows": 8880,
+    "first_label_utc": "2023-12-30T00:00:00+00:00",
+    "last_label_utc": "2025-01-02T23:00:00+00:00",
+    "timestamp_timezone_cell": "Metadata!B15",
+    "timestamp_definition_range": "Dictionary!A2:E2",
+    "interval_position_verified": false,
+    "variants": {
+      "hypothetical_interval_start": {
+        "diagnostic_only_not_approved": true,
+        "numeric_values": 8783,
+        "missing_source_labels": [],
+        "empty_source_totals": [
+          {
+            "model_start_utc": "2023-12-31T23:00:00+00:00",
+            "source_label_utc": "2023-12-31T23:00:00+00:00",
+            "source_cell": "Data!Y191"
+          }
+        ],
+        "source_label_for_first_model_hour": "2023-12-31T23:00:00+00:00",
+        "first_total_cell": "Data!Y191",
+        "first_total_value": null
+      },
+      "hypothetical_interval_end": {
+        "diagnostic_only_not_approved": true,
+        "numeric_values": 8784,
+        "missing_source_labels": [],
+        "empty_source_totals": [],
+        "source_label_for_first_model_hour": "2024-01-01T00:00:00+00:00",
+        "first_total_cell": "Data!Y195",
+        "first_total_value": 145.6309
+      }
+    }
+  },
+  "method_code": {
+    "eu_historical_data.py": "3fec80fcb1798716236fd5f47cc2419340e192d231659eba95bb5c849be0960f",
+    "prepare_eu_historical_data.py": "b14d23d0d77c2665622a5bcf3a544effe51a79330db93ada5b6a5fc7eb62b809"
+  },
+  "source_files_unchanged": true,
+  "scientific_release": false
+}

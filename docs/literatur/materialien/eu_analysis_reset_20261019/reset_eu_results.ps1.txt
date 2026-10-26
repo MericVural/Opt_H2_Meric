@@ -1,0 +1,107 @@
+param([ValidateSet('Audit','Apply')][string]$Mode='Audit')
+$ErrorActionPreference='Stop'
+$repo=(Get-Item -LiteralPath 'C:\Forschungsarbeit\Opt_H2_Meric-h2').FullName.TrimEnd('\')
+$outputRoot=Join-Path $repo 'outputs_h2'
+$euRoot=Join-Path $outputRoot 'eu_case_studies'
+$jobsRoot=Join-Path $outputRoot 'gui_runs'
+$stage=Split-Path -Parent $PSCommandPath
+$protected=Get-Content -LiteralPath (Join-Path $stage 'protected.json') -Raw | ConvertFrom-Json -AsHashtable
+$allFiles=@(Get-ChildItem -LiteralPath $outputRoot -File -Recurse -Force)
+$native=@($allFiles | Where-Object Name -EQ 'summary.csv')
+$directoryCandidates=@()
+foreach($file in $native) {
+    if ($file.FullName.StartsWith($euRoot+'\',[StringComparison]::OrdinalIgnoreCase) -or
+       ($file.FullName -like '*\cross_case_consistency\*' -and $file.FullName -match '(hamburg_moorburg|huelva_la_rabida)')) {
+        $directoryCandidates+=$file.Directory.FullName
+    }
+}
+foreach($directory in Get-ChildItem -LiteralPath $euRoot -Directory -Recurse -Force) {
+    if ($directory.Name -in @('runs','results','figures','figures_20261004','result_analysis','emissions_reassessed_electricitymaps_20261018') -or
+        ($directory.Name -in @('validation','logs') -and $directory.FullName -match '(step23|step24|step25|demand_quantity|verification_runs)')) {
+        $directoryCandidates+=$directory.FullName
+    }
+}
+$directoryCandidates+=@(Get-ChildItem -LiteralPath $jobsRoot -Directory | Select-Object -ExpandProperty FullName)
+$directories=@()
+foreach($path in $directoryCandidates | Sort-Object -Unique | Sort-Object Length) {
+    if (@($directories | Where-Object { $path.StartsWith($_+'\',[StringComparison]::OrdinalIgnoreCase) }).Count -eq 0) {
+        $directories+=$path
+    }
+}
+$looseFiles=@($allFiles | Where-Object {
+    $_.FullName.StartsWith($euRoot+'\',[StringComparison]::OrdinalIgnoreCase) -and
+    ($_.Name -like '*comparison.csv' -or $_.Extension -in @('.png','.svg','.pdf'))
+} | Select-Object -ExpandProperty FullName)
+$filesToDelete=@()
+foreach($file in $allFiles) {
+    if ($looseFiles -contains $file.FullName -or @($directories | Where-Object { $file.FullName.StartsWith($_+'\',[StringComparison]::OrdinalIgnoreCase) }).Count -gt 0) {
+        $filesToDelete+=$file
+    }
+}
+$namibiaFiles=@($allFiles | Where-Object { $_.FullName -match '(?i)\\[^\\]*namibia[^\\]*\\' })
+$originalRegistry=Get-Content -LiteralPath (Join-Path $repo 'gui\case_studies.json') -Raw | ConvertFrom-Json -AsHashtable
+$namibiaEntry=@($originalRegistry.studies | Where-Object study_id -EQ 'namibia')[0]
+foreach($ref in @($namibiaEntry.results)+@($namibiaEntry.sensitivities)) {
+    $file=Get-Item -LiteralPath (Join-Path $repo $ref.path)
+    if ($file.FullName -notin $namibiaFiles.FullName) {$namibiaFiles+=$file}
+}
+$namibiaHashes=@{}
+foreach($file in $namibiaFiles) {$namibiaHashes[$file.FullName]=(Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()}
+$processes=@(Get-CimInstance Win32_Process)
+foreach($path in $directories) {
+    $absolute=[IO.Path]::GetFullPath($path)
+    if (-not $absolute.StartsWith($outputRoot+'\',[StringComparison]::OrdinalIgnoreCase) -or $absolute -eq $outputRoot) {throw 'Löschziel verlässt den Ausgabeordner.'}
+    if ((Get-Item -LiteralPath $absolute).Attributes -band [IO.FileAttributes]::ReparsePoint) {throw 'Verknüpftes Löschziel unzulässig.'}
+    if (@(Get-ChildItem -LiteralPath $absolute -Recurse -Force | Where-Object { $_.Attributes -band [IO.FileAttributes]::ReparsePoint }).Count -gt 0) {throw 'Verknüpfung im Löschziel.'}
+    if (@($processes | Where-Object { $_.CommandLine -and $_.CommandLine.Contains($absolute,[StringComparison]::OrdinalIgnoreCase) }).Count -gt 0) {throw 'Zu löschende Analyse hat noch einen aktiven Prozess.'}
+}
+foreach($file in $filesToDelete) {
+    if ($protected.files.ContainsKey($file.FullName) -or $namibiaHashes.ContainsKey($file.FullName)) {throw "Geschützte Quelldatei oder Namibia-Datei im Löschziel: $($file.FullName)"}
+}
+$deletedFiles=@($filesToDelete | ForEach-Object { @{path=$_.FullName.Substring($repo.Length+1).Replace('\','/');size_bytes=$_.Length;sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()} })
+$snapshot=Get-Content -LiteralPath (Join-Path $repo 'gui\data_snapshot\manifest.json') -Raw | ConvertFrom-Json -AsHashtable
+$retired=@{}
+foreach($file in $deletedFiles) {if($snapshot.files.ContainsKey($file.path)) {$retired[$file.path]=$snapshot.files[$file.path].sha256}}
+$receipt=@{client_date='2026-10-19';mode=$Mode;scope='Reset previous Hamburg/Huelva analyses; preserve Namibia and all input/source dependencies';deleted_files=$deletedFiles
+    native_results=@($native | Where-Object { $_.FullName -in $filesToDelete.FullName }).Count
+    directories=$directories;retired_snapshot_files=$retired.Count;protected_source_files=$protected.files;namibia_sha256=$namibiaHashes;state='audited';optimizer_calls=0}
+if($Mode -eq 'Apply') {
+    $evidence=Join-Path $repo 'docs\literatur\materialien\eu_analysis_reset_20261019'
+    if(Test-Path -LiteralPath $evidence){throw 'Vorhandenen Resetnachweis nicht überschreiben.'}
+    New-Item -ItemType Directory -Path $evidence | Out-Null
+    $receiptPath=Join-Path $evidence 'deletion_receipt.json'
+    $receipt | ConvertTo-Json -Depth 14 | Set-Content -LiteralPath $receiptPath -Encoding utf8
+    foreach($relative in @('gui/case_studies.json','gui/case_study_registry.py','gui/restore_shared_data.py')) {
+        $destination=Join-Path $repo $relative
+        $backup=Join-Path $evidence ($relative.Replace('/','_')+'.before.txt')
+        Copy-Item -LiteralPath $destination -Destination $backup
+        Copy-Item -LiteralPath (Join-Path $stage $relative) -Destination $destination
+    }
+    foreach($relative in $protected.configuration_files.Keys) {
+        $destination=Join-Path $repo $relative
+        New-Item -ItemType Directory -Force -Path (Split-Path -Parent $destination) | Out-Null
+        Copy-Item -LiteralPath (Join-Path $stage $relative) -Destination $destination
+    }
+    @{schema_version='retired-snapshot-results-1';client_date='2026-10-19';scope=$receipt.scope;files=$retired} |
+        ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $repo 'gui\data_snapshot\retired_results.json') -Encoding utf8
+    foreach($path in $directories) {
+        $absolute=[IO.Path]::GetFullPath($path)
+        if (-not $absolute.StartsWith($outputRoot+'\',[StringComparison]::OrdinalIgnoreCase)) {throw 'Unzulässiges rekursives Löschziel.'}
+        Remove-Item -LiteralPath $absolute -Recurse -Force
+    }
+    foreach($path in $looseFiles) {
+        $absolute=[IO.Path]::GetFullPath($path)
+        if (-not $absolute.StartsWith($euRoot+'\',[StringComparison]::OrdinalIgnoreCase)) {throw 'Unzulässiges Datei-Löschziel.'}
+        if(Test-Path -LiteralPath $absolute){Remove-Item -LiteralPath $absolute -Force}
+    }
+    foreach($path in $namibiaHashes.Keys) {
+        if((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() -ne $namibiaHashes[$path]) {throw 'Namibia-Datei verändert.'}
+    }
+    foreach($path in $protected.files.Keys) {
+        if((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() -ne $protected.files[$path]) {throw 'Aktive Quelldatei verändert.'}
+    }
+    $receipt.state='deleted_namibia_and_sources_unchanged'
+    $receipt | ConvertTo-Json -Depth 14 | Set-Content -LiteralPath $receiptPath -Encoding utf8
+}
+@{mode=$Mode;deleted_files=$deletedFiles.Count;native_results=$receipt.native_results;directories=$directories.Count
+    retired_snapshot_files=$retired.Count;preserved_namibia_files=$namibiaHashes.Count;protected_source_files=$protected.files.Count} | ConvertTo-Json

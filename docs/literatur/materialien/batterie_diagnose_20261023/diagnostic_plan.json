@@ -1,0 +1,17 @@
+{
+  "date": "2026-10-23",
+  "question": "Does the zero battery result arise from a technical restriction or from the implemented cost optimization?",
+  "scope": "Inventory of all existing runs; exact frozen Hamburg D0 S0-S3 annual optimization matrices; no new empirical parameter assumptions.",
+  "baseline_job": "20261021_150949UTC_d7d524aa896a",
+  "unchanged": ["original model files", "original ammonia model", "inputs and existing results", "all empirical parameters and constraints"],
+  "steps": [
+    "Read all current selectable runs and identify actual battery contracts.",
+    "Capture matrices constructed by the frozen native runner after its original input/source checks, without writing native result files.",
+    "Solve the continuous relaxation of the exact original MILP as an auxiliary optimality bound; compare against saved MILP optimum; inspect dual certificate and battery variable costs.",
+    "Use a separately labelled auxiliary unit-capacity or unit-throughput feasibility probe only if needed to rule out forced-zero restrictions; never publish it as a scientific scenario.",
+    "Check physical original-equation equivalence and costs; distinguish modeling limitations from implementation errors."
+  ],
+  "diagnostic_variations": "Any relaxed integrality or normalized technical probe is a solver diagnostic, not a change to the production model or an adopted scientific assumption.",
+  "acceptance": "Matrices expose nonzero capacity bounds, correct bus signs and original battery rows; auxiliary feasible positive dispatch proves no structural forced-zero; primal-dual agreement supports cost decision only within implemented model.",
+  "limitations": ["No claim about battery economics in uncomputed site/profile combinations", "Mixed EUR2025/EUR2023 price bases remain provisional", "CO2 accounting is reporting, not an added objective or dynamic emission cap"]
+}

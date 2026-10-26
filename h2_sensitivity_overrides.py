@@ -75,6 +75,13 @@ def apply_sensitivity_override(config: ModelConfig, override: Mapping) -> tuple[
         updated = replace(config, technologies=replace(technologies, **updates))
         operation = ("multiply_all_five_real_wacc_rates" if parameter == "real_wacc_multiplier"
                      else "add_to_all_five_real_wacc_rates")
+        if config.battery is not None:
+            rate=config.battery.real_wacc_fraction
+            applied=rate*numeric if parameter=="real_wacc_multiplier" else rate+numeric
+            updated=replace(updated,battery=replace(config.battery,real_wacc_fraction=applied,
+                provenance={**config.battery.provenance,"wacc_override":{
+                    "value":applied,"source":source.strip(),"reference_year":None,"note":note}}))
+            operation += "_and_battery"
     elif parameter in ("electrolyzer_capex_factor", "electrolyzer_specific_electricity_factor"):
         if numeric <= 0:
             raise ValueError("Sensitivity multipliers must be positive.")
@@ -123,6 +130,8 @@ def verify_case_provenance(data: pd.DataFrame, override_record: dict | None, *, 
     if baseline.get("model_parameters") != expected or baseline.get("model_calendar") != {
             "temporal_correlation_timezone": baseline_config.study.temporal_correlation_timezone}:
         raise ValueError("Sensitivity baseline configuration differs from the selected base model.")
+    if baseline.get("battery") != (baseline_config.battery.metadata() if baseline_config.battery else None):
+        raise ValueError("Sensitivity baseline battery differs from the selected base model.")
     if baseline.get("eu_design_sha256") != (data.attrs.get("eu_site_configuration") or {}).get("design_sha256"):
         raise ValueError("Sensitivity baseline EU design hash differs from the selected site.")
     accepted_baseline = baseline.get("accepted_baseline_metadata")

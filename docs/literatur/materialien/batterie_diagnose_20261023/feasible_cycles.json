@@ -1,0 +1,47 @@
+[
+  {
+    "scenario": "reference",
+    "normalized_energy_mwh": 1.0,
+    "power_mw": 0.9748625786163524,
+    "charge_mwh": 1.1488455974842766,
+    "discharge_mwh": 0.8867228706000001,
+    "cycle_hours": [
+      1,
+      2
+    ],
+    "max_all_original_constraint_violation": 8.58335624798201e-12,
+    "integer_error": 0.0,
+    "objective_increase_eur_per_year": 67667.68691513874,
+    "interpretation": "Feasible positive dispatch witness, deliberately not optimized and not a scientific scenario."
+  },
+  {
+    "scenario": "red_monthly",
+    "normalized_energy_mwh": 1.0,
+    "power_mw": 0.9748625786163524,
+    "charge_mwh": 1.1488455974842766,
+    "discharge_mwh": 0.8867228706000001,
+    "cycle_hours": [
+      1,
+      2
+    ],
+    "max_all_original_constraint_violation": 1.6225287780002873e-10,
+    "integer_error": 0.0,
+    "objective_increase_eur_per_year": 67667.68691513687,
+    "interpretation": "Feasible positive dispatch witness, deliberately not optimized and not a scientific scenario."
+  },
+  {
+    "scenario": "red_hourly",
+    "normalized_energy_mwh": 1.0,
+    "power_mw": 0.9748625786163524,
+    "charge_mwh": 1.1488455974842766,
+    "discharge_mwh": 0.8867228706000001,
+    "cycle_hours": [
+      1,
+      2
+    ],
+    "max_all_original_constraint_violation": 2.5461872610321734e-09,
+    "integer_error": 0.0,
+    "objective_increase_eur_per_year": 67667.68691513687,
+    "interpretation": "Feasible positive dispatch witness, deliberately not optimized and not a scientific scenario."
+  }
+]

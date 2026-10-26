@@ -13,6 +13,6 @@ echo Einrichtung abgeschlossen. Jetzt H2-Modell starten.cmd oeffnen.
 pause
 exit /b 0
 :failed
-echo Einrichtung fehlgeschlagen. Hinweise stehen in GUI_UEBERGABE.md.
+echo Einrichtung fehlgeschlagen. Hinweise stehen in docs\gui\GUI_UEBERGABE.md.
 pause
 exit /b 1

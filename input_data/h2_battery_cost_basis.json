@@ -1,0 +1,83 @@
+{
+  "schema_version": "h2-battery-provisional-capex-1",
+  "decision_date": "2026-10-20",
+  "kind": "parameter_record_not_executable_battery_configuration",
+  "adoption_status": "provisional_user_approved",
+  "approval_scope": "Unchanged original energy and power CAPEX as provisional battery cost basis; defer price-basis harmonization and retain details for the later full pipeline visualization.",
+  "consumed_by_current_model": false,
+  "source": {
+    "path": "C:/Forschungsarbeit/Opt_H2_Meric-main-git/input_data/technology_costs.xlsx",
+    "sha256": "19bdf7beb9e1722928ab029f6e8aab3a1ed5e455210e6cb1d3101356b6f06194",
+    "sheet": "costs",
+    "reference_year_cell": "I1",
+    "reference_year": 2025,
+    "source_register": "../docs/Quellen.md",
+    "model_source_id": "Q005",
+    "verification": "Workbook and Q005 Table 2 visually verified. Upstream identities resolved; numerical and component-boundary gaps remain. See source_chain_review."
+  },
+  "parameters": {
+    "energy_capex_eur_per_mwh": {
+      "value": 560000,
+      "unit": "EUR/MWh",
+      "display_value": 560,
+      "display_unit": "EUR/kWh",
+      "original_parameter": "bat_en_capex",
+      "original_value": 560,
+      "original_unit": "kEUR/MWh",
+      "original_value_cell": "B9",
+      "original_unit_cell": "D9",
+      "reference_value_cell": "I9",
+      "reference_unit_cell": "K9",
+      "source_key": "Agora2025",
+      "source_key_cell": "L9",
+      "source_id": "Q015",
+      "transformation": "560 kEUR/MWh * 1000 EUR/kEUR = 560000 EUR/MWh = 560 EUR/kWh",
+      "upstream_trace_status": "identified_with_unverified_rounding_and_system_boundary"
+    },
+    "power_capex_eur_per_mw": {
+      "value": 100000,
+      "unit": "EUR/MW",
+      "display_value": 100,
+      "display_unit": "EUR/kW",
+      "original_parameter": "bat_p_capex",
+      "original_value": 100,
+      "original_unit": "kEUR/MW",
+      "original_value_cell": "B12",
+      "original_unit_cell": "D12",
+      "reference_value_cell": "I12",
+      "reference_unit_cell": "K12",
+      "source_key": "terlouw2022a",
+      "source_key_cell": "L12",
+      "source_id": "Q016",
+      "transformation": "100 kEUR/MW * 1000 EUR/kEUR = 100000 EUR/MW = 100 EUR/kW",
+      "canonical_source_id": "Q046",
+      "upstream_trace_status": "identified_but_100_eur_per_kw_not_directly_supported_by_2022_table"
+    }
+  },
+  "investment_eur": "560000 * battery_energy_capacity_mwh + 100000 * battery_power_capacity_mw",
+  "year_roles": {
+    "battery_reference_year": 2025,
+    "battery_price_basis_status": "EUR 2025 declared in Q005 Table 2 caption, visually checked 2026-10-20; upstream monetary-year harmonization not reproduced",
+    "h2_price_year": 2023,
+    "historical_time_series_year": 2024,
+    "existing_h2_financing_proxy_year": 2021
+  },
+  "price_conversion": {
+    "applied": false,
+    "status": "deferred_by_user",
+    "note": "Unit conversion only. These values have not been relabelled as EUR 2023."
+  },
+  "finance": {
+    "battery_wacc_fraction": null,
+    "battery_wacc_basis": null,
+    "status": "not_selected",
+    "note": "Original ammonia database labels WACC nominal after-tax (Q061); H2 uses real WACC. No rate is silently transferred."
+  },
+  "execution": {
+    "eu_battery_enabled": false,
+    "annual_battery_run_performed": false,
+    "remaining_requirement": "Complete explicit site battery contract, including finance and declared treatment of the different price bases."
+  },
+  "pipeline_specification": "../docs/ERWEITERUNGSPLAN_CO2_BATTERIE_PIPELINE.md",
+  "source_chain_review": "../docs/literatur/materialien/batterie_capex_quellen_20261020/review.json"
+}

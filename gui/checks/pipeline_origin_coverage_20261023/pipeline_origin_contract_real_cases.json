@@ -1,0 +1,2020 @@
+{
+  "module_sha256": "247637b38f9da509f6e47c4f86c949762ae07fb84fcb0ef0a8c6502e202109aa",
+  "read_only": true,
+  "solver_calls": 0,
+  "protected_files_unchanged": true,
+  "counts": {
+    "h2_frozen_case_table": 5,
+    "h2_native_declared_oat_input": 16,
+    "h2_native_declared_oat_comparison": 1,
+    "h2_native_declared_scenario_comparison": 2,
+    "unproven": 1
+  },
+  "results": [
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_020603UTC_afc269fd5fec\\evidence\\profile_000\\cases.csv",
+      "origin": {
+        "id": "h2_frozen_case_table",
+        "label": "Im H₂-Auftrag erzeugte und eingefrorene Falltabelle",
+        "kind": "h2_project",
+        "scope": "file",
+        "evidence": [
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_020603UTC_afc269fd5fec\\evidence\\profile_000\\cases.csv",
+            "relation": "selected_file",
+            "status": "present",
+            "locator": null,
+            "detail": null
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_020603UTC_afc269fd5fec\\plan.json",
+            "relation": "frozen_case_table_creation",
+            "status": "plan_and_case_table_hash_match",
+            "locator": "execution_plans.cases",
+            "detail": {
+              "case_table_sha256": "7a60bc734038b47df96762d6e94d9c178a0b171fbada24b0fb7d80b16fecd851"
+            },
+            "sha256": "6f54f4bd3e9de36a0b567ff8133f842f911ef1ec1dcfb2f0c3a9a74403060a06"
+          }
+        ],
+        "limits": [
+          "Herkunft ist kein Nachweis der Verwendung im ausgewählten Lauf und keine wissenschaftliche Quellenfreigabe.",
+          "Die eingefrorene Falltabelle ist als projektintern erzeugter Auftragsbestandteil hashgebunden. Das belegt weder ihre Ausführung noch eine bestimmte Solverlösung."
+        ],
+        "reason_code": null,
+        "reason": null
+      }
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_020707UTC_00d51df7a7c4\\evidence\\profile_000\\cases.csv",
+      "origin": {
+        "id": "h2_frozen_case_table",
+        "label": "Im H₂-Auftrag erzeugte und eingefrorene Falltabelle",
+        "kind": "h2_project",
+        "scope": "file",
+        "evidence": [
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_020707UTC_00d51df7a7c4\\evidence\\profile_000\\cases.csv",
+            "relation": "selected_file",
+            "status": "present",
+            "locator": null,
+            "detail": null
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_020707UTC_00d51df7a7c4\\plan.json",
+            "relation": "frozen_case_table_creation",
+            "status": "plan_and_case_table_hash_match",
+            "locator": "execution_plans.cases",
+            "detail": {
+              "case_table_sha256": "7a60bc734038b47df96762d6e94d9c178a0b171fbada24b0fb7d80b16fecd851"
+            },
+            "sha256": "a00669fd204921740910bfd29bc5011df889c64dea03e31e7af07a0ea41d438b"
+          }
+        ],
+        "limits": [
+          "Herkunft ist kein Nachweis der Verwendung im ausgewählten Lauf und keine wissenschaftliche Quellenfreigabe.",
+          "Die eingefrorene Falltabelle ist als projektintern erzeugter Auftragsbestandteil hashgebunden. Das belegt weder ihre Ausführung noch eine bestimmte Solverlösung."
+        ],
+        "reason_code": null,
+        "reason": null
+      }
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_185137UTC_20ac48b20fbd\\evidence\\profile_000\\cases.csv",
+      "origin": {
+        "id": "h2_frozen_case_table",
+        "label": "Im H₂-Auftrag erzeugte und eingefrorene Falltabelle",
+        "kind": "h2_project",
+        "scope": "file",
+        "evidence": [
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_185137UTC_20ac48b20fbd\\evidence\\profile_000\\cases.csv",
+            "relation": "selected_file",
+            "status": "present",
+            "locator": null,
+            "detail": null
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_185137UTC_20ac48b20fbd\\plan.json",
+            "relation": "frozen_case_table_creation",
+            "status": "plan_and_case_table_hash_match",
+            "locator": "execution_plans.cases",
+            "detail": {
+              "case_table_sha256": "7a60bc734038b47df96762d6e94d9c178a0b171fbada24b0fb7d80b16fecd851"
+            },
+            "sha256": "3f021686c7516ed53ee73eb181c3c09925e0c2c918ed511b543883faa37cf074"
+          }
+        ],
+        "limits": [
+          "Herkunft ist kein Nachweis der Verwendung im ausgewählten Lauf und keine wissenschaftliche Quellenfreigabe.",
+          "Die eingefrorene Falltabelle ist als projektintern erzeugter Auftragsbestandteil hashgebunden. Das belegt weder ihre Ausführung noch eine bestimmte Solverlösung."
+        ],
+        "reason_code": null,
+        "reason": null
+      }
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_200910UTC_4d3a15324dc4\\evidence\\profile_000\\cases.csv",
+      "origin": {
+        "id": "h2_frozen_case_table",
+        "label": "Im H₂-Auftrag erzeugte und eingefrorene Falltabelle",
+        "kind": "h2_project",
+        "scope": "file",
+        "evidence": [
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_200910UTC_4d3a15324dc4\\evidence\\profile_000\\cases.csv",
+            "relation": "selected_file",
+            "status": "present",
+            "locator": null,
+            "detail": null
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_200910UTC_4d3a15324dc4\\plan.json",
+            "relation": "frozen_case_table_creation",
+            "status": "plan_and_case_table_hash_match",
+            "locator": "execution_plans.cases",
+            "detail": {
+              "case_table_sha256": "7a60bc734038b47df96762d6e94d9c178a0b171fbada24b0fb7d80b16fecd851"
+            },
+            "sha256": "533da5e82275e0aac58e24ed43b9a8125e670b59966d67224d042c3b0ffe63f1"
+          }
+        ],
+        "limits": [
+          "Herkunft ist kein Nachweis der Verwendung im ausgewählten Lauf und keine wissenschaftliche Quellenfreigabe.",
+          "Die eingefrorene Falltabelle ist als projektintern erzeugter Auftragsbestandteil hashgebunden. Das belegt weder ihre Ausführung noch eine bestimmte Solverlösung."
+        ],
+        "reason_code": null,
+        "reason": null
+      }
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\evidence\\profile_000\\cases.csv",
+      "origin": {
+        "id": "h2_frozen_case_table",
+        "label": "Im H₂-Auftrag erzeugte und eingefrorene Falltabelle",
+        "kind": "h2_project",
+        "scope": "file",
+        "evidence": [
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\evidence\\profile_000\\cases.csv",
+            "relation": "selected_file",
+            "status": "present",
+            "locator": null,
+            "detail": null
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\plan.json",
+            "relation": "frozen_case_table_creation",
+            "status": "plan_and_case_table_hash_match",
+            "locator": "execution_plans.cases",
+            "detail": {
+              "case_table_sha256": "7a60bc734038b47df96762d6e94d9c178a0b171fbada24b0fb7d80b16fecd851"
+            },
+            "sha256": "a88389e916da42e69c9f48bd103db7d194aecac69e5fb007c7b6363bcd9b8f6d"
+          }
+        ],
+        "limits": [
+          "Herkunft ist kein Nachweis der Verwendung im ausgewählten Lauf und keine wissenschaftliche Quellenfreigabe.",
+          "Die eingefrorene Falltabelle ist als projektintern erzeugter Auftragsbestandteil hashgebunden. Das belegt weder ihre Ausführung noch eine bestimmte Solverlösung."
+        ],
+        "reason_code": null,
+        "reason": null
+      }
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\baseline.csv",
+      "origin": {
+        "id": "h2_native_declared_oat_input",
+        "label": "Hashgebundener, fallweise erzeugter H₂-OAT-Input",
+        "kind": "h2_project",
+        "scope": "file",
+        "evidence": [
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\baseline.csv",
+            "relation": "selected_file",
+            "status": "present",
+            "locator": null,
+            "detail": null
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_metadata.json",
+            "relation": "native_oat_generation_contract",
+            "status": "case_declaration_and_native_rows_match",
+            "locator": "case_input_directory; cases; comparison_file",
+            "detail": {
+              "source_input": {
+                "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\namibia_input_1deg.csv",
+                "sha256": "cfadb75437dff6a3eac0f163db604226c37f2fb327c1b23370c163b71446bb41"
+              },
+              "case_ids": [
+                "baseline"
+              ]
+            },
+            "sha256": "b6fd7475281607958893cc6b95600ee066b0d0fd4e4e9fb4f23b327ac8ff770e"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_comparison.csv",
+            "relation": "native_oat_input_hashes",
+            "status": "recorded_input_hashes_match",
+            "locator": null,
+            "detail": {
+              "matched_rows": 3
+            },
+            "sha256": "1645743e424a06c6feae380720bca401f66a2e82a1c6ebb24671acf6b2f3f1d6"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\baseline\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "53a079246fcd3f474e7ee2ab031b381c523aa0b63f0dbeff7f26ded96569a55f"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\baseline\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "ecbf25406dc4f9944aac0506a928af1b7e05b852791ec28eca706b8b34327d34"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\baseline\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "6e15c62c47d9eaee08ed5ed5a187975d1b65f0a7b585d46a042bfd5a6ea43300"
+          }
+        ],
+        "limits": [
+          "Herkunft ist kein Nachweis der Verwendung im ausgewählten Lauf und keine wissenschaftliche Quellenfreigabe.",
+          "Die OAT-Metadaten deklarieren die fallweise erzeugten Inputs; deren gespeicherte Hashes passen zu den konkreten nativen Läufen. Die damalige Runner-Codefassung und die empirische Herkunft des Ausgangsinputs sind zusätzliche Nachweise. Für die Vergleichstabelle selbst fehlt ein damaliger Outputhash; hier wurde weder neu optimiert noch der Eingriff wissenschaftlich nachgerechnet."
+        ],
+        "reason_code": null,
+        "reason": null
+      }
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\electricity_price_high.csv",
+      "origin": {
+        "id": "h2_native_declared_oat_input",
+        "label": "Hashgebundener, fallweise erzeugter H₂-OAT-Input",
+        "kind": "h2_project",
+        "scope": "file",
+        "evidence": [
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\electricity_price_high.csv",
+            "relation": "selected_file",
+            "status": "present",
+            "locator": null,
+            "detail": null
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_metadata.json",
+            "relation": "native_oat_generation_contract",
+            "status": "case_declaration_and_native_rows_match",
+            "locator": "case_input_directory; cases; comparison_file",
+            "detail": {
+              "source_input": {
+                "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\namibia_input_1deg.csv",
+                "sha256": "cfadb75437dff6a3eac0f163db604226c37f2fb327c1b23370c163b71446bb41"
+              },
+              "case_ids": [
+                "electricity_price_high"
+              ]
+            },
+            "sha256": "b6fd7475281607958893cc6b95600ee066b0d0fd4e4e9fb4f23b327ac8ff770e"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_comparison.csv",
+            "relation": "native_oat_input_hashes",
+            "status": "recorded_input_hashes_match",
+            "locator": null,
+            "detail": {
+              "matched_rows": 3
+            },
+            "sha256": "1645743e424a06c6feae380720bca401f66a2e82a1c6ebb24671acf6b2f3f1d6"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electricity_price_high\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "481c8be13989b35d45d37068089f8310213e379334a0f7636fc445290a3c3073"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electricity_price_high\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "417eded745bcd4070953bde1943ecf3aed4cef2511246faeb05783b3cfdc6e3d"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electricity_price_high\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "390c842b58d794a184a4d030388713ae3d5a0d4663cca26499aca9ea46b4447e"
+          }
+        ],
+        "limits": [
+          "Herkunft ist kein Nachweis der Verwendung im ausgewählten Lauf und keine wissenschaftliche Quellenfreigabe.",
+          "Die OAT-Metadaten deklarieren die fallweise erzeugten Inputs; deren gespeicherte Hashes passen zu den konkreten nativen Läufen. Die damalige Runner-Codefassung und die empirische Herkunft des Ausgangsinputs sind zusätzliche Nachweise. Für die Vergleichstabelle selbst fehlt ein damaliger Outputhash; hier wurde weder neu optimiert noch der Eingriff wissenschaftlich nachgerechnet."
+        ],
+        "reason_code": null,
+        "reason": null
+      }
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\electricity_price_low.csv",
+      "origin": {
+        "id": "h2_native_declared_oat_input",
+        "label": "Hashgebundener, fallweise erzeugter H₂-OAT-Input",
+        "kind": "h2_project",
+        "scope": "file",
+        "evidence": [
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\electricity_price_low.csv",
+            "relation": "selected_file",
+            "status": "present",
+            "locator": null,
+            "detail": null
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_metadata.json",
+            "relation": "native_oat_generation_contract",
+            "status": "case_declaration_and_native_rows_match",
+            "locator": "case_input_directory; cases; comparison_file",
+            "detail": {
+              "source_input": {
+                "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\namibia_input_1deg.csv",
+                "sha256": "cfadb75437dff6a3eac0f163db604226c37f2fb327c1b23370c163b71446bb41"
+              },
+              "case_ids": [
+                "electricity_price_low"
+              ]
+            },
+            "sha256": "b6fd7475281607958893cc6b95600ee066b0d0fd4e4e9fb4f23b327ac8ff770e"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_comparison.csv",
+            "relation": "native_oat_input_hashes",
+            "status": "recorded_input_hashes_match",
+            "locator": null,
+            "detail": {
+              "matched_rows": 3
+            },
+            "sha256": "1645743e424a06c6feae380720bca401f66a2e82a1c6ebb24671acf6b2f3f1d6"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electricity_price_low\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "b60e55c16d50eea681dd0f113470dcf15ba70ccce4981744a8add76031d4a620"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electricity_price_low\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "a6b4d75e959498d1b9c05ecdc6986af83e5a208bdfbdde12c14a8ae1197fcb4e"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electricity_price_low\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "2de9ab30709d06dd7eba5f7eccd85301650eaec95588e999a270cf0ad25e28c2"
+          }
+        ],
+        "limits": [
+          "Herkunft ist kein Nachweis der Verwendung im ausgewählten Lauf und keine wissenschaftliche Quellenfreigabe.",
+          "Die OAT-Metadaten deklarieren die fallweise erzeugten Inputs; deren gespeicherte Hashes passen zu den konkreten nativen Läufen. Die damalige Runner-Codefassung und die empirische Herkunft des Ausgangsinputs sind zusätzliche Nachweise. Für die Vergleichstabelle selbst fehlt ein damaliger Outputhash; hier wurde weder neu optimiert noch der Eingriff wissenschaftlich nachgerechnet."
+        ],
+        "reason_code": null,
+        "reason": null
+      }
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\electrolyzer_capex_high.csv",
+      "origin": {
+        "id": "h2_native_declared_oat_input",
+        "label": "Hashgebundener, fallweise erzeugter H₂-OAT-Input",
+        "kind": "h2_project",
+        "scope": "file",
+        "evidence": [
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\electrolyzer_capex_high.csv",
+            "relation": "selected_file",
+            "status": "present",
+            "locator": null,
+            "detail": null
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_metadata.json",
+            "relation": "native_oat_generation_contract",
+            "status": "case_declaration_and_native_rows_match",
+            "locator": "case_input_directory; cases; comparison_file",
+            "detail": {
+              "source_input": {
+                "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\namibia_input_1deg.csv",
+                "sha256": "cfadb75437dff6a3eac0f163db604226c37f2fb327c1b23370c163b71446bb41"
+              },
+              "case_ids": [
+                "electrolyzer_capex_high"
+              ]
+            },
+            "sha256": "b6fd7475281607958893cc6b95600ee066b0d0fd4e4e9fb4f23b327ac8ff770e"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_comparison.csv",
+            "relation": "native_oat_input_hashes",
+            "status": "recorded_input_hashes_match",
+            "locator": null,
+            "detail": {
+              "matched_rows": 3
+            },
+            "sha256": "1645743e424a06c6feae380720bca401f66a2e82a1c6ebb24671acf6b2f3f1d6"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electrolyzer_capex_high\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "6191f3ca0cb4eb68a486b8216c031b895806cda33289ad4f008d4eaa03367947"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electrolyzer_capex_high\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "07d83f0af37d7d1cd74cdbb275d4d57acc920f301c0bbeb904ad2ff4bad0f1d6"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electrolyzer_capex_high\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "e19ea1a57460faff7c6c8e66d393bd08c224f4dc0248ae120d6c3a7fe55883f3"
+          }
+        ],
+        "limits": [
+          "Herkunft ist kein Nachweis der Verwendung im ausgewählten Lauf und keine wissenschaftliche Quellenfreigabe.",
+          "Die OAT-Metadaten deklarieren die fallweise erzeugten Inputs; deren gespeicherte Hashes passen zu den konkreten nativen Läufen. Die damalige Runner-Codefassung und die empirische Herkunft des Ausgangsinputs sind zusätzliche Nachweise. Für die Vergleichstabelle selbst fehlt ein damaliger Outputhash; hier wurde weder neu optimiert noch der Eingriff wissenschaftlich nachgerechnet."
+        ],
+        "reason_code": null,
+        "reason": null
+      }
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\electrolyzer_capex_low.csv",
+      "origin": {
+        "id": "h2_native_declared_oat_input",
+        "label": "Hashgebundener, fallweise erzeugter H₂-OAT-Input",
+        "kind": "h2_project",
+        "scope": "file",
+        "evidence": [
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\electrolyzer_capex_low.csv",
+            "relation": "selected_file",
+            "status": "present",
+            "locator": null,
+            "detail": null
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_metadata.json",
+            "relation": "native_oat_generation_contract",
+            "status": "case_declaration_and_native_rows_match",
+            "locator": "case_input_directory; cases; comparison_file",
+            "detail": {
+              "source_input": {
+                "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\namibia_input_1deg.csv",
+                "sha256": "cfadb75437dff6a3eac0f163db604226c37f2fb327c1b23370c163b71446bb41"
+              },
+              "case_ids": [
+                "electrolyzer_capex_low"
+              ]
+            },
+            "sha256": "b6fd7475281607958893cc6b95600ee066b0d0fd4e4e9fb4f23b327ac8ff770e"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_comparison.csv",
+            "relation": "native_oat_input_hashes",
+            "status": "recorded_input_hashes_match",
+            "locator": null,
+            "detail": {
+              "matched_rows": 3
+            },
+            "sha256": "1645743e424a06c6feae380720bca401f66a2e82a1c6ebb24671acf6b2f3f1d6"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electrolyzer_capex_low\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "a17dc853c3ce504c8047c536451931841e0bcdb823984542fc7a493b665bfec3"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electrolyzer_capex_low\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "3ff595740bce0fdfbf4c4a9d910df92cb3de5276d9e668d08a96b8122c4a33d6"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electrolyzer_capex_low\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "c212692a834d92b2225341bceb716337c6b47e8988baca655448611b202cb940"
+          }
+        ],
+        "limits": [
+          "Herkunft ist kein Nachweis der Verwendung im ausgewählten Lauf und keine wissenschaftliche Quellenfreigabe.",
+          "Die OAT-Metadaten deklarieren die fallweise erzeugten Inputs; deren gespeicherte Hashes passen zu den konkreten nativen Läufen. Die damalige Runner-Codefassung und die empirische Herkunft des Ausgangsinputs sind zusätzliche Nachweise. Für die Vergleichstabelle selbst fehlt ein damaliger Outputhash; hier wurde weder neu optimiert noch der Eingriff wissenschaftlich nachgerechnet."
+        ],
+        "reason_code": null,
+        "reason": null
+      }
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\electrolyzer_energy_high.csv",
+      "origin": {
+        "id": "h2_native_declared_oat_input",
+        "label": "Hashgebundener, fallweise erzeugter H₂-OAT-Input",
+        "kind": "h2_project",
+        "scope": "file",
+        "evidence": [
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\electrolyzer_energy_high.csv",
+            "relation": "selected_file",
+            "status": "present",
+            "locator": null,
+            "detail": null
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_metadata.json",
+            "relation": "native_oat_generation_contract",
+            "status": "case_declaration_and_native_rows_match",
+            "locator": "case_input_directory; cases; comparison_file",
+            "detail": {
+              "source_input": {
+                "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\namibia_input_1deg.csv",
+                "sha256": "cfadb75437dff6a3eac0f163db604226c37f2fb327c1b23370c163b71446bb41"
+              },
+              "case_ids": [
+                "electrolyzer_energy_high"
+              ]
+            },
+            "sha256": "b6fd7475281607958893cc6b95600ee066b0d0fd4e4e9fb4f23b327ac8ff770e"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_comparison.csv",
+            "relation": "native_oat_input_hashes",
+            "status": "recorded_input_hashes_match",
+            "locator": null,
+            "detail": {
+              "matched_rows": 3
+            },
+            "sha256": "1645743e424a06c6feae380720bca401f66a2e82a1c6ebb24671acf6b2f3f1d6"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electrolyzer_energy_high\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "70ace614cb5ee68ac3460459499c5df66e39316505465e44c7f4ea6a0a9bf2a3"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electrolyzer_energy_high\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "66c69e3d8901b371785a68f86d56a2ced2b6436d11d59379f33123327ed97351"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electrolyzer_energy_high\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "17409767b0b7cd3e534e899869331600964b81562634396b39ddb7c48a690684"
+          }
+        ],
+        "limits": [
+          "Herkunft ist kein Nachweis der Verwendung im ausgewählten Lauf und keine wissenschaftliche Quellenfreigabe.",
+          "Die OAT-Metadaten deklarieren die fallweise erzeugten Inputs; deren gespeicherte Hashes passen zu den konkreten nativen Läufen. Die damalige Runner-Codefassung und die empirische Herkunft des Ausgangsinputs sind zusätzliche Nachweise. Für die Vergleichstabelle selbst fehlt ein damaliger Outputhash; hier wurde weder neu optimiert noch der Eingriff wissenschaftlich nachgerechnet."
+        ],
+        "reason_code": null,
+        "reason": null
+      }
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\electrolyzer_energy_low.csv",
+      "origin": {
+        "id": "h2_native_declared_oat_input",
+        "label": "Hashgebundener, fallweise erzeugter H₂-OAT-Input",
+        "kind": "h2_project",
+        "scope": "file",
+        "evidence": [
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\electrolyzer_energy_low.csv",
+            "relation": "selected_file",
+            "status": "present",
+            "locator": null,
+            "detail": null
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_metadata.json",
+            "relation": "native_oat_generation_contract",
+            "status": "case_declaration_and_native_rows_match",
+            "locator": "case_input_directory; cases; comparison_file",
+            "detail": {
+              "source_input": {
+                "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\namibia_input_1deg.csv",
+                "sha256": "cfadb75437dff6a3eac0f163db604226c37f2fb327c1b23370c163b71446bb41"
+              },
+              "case_ids": [
+                "electrolyzer_energy_low"
+              ]
+            },
+            "sha256": "b6fd7475281607958893cc6b95600ee066b0d0fd4e4e9fb4f23b327ac8ff770e"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_comparison.csv",
+            "relation": "native_oat_input_hashes",
+            "status": "recorded_input_hashes_match",
+            "locator": null,
+            "detail": {
+              "matched_rows": 3
+            },
+            "sha256": "1645743e424a06c6feae380720bca401f66a2e82a1c6ebb24671acf6b2f3f1d6"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electrolyzer_energy_low\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "1cfda09a9e6c5c4cc0c05ef1e76782de006b0e21d46701f77b4567aae2e842b4"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electrolyzer_energy_low\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "09afb01e5192ec9e8ff061e4572d0a33a114475b5df2b0cec1c0801d435a51fb"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electrolyzer_energy_low\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "695adb9a5923bc0901a3004a9f60f484a7e93e42e265944cb689755811ff7074"
+          }
+        ],
+        "limits": [
+          "Herkunft ist kein Nachweis der Verwendung im ausgewählten Lauf und keine wissenschaftliche Quellenfreigabe.",
+          "Die OAT-Metadaten deklarieren die fallweise erzeugten Inputs; deren gespeicherte Hashes passen zu den konkreten nativen Läufen. Die damalige Runner-Codefassung und die empirische Herkunft des Ausgangsinputs sind zusätzliche Nachweise. Für die Vergleichstabelle selbst fehlt ein damaliger Outputhash; hier wurde weder neu optimiert noch der Eingriff wissenschaftlich nachgerechnet."
+        ],
+        "reason_code": null,
+        "reason": null
+      }
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\pv_capex_high.csv",
+      "origin": {
+        "id": "h2_native_declared_oat_input",
+        "label": "Hashgebundener, fallweise erzeugter H₂-OAT-Input",
+        "kind": "h2_project",
+        "scope": "file",
+        "evidence": [
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\pv_capex_high.csv",
+            "relation": "selected_file",
+            "status": "present",
+            "locator": null,
+            "detail": null
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_metadata.json",
+            "relation": "native_oat_generation_contract",
+            "status": "case_declaration_and_native_rows_match",
+            "locator": "case_input_directory; cases; comparison_file",
+            "detail": {
+              "source_input": {
+                "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\namibia_input_1deg.csv",
+                "sha256": "cfadb75437dff6a3eac0f163db604226c37f2fb327c1b23370c163b71446bb41"
+              },
+              "case_ids": [
+                "pv_capex_high"
+              ]
+            },
+            "sha256": "b6fd7475281607958893cc6b95600ee066b0d0fd4e4e9fb4f23b327ac8ff770e"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_comparison.csv",
+            "relation": "native_oat_input_hashes",
+            "status": "recorded_input_hashes_match",
+            "locator": null,
+            "detail": {
+              "matched_rows": 3
+            },
+            "sha256": "1645743e424a06c6feae380720bca401f66a2e82a1c6ebb24671acf6b2f3f1d6"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\pv_capex_high\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "8fb881013098dc4b98b99849a8e1863aa646632fe343ed4691433eff985af396"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\pv_capex_high\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "6cc279fc8d5f4a0d68f4602563ae398578fa6f96b9e99a9497c9e540d07c81e5"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\pv_capex_high\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "15b0bc16acc35619e623f04aa9094f73fb1995d264f4e1e37ff842163ccf3d62"
+          }
+        ],
+        "limits": [
+          "Herkunft ist kein Nachweis der Verwendung im ausgewählten Lauf und keine wissenschaftliche Quellenfreigabe.",
+          "Die OAT-Metadaten deklarieren die fallweise erzeugten Inputs; deren gespeicherte Hashes passen zu den konkreten nativen Läufen. Die damalige Runner-Codefassung und die empirische Herkunft des Ausgangsinputs sind zusätzliche Nachweise. Für die Vergleichstabelle selbst fehlt ein damaliger Outputhash; hier wurde weder neu optimiert noch der Eingriff wissenschaftlich nachgerechnet."
+        ],
+        "reason_code": null,
+        "reason": null
+      }
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\pv_capex_low.csv",
+      "origin": {
+        "id": "h2_native_declared_oat_input",
+        "label": "Hashgebundener, fallweise erzeugter H₂-OAT-Input",
+        "kind": "h2_project",
+        "scope": "file",
+        "evidence": [
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\pv_capex_low.csv",
+            "relation": "selected_file",
+            "status": "present",
+            "locator": null,
+            "detail": null
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_metadata.json",
+            "relation": "native_oat_generation_contract",
+            "status": "case_declaration_and_native_rows_match",
+            "locator": "case_input_directory; cases; comparison_file",
+            "detail": {
+              "source_input": {
+                "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\namibia_input_1deg.csv",
+                "sha256": "cfadb75437dff6a3eac0f163db604226c37f2fb327c1b23370c163b71446bb41"
+              },
+              "case_ids": [
+                "pv_capex_low"
+              ]
+            },
+            "sha256": "b6fd7475281607958893cc6b95600ee066b0d0fd4e4e9fb4f23b327ac8ff770e"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_comparison.csv",
+            "relation": "native_oat_input_hashes",
+            "status": "recorded_input_hashes_match",
+            "locator": null,
+            "detail": {
+              "matched_rows": 3
+            },
+            "sha256": "1645743e424a06c6feae380720bca401f66a2e82a1c6ebb24671acf6b2f3f1d6"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\pv_capex_low\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "4597f62823f87144f9fb06cbe1317a3cc11a5be1338c70c84b1f26ffc5af2337"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\pv_capex_low\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "b2d5b6bd7a310ef64ea39827b8fc7cd01df73467e5ef2e4cd5edc5ae1b3449b6"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\pv_capex_low\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "0f4daf7ee8822cc9a265876b5f38bfb2e42486abae3e8bfe66f6ddbb2f32291b"
+          }
+        ],
+        "limits": [
+          "Herkunft ist kein Nachweis der Verwendung im ausgewählten Lauf und keine wissenschaftliche Quellenfreigabe.",
+          "Die OAT-Metadaten deklarieren die fallweise erzeugten Inputs; deren gespeicherte Hashes passen zu den konkreten nativen Läufen. Die damalige Runner-Codefassung und die empirische Herkunft des Ausgangsinputs sind zusätzliche Nachweise. Für die Vergleichstabelle selbst fehlt ein damaliger Outputhash; hier wurde weder neu optimiert noch der Eingriff wissenschaftlich nachgerechnet."
+        ],
+        "reason_code": null,
+        "reason": null
+      }
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\storage_capex_high.csv",
+      "origin": {
+        "id": "h2_native_declared_oat_input",
+        "label": "Hashgebundener, fallweise erzeugter H₂-OAT-Input",
+        "kind": "h2_project",
+        "scope": "file",
+        "evidence": [
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\storage_capex_high.csv",
+            "relation": "selected_file",
+            "status": "present",
+            "locator": null,
+            "detail": null
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_metadata.json",
+            "relation": "native_oat_generation_contract",
+            "status": "case_declaration_and_native_rows_match",
+            "locator": "case_input_directory; cases; comparison_file",
+            "detail": {
+              "source_input": {
+                "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\namibia_input_1deg.csv",
+                "sha256": "cfadb75437dff6a3eac0f163db604226c37f2fb327c1b23370c163b71446bb41"
+              },
+              "case_ids": [
+                "storage_capex_high"
+              ]
+            },
+            "sha256": "b6fd7475281607958893cc6b95600ee066b0d0fd4e4e9fb4f23b327ac8ff770e"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_comparison.csv",
+            "relation": "native_oat_input_hashes",
+            "status": "recorded_input_hashes_match",
+            "locator": null,
+            "detail": {
+              "matched_rows": 3
+            },
+            "sha256": "1645743e424a06c6feae380720bca401f66a2e82a1c6ebb24671acf6b2f3f1d6"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\storage_capex_high\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "8b57f66f4ab04d93cae89805c15f333d0f65aa74f6a216ffb443ff36703c9a57"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\storage_capex_high\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "6c0c4bac3ba34dc60f9a5478f0a2781feb05642db735cb2aa18830e99ae48a44"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\storage_capex_high\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "381f7b8f09d73088533fe0dbfe1a4b82973787932ac036fe552f200a40729169"
+          }
+        ],
+        "limits": [
+          "Herkunft ist kein Nachweis der Verwendung im ausgewählten Lauf und keine wissenschaftliche Quellenfreigabe.",
+          "Die OAT-Metadaten deklarieren die fallweise erzeugten Inputs; deren gespeicherte Hashes passen zu den konkreten nativen Läufen. Die damalige Runner-Codefassung und die empirische Herkunft des Ausgangsinputs sind zusätzliche Nachweise. Für die Vergleichstabelle selbst fehlt ein damaliger Outputhash; hier wurde weder neu optimiert noch der Eingriff wissenschaftlich nachgerechnet."
+        ],
+        "reason_code": null,
+        "reason": null
+      }
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\storage_capex_low.csv",
+      "origin": {
+        "id": "h2_native_declared_oat_input",
+        "label": "Hashgebundener, fallweise erzeugter H₂-OAT-Input",
+        "kind": "h2_project",
+        "scope": "file",
+        "evidence": [
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\storage_capex_low.csv",
+            "relation": "selected_file",
+            "status": "present",
+            "locator": null,
+            "detail": null
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_metadata.json",
+            "relation": "native_oat_generation_contract",
+            "status": "case_declaration_and_native_rows_match",
+            "locator": "case_input_directory; cases; comparison_file",
+            "detail": {
+              "source_input": {
+                "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\namibia_input_1deg.csv",
+                "sha256": "cfadb75437dff6a3eac0f163db604226c37f2fb327c1b23370c163b71446bb41"
+              },
+              "case_ids": [
+                "storage_capex_low"
+              ]
+            },
+            "sha256": "b6fd7475281607958893cc6b95600ee066b0d0fd4e4e9fb4f23b327ac8ff770e"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_comparison.csv",
+            "relation": "native_oat_input_hashes",
+            "status": "recorded_input_hashes_match",
+            "locator": null,
+            "detail": {
+              "matched_rows": 3
+            },
+            "sha256": "1645743e424a06c6feae380720bca401f66a2e82a1c6ebb24671acf6b2f3f1d6"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\storage_capex_low\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "56e25be408685d1f3b750ac96ffd3223184e58fd9791512830e5048e1c4ee0cf"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\storage_capex_low\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "eb0a39d6427a7343d3591ca68a5e5696fb4ee76e3d20d59aecc4620599c50d78"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\storage_capex_low\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "bd66021cbad0b18eb083351d6bdfc42ae4440778ee943c197d8efc9dc4b7e2d5"
+          }
+        ],
+        "limits": [
+          "Herkunft ist kein Nachweis der Verwendung im ausgewählten Lauf und keine wissenschaftliche Quellenfreigabe.",
+          "Die OAT-Metadaten deklarieren die fallweise erzeugten Inputs; deren gespeicherte Hashes passen zu den konkreten nativen Läufen. Die damalige Runner-Codefassung und die empirische Herkunft des Ausgangsinputs sind zusätzliche Nachweise. Für die Vergleichstabelle selbst fehlt ein damaliger Outputhash; hier wurde weder neu optimiert noch der Eingriff wissenschaftlich nachgerechnet."
+        ],
+        "reason_code": null,
+        "reason": null
+      }
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\wacc_high.csv",
+      "origin": {
+        "id": "h2_native_declared_oat_input",
+        "label": "Hashgebundener, fallweise erzeugter H₂-OAT-Input",
+        "kind": "h2_project",
+        "scope": "file",
+        "evidence": [
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\wacc_high.csv",
+            "relation": "selected_file",
+            "status": "present",
+            "locator": null,
+            "detail": null
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_metadata.json",
+            "relation": "native_oat_generation_contract",
+            "status": "case_declaration_and_native_rows_match",
+            "locator": "case_input_directory; cases; comparison_file",
+            "detail": {
+              "source_input": {
+                "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\namibia_input_1deg.csv",
+                "sha256": "cfadb75437dff6a3eac0f163db604226c37f2fb327c1b23370c163b71446bb41"
+              },
+              "case_ids": [
+                "wacc_high"
+              ]
+            },
+            "sha256": "b6fd7475281607958893cc6b95600ee066b0d0fd4e4e9fb4f23b327ac8ff770e"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_comparison.csv",
+            "relation": "native_oat_input_hashes",
+            "status": "recorded_input_hashes_match",
+            "locator": null,
+            "detail": {
+              "matched_rows": 3
+            },
+            "sha256": "1645743e424a06c6feae380720bca401f66a2e82a1c6ebb24671acf6b2f3f1d6"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wacc_high\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "f0a7d9e5399b5e9a9217c345a2924b49bde2f5cf2c44cd012ca9ceae1cb61403"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wacc_high\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "c70e4b14e8b3b23395ed6a0ac2d0791f9365b0edc487e5a92d389ae06768f0a1"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wacc_high\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "1894092a71fc7aa79cc350b566ce317e5edc8a7c3f6d1d3e2c3e06a46763d3cd"
+          }
+        ],
+        "limits": [
+          "Herkunft ist kein Nachweis der Verwendung im ausgewählten Lauf und keine wissenschaftliche Quellenfreigabe.",
+          "Die OAT-Metadaten deklarieren die fallweise erzeugten Inputs; deren gespeicherte Hashes passen zu den konkreten nativen Läufen. Die damalige Runner-Codefassung und die empirische Herkunft des Ausgangsinputs sind zusätzliche Nachweise. Für die Vergleichstabelle selbst fehlt ein damaliger Outputhash; hier wurde weder neu optimiert noch der Eingriff wissenschaftlich nachgerechnet."
+        ],
+        "reason_code": null,
+        "reason": null
+      }
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\wacc_low.csv",
+      "origin": {
+        "id": "h2_native_declared_oat_input",
+        "label": "Hashgebundener, fallweise erzeugter H₂-OAT-Input",
+        "kind": "h2_project",
+        "scope": "file",
+        "evidence": [
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\wacc_low.csv",
+            "relation": "selected_file",
+            "status": "present",
+            "locator": null,
+            "detail": null
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_metadata.json",
+            "relation": "native_oat_generation_contract",
+            "status": "case_declaration_and_native_rows_match",
+            "locator": "case_input_directory; cases; comparison_file",
+            "detail": {
+              "source_input": {
+                "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\namibia_input_1deg.csv",
+                "sha256": "cfadb75437dff6a3eac0f163db604226c37f2fb327c1b23370c163b71446bb41"
+              },
+              "case_ids": [
+                "wacc_low"
+              ]
+            },
+            "sha256": "b6fd7475281607958893cc6b95600ee066b0d0fd4e4e9fb4f23b327ac8ff770e"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_comparison.csv",
+            "relation": "native_oat_input_hashes",
+            "status": "recorded_input_hashes_match",
+            "locator": null,
+            "detail": {
+              "matched_rows": 3
+            },
+            "sha256": "1645743e424a06c6feae380720bca401f66a2e82a1c6ebb24671acf6b2f3f1d6"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wacc_low\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "9a4898c02c62dfca80b96ea50bb561be5757083a158069570a63fe769213f24c"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wacc_low\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "b4500bedc6c66b282aa296e30867f28fa6ca5a67da41f8ae233c176620914b00"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wacc_low\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "5638be12e65056a9dae904b4001970043e244079fc84d3665b9daad4a9ffb6f6"
+          }
+        ],
+        "limits": [
+          "Herkunft ist kein Nachweis der Verwendung im ausgewählten Lauf und keine wissenschaftliche Quellenfreigabe.",
+          "Die OAT-Metadaten deklarieren die fallweise erzeugten Inputs; deren gespeicherte Hashes passen zu den konkreten nativen Läufen. Die damalige Runner-Codefassung und die empirische Herkunft des Ausgangsinputs sind zusätzliche Nachweise. Für die Vergleichstabelle selbst fehlt ein damaliger Outputhash; hier wurde weder neu optimiert noch der Eingriff wissenschaftlich nachgerechnet."
+        ],
+        "reason_code": null,
+        "reason": null
+      }
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\wind_capex_half.csv",
+      "origin": {
+        "id": "h2_native_declared_oat_input",
+        "label": "Hashgebundener, fallweise erzeugter H₂-OAT-Input",
+        "kind": "h2_project",
+        "scope": "file",
+        "evidence": [
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\wind_capex_half.csv",
+            "relation": "selected_file",
+            "status": "present",
+            "locator": null,
+            "detail": null
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_metadata.json",
+            "relation": "native_oat_generation_contract",
+            "status": "case_declaration_and_native_rows_match",
+            "locator": "case_input_directory; cases; comparison_file",
+            "detail": {
+              "source_input": {
+                "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\namibia_input_1deg.csv",
+                "sha256": "cfadb75437dff6a3eac0f163db604226c37f2fb327c1b23370c163b71446bb41"
+              },
+              "case_ids": [
+                "wind_capex_half"
+              ]
+            },
+            "sha256": "b6fd7475281607958893cc6b95600ee066b0d0fd4e4e9fb4f23b327ac8ff770e"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_comparison.csv",
+            "relation": "native_oat_input_hashes",
+            "status": "recorded_input_hashes_match",
+            "locator": null,
+            "detail": {
+              "matched_rows": 3
+            },
+            "sha256": "1645743e424a06c6feae380720bca401f66a2e82a1c6ebb24671acf6b2f3f1d6"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wind_capex_half\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "1e5cc5086d75cb83d656a6d038163c358d2737d9ef91e6ca7551bc774ae3dc4e"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wind_capex_half\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "dd1cf618738317bc63347d0d619275d8de62c235b31f5c2d5a4eb5ee13885ec3"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wind_capex_half\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "c663f3ae025e50da2b062e1a621652b47e5d8c4aa798e58fd8d5802e74664718"
+          }
+        ],
+        "limits": [
+          "Herkunft ist kein Nachweis der Verwendung im ausgewählten Lauf und keine wissenschaftliche Quellenfreigabe.",
+          "Die OAT-Metadaten deklarieren die fallweise erzeugten Inputs; deren gespeicherte Hashes passen zu den konkreten nativen Läufen. Die damalige Runner-Codefassung und die empirische Herkunft des Ausgangsinputs sind zusätzliche Nachweise. Für die Vergleichstabelle selbst fehlt ein damaliger Outputhash; hier wurde weder neu optimiert noch der Eingriff wissenschaftlich nachgerechnet."
+        ],
+        "reason_code": null,
+        "reason": null
+      }
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\wind_capex_high.csv",
+      "origin": {
+        "id": "h2_native_declared_oat_input",
+        "label": "Hashgebundener, fallweise erzeugter H₂-OAT-Input",
+        "kind": "h2_project",
+        "scope": "file",
+        "evidence": [
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\wind_capex_high.csv",
+            "relation": "selected_file",
+            "status": "present",
+            "locator": null,
+            "detail": null
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_metadata.json",
+            "relation": "native_oat_generation_contract",
+            "status": "case_declaration_and_native_rows_match",
+            "locator": "case_input_directory; cases; comparison_file",
+            "detail": {
+              "source_input": {
+                "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\namibia_input_1deg.csv",
+                "sha256": "cfadb75437dff6a3eac0f163db604226c37f2fb327c1b23370c163b71446bb41"
+              },
+              "case_ids": [
+                "wind_capex_high"
+              ]
+            },
+            "sha256": "b6fd7475281607958893cc6b95600ee066b0d0fd4e4e9fb4f23b327ac8ff770e"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_comparison.csv",
+            "relation": "native_oat_input_hashes",
+            "status": "recorded_input_hashes_match",
+            "locator": null,
+            "detail": {
+              "matched_rows": 3
+            },
+            "sha256": "1645743e424a06c6feae380720bca401f66a2e82a1c6ebb24671acf6b2f3f1d6"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wind_capex_high\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "8ea5d86cf52397e6c0c9a10cfbf3ef0bd41c52ae11ccac468ea4dbe6203c5283"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wind_capex_high\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "4f43d2b9965c3adcc35c0afceb84ea4f5f338774a450de9795bff68c5b14654c"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wind_capex_high\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "7d8ceded8482aaaa7dcff4f59c6433ece0c58a551f04f77624838b1c080daa3e"
+          }
+        ],
+        "limits": [
+          "Herkunft ist kein Nachweis der Verwendung im ausgewählten Lauf und keine wissenschaftliche Quellenfreigabe.",
+          "Die OAT-Metadaten deklarieren die fallweise erzeugten Inputs; deren gespeicherte Hashes passen zu den konkreten nativen Läufen. Die damalige Runner-Codefassung und die empirische Herkunft des Ausgangsinputs sind zusätzliche Nachweise. Für die Vergleichstabelle selbst fehlt ein damaliger Outputhash; hier wurde weder neu optimiert noch der Eingriff wissenschaftlich nachgerechnet."
+        ],
+        "reason_code": null,
+        "reason": null
+      }
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\wind_capex_quarter.csv",
+      "origin": {
+        "id": "h2_native_declared_oat_input",
+        "label": "Hashgebundener, fallweise erzeugter H₂-OAT-Input",
+        "kind": "h2_project",
+        "scope": "file",
+        "evidence": [
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\wind_capex_quarter.csv",
+            "relation": "selected_file",
+            "status": "present",
+            "locator": null,
+            "detail": null
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_metadata.json",
+            "relation": "native_oat_generation_contract",
+            "status": "case_declaration_and_native_rows_match",
+            "locator": "case_input_directory; cases; comparison_file",
+            "detail": {
+              "source_input": {
+                "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\namibia_input_1deg.csv",
+                "sha256": "cfadb75437dff6a3eac0f163db604226c37f2fb327c1b23370c163b71446bb41"
+              },
+              "case_ids": [
+                "wind_capex_quarter"
+              ]
+            },
+            "sha256": "b6fd7475281607958893cc6b95600ee066b0d0fd4e4e9fb4f23b327ac8ff770e"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_comparison.csv",
+            "relation": "native_oat_input_hashes",
+            "status": "recorded_input_hashes_match",
+            "locator": null,
+            "detail": {
+              "matched_rows": 3
+            },
+            "sha256": "1645743e424a06c6feae380720bca401f66a2e82a1c6ebb24671acf6b2f3f1d6"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wind_capex_quarter\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "fb5d9172a5505b50834e4f11557dd11871a9e2145f7882b87b792d3fa8ce2c77"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wind_capex_quarter\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "53167a93f0c935cb867f80c77e4ee51f50af3dd467b26a908b9b85d0628ecb9c"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wind_capex_quarter\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "8562a059203df5b56e26d8946b9fe60433621fca6aa1348cb2099be1cc776d91"
+          }
+        ],
+        "limits": [
+          "Herkunft ist kein Nachweis der Verwendung im ausgewählten Lauf und keine wissenschaftliche Quellenfreigabe.",
+          "Die OAT-Metadaten deklarieren die fallweise erzeugten Inputs; deren gespeicherte Hashes passen zu den konkreten nativen Läufen. Die damalige Runner-Codefassung und die empirische Herkunft des Ausgangsinputs sind zusätzliche Nachweise. Für die Vergleichstabelle selbst fehlt ein damaliger Outputhash; hier wurde weder neu optimiert noch der Eingriff wissenschaftlich nachgerechnet."
+        ],
+        "reason_code": null,
+        "reason": null
+      }
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_comparison.csv",
+      "origin": {
+        "id": "h2_native_declared_oat_comparison",
+        "label": "Als H₂-OAT-Vergleich dokumentiert",
+        "kind": "h2_project",
+        "scope": "file",
+        "evidence": [
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_comparison.csv",
+            "relation": "selected_file",
+            "status": "present",
+            "locator": null,
+            "detail": null
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_metadata.json",
+            "relation": "native_oat_generation_contract",
+            "status": "case_declaration_and_native_rows_match",
+            "locator": "case_input_directory; cases; comparison_file",
+            "detail": {
+              "source_input": {
+                "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\namibia_input_1deg.csv",
+                "sha256": "cfadb75437dff6a3eac0f163db604226c37f2fb327c1b23370c163b71446bb41"
+              },
+              "case_ids": [
+                "baseline",
+                "electricity_price_high",
+                "electricity_price_low",
+                "electrolyzer_capex_high",
+                "electrolyzer_capex_low",
+                "electrolyzer_energy_high",
+                "electrolyzer_energy_low",
+                "pv_capex_high",
+                "pv_capex_low",
+                "storage_capex_high",
+                "storage_capex_low",
+                "wacc_high",
+                "wacc_low",
+                "wind_capex_half",
+                "wind_capex_high",
+                "wind_capex_quarter"
+              ]
+            },
+            "sha256": "b6fd7475281607958893cc6b95600ee066b0d0fd4e4e9fb4f23b327ac8ff770e"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_comparison.csv",
+            "relation": "native_oat_input_hashes",
+            "status": "recorded_input_hashes_match",
+            "locator": null,
+            "detail": {
+              "matched_rows": 48
+            },
+            "sha256": "1645743e424a06c6feae380720bca401f66a2e82a1c6ebb24671acf6b2f3f1d6"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\baseline\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "53a079246fcd3f474e7ee2ab031b381c523aa0b63f0dbeff7f26ded96569a55f"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\baseline\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "ecbf25406dc4f9944aac0506a928af1b7e05b852791ec28eca706b8b34327d34"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\baseline\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "6e15c62c47d9eaee08ed5ed5a187975d1b65f0a7b585d46a042bfd5a6ea43300"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electricity_price_low\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "b60e55c16d50eea681dd0f113470dcf15ba70ccce4981744a8add76031d4a620"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electricity_price_low\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "a6b4d75e959498d1b9c05ecdc6986af83e5a208bdfbdde12c14a8ae1197fcb4e"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electricity_price_low\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "2de9ab30709d06dd7eba5f7eccd85301650eaec95588e999a270cf0ad25e28c2"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electricity_price_high\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "481c8be13989b35d45d37068089f8310213e379334a0f7636fc445290a3c3073"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electricity_price_high\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "417eded745bcd4070953bde1943ecf3aed4cef2511246faeb05783b3cfdc6e3d"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electricity_price_high\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "390c842b58d794a184a4d030388713ae3d5a0d4663cca26499aca9ea46b4447e"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electrolyzer_capex_low\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "a17dc853c3ce504c8047c536451931841e0bcdb823984542fc7a493b665bfec3"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electrolyzer_capex_low\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "3ff595740bce0fdfbf4c4a9d910df92cb3de5276d9e668d08a96b8122c4a33d6"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electrolyzer_capex_low\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "c212692a834d92b2225341bceb716337c6b47e8988baca655448611b202cb940"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electrolyzer_capex_high\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "6191f3ca0cb4eb68a486b8216c031b895806cda33289ad4f008d4eaa03367947"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electrolyzer_capex_high\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "07d83f0af37d7d1cd74cdbb275d4d57acc920f301c0bbeb904ad2ff4bad0f1d6"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electrolyzer_capex_high\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "e19ea1a57460faff7c6c8e66d393bd08c224f4dc0248ae120d6c3a7fe55883f3"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electrolyzer_energy_low\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "1cfda09a9e6c5c4cc0c05ef1e76782de006b0e21d46701f77b4567aae2e842b4"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electrolyzer_energy_low\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "09afb01e5192ec9e8ff061e4572d0a33a114475b5df2b0cec1c0801d435a51fb"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electrolyzer_energy_low\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "695adb9a5923bc0901a3004a9f60f484a7e93e42e265944cb689755811ff7074"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electrolyzer_energy_high\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "70ace614cb5ee68ac3460459499c5df66e39316505465e44c7f4ea6a0a9bf2a3"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electrolyzer_energy_high\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "66c69e3d8901b371785a68f86d56a2ced2b6436d11d59379f33123327ed97351"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\electrolyzer_energy_high\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "17409767b0b7cd3e534e899869331600964b81562634396b39ddb7c48a690684"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wacc_low\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "9a4898c02c62dfca80b96ea50bb561be5757083a158069570a63fe769213f24c"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wacc_low\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "b4500bedc6c66b282aa296e30867f28fa6ca5a67da41f8ae233c176620914b00"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wacc_low\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "5638be12e65056a9dae904b4001970043e244079fc84d3665b9daad4a9ffb6f6"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wacc_high\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "f0a7d9e5399b5e9a9217c345a2924b49bde2f5cf2c44cd012ca9ceae1cb61403"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wacc_high\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "c70e4b14e8b3b23395ed6a0ac2d0791f9365b0edc487e5a92d389ae06768f0a1"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wacc_high\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "1894092a71fc7aa79cc350b566ce317e5edc8a7c3f6d1d3e2c3e06a46763d3cd"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\pv_capex_low\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "4597f62823f87144f9fb06cbe1317a3cc11a5be1338c70c84b1f26ffc5af2337"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\pv_capex_low\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "b2d5b6bd7a310ef64ea39827b8fc7cd01df73467e5ef2e4cd5edc5ae1b3449b6"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\pv_capex_low\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "0f4daf7ee8822cc9a265876b5f38bfb2e42486abae3e8bfe66f6ddbb2f32291b"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\pv_capex_high\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "8fb881013098dc4b98b99849a8e1863aa646632fe343ed4691433eff985af396"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\pv_capex_high\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "6cc279fc8d5f4a0d68f4602563ae398578fa6f96b9e99a9497c9e540d07c81e5"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\pv_capex_high\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "15b0bc16acc35619e623f04aa9094f73fb1995d264f4e1e37ff842163ccf3d62"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wind_capex_quarter\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "fb5d9172a5505b50834e4f11557dd11871a9e2145f7882b87b792d3fa8ce2c77"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wind_capex_quarter\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "53167a93f0c935cb867f80c77e4ee51f50af3dd467b26a908b9b85d0628ecb9c"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wind_capex_quarter\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "8562a059203df5b56e26d8946b9fe60433621fca6aa1348cb2099be1cc776d91"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wind_capex_half\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "1e5cc5086d75cb83d656a6d038163c358d2737d9ef91e6ca7551bc774ae3dc4e"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wind_capex_half\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "dd1cf618738317bc63347d0d619275d8de62c235b31f5c2d5a4eb5ee13885ec3"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wind_capex_half\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "c663f3ae025e50da2b062e1a621652b47e5d8c4aa798e58fd8d5802e74664718"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wind_capex_high\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "8ea5d86cf52397e6c0c9a10cfbf3ef0bd41c52ae11ccac468ea4dbe6203c5283"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wind_capex_high\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "4f43d2b9965c3adcc35c0afceb84ea4f5f338774a450de9795bff68c5b14654c"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wind_capex_high\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "7d8ceded8482aaaa7dcff4f59c6433ece0c58a551f04f77624838b1c080daa3e"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\storage_capex_low\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "56e25be408685d1f3b750ac96ffd3223184e58fd9791512830e5048e1c4ee0cf"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\storage_capex_low\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "eb0a39d6427a7343d3591ca68a5e5696fb4ee76e3d20d59aecc4620599c50d78"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\storage_capex_low\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "bd66021cbad0b18eb083351d6bdfc42ae4440778ee943c197d8efc9dc4b7e2d5"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\storage_capex_high\\reference\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "8b57f66f4ab04d93cae89805c15f333d0f65aa74f6a216ffb443ff36703c9a57"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\storage_capex_high\\red_monthly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "6c0c4bac3ba34dc60f9a5478f0a2781feb05642db735cb2aa18830e99ae48a44"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\storage_capex_high\\red_hourly\\run_metadata.json",
+            "relation": "native_oat_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "381f7b8f09d73088533fe0dbfe1a4b82973787932ac036fe552f200a40729169"
+          }
+        ],
+        "limits": [
+          "Herkunft ist kein Nachweis der Verwendung im ausgewählten Lauf und keine wissenschaftliche Quellenfreigabe.",
+          "Die OAT-Metadaten deklarieren die fallweise erzeugten Inputs; deren gespeicherte Hashes passen zu den konkreten nativen Läufen. Die damalige Runner-Codefassung und die empirische Herkunft des Ausgangsinputs sind zusätzliche Nachweise. Für die Vergleichstabelle selbst fehlt ein damaliger Outputhash; hier wurde weder neu optimiert noch der Eingriff wissenschaftlich nachgerechnet."
+        ],
+        "reason_code": null,
+        "reason": null
+      }
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_szenarienvergleich\\scenario_comparison.csv",
+      "origin": {
+        "id": "h2_native_declared_scenario_comparison",
+        "label": "Als H₂-Szenarienvergleich dokumentiert",
+        "kind": "h2_project",
+        "scope": "file",
+        "evidence": [
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_szenarienvergleich\\scenario_comparison.csv",
+            "relation": "selected_file",
+            "status": "present",
+            "locator": null,
+            "detail": null
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_szenarienvergleich\\scenario_comparison_metadata.json",
+            "relation": "native_scenario_comparison_creation",
+            "status": "declared_table_and_native_rows_match",
+            "locator": "comparison_file; scenarios",
+            "detail": {
+              "native_result_metadata": [
+                "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_szenarienvergleich\\S0_reference\\run_metadata.json",
+                "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_szenarienvergleich\\S1_red_monthly\\run_metadata.json",
+                "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_szenarienvergleich\\S2_red_hourly\\run_metadata.json"
+              ]
+            },
+            "sha256": "536c96c40e0036c52160f3c491a28c19e94048fc1858abdc9727563f8482dd28"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_szenarienvergleich\\S0_reference\\run_metadata.json",
+            "relation": "native_comparison_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "b58fc01c421a8d7cd699106da9a648755960fd887572981b065ca27d76a36dd3"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_szenarienvergleich\\S1_red_monthly\\run_metadata.json",
+            "relation": "native_comparison_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "9edf5e8cddb6c77ca148141e3bd8bf59455b4be221143bcb9ea486809125b676"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_szenarienvergleich\\S2_red_hourly\\run_metadata.json",
+            "relation": "native_comparison_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "2c46df6b0145759a07e75b6fa55707e51d28bcafc1f2062c4b28d3138ceaa6ff"
+          }
+        ],
+        "limits": [
+          "Herkunft ist kein Nachweis der Verwendung im ausgewählten Lauf und keine wissenschaftliche Quellenfreigabe.",
+          "Die gespeicherte Batchdeklaration und jede Tabellenzeile passen zu den konkreten nativen Laufmetadaten. Ein damaliger Hash der Vergleichstabelle und die historische Runner-Codefassung fehlen in diesem Vertrag; dies ist kein neuer Solverlauf oder unabhängiger Ergebnistest."
+        ],
+        "reason_code": null,
+        "reason": null
+      }
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\step12_namibia_comparison\\scenario_comparison.csv",
+      "origin": {
+        "id": "h2_native_declared_scenario_comparison",
+        "label": "Als H₂-Szenarienvergleich dokumentiert",
+        "kind": "h2_project",
+        "scope": "file",
+        "evidence": [
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\step12_namibia_comparison\\scenario_comparison.csv",
+            "relation": "selected_file",
+            "status": "present",
+            "locator": null,
+            "detail": null
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\step12_namibia_comparison\\scenario_comparison_metadata.json",
+            "relation": "native_scenario_comparison_creation",
+            "status": "declared_table_and_native_rows_match",
+            "locator": "comparison_file; scenarios",
+            "detail": {
+              "native_result_metadata": [
+                "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\step12_namibia_comparison\\S0_reference\\run_metadata.json",
+                "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\step12_namibia_comparison\\S1_red_monthly\\run_metadata.json",
+                "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\step12_namibia_comparison\\S2_red_hourly\\run_metadata.json"
+              ]
+            },
+            "sha256": "3776b990d2837d7dd64cc5f31c3d8c6a1e66e3f3ec0f157f14b4eaf5ac855079"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\step12_namibia_comparison\\S0_reference\\run_metadata.json",
+            "relation": "native_comparison_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "8fc85075e45038a169b4faf980e688f84f2230228e6b7fef530eab5f4132a291"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\step12_namibia_comparison\\S1_red_monthly\\run_metadata.json",
+            "relation": "native_comparison_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "b869427a98389b4888fa6ba37c1aed9ff0f2c1709157d5e3265ae9ad083400b0"
+          },
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\step12_namibia_comparison\\S2_red_hourly\\run_metadata.json",
+            "relation": "native_comparison_row_binding",
+            "status": "scenario_and_input_hash_match",
+            "locator": null,
+            "detail": null,
+            "sha256": "0c31dc1f343461f7c4721c0c76a109972321915d8be56870b5c878e3f1bbab14"
+          }
+        ],
+        "limits": [
+          "Herkunft ist kein Nachweis der Verwendung im ausgewählten Lauf und keine wissenschaftliche Quellenfreigabe.",
+          "Die gespeicherte Batchdeklaration und jede Tabellenzeile passen zu den konkreten nativen Laufmetadaten. Ein damaliger Hash der Vergleichstabelle und die historische Runner-Codefassung fehlen in diesem Vertrag; dies ist kein neuer Solverlauf oder unabhängiger Ergebnistest."
+        ],
+        "reason_code": null,
+        "reason": null
+      }
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\step7_namibia_reference\\input\\h2_namibia_168.csv",
+      "origin": {
+        "id": "unproven",
+        "label": "Herkunftszuordnung offen",
+        "kind": "unproven",
+        "scope": "file",
+        "evidence": [
+          {
+            "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\step7_namibia_reference\\input\\h2_namibia_168.csv",
+            "relation": "selected_file",
+            "status": "present",
+            "locator": null,
+            "detail": null
+          }
+        ],
+        "limits": [
+          "Herkunft ist kein Nachweis der Verwendung im ausgewählten Lauf und keine wissenschaftliche Quellenfreigabe.",
+          "Kein ausreichender spezifischer Übernahme-, Erzeugungs- oder Paketbeleg für diese Datei gefunden; keine Herkunft aus Dateiname, Standort oder Namibia-Bezeichnung abgeleitet."
+        ],
+        "reason_code": "no_specific_origin_evidence",
+        "reason": "Datei vorhanden. Ein konkreter Herkunfts- oder Erzeugungsbeleg ist dieser Dateifassung noch nicht zugeordnet."
+      }
+    }
+  ],
+  "before": {
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_020603UTC_afc269fd5fec\\evidence\\profile_000\\cases.csv": "7a60bc734038b47df96762d6e94d9c178a0b171fbada24b0fb7d80b16fecd851",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_020707UTC_00d51df7a7c4\\evidence\\profile_000\\cases.csv": "7a60bc734038b47df96762d6e94d9c178a0b171fbada24b0fb7d80b16fecd851",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_185137UTC_20ac48b20fbd\\evidence\\profile_000\\cases.csv": "7a60bc734038b47df96762d6e94d9c178a0b171fbada24b0fb7d80b16fecd851",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_200910UTC_4d3a15324dc4\\evidence\\profile_000\\cases.csv": "7a60bc734038b47df96762d6e94d9c178a0b171fbada24b0fb7d80b16fecd851",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\evidence\\profile_000\\cases.csv": "7a60bc734038b47df96762d6e94d9c178a0b171fbada24b0fb7d80b16fecd851",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\baseline.csv": "88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\electricity_price_high.csv": "2765389cfd38d7a21d728688b27a24483dc584b04cfc698869ed8fc7871004b6",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\electricity_price_low.csv": "57555722960504b49d56b5534a032fd828bd799271f0edd9eb241fb77c7cc56f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\electrolyzer_capex_high.csv": "88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\electrolyzer_capex_low.csv": "88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\electrolyzer_energy_high.csv": "88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\electrolyzer_energy_low.csv": "88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\pv_capex_high.csv": "88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\pv_capex_low.csv": "88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\storage_capex_high.csv": "88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\storage_capex_low.csv": "88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\wacc_high.csv": "88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\wacc_low.csv": "88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\wind_capex_half.csv": "88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\wind_capex_high.csv": "88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\wind_capex_quarter.csv": "88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_comparison.csv": "1645743e424a06c6feae380720bca401f66a2e82a1c6ebb24671acf6b2f3f1d6",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_szenarienvergleich\\scenario_comparison.csv": "7f300beae37b7324c8b419044c090cda8352d26e0f318f76fa9187a199b89ab4",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\step12_namibia_comparison\\scenario_comparison.csv": "537a9361d9a4a5710a390743adb2a2926928cc0dcdaee04d26642b937ec45022",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\step7_namibia_reference\\input\\h2_namibia_168.csv": "c3f8a1b8355b69f667dba765ffe9e4067b1db967707eaab45abba4b55f1acdd0"
+  },
+  "after": {
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_020603UTC_afc269fd5fec\\evidence\\profile_000\\cases.csv": "7a60bc734038b47df96762d6e94d9c178a0b171fbada24b0fb7d80b16fecd851",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_020707UTC_00d51df7a7c4\\evidence\\profile_000\\cases.csv": "7a60bc734038b47df96762d6e94d9c178a0b171fbada24b0fb7d80b16fecd851",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_185137UTC_20ac48b20fbd\\evidence\\profile_000\\cases.csv": "7a60bc734038b47df96762d6e94d9c178a0b171fbada24b0fb7d80b16fecd851",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_200910UTC_4d3a15324dc4\\evidence\\profile_000\\cases.csv": "7a60bc734038b47df96762d6e94d9c178a0b171fbada24b0fb7d80b16fecd851",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\evidence\\profile_000\\cases.csv": "7a60bc734038b47df96762d6e94d9c178a0b171fbada24b0fb7d80b16fecd851",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\baseline.csv": "88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\electricity_price_high.csv": "2765389cfd38d7a21d728688b27a24483dc584b04cfc698869ed8fc7871004b6",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\electricity_price_low.csv": "57555722960504b49d56b5534a032fd828bd799271f0edd9eb241fb77c7cc56f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\electrolyzer_capex_high.csv": "88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\electrolyzer_capex_low.csv": "88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\electrolyzer_energy_high.csv": "88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\electrolyzer_energy_low.csv": "88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\pv_capex_high.csv": "88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\pv_capex_low.csv": "88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\storage_capex_high.csv": "88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\storage_capex_low.csv": "88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\wacc_high.csv": "88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\wacc_low.csv": "88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\wind_capex_half.csv": "88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\wind_capex_high.csv": "88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\case_inputs\\wind_capex_quarter.csv": "88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\sensitivity_comparison.csv": "1645743e424a06c6feae380720bca401f66a2e82a1c6ebb24671acf6b2f3f1d6",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_szenarienvergleich\\scenario_comparison.csv": "7f300beae37b7324c8b419044c090cda8352d26e0f318f76fa9187a199b89ab4",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\step12_namibia_comparison\\scenario_comparison.csv": "537a9361d9a4a5710a390743adb2a2926928cc0dcdaee04d26642b937ec45022",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\step7_namibia_reference\\input\\h2_namibia_168.csv": "c3f8a1b8355b69f667dba765ffe9e4067b1db967707eaab45abba4b55f1acdd0"
+  }
+}

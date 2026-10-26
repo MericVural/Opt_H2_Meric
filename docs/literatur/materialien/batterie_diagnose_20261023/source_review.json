@@ -1,0 +1,20 @@
+{
+  "date": "2026-10-23",
+  "sources": [
+    {
+      "register_id": "Q014",
+      "url": "https://docs.scipy.org/doc/scipy-1.17.0/reference/optimize.linprog-highs.html",
+      "reviewed_sections": ["LP form", "integrality", "lower/upper marginals", "Notes: sign convention"],
+      "use": "Interpret the auxiliary LP relaxation and returned dual variables; no new scientific input value.",
+      "runtime_version": "Existing saved run: SciPy 1.17.1; versioned API documentation: 1.17.0",
+      "limitation": "Documentation is an API reference, not an external validation of the hydrogen model. Numerical dual certificate checked separately."
+    },
+    {
+      "register_id": "Q005",
+      "path": "C:/Forschungsarbeit/Opt_H2_Meric-main-git/opt_ammonia_functions.py",
+      "reviewed_sections": ["electricity balance, approximately lines 166-174", "HB operational boundaries, approximately lines 195-266", "battery, approximately lines 280-303", "hydrogen tank flow limits, approximately lines 304-326"],
+      "use": "Compare actual source-code scope: additional Haber-Bosch/ASU electric loads and H2 tank flow limits versus the H2-only model. Source battery equations remain unchanged.",
+      "limitation": "No new ammonia optimization or empirical comparison; no claim all optional original operating constraints were active in a particular original study."
+    }
+  ]
+}

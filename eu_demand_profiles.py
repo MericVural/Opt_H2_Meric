@@ -18,8 +18,8 @@ def demand_profile(index: pd.DatetimeIndex, *, profile: str, timezone: str,
     """
     if profile not in PROFILES:
         raise ValueError("Demand profile must be D0,D1 orD2")
-    if isinstance(historical_year, bool) or historical_year not in (2024, 2025):
-        raise ValueError("Historical demand calendar must be2024 or2025")
+    if isinstance(historical_year, bool) or historical_year not in (2023, 2024, 2025):
+        raise ValueError("Historical demand calendar must be2023,2024 or2025")
     if isinstance(annual_kg, bool) or not isinstance(annual_kg, Real) or not np.isfinite(annual_kg) or annual_kg <= 0:
         raise ValueError("Prescribed annual H2 volume must be finite and positive")
     if not isinstance(index, pd.DatetimeIndex) or index.tz is None:

@@ -1,0 +1,32 @@
+{
+  "command": [
+    "C:/Users/meric/anaconda3/envs/h2-model/python.exe",
+    "-m",
+    "pytest",
+    "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\dynamic_active_20261018\\tests\\test_h2_dynamic_emissions.py",
+    "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\dynamic_active_20261018\\contracts\\tests\\test_dynamic_emission_contract_integration.py",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\tests\\test_separate_emission_factors.py",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\tests\\test_eu_site_runner_configuration.py",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\tests\\test_explicit_annual_hours.py",
+    "-q",
+    "--import-mode=importlib",
+    "--basetemp",
+    "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\dynamic_active_20261018\\pytest-combined-final-v2",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 38.71899999999732,
+  "output": "........................................................................ [ 55%]\n..........................................................               [100%]\n130 passed in 35.62s\n",
+  "files": {
+    "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\dynamic_active_20261018\\h2_dynamic_emissions.py": "efa7ab0651226ae0fecdcf7ff527ea513a6e492227baacf7d1d9739673d25105",
+    "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\dynamic_active_20261018\\prepare_eu_dynamic_inputs.py": "fb495304cd8008ebbb61f3d94130ecb61b9df2405e36581c71aae8fd17ac6cf7",
+    "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\dynamic_active_20261018\\contracts\\run_single_site_h2.py": "bc75fc12717e20eb29c4f29d1ea97acd07d6aebb31abca89101a46e8e10b3018",
+    "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\dynamic_active_20261018\\contracts\\validate_h2_results.py": "0dab6b78b3b151c66b9fb4de4b8c712458d7d4ea97794acd633ff6f915191dcf",
+    "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\dynamic_active_20261018\\tests\\test_h2_dynamic_emissions.py": "71f5017dbc250ab0d3751d25b47dc6c15f1d621006a7100c52124edec9b63ca8",
+    "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\dynamic_active_20261018\\contracts\\tests\\test_dynamic_emission_contract_integration.py": "6b6063ada8a42ea2cf180a9a5d4e3b1b90b2f298b951734d5240486596ecf4d7",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\tests\\test_separate_emission_factors.py": "34d75b0aa8a0a27e9bd32e7d20d7cc9c1da0ac795b85a0f7109f8cf4f52483aa",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\tests\\test_eu_site_runner_configuration.py": "49a4691ac09231cf5b624f78f3b3889b98bf31a3ca35a70efd6dd96c669fe79e",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\tests\\test_explicit_annual_hours.py": "7e30f14133af65770ff2c7de85448b92ce0d53e7ddd7356582fe74eda51f8a62"
+  }
+}

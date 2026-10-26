@@ -13,7 +13,7 @@ from matplotlib.patches import Patch
 import numpy as np
 import pandas as pd
 
-from plot_h2_results import COST_COMPONENTS, SCENARIO_COLORS, _apply_plot_style
+from plot_h2_results import COST_COMPONENTS, cost_components_for, SCENARIO_COLORS, _apply_plot_style
 from .result_loader import ResultBundle, derived_operational_metrics
 
 METRICS = {
@@ -39,6 +39,12 @@ METRICS = {
     "max_hydrogen_balance_residual_kg": "Maximales H₂-Bilanzresiduum [kg]",
     "annual_cost_balance_residual_eur_per_year": "Kostenbilanzresiduum [EUR/a]",
     "max_red_iii_temporal_deficit_mwh": "Maximales zeitliches EE-Deckungsdefizit [MWh]",
+    "battery_energy_capacity_mwh": "Batteriekapazität [MWh]",
+    "battery_power_capacity_mw": "Batterieleistung [MW]",
+    "annual_battery_charge_mwh": "Batterieladung [MWh/a]",
+    "annual_battery_discharge_mwh": "Batterieentladung [MWh/a]",
+    "annual_battery_loss_mwh": "Batterieverluste [MWh/a]",
+    "physical_bus_renewable_share": "Lokale EE-Zufuhr am Strombus [Anteil]",
     "physical_direct_renewable_share": "Direkte EE-Nutzung am Bedarf [Anteil]",
     "annual_curtailment_mwh": "PV-/Wind-Abregelung [MWh/a]",
 }
@@ -136,6 +142,12 @@ def _set_categories(ax, positions, labels):
         labels = [label.split(" · ", 1)[0] for label in labels]
     ax.set_xticks(positions, labels, rotation=rotation,
                   ha="right" if rotation else "center", fontsize=8.5 if len(labels) > 8 else 9)
+
+
+def _cost_basis_note(data):
+    if 'battery_cost_basis_status' in data and data.battery_cost_basis_status.eq('user_approved_provisional_mixed_price_basis').any():
+        return ' Vorläufige Kostenbasis: Batterie EUR 2025; übriges Modell EUR 2023. Keine Preisjahrharmonisierung.'
+    return ''
 
 
 def _metric_note(metric):
@@ -256,7 +268,7 @@ def _grouped_figure(data, metric, *, group_by, x_column=None, title=None, chart_
     ax.set_title(title or METRICS.get(metric, metric))
     ax.legend(title=GROUP_TITLES.get(group_by, group_by), frameon=False,
               loc="upper center", bbox_to_anchor=(.5, 1.18), ncols=min(3, len(group_values)), fontsize=8.5)
-    _note(fig, _metric_note(metric) + (" Punktverbindungen zeigen nur die ausgewählten Kategorien." if chart_type == "Liniendiagramm" else ""))
+    _note(fig, _metric_note(metric) + _cost_basis_note(data) + (" Punktverbindungen zeigen nur die ausgewählten Kategorien." if chart_type == "Liniendiagramm" else ""))
     fig.tight_layout(rect=(0, .13, 1, .94))
     return fig
 
@@ -288,7 +300,7 @@ def comparison_figure(frame, *, metric="lcoh_eur_per_kg_h2", chart_type="Balkend
     ax.set_xlabel("Ausgewählte Vergleichsfälle · vollständige Namen in der Fallzuordnung")
     ax.set_title(title or METRICS.get(metric, metric))
     ax.margins(y=.18)
-    _note(fig, _metric_note(metric) + (" Punktverbindungen dienen nur der Orientierung zwischen Kategorien." if chart_type == "Liniendiagramm" else ""))
+    _note(fig, _metric_note(metric) + _cost_basis_note(data) + (" Punktverbindungen dienen nur der Orientierung zwischen Kategorien." if chart_type == "Liniendiagramm" else ""))
     fig.tight_layout(rect=(0, .13, 1, 1))
     return fig
 
@@ -320,7 +332,7 @@ def lcoh_figure(frame, *, title="Wasserstoffgestehungskosten"):
     ax.set_ylim(0, max(vals)*1.22)
     ax.set_ylabel(METRICS["lcoh_eur_per_kg_h2"])
     ax.set_title(title)
-    _note(fig, "Gespeicherte Modellkosten je geliefertem kg; Bezugsjahre/Preisproxygrenzen in Fallstudie und Vergleichskontext beachten.")
+    _note(fig, "Gespeicherte Modellkosten je geliefertem kg; Bezugsjahre/Preisproxygrenzen in Fallstudie und Vergleichskontext beachten." + _cost_basis_note(data))
     fig.tight_layout(rect=(0,.12,1,1))
     return fig
 
@@ -330,15 +342,25 @@ def capacity_figure(frame, *, title="Optimale Anlagenkapazitäten"):
     cols = ["pv_capacity_mw", "wind_capacity_mw", "electrolyzer_capacity_mw", "compressor_capacity_mw", "h2_storage_capacity_kg"]
     _require(data, cols)
     _apply_plot_style()
-    fig, (ax, tank) = plt.subplots(1, 2, figsize=(14, 6.1), gridspec_kw={"width_ratios": [2,1]})
+    has_battery="battery_energy_capacity_mwh" in data
+    fig, axes = plt.subplots(1,3 if has_battery else 2,figsize=(17 if has_battery else 14,6.1),
+                            gridspec_kw={"width_ratios":[2,1,1] if has_battery else [2,1]})
+    ax,tank=axes[:2]
     x = np.arange(len(data))
-    for i, (col, name, color) in enumerate(zip(cols[:-1], ("PV", "Wind", "PEM", "Kompressor"), ("#eab308", "#0891b2", "#2563eb", "#8b5cf6"), strict=True)):
-        ax.bar(x+(i-1.5)*.18, data[col], width=.18, color=color, label=name)
+    power=list(zip(cols[:-1],("PV","Wind","PEM","Kompressor"),("#eab308","#0891b2","#2563eb","#8b5cf6"),strict=True))
+    if has_battery:
+        _require(data,["battery_power_capacity_mw"])
+        power.append(("battery_power_capacity_mw","Batterie","#7e22ce"))
+        axes[2].bar(x,data.battery_energy_capacity_mwh,color="#7e22ce",width=.64)
+        axes[2].set_ylabel("Nominale Batteriekapazität [MWh]")
+    width=.75/len(power)
+    for i,(col,name,color) in enumerate(power):
+        ax.bar(x+(i-(len(power)-1)/2)*width,data[col],width=width,color=color,label=name)
     ax.set_ylabel("Installierte Leistung [MW]")
     ax.legend(ncols=2, frameon=False)
     tank.bar(x, data.h2_storage_capacity_kg/1000, color=_colors(data), width=.64)
     tank.set_ylabel("Nutzbarer H₂-Speicher [t]")
-    for a in (ax, tank):
+    for a in axes:
         _set_categories(a, x, _labels(data))
         a.set_ylim(bottom=0)
     fig.suptitle(title, fontsize=15, fontweight="bold")
@@ -349,11 +371,11 @@ def capacity_figure(frame, *, title="Optimale Anlagenkapazitäten"):
 
 def cost_components_figure(frame, *, title="LCOH-Kostenbestandteile"):
     data = _frame(frame)
-    _require(data, ["annual_h2_delivered_kg", "lcoh_eur_per_kg_h2", *[col for _,_,cols,_ in COST_COMPONENTS for col in cols]])
+    _require(data, ["annual_h2_delivered_kg", "lcoh_eur_per_kg_h2", *[col for _,_,cols,_ in cost_components_for(data) for col in cols]])
     _apply_plot_style()
     fig, ax = plt.subplots(figsize=_figure_size(len(data), height=6.8))
     x, positive, negative = np.arange(len(data)), np.zeros(len(data)), np.zeros(len(data))
-    for _, name, columns, color in COST_COMPONENTS:
+    for _, name, columns, color in cost_components_for(data):
         vals = data[list(columns)].sum(axis=1).to_numpy()/data.annual_h2_delivered_kg.to_numpy()
         ax.bar(x, vals, bottom=np.where(vals >= 0, positive, negative), color=color, label=name, width=.65)
         positive += np.maximum(vals, 0)
@@ -366,7 +388,7 @@ def cost_components_figure(frame, *, title="LCOH-Kostenbestandteile"):
     ax.set_ylabel("Kostenbeitrag [EUR/kg gelieferter H₂]")
     ax.set_title(title)
     ax.legend(ncols=3, frameon=False, loc="upper center", bbox_to_anchor=(.5,-.14))
-    _note(fig, "Σ: Nettosumme. Positive und negative Kosten getrennt ab null; negative Importkosten sind keine Exportvergütung.")
+    _note(fig, "Σ: Nettosumme. Positive und negative Kosten getrennt ab null; negative Importkosten sind keine Exportvergütung." + _cost_basis_note(data))
     fig.tight_layout(rect=(0,.18,1,1))
     return fig
 
@@ -439,11 +461,13 @@ def emissions_figure(frame, *, title="Emissionen mit getrennten Bilanzgrenzen"):
 
 def operational_figure(bundle: ResultBundle, *, title="Betriebliche Kennzahlen"):
     derived=derived_operational_metrics(bundle)
-    _require(derived,["annual_grid_import_mwh","physical_direct_renewable_share","annual_curtailment_mwh"])
+    has_battery="physical_bus_renewable_share" in derived
+    share="physical_bus_renewable_share" if has_battery else "physical_direct_renewable_share"
+    _require(derived,["annual_grid_import_mwh",share,"annual_curtailment_mwh"])
     _apply_plot_style()
     fig,axes=plt.subplots(1,3,figsize=(14.4,6.0))
-    for ax,col,label,divisor in zip(axes,("annual_grid_import_mwh","physical_direct_renewable_share","annual_curtailment_mwh"),
-        ("Physischer Netzbezug [GWh/a]","Direkte EE-Nutzung am Bedarf [%]","PV-/Wind-Abregelung [GWh/a]"),(1000,.01,1000),strict=True):
+    for ax,col,label,divisor in zip(axes,("annual_grid_import_mwh",share,"annual_curtailment_mwh"),
+        ("Physischer Netzbezug [GWh/a]","Lokale EE-Zufuhr am Strombus [%]" if has_battery else "Direkte EE-Nutzung am Bedarf [%]","PV-/Wind-Abregelung [GWh/a]"),(1000,.01,1000),strict=True):
         vals=derived[col]/divisor
         ax.bar(np.arange(len(derived)),vals,color=_colors(derived),width=.65)
         ax.set_xticks(np.arange(len(derived)),derived.scenario_id)
@@ -541,8 +565,13 @@ def daily_electricity_frame(bundle: ResultBundle, *, day, scenario_id, timezone=
             raise ValueError("Die ausgewählten Stromwerte sind nicht vollständig bewertet.")
         selected["selected_"+name+"_mwh"]=values
         selected["cumulative_"+name+"_mwh"]=values.cumsum()
+    if "battery_charge_mwh" in selected:
+        for name in ("charge","discharge"):
+            selected["cumulative_battery_"+name+"_mwh"]=selected["battery_"+name+"_mwh"].cumsum()
     if basis=="Direktversorgung":
         selected["cumulative_total_mwh"]=selected[["selected_pv_mwh","selected_wind_mwh","selected_grid_mwh"]].sum(axis=1).cumsum()
+    if basis=="Direktversorgung" and "battery_charge_mwh" in selected:
+        selected["cumulative_total_mwh"] += (selected.battery_discharge_mwh-selected.battery_charge_mwh).cumsum()
     selected["selection_day"]=str(start.date())
     selected["selection_timezone"]=str(timezone)
     selected["selection_scenario_id"]=requested
@@ -586,6 +615,11 @@ def daily_electricity_figure(frame, *, mode="Stündlicher Tagesverlauf",timezone
         if not np.isfinite(flow).all() or not np.isfinite(cumulative).all() or not np.allclose(cumulative,np.cumsum(flow),rtol=1e-12,atol=1e-9):
             raise ValueError("Kumulative Tagesenergie stimmt nicht mit den gespeicherten Stundenwerten überein.")
         values.append(flow)
+    if "battery_charge_mwh" in data:
+        from .battery_plotting import battery_operation_figure
+        _apply_plot_style()
+        return battery_operation_figure(data,timezone=timezone,title=title or f"{mode} · {start.date()} · {data.selection_scenario_id.iloc[0]}",
+            cumulative=mode=="Kumulative Tagesenergie",generation=basis!="Direktversorgung",daily=True)
     labels=("PV direkt","Wind direkt","Netzimport") if basis=="Direktversorgung" else ("PV-Erzeugung","Winderzeugung","Netzimport")
     colors=("#eab308","#0891b2","#f87171")
     _apply_plot_style()
@@ -723,6 +757,10 @@ def hourly_figure(bundle: ResultBundle | pd.DataFrame, *, start=None, hours=168,
                    "selection_timezone","selection_description"])
     if data.selection_timezone.nunique()!=1 or str(data.selection_timezone.iloc[0])!=str(timezone):
         raise ValueError("Die Grafikzeitzone muss mit der Stundenauswahl übereinstimmen.")
+    if "battery_charge_mwh" in data:
+        from .battery_plotting import battery_operation_figure
+        _apply_plot_style()
+        return battery_operation_figure(data,timezone=timezone,title=title)
     selected={sid:group.reset_index(drop=True) for sid,group in data.groupby("selection_scenario_id",sort=False)}
     _apply_plot_style()
     fig,axes=plt.subplots(len(selected),3,figsize=(16,3*len(selected)+2),squeeze=False,sharex=True)
@@ -813,7 +851,7 @@ def oat_curve_figure(frame, *, parameter: str, metric: str="lcoh_eur_per_kg_h2",
         ax.set_xticks(sorted(plotted_levels))
     ax.set_title(title or "OAT: gespeicherte Versuchspunkte")
     ax.legend(frameon=False,fontsize=8,loc="upper center",bbox_to_anchor=(.5,-.19),ncols=min(3,len(curves)))
-    _note(fig,selected.attrs.get("note","")+" Native Bezugspunkte sind umrandet. Nur tatsächlich berechnete Punkte; gepunktete Verbindungen dienen der Orientierung, keine genaue Schwelle/Prognose. Unterschiedliche Versuchsreihen getrennt.")
+    _note(fig,selected.attrs.get("note","")+_cost_basis_note(selected)+" Native Bezugspunkte sind umrandet. Nur tatsächlich berechnete Punkte; gepunktete Verbindungen dienen der Orientierung, keine genaue Schwelle/Prognose. Unterschiedliche Versuchsreihen getrennt.")
     fig.tight_layout(rect=(0,.23+max(0,len(curves)-3)*.012,1,1))
     return fig
 

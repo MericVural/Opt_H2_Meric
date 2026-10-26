@@ -1,0 +1,92 @@
+{
+  "installed": [
+    "gui/pipeline_catalog.json",
+    "gui/pipeline_inventory.py",
+    "gui/pipeline_provenance.py",
+    "gui/pipeline_model.py",
+    "gui/pipeline_view.py",
+    "gui/research_workspace.py",
+    "tests/test_pipeline_inventory.py",
+    "tests/test_pipeline_provenance.py",
+    "tests/test_pipeline_model.py",
+    "docs/DYNAMISCHE_EMISSIONEN.md",
+    "docs/ERWEITERUNGSPLAN_CO2_BATTERIE_PIPELINE.md",
+    "docs/FORSCHUNGSARBEITSPLAN.md",
+    "docs/gui/GUI_BEDIENUNGSANLEITUNG.md",
+    "docs/gui/GUI_NEUAUFBAU_PLAN.md",
+    "docs/gui/GUI_PIPELINE_ABNAHME.md",
+    "docs/gui/GUI_README.md",
+    "docs/literatur/materialien/pipeline_gui_20261021/assessment_smoke.json",
+    "docs/literatur/materialien/pipeline_gui_20261021/catalog_validation.json",
+    "docs/literatur/materialien/pipeline_gui_20261021/installation_receipt.json",
+    "docs/literatur/materialien/pipeline_gui_20261021/installed_pipeline_tests.xml",
+    "docs/literatur/materialien/pipeline_gui_20261021/inventory.json",
+    "docs/literatur/materialien/pipeline_gui_20261021/model_review_report.json",
+    "docs/literatur/materialien/pipeline_gui_20261021/provenance_real_cases.json",
+    "docs/literatur/materialien/pipeline_gui_20261021/provenance_software_tests.json",
+    "docs/literatur/materialien/pipeline_gui_20261021/ui_cases.json",
+    "docs/literatur/materialien/pipeline_gui_20261021/ui_cases.md",
+    "docs/literatur/materialien/pipeline_gui_20261021/ui_smoke.json",
+    "docs/Quellen.md"
+  ],
+  "installed_hashes": {
+    "gui/pipeline_catalog.json": "e66743a934d3e0479b75a87e96e6e6a0bedd8048f923462ee7e69b119a769720",
+    "gui/pipeline_inventory.py": "178e16f948bcf6857ab0eeca035c731026ddcd4f435bf758dcd3dfdd08230bc2",
+    "gui/pipeline_provenance.py": "0d774b7b8c90ed33e749c8a3d847aeb3b88e58ce7a0116f1b8693171a4662e56",
+    "gui/pipeline_model.py": "562e6a33793ce5de43e23eff784a58ef127c4a860c4599d093d03b447a234dd2",
+    "gui/pipeline_view.py": "1ba721f3b6c5d0fabc647817458ccfe2b6f6bd794d3927ec57697ef13939a3dc",
+    "gui/research_workspace.py": "1f4edc8c815d594b6dfcf151dcbedd6fefb1929ace28ed6a004d8ecb84ab1e80",
+    "tests/test_pipeline_inventory.py": "fd9f2267e19fe823bbb30e09fe7ce48cdfdc8f7760ba3d713dede2cdf3bd05c6",
+    "tests/test_pipeline_provenance.py": "d548eb49ac1b5095a7898fcdd8257b1f94ad7a95cf2ade20a5d0a79f2365f94a",
+    "tests/test_pipeline_model.py": "ab16452ee59776cd14d445f1f0bdf3162bbf317f314d341585f4cbe9c8013fc3",
+    "docs/DYNAMISCHE_EMISSIONEN.md": "4567fd78f4ba984e33eeae40fcb9e7bf0aa7f708c46e0600f13aed9dcd95b36e",
+    "docs/ERWEITERUNGSPLAN_CO2_BATTERIE_PIPELINE.md": "58d888207bd549b9b286888a2e62f2a41bc032b1f3aecc52e76e969f6243a3b3",
+    "docs/FORSCHUNGSARBEITSPLAN.md": "9d163f478a936ad14987808906d45608473b4fca5171a5b2504717a7d969467c",
+    "docs/gui/GUI_BEDIENUNGSANLEITUNG.md": "554bb8f5b41ccb6ea4753df4cdc9a3639004853d7531fd36f62a6bc49b0bed06",
+    "docs/gui/GUI_NEUAUFBAU_PLAN.md": "e132b7254d33405a90b719f65db3ba13a5d6de6ab434297a7cb512aae3f4d2f8",
+    "docs/gui/GUI_PIPELINE_ABNAHME.md": "64f8049453101c294b8e63ee02122d6ec77613d98ee07a9b3071407e54a491e1",
+    "docs/gui/GUI_README.md": "073b3a43248351818dbc0ed816172c1d71771c3ddf78a6b2547d69f9860b66db",
+    "docs/literatur/materialien/pipeline_gui_20261021/assessment_smoke.json": "64175b2c063d7d14ed12d056e1f2eb0d9e784c5be435c53a9c568ff16a813a52",
+    "docs/literatur/materialien/pipeline_gui_20261021/catalog_validation.json": "dab088a49367a74fc301d1bebde47a26095575052dfd62b1919f2494d831ba40",
+    "docs/literatur/materialien/pipeline_gui_20261021/installation_receipt.json": "7ddf40b4be9281cb0fed3f90290aa6837cebce48957b1bd0227944af226303b4",
+    "docs/literatur/materialien/pipeline_gui_20261021/installed_pipeline_tests.xml": "f08476ba2cf89927992db00415a52ea1441b8a9ad13ea929fce3ef6c41325141",
+    "docs/literatur/materialien/pipeline_gui_20261021/inventory.json": "1d24589731be0e4f9279410f083ef18608562c08cd0fc582397623b309256baa",
+    "docs/literatur/materialien/pipeline_gui_20261021/model_review_report.json": "6118949eed23eb8b849da06e99a89e89065d0a26afd10ad60d6345fea28a3b9f",
+    "docs/literatur/materialien/pipeline_gui_20261021/provenance_real_cases.json": "d7742990161cb572a39ac4b57d4f404cf7b7283a020f1cda558fe34f6f8269cb",
+    "docs/literatur/materialien/pipeline_gui_20261021/provenance_software_tests.json": "e10877f8b09c487ad500c07b72a6f2213cdae779213118ad1c9120f060cb864f",
+    "docs/literatur/materialien/pipeline_gui_20261021/ui_cases.json": "22e0da5a91dd33d112d12793b2d75905c0335f67a872474728268df393c90189",
+    "docs/literatur/materialien/pipeline_gui_20261021/ui_cases.md": "50fc133c79b4c72653adabb4dee6b497abfc198531fd4db2a28d8999f2ceaa77",
+    "docs/literatur/materialien/pipeline_gui_20261021/ui_smoke.json": "e15f173d9330d068b7d92e7ac4bd5c58af9fb5d5a8c5721624e75d072421228b",
+    "docs/Quellen.md": "8ccde1f021f63fcdb510daafe9c254fcc958c824f74df295a36116e4699bcd11"
+  },
+  "protected_files_checked": 500,
+  "protected_mismatches": [],
+  "solver_calls": 0,
+  "post_install_gui_label_update": "Pipeline PNG title now carries selected site/profile/scenario/execution/context; current installed file hash verified after this GUI-only copy.",
+  "final_qa_document_update_manifest": "final_evidence_manifest.json",
+  "latest_reviewed_display_patch": {
+    "installed": [
+      {
+        "path": "gui/pipeline_model.py",
+        "source": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\pipeline_work\\staged\\gui\\pipeline_model.py",
+        "sha256": "562e6a33793ce5de43e23eff784a58ef127c4a860c4599d093d03b447a234dd2",
+        "previous_sha256": "95463a60e6f0a2ad141af5796e9e812450bbe061298155f10d328c7d3d8e4279"
+      },
+      {
+        "path": "gui/pipeline_view.py",
+        "source": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\pipeline_work\\staged\\gui\\pipeline_view.py",
+        "sha256": "1ba721f3b6c5d0fabc647817458ccfe2b6f6bd794d3927ec57697ef13939a3dc",
+        "previous_sha256": "7c304c7fb653a39dc907465c9a5b23decfd6cffa5b0880599afd16c013ec78f8"
+      },
+      {
+        "path": "tests/test_pipeline_model.py",
+        "source": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\pipeline_work\\staged\\tests\\test_pipeline_model.py",
+        "sha256": "ab16452ee59776cd14d445f1f0bdf3162bbf317f314d341585f4cbe9c8013fc3",
+        "previous_sha256": "ee82a2edc022f4ced7c9a727735f18fd6c1ee789ec39ab039b33bb92517f1dba"
+      }
+    ],
+    "protected_files_checked": 500,
+    "protected_mismatches": [],
+    "solver_calls": 0
+  }
+}

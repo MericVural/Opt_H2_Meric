@@ -1,0 +1,59 @@
+{
+  "client_date": "2026-10-19",
+  "status": "passed",
+  "deleted_static_jobs": 16,
+  "deleted_native_results": 96,
+  "remaining_jobs": [
+    {
+      "job_id": "20261019_013654UTC_d943ad439a28",
+      "state": "completed"
+    },
+    {
+      "job_id": "20261019_012309UTC_441a4f2a8e3e",
+      "state": "failed"
+    }
+  ],
+  "active_gui_discovery": [
+    {
+      "site_id": "hamburg_moorburg",
+      "sensitivity": false,
+      "gui_job_ids": [
+        "20261019_013654UTC_d943ad439a28"
+      ],
+      "rows": 4
+    },
+    {
+      "site_id": "hamburg_moorburg",
+      "sensitivity": true,
+      "gui_job_ids": [],
+      "rows": 0
+    },
+    {
+      "site_id": "huelva_la_rabida",
+      "sensitivity": false,
+      "gui_job_ids": [],
+      "rows": 0
+    },
+    {
+      "site_id": "huelva_la_rabida",
+      "sensitivity": true,
+      "gui_job_ids": [],
+      "rows": 0
+    }
+  ],
+  "registered_dynamic_factors_per_site": 8784,
+  "snapshot_check": {
+    "status": "passed",
+    "snapshot_files": 1468,
+    "restored_files": 0,
+    "native_result_directories": 279,
+    "optimizer_calls": 0
+  },
+  "optimizer_calls": 0,
+  "unchanged_gui_code_sha256": {
+    "gui/jobs.py": "bab768b6fed3b31ab8db771242fe19dc92aa7d55cb250592bbffc94f49ff76df",
+    "gui/result_loader.py": "9cc1b7fba2b04dc8c92fadb3562e08cffbbf994e7a7b463f2b071defb38c61a3",
+    "gui/case_studies.json": "81d02ab9dafb7c8332ff4d84cf418c9fd7350fc2e32e752209a19c90753c6c9b",
+    "gui/research_workspace.py": "d8caaeda897aaaf56482f2a19a5ed0beb0ffb3ec48092c0562df687c66abf2e3"
+  }
+}

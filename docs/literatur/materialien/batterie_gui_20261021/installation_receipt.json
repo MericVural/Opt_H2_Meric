@@ -1,0 +1,115 @@
+{
+  "root": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2",
+  "files": [
+    {
+      "path": "eu_site_configuration.py",
+      "before": "a0ea4d7da1c070ed92a2fe7fc4a8f95851840aeca71e67c6703d64d060eb9f95",
+      "after": "41e276b34ae2cb56e784fb7ef68d6a04d69927cd8f58994d31fb9fc1048668b9"
+    },
+    {
+      "path": "h2_battery.py",
+      "before": "2a47c33a5fd9f7460f98de618c1c6b1e501303a506daca73b295044fba0d3016",
+      "after": "3650c71e59db3eefd90b8d590f218e5c48bc20bbceadfa365904a3821f1ac273"
+    },
+    {
+      "path": "h2_battery_carbon.py",
+      "before": null,
+      "after": "c0a6a9516dd68a9db4a71612eba6d92a7c31909ca6ad36c561b2830a96d4878d"
+    },
+    {
+      "path": "h2_battery_validation.py",
+      "before": "b3c4d598d0dba4088578c84690898ac0b5d47e32dc0e0cb6c5b6d01864885227",
+      "after": "717617af647e77c1d538ba8c76cde61053040462ef47c44686f2d5e42d7bbe15"
+    },
+    {
+      "path": "README.md",
+      "before": "b9d155cee8c0a9e3e28da4f4921c8fef5d38ef7009777d6898b3ec0475cdcc0f",
+      "after": "093242061fd41e8c569706b47ea23b3796e3bbee06efa92759651e090afe1170"
+    },
+    {
+      "path": "run_single_site_h2.py",
+      "before": "cc563366bd4886b6356ed1e5969656f62a328303b841005ff869be3ca79c68e3",
+      "after": "a9e8f5e2617cacec835f822f0f436692ebe4759f298a35332812257216c5454b"
+    },
+    {
+      "path": "docs/DYNAMISCHE_EMISSIONEN.md",
+      "before": "ad51ad9db01df810aabd180dd83291632a80a898536bcc746a8b86b582ae2b10",
+      "after": "9ba99a1b6690001f536a1b0bcdefa172ff9e8b6c76cf0cd55812834ecd8c9c9e"
+    },
+    {
+      "path": "docs/ERWEITERUNGSPLAN_CO2_BATTERIE_PIPELINE.md",
+      "before": "bfca32a872903bc06c933300f97fbfb4af69cc05f20e5f7f22b5ca6259a210c2",
+      "after": "a72a4a6de52de0e52c48b896c91b5783cbcbd392934367c78dd314215bdf16c0"
+    },
+    {
+      "path": "docs/FORSCHUNGSARBEITSPLAN.md",
+      "before": "188e5449563aabaea0395b84d277d807565e9622d98a2aa9a1a98572a4d64e0e",
+      "after": "f79343069760dff6474c68e0c8f1bb359b6f84ddac2740fa9af555ac9c3c8db6"
+    },
+    {
+      "path": "docs/MODELL_UND_METHODIK.md",
+      "before": "df87a9427b0c4d627a01b3d87211e2c4f0377d9e11a38f6fe65b350e29dead88",
+      "after": "a393a16f85ad9a41be8cfa21ea36b5e1e3e9d5f268135777b6188d61aa34e788"
+    },
+    {
+      "path": "docs/Quellen.md",
+      "before": "e0c8539e3191fbe58c139f12073758483e9604588263c83be67e89360d8ca7d4",
+      "after": "6784bfa1207f8a9a6289ecfe832468887f8cc0aa59d00fb9160e7b5e7998b1ec"
+    },
+    {
+      "path": "docs/gui/GUI_BEDIENUNGSANLEITUNG.md",
+      "before": "a1ded3f79bb84153a75075ac0f51827760eda56099f7c50416f0a6c678cb550e",
+      "after": "9f7c7e3a6ae0d91b2f821d0037c010b0a0e78b7bad1f74866d2f82162ad3435c"
+    },
+    {
+      "path": "docs/gui/GUI_README.md",
+      "before": "14fb46254a87634af41438cd23d3e1d99bdc96d7b0567a5793ddc96dc101c52b",
+      "after": "ea2d275b016f476110365d1a28ff7cf9c22e534c1e99c48977754ea481b0235f"
+    },
+    {
+      "path": "gui/analysis_contracts.py",
+      "before": "752d82fc969b5cd1427128b6ccc8699d6b90ddb3eaa910ed563a09dbed472cd3",
+      "after": "8b89e16f6172f9f8af7e36a7d2fcff7a2810d32e9d9f930824e2760c92df2251"
+    },
+    {
+      "path": "gui/app.py",
+      "before": "b162db47f0fa2376b678fac9fa3e7ceaffeca154de8b4f126dde92d07a487770",
+      "after": "5a4d9824a74608827b810a4b661e402cd32c1e85c05e3737d9917a1f1cba1a86"
+    },
+    {
+      "path": "gui/battery_plotting.py",
+      "before": "fad15fb1345b3c9f5dd59ee842e09c8c1a6b55f6f38ae9eb4bd84bd36b56a5f0",
+      "after": "5a6413538d89cc760f28ff57ac997d9d80c4870529f4ef598c111eb2a1837ebf"
+    },
+    {
+      "path": "gui/model_adapter.py",
+      "before": "5fd2af80dc0addd3ce86547527c4c4293b283ac175ecbca83daa18bd4d901e28",
+      "after": "1547284d306f598104cf1e0fc19ef572e33ea5c89a26745d809894020d9ba1b3"
+    },
+    {
+      "path": "gui/research_workspace.py",
+      "before": "d8caaeda897aaaf56482f2a19a5ed0beb0ffb3ec48092c0562df687c66abf2e3",
+      "after": "56cb13b70565872fd8131a20608f0608cd5a153950962f35a73e8ceb5a1a486b"
+    },
+    {
+      "path": "gui/result_loader.py",
+      "before": "1bb612957ca1e3f93294a3e8d1294a867a04beb476cfcdf6e7f10c6dd147052f",
+      "after": "914265d01d45e1abc7b4c5e9d462cac5c638eb5be220399c374c4aa706ba2b38"
+    },
+    {
+      "path": "gui/sensitivity_design.py",
+      "before": "af9139d3fbf81d8d23f65ab57483902df90984c121c1546e1d43f0a30bff1feb",
+      "after": "64f60b972b461cde6b9ec5e2ff83426c8bd56662826c1c79fbcea330cf19dada"
+    },
+    {
+      "path": "input_data/h2_eu_case_studies_battery_dynamic.json",
+      "before": null,
+      "after": "73a2fd7c1094ca1c0832be89a76712c2c66f635c75c950aeaffb57459658690e"
+    },
+    {
+      "path": "tests/test_battery_carbon_gui.py",
+      "before": null,
+      "after": "82b2c42c8cd20c06cd44133cdf76c2b82239358f053e647bde53ea4e6e1e037a"
+    }
+  ]
+}

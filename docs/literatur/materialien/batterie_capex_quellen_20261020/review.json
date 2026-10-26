@@ -1,0 +1,63 @@
+{
+  "review_date": "2026-10-20",
+  "scope": "Targeted CAPEX provenance review, not a complete literature or parameter audit",
+  "sources": {
+    "Q005": {
+      "local_path": "C:\\Forschungsarbeit\\Terlouw et al 2026_Haber–Bosch 2.0 for low-carbon ammonia production- a global TE and Env Assessment.pdf - bwSync&Share.pdf",
+      "sha256": "571a55d0f4462547a24f7746d8e75624df49c333910ffbd49bddfa2babaa14d1",
+      "doi": "10.1039/d6ee01125j",
+      "reviewed_pdf_pages": [
+        5,
+        18,
+        19
+      ],
+      "finding": "Table 2, journal p. 4763: 560 EUR/kWh (ref. 30) and 100 EUR/kW (ref. 45). Caption declares EUR 2025 and 1 USD = 0.86 EUR. References resolved on pp. 4776-4777.",
+      "method": "Visually read rendered scan pages; no text layer"
+    },
+    "Q015": {
+      "url": "https://www.agora-industry.org/fileadmin/Projects/2025/2024-23_IND_Decentralized_Fertilizer/A-IN_379_decentralised-renewable-nitrogen-fertilisers.pdf",
+      "archive": "agora_2025.pdf",
+      "sha256": "0722f1ba1aa17414784194edf291f0b45c2b5ddf815b6cc7d0db71dafbbbd108",
+      "reviewed_pdf_pages": [
+        2,
+        37,
+        38,
+        44
+      ],
+      "finding": "Table A.3 p. 38: electric-battery CAPEX 655 USD/kWh, 2025 medium case; source NREL (2021a). Table A.2 p. 37: 4 h. Bibliography p. 44: Commercial Battery Storage, ATB 2021."
+    },
+    "Q046": {
+      "alias": "Q016",
+      "url": "https://www.dora.lib4ri.ch/psi/dload/psi:45102/PDF/Terlouw-2022-Large-scale_hydrogen_production_via_water_electrolysis-(published_version).pdf",
+      "archive": "terlouw_2022.pdf",
+      "sha256": "235ddff90a6e12c24c3fdb5e058376088ebee1477db4e4f1e8983700eef7108f",
+      "reviewed_pdf_pages": [
+        6
+      ],
+      "finding": "Table 1 p. 3588: power unit 140 EUR/kW in 2020, 60 EUR/kW in all 2040 columns, cost basis 2020. No direct match for the ammonia model's 100 EUR/kW. Technical self-discharge unit per h confirmed."
+    },
+    "Q062": {
+      "url": "https://atb.nlr.gov/electricity/2021/commercial_battery_storage",
+      "archive": "nlr_atb_2021.html",
+      "sha256": "f29d098c51226c0b70887f65abaeecf56956acf2c44df5fc29b5b14d0b9ccfc2",
+      "reviewed_sections": [
+        "Technology description",
+        "Table 1",
+        "CAPEX/Table 2",
+        "Base Year"
+      ],
+      "finding": "System costs include pack, inverter and BOS; base year USD 2019. Exact ATB-to-Agora 655 USD/kWh series not reproduced."
+    }
+  },
+  "own_arithmetic": {
+    "expression": "655 USD/kWh * 0.86 EUR/USD",
+    "result_eur_per_kwh": 563.3,
+    "interpretation": "Rounding to 560 is plausible, not an explicitly verified author transformation."
+  },
+  "open_checks": [
+    "Derivation of 100 EUR/kW between the 2022 and 2026 tables",
+    "Energy-pack versus complete-system boundary: potential overlapping power/BOS cost when adding 100 EUR/kW; not a proven double count",
+    "Trace monetary base years and transformations separately from scenario years"
+  ],
+  "decision": "Keep explicitly approved provisional 560/100 values unchanged; do not treat upstream verification as complete."
+}

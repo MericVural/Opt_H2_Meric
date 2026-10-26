@@ -1,0 +1,70 @@
+{
+  "recorded_utc": "2026-10-17T15:14:10.457311+00:00",
+  "scope": "step 1 method decision and data requirements",
+  "decision": {
+    "approved": true,
+    "date": "2026-10-17",
+    "perspective": "consumption including cross-border electricity flows",
+    "impact_boundary": "operational grid electricity",
+    "ggc_preparation_path": "Operational / Consumption",
+    "factor_dataset_released": false,
+    "estimated_values_approved": false
+  },
+  "target_calendar": {
+    "year_basis": "local calendar year 2024",
+    "time_zone_storage": "UTC",
+    "interval_semantics": "start [t,t+1h)",
+    "start_inclusive": "2023-12-31T23:00:00Z",
+    "end_exclusive": "2024-12-31T23:00:00Z",
+    "hours": 8784,
+    "sites": {
+      "hamburg_moorburg": {
+        "zone": "DE_LU",
+        "local_time_zone": "Europe/Berlin"
+      },
+      "huelva_la_rabida": {
+        "zone": "ES",
+        "local_time_zone": "Europe/Madrid"
+      }
+    }
+  },
+  "additional_export_probe": {
+    "zone": "DE_LU",
+    "date_ui_start": "31/12/2023",
+    "date_ui_end": "01/01/2024",
+    "granularity": "Hourly",
+    "format": "csv",
+    "mixes": [
+      "Production",
+      "Consumption"
+    ],
+    "scopes": [
+      "Operational",
+      "Life-cycle"
+    ],
+    "portal_status": "Download complete",
+    "file_captured": false,
+    "download_event_timeout_seconds": 15,
+    "csv_content_checked": false
+  },
+  "eurostat_label_check": {
+    "source_id": "Q025",
+    "path": "outputs_h2/eu_case_studies/historical_2025/step19/raw/factor_basis/eurostat_nrg_bal_c_DE_ES_2024_TJ.json",
+    "sha256": "34c8fb77f357be3a49e927037ae5862248be3b3632234d58e232cb2df6dbb1fc",
+    "json_fields": {
+      "dimension.siec.category.label.C0210": "Sub-bituminous coal",
+      "dimension.siec.category.label.C0220": "Lignite"
+    }
+  },
+  "open_items": [
+    "hourly CSV/API response and quality status",
+    "precise export interval semantics",
+    "data/method/server versions",
+    "formula normalization in printed V3 p22",
+    "lignite code mapping in printed V3 p35",
+    "ES geographic scope"
+  ],
+  "model_inputs_changed": false,
+  "software_tests_run": false,
+  "solver_run": false
+}

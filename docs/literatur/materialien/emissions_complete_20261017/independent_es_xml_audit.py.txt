@@ -1,0 +1,216 @@
+"""Independent streaming XML inspection of a user-supplied GGC export. No release."""
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+from decimal import Decimal, InvalidOperation, ROUND_HALF_EVEN
+import hashlib
+import json
+from pathlib import Path
+import posixpath
+import re
+import xml.etree.ElementTree as ET
+import zipfile
+
+SOURCE = Path(r"C:\Forschungsarbeit\Opt_H2_Meric-h2\docs\csv_werte_GGC\ES_GhgEmissionIntensity_Hour_10_17_2026 8_31_07 PM.xlsx")
+OUTPUT = Path(__file__).with_name("independent_es_xml_audit.json")
+NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+ROW_TAG = "{" + NS["m"] + "}row"
+
+
+def sha(path):
+    with path.open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
+
+
+def cell_value(cell, strings):
+    kind = cell.get("t", "n")
+    raw = cell.findtext("m:v", None, NS)
+    if kind == "inlineStr":
+        value = "".join(node.text or "" for node in cell.findall("m:is//m:t", NS))
+    elif kind == "s" and raw is not None:
+        value = strings[int(raw)]
+    else:
+        value = raw
+    return {"value": value, "type": kind, "formula": cell.find("m:f", NS) is not None}
+
+
+def rows(book, member, strings):
+    with book.open(member) as handle:
+        for _, element in ET.iterparse(handle, events=("end",)):
+            if element.tag == ROW_TAG:
+                row = {re.sub(r"\d", "", cell.get("r")): cell_value(cell, strings)
+                       for cell in element.findall("m:c", NS)}
+                yield int(element.get("r")), row
+                element.clear()
+
+
+def numeric(cell):
+    if cell is None or cell["value"] in (None, ""):
+        return None, "missing"
+    if cell["type"] != "n" or cell["formula"]:
+        return None, "unexpected_cell_type_or_formula"
+    try:
+        value = Decimal(cell["value"])
+    except InvalidOperation:
+        return None, "not_numeric"
+    return (value, None) if value.is_finite() else (None, "nonfinite")
+
+
+def text(cell):
+    return None if cell is None else cell["value"]
+
+
+def main():
+    initial_hash = sha(SOURCE)
+    report = {"source_path": str(SOURCE), "source_sha256": initial_hash,
+              "source_bytes": SOURCE.stat().st_size, "auditor_sha256": sha(Path(__file__)),
+              "reader": "stdlib zipfile + ElementTree streaming XML; Decimal raw numeric values",
+              "scientific_release": False, "interval_start_assumed": False,
+              "interval_semantics": "not established by this audit", "issues": []}
+    with zipfile.ZipFile(SOURCE) as book:
+        strings = []
+        if "xl/sharedStrings.xml" in book.namelist():
+            root = ET.fromstring(book.read("xl/sharedStrings.xml"))
+            strings = ["".join(node.text or "" for node in item.findall(".//m:t", NS)) for item in root]
+        workbook = ET.fromstring(book.read("xl/workbook.xml"))
+        props = workbook.find("m:workbookPr", NS)
+        date1904_raw = None if props is None else props.get("date1904")
+        date1904 = date1904_raw in ("1", "true")
+        report["workbook_date1904_attribute"] = date1904_raw
+        report["serial_epoch"] = "1904-01-01" if date1904 else "1899-12-30 (modern dates in Excel 1900 system)"
+        epoch = datetime(1904, 1, 1, tzinfo=timezone.utc) if date1904 else datetime(1899, 12, 30, tzinfo=timezone.utc)
+        relationships = {item.get("Id"): item.get("Target") for item in ET.fromstring(book.read("xl/_rels/workbook.xml.rels"))}
+        sheets = {}
+        for sheet in workbook.findall("m:sheets/m:sheet", NS):
+            target = relationships[sheet.get("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id")]
+            sheets[sheet.get("name")] = target.lstrip("/") if target.startswith("/") else posixpath.normpath(posixpath.join("xl", target))
+        metadata_rows = list(rows(book, sheets["Metadata"], strings))
+        metadata = {}
+        for _, row in metadata_rows[1:]:
+            key, value = text(row.get("A")), text(row.get("B"))
+            if key in metadata:
+                report["issues"].append("Duplicate metadata key: " + str(key))
+            metadata[key] = value
+        report["metadata"] = metadata
+        report["expected_zone"] = "ES"
+        report["site_timezone_context"] = "Europe/Madrid"
+        assert metadata["bidding_zone"] == "ES"
+        assert metadata["dataset"] == "GHG_Emission_Intensity"
+        dictionary = []
+        for number, row in list(rows(book, sheets["Dictionary"], strings))[1:]:
+            dictionary.append({"row": number, "field_name": text(row.get("A")), "definition": text(row.get("B")),
+                               "unit": text(row.get("C")), "data_type": text(row.get("D")), "format": text(row.get("E"))})
+        report["dictionary"] = dictionary
+        assert metadata["timestamp_timezone"] == "UTC", "Cannot decode timestamps without the declared UTC basis."
+        print(json.dumps({"stage": "metadata", "sha256": initial_hash, "metadata": metadata,
+                          "date1904": date1904_raw}, ensure_ascii=False), flush=True)
+        iterator = rows(book, sheets["Data"], strings)
+        _, header_cells = next(iterator)
+        header = {column: text(cell) for column, cell in header_cells.items()}
+        report["header"] = header
+        report["duplicate_header_names"] = [name for name, count in Counter(header.values()).items() if count > 1]
+        field_columns = {name: column for column, name in header.items()}
+        component_fields = [item["field_name"] for item in dictionary
+                            if item["data_type"] == "number" and item["field_name"] != "total_ghg_emission_intensity"]
+        quality_fields = [name for name in header.values() if any(token in name.lower() for token in ("quality", "status", "estimated", "forecast"))]
+        report["quality_fields"] = quality_fields
+        groups = {}
+        seen_keys = set()
+        duplicate_keys = 0
+        data_rows = 0
+        formula_cells = 0
+        cache = {}
+        serial_residual = Decimal(0)
+        raw_time_samples = []
+        all_category_values = {name: set() for name in ("bidding_zone_code", "electricity_flow", "emission_type", "unit", "aggregation_level")}
+        for row_number, row in iterator:
+            data_rows += 1
+            formula_cells += sum(cell["formula"] for cell in row.values())
+            cells = {name: row.get(column) for name, column in field_columns.items()}
+            for field in all_category_values:
+                all_category_values[field].add(text(cells.get(field)))
+            raw_timestamp, error = numeric(cells.get("timestamp_utc"))
+            if error:
+                report["issues"].append(f"Row {row_number}: timestamp {error}")
+                continue
+            if raw_timestamp not in cache:
+                seconds = raw_timestamp * Decimal(86400)
+                rendered_seconds = seconds.to_integral_value(rounding=ROUND_HALF_EVEN)
+                residual = abs(seconds - rendered_seconds)
+                serial_residual = max(serial_residual, residual)
+                cache[raw_timestamp] = epoch + timedelta(seconds=int(rendered_seconds))
+                if len(raw_time_samples) < 4:
+                    raw_time_samples.append({"serial": str(raw_timestamp), "label_utc": cache[raw_timestamp].isoformat(),
+                                             "serial_residual_from_second_seconds": str(residual)})
+            timestamp = cache[raw_timestamp]
+            key = tuple(text(cells.get(name)) for name in ("bidding_zone_code", "electricity_flow", "emission_type"))
+            group = groups.setdefault(key, {"rows": 0, "timestamps": [], "total_missing": 0, "total_nonfinite": 0,
+                "total_invalid_type": 0, "total_negative": 0, "total_zero": 0, "total_valid": 0,
+                "total_problem_samples": [],
+                "minimum": None, "maximum": None, "source_value_issue_counts": Counter(),
+                "total_vs_source_sum_compared": 0, "max_abs_total_vs_source_sum_delta": Decimal(0)})
+            group["rows"] += 1
+            group["timestamps"].append(timestamp)
+            composite = (timestamp, *key)
+            duplicate_keys += composite in seen_keys
+            seen_keys.add(composite)
+            total, total_error = numeric(cells.get("total_ghg_emission_intensity"))
+            if total_error:
+                group[{"missing": "total_missing", "nonfinite": "total_nonfinite"}.get(total_error, "total_invalid_type")] += 1
+                if len(group["total_problem_samples"]) < 5:
+                    group["total_problem_samples"].append({"source_row": row_number,
+                        "timestamp_label_utc": timestamp.isoformat(), "problem": total_error})
+            else:
+                group["total_valid"] += 1
+                group["total_negative"] += total < 0
+                group["total_zero"] += total == 0
+                group["minimum"] = total if group["minimum"] is None else min(group["minimum"], total)
+                group["maximum"] = total if group["maximum"] is None else max(group["maximum"], total)
+            components = []
+            for field in component_fields:
+                value, component_error = numeric(cells.get(field))
+                if component_error:
+                    group["source_value_issue_counts"][field + ":" + component_error] += 1
+                else:
+                    components.append(value)
+                    if value < 0:
+                        group["source_value_issue_counts"][field + ":negative"] += 1
+            if total is not None and len(components) == len(component_fields):
+                group["total_vs_source_sum_compared"] += 1
+                group["max_abs_total_vs_source_sum_delta"] = max(group["max_abs_total_vs_source_sum_delta"], abs(total - sum(components)))
+        target_start = datetime(2023, 12, 31, 23, tzinfo=timezone.utc)
+        target = {target_start + timedelta(hours=i) for i in range(8784)}
+        report["groups"] = []
+        for key, group in sorted(groups.items()):
+            timestamps = group.pop("timestamps")
+            unique = set(timestamps)
+            sorted_times = sorted(unique)
+            missing = sorted(target - unique)
+            outside = sorted(unique - target)
+            group.update(zone=key[0], mix=key[1], scope=key[2], distinct_timestamp_labels=len(unique),
+                first_label_utc=min(timestamps).isoformat(), last_label_utc=max(timestamps).isoformat(),
+                duplicate_timestamp_labels=len(timestamps) - len(unique),
+                descending_adjacent_pairs=sum(right < left for left, right in zip(timestamps, timestamps[1:])),
+                gap_seconds=sorted({(right-left).total_seconds() for left, right in zip(sorted_times, sorted_times[1:])}),
+                approved_target_label_matches=len(unique & target), approved_target_missing_label_count=len(missing),
+                approved_target_missing_label_samples=[value.isoformat() for value in missing[:4]],
+                outside_approved_target_label_count=len(outside),
+                outside_approved_target_label_samples=[value.isoformat() for value in outside[:4]],
+                quality_status="NotReported" if not quality_fields else "requires_field_specific_review")
+            group["source_value_issue_counts"] = dict(group["source_value_issue_counts"])
+            for field in ("minimum", "maximum", "max_abs_total_vs_source_sum_delta"):
+                if isinstance(group[field], Decimal):
+                    group[field] = str(group[field])
+            report["groups"].append(group)
+        report.update(data_rows=data_rows, duplicate_composite_keys=duplicate_keys,
+                      formula_cells=formula_cells, category_values={k: sorted(v) for k, v in all_category_values.items()},
+                      raw_time_samples=raw_time_samples, max_serial_residual_from_second_seconds=str(serial_residual),
+                      datetime_decoding="UTC labels rendered at Dictionary-declared second precision from Decimal serials; not interval positioning",
+                      interval_position_not_established=True)
+    report["original_unchanged"] = sha(SOURCE) == initial_hash
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT.write_text(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
+    print(json.dumps({k: v for k, v in report.items() if k not in ("dictionary", "header")}, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,51 @@
+from pathlib import Path
+import hashlib
+import json
+import sys
+
+repo=Path(r'C:\Forschungsarbeit\Opt_H2_Meric-h2')
+stage=Path(__file__).resolve().parent
+sys.path.insert(0,str(repo))
+from gui.case_study_registry import load_registry
+from h2_dynamic_emissions import load_registered_hourly_factors
+
+def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+
+registry=load_registry(repo)
+protected={}
+for site_id in ('hamburg_moorburg','huelva_la_rabida'):
+    _,binding=load_registered_hourly_factors(site_id)
+    protected.update(binding['bound_files'])
+raw=json.loads((repo/'gui/case_studies.json').read_text(encoding='utf-8'))
+configurations={}
+for entry in raw['studies']:
+    if entry['study_id']=='namibia':
+        continue
+    study=registry.studies[entry['study_id']]
+    for site in study.sites.values():
+        baseline=site.metadata['baseline_metadata']
+        if not baseline.get('model_parameters'):
+            raise RuntimeError('Existing parameter configuration missing: '+site.site_id)
+        relative='input_data/gui_configurations/'+site.site_id+'.json'
+        configuration={key:baseline[key] for key in ('schema_version','input','model_parameters') if key in baseline}
+        configuration['configuration_only']=True
+        configuration['retained_fields']=['schema_version','input','model_parameters']
+        configuration['original_metadata_canonical_sha256']=hashlib.sha256(json.dumps(baseline,sort_keys=True).encode()).hexdigest()
+        target=stage/relative
+        target.parent.mkdir(parents=True,exist_ok=True)
+        target.write_text(json.dumps(configuration,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+        configurations[relative]=digest(target)
+        for ref in site.profiles.values():
+            protected[str(ref.path.resolve())]=digest(ref.path)
+            protected[str(ref.metadata_path.resolve())]=digest(ref.metadata_path)
+    entry['results']=[]
+    entry['sensitivities']=[]
+    entry['saved_analysis_reset']='2026-10-19: all previously saved analyses deleted at user request; no registered historical result fallback'
+    if entry.get('sites_from_design'):
+        entry['baseline_metadata_template']='input_data/gui_configurations/{site_id}.json'
+    else:
+        for row in entry['sites']:
+            row['baseline_metadata']='input_data/gui_configurations/'+row['site_id']+'.json'
+(stage/'gui/case_studies.json').write_text(json.dumps(raw,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+(stage/'protected.json').write_text(json.dumps({'files':protected,'configuration_files':configurations},indent=2)+'\n',encoding='utf-8')
+print(json.dumps({'protected_files':len(protected),'configuration_only_files':len(configurations),'eu_historical_result_references':0,'namibia_unchanged':True}))

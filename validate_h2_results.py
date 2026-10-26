@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import numpy as np
 import pandas as pd
+from h2_battery_validation import check_battery_export, BATTERY_COST_COLUMNS
 
 
 CHECKS_FILENAME: Final[str] = "validation_checks.csv"
@@ -202,6 +203,10 @@ def validate_h2_results(
             - hourly["electrolyzer_electricity_mwh"]
             - hourly["compressor_electricity_mwh"]
         )
+        electric_residual = electric_residual + hourly.get('battery_discharge_mwh', 0.0) - hourly.get('battery_charge_mwh', 0.0)
+        for name,value,limit,passed in check_battery_export(hourly,summary_row,metadata):
+            _add_check(checks,scenario=scenario,check_id=name,value=value,limit=f"<= {limit}",passed=passed,
+                detail="Independent battery state, bounds, source accounting and cost reconstruction.")
         storage_previous = hourly["h2_storage_level_kg"].shift(1)
         storage_previous.iloc[0] = hourly["h2_storage_level_kg"].iloc[-1]
         hydrogen_residual = (
@@ -301,7 +306,8 @@ def validate_h2_results(
             "Speicherstand darf die optimierte Kapazität nicht überschreiten.",
         )
 
-        cost_sum = float(summary_row[list(COST_COLUMNS)].sum())
+        cost_columns = list(COST_COLUMNS) + (list(BATTERY_COST_COLUMNS) if metadata.get("battery") else [])
+        cost_sum = float(summary_row.reindex(cost_columns).sum(min_count=len(cost_columns)))
         objective = float(summary_row["objective_eur_per_year"])
         cost_residual = cost_sum - objective
         _add_check(
@@ -409,6 +415,9 @@ def validate_h2_results(
 
         renewable = hourly["pv_generation_mwh"] + hourly["wind_generation_mwh"]
         rfnbo_use = hourly["rf_nbo_electricity_mwh"]
+        if metadata.get('battery'):
+            renewable = renewable + hourly.get('battery_qualified_discharge_mwh', np.nan)
+            rfnbo_use = rfnbo_use + hourly.get('battery_qualified_charge_mwh', np.nan)
         correlation_period_count = 0
         if scenario == "red_monthly":
             timestamps = pd.to_datetime(hourly["timestamp"], utc=True)
@@ -644,7 +653,72 @@ def _check_emission_factor_contract(
             value=float(receipt_ok), limit="= 1", passed=bool(receipt_ok),
             detail="Der unveränderte Quellenvertrag ist an die ursprünglichen CSV-Bytes gebunden und stimmt mit den Exportmetadaten überein.",
         )
+    _check_dynamic_emission_source_chain(checks, scenario, validated_input, input_metadata, result_emissions)
     return regulatory
+
+
+def _check_dynamic_emission_source_chain(
+    checks: list[dict[str, object]], scenario: str, validated_input: pd.DataFrame,
+    input_metadata: dict, result_emissions: dict,
+) -> None:
+    """Re-read registered provider provenance; arithmetic remains independent.
+
+    The common source helper establishes file/row bindings only. This check
+    does not claim independent empirical validation of Electricity Maps.
+    Derived sensitivity contracts retain the same operational source and must
+    therefore satisfy this source-chain check as well.
+    """
+    method = "electricitymaps_provider_direct_grid_contribution"
+    exported_sources = input_metadata.get("emission_factor_sources")
+    exported_source = exported_sources.get("operational", {}) if isinstance(exported_sources, dict) else {}
+    contract_source = {}
+    contract_error = None
+    try:
+        receipt = input_metadata.get("emission_factor_metadata", {})
+        contract = json.loads(Path(receipt["source_path"]).read_text(encoding="utf-8"))
+        contract_sources = contract.get("emission_factor_sources")
+        contract_source = contract_sources.get("operational", {}) if isinstance(contract_sources, dict) else {}
+    except (OSError, KeyError, TypeError, ValueError) as exc:
+        contract_error = exc
+    declared = any(isinstance(source, dict)
+                   and (source.get("method") == method
+                        or source.get("provider") == "Electricity Maps"
+                        or str(source.get("release_id", "")).startswith("electricitymaps-"))
+                   for source in (exported_source, contract_source))
+    if not declared and "dynamic_emission_binding" not in input_metadata:
+        return
+    passed, detail = False, ""
+    try:
+        if contract_error is not None:
+            raise ValueError("Dynamischer Eingangsquellenvertrag ist nicht lesbar.") from contract_error
+        if not isinstance(contract_source, dict) or contract_source.get("method") != method or contract_source != exported_source:
+            raise ValueError("Dynamische Quelle in Export und Eingangsvertrag stimmt nicht überein.")
+        from h2_dynamic_emissions import validate_dynamic_input
+        raw = pd.read_csv(Path(input_metadata["source_path"]), dtype=str, keep_default_na=False)
+        binding = validate_dynamic_input(raw, contract_source)
+        if contract_source.get("application_year") == 2023:
+            from eu_local_2023 import verify_input_provenance
+            if not contract.get("local_2023_import"):
+                raise ValueError("2023 local input provenance is missing.")
+            local_binding = verify_input_provenance(contract, input_metadata["sha256"])
+            if input_metadata.get("local_input_binding") != local_binding:
+                raise ValueError("Exported local input binding differs from the source chain.")
+        exported_binding = input_metadata.get("dynamic_emission_binding")
+        if not isinstance(binding, dict) or not binding or exported_binding != binding:
+            raise ValueError("Exportierte dynamische Bindung stimmt nicht mit der registrierten Quelle überein.")
+        if validate_dynamic_input(validated_input, contract_source) != binding:
+            raise ValueError("Validierte Eingabe widerspricht den registrierten Stundenfaktoren.")
+        for field, key in (("operational_metric_id", "metric_id"),
+                           ("operational_assessment_scope", "assessment_scope"),
+                           ("operational_source_limitations", "limitations")):
+            if result_emissions.get(field) != binding[key]:
+                raise ValueError("Dynamischer Ergebnisumfang ist nicht vollständig gebunden: " + field)
+        passed = True
+        detail = "Registrierte Quelldateien, Originalzeilen, UTC-Stundenfaktoren und begrenzter Provider-Direct-Umfang erneut geprüft; keine unabhängige empirische Anbieterprüfung."
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        detail = "Dynamische Quellenkette oder Ergebnisbindung ungültig: " + str(exc)
+    _add_check(checks, scenario=scenario, check_id="dynamic_emission_source_chain",
+               value=float(passed), limit="= 1", passed=passed, detail=detail)
 
 
 def _independent_source_contract_matches(input_metadata: dict, summary_row: pd.Series, validated_input: pd.DataFrame) -> bool:
@@ -811,6 +885,23 @@ def _check_sensitivity_contract(
         config_ok = _sha256(Path(snapshot_receipt["path"])) == snapshot_receipt["sha256"]
         baseline = json.loads(Path(snapshot_receipt["path"]).read_text(encoding="utf-8"))
         base_parameters = baseline["model_parameters"]
+        base_battery = baseline.get("battery")
+        actual_battery = metadata.get("battery")
+        if base_battery is None:
+            config_ok = config_ok and actual_battery is None
+        else:
+            expected_battery = dict(base_battery)
+            expected_provenance = dict(base_battery["provenance"])
+            if intervention in ("real_wacc_multiplier","real_wacc_shift_fraction","uniform_real_wacc_fraction"):
+                rate = base_battery["real_wacc_fraction"]
+                changed_rate = (rate*record["value"] if intervention=="real_wacc_multiplier"
+                                else rate+record["value"] if intervention=="real_wacc_shift_fraction"
+                                else record["value"])
+                expected_battery["real_wacc_fraction"] = changed_rate
+                expected_provenance["wacc_override"] = {"value":changed_rate,"source":record["source"].strip(),
+                                                       "reference_year":None,"note":record["note"]}
+            expected_battery["provenance"] = expected_provenance
+            config_ok = config_ok and actual_battery == expected_battery
         if "accepted_baseline_metadata" in baseline:
             receipt = baseline["accepted_baseline_metadata"]
             config_ok = config_ok and _sha256(Path(receipt["path"])) == receipt["sha256"]
@@ -818,6 +909,7 @@ def _check_sensitivity_contract(
             actual = {key: {name: item.get(name) for name in ("value", "unit", "reference_year")}
                       for key, item in accepted["model_parameters"].items()}
             config_ok = config_ok and actual == base_parameters and accepted["input"]["sha256"] == parent["sha256"]
+            config_ok = config_ok and accepted.get("battery") == base_battery
         expected_values = {key: item["value"] for key, item in base_parameters.items()}
         value = record.get("value")
         targets = {
@@ -838,7 +930,10 @@ def _check_sensitivity_contract(
             "h2_demand_multiplier": "multiply_hourly_h2_demand_preserve_profile",
             **{key: "replace_baseline_scalar" for key in targets},
         }
-        config_ok = config_ok and record.get("operation") == operations.get(intervention)
+        expected_operation=operations.get(intervention)
+        if base_battery and intervention in ("real_wacc_multiplier","real_wacc_shift_fraction"):
+            expected_operation += "_and_battery"
+        config_ok = config_ok and record.get("operation") == expected_operation
         if intervention != "baseline":
             config_ok = config_ok and not isinstance(value, bool) and np.isfinite(float(value))
             config_ok = config_ok and isinstance(record.get("source"), str) and bool(record["source"].strip())
@@ -1027,6 +1122,7 @@ def _check_annualization_contract(
             summary.get("annualization_basis") == basis,
             contract.get("period_interpretation") == (
                 "complete_historical_calendar_year" if basis == "historical_calendar_year" and modeled_hours == canonical_hours
+                else "finite_period_annualization_with_original_battery_boundary" if metadata.get("battery")
                 else "cyclic_period_reference_annualization"),
         ))
     ok = ok and same_number(_parameter_value(parameters, "study.number_of_time_steps")*step, canonical_hours)
@@ -1207,6 +1303,9 @@ def _sample_hourly_balances(
                 "pv_self_consumption_mwh": float(row["pv_self_consumption_mwh"]),
                 "wind_self_consumption_mwh": float(row["wind_self_consumption_mwh"]),
                 "grid_import_mwh": float(row["grid_import_mwh"]),
+                **({name: float(row[name]) for name in ("battery_charge_mwh","battery_discharge_mwh",
+                                                        "battery_energy_mwh")}
+                   if "battery_charge_mwh" in hourly else {}),
                 "electrolyzer_electricity_mwh": float(row["electrolyzer_electricity_mwh"]),
                 "compressor_electricity_mwh": float(row["compressor_electricity_mwh"]),
                 "electricity_balance_residual_mwh": float(electric_residual.iloc[index]),

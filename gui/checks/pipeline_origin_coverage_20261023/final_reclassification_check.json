@@ -1,0 +1,22 @@
+{
+  "schema_version": "origin-reclassification-integrity-1",
+  "checked_at_utc": "2026-10-23T16:57:21.550161+00:00",
+  "passed": true,
+  "checks": {
+    "same_730_unique_artifact_ids": true,
+    "all_original_items_unchanged": true,
+    "all_original_contexts_unchanged": true,
+    "all_original_availability_unchanged": true,
+    "all_original_visibility_unchanged": true,
+    "baseline_inventory_bytes_unchanged": true,
+    "final_classifier_stable_start_end": true,
+    "staging_separate_14": true,
+    "legacy_code_archive_gap_67_unchanged": true,
+    "no_builder_solver_network_calls": true,
+    "no_classification_errors": true,
+    "remaining_csv_has_exact_13_production_rows": true,
+    "only_concrete_unresolved_path_is_168h_input": true
+  },
+  "final_report_sha256": "7e0dfb4f4afb0e792979b48797d13c319ac8fbad69408bfc99308343f4ef86f5",
+  "note": "Only stored reports compared. Project files were not rescanned and no model runs were made."
+}

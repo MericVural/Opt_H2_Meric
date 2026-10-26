@@ -1,0 +1,70 @@
+{
+  "schema_version": "electricitymaps-direct-consumption-release-1",
+  "release_id": "electricitymaps-direct-consumption-2024-es-snapshot-20260210-v2",
+  "provider": "Electricity Maps",
+  "zone": "ES",
+  "source_zone": "ES",
+  "scope": "Operational",
+  "mix": "Consumption",
+  "unit": "kg_CO2e/MWh",
+  "interval_semantics": "interval_start",
+  "interval_minutes": 60,
+  "local_model_year": 2024,
+  "metric_id": "electricitymaps_provider_direct_grid_contribution",
+  "source_refs": [
+    "Q028",
+    "Q029",
+    "Q030",
+    "Q031",
+    "Q032"
+  ],
+  "accepted_quality_statuses": [
+    "SourceNotEstimated"
+  ],
+  "method_version": "Bound provider Direct CSV snapshot labelled2026-02-10; exact raw hashes below; no claim of an internally supplied provider algorithm revision.",
+  "decision": {
+    "file": "docs/literatur/materialien/dynamic_model_integration_20261018/source_specific_review.json",
+    "sha256": "cbb0348b77b2581445d6beaa85c8b07716821c6835dac9cf45e4c969aa4c3f3d"
+  },
+  "evidence": {
+    "interval_semantics": {
+      "file": "docs/literatur/materialien/dynamic_model_integration_20261018/source_specific_review.json",
+      "sha256": "cbb0348b77b2581445d6beaa85c8b07716821c6835dac9cf45e4c969aa4c3f3d"
+    },
+    "method_and_scope": {
+      "file": "docs/literatur/materialien/dynamic_model_integration_20261018/source_specific_review.json",
+      "sha256": "cbb0348b77b2581445d6beaa85c8b07716821c6835dac9cf45e4c969aa4c3f3d"
+    },
+    "quality_policy": {
+      "file": "docs/literatur/materialien/dynamic_model_integration_20261018/source_specific_review.json",
+      "sha256": "cbb0348b77b2581445d6beaa85c8b07716821c6835dac9cf45e4c969aa4c3f3d"
+    },
+    "spatial_scope": {
+      "file": "docs/literatur/materialien/dynamic_model_integration_20261018/source_specific_review.json",
+      "sha256": "cbb0348b77b2581445d6beaa85c8b07716821c6835dac9cf45e4c969aa4c3f3d"
+    }
+  },
+  "processing_code": {
+    "file": "prepare_electricitymaps_emission_factors.py",
+    "sha256": "193b5bee41cb5026afd8fee76a48aa683dfd58c98d3698096fc77787acc67ce8"
+  },
+  "preparation_report": {
+    "file": "outputs_h2/eu_case_studies/historical_2024/electricitymaps_prepared_20261018/huelva_la_rabida/preparation_report.json",
+    "sha256": "b8e74de07806b73ed0d03ccd374cd103b7722d9ba040a488764e5652fdb3dfe5"
+  },
+  "csv": {
+    "file": "outputs_h2/eu_case_studies/historical_2024/electricitymaps_prepared_20261018/huelva_la_rabida/electricitymaps_factors_unreleased.csv",
+    "sha256": "0772b2fada478a8acfd2fbab4996b27130a6b47ceb25abf0186c171474ea617f"
+  },
+  "source_files": [
+    {
+      "file": "docs/Csv_Daten_Elekricitymaps/snapshots_2026-02-10_ES-2023-hourly.csv",
+      "sha256": "e4b8efd7d120893924b27a1df912e52d7c5d5f390ce318558c00dab80b060a51"
+    },
+    {
+      "file": "docs/Csv_Daten_Elekricitymaps/snapshots_2026-02-10_ES-2024-hourly.csv",
+      "sha256": "d380368021fbbb73e8758a85302abd14d36e39b275c5bbcdc61ad122f718b68c"
+    }
+  ],
+  "supersedes_application_scope_of": "electricitymaps-direct-consumption-2024-es-snapshot-20260210-v1"
+}

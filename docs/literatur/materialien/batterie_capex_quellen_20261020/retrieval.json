@@ -1,0 +1,26 @@
+[
+  {
+    "name": "agora_2025.pdf",
+    "url": "https://www.agora-industry.org/fileadmin/Projects/2025/2024-23_IND_Decentralized_Fertilizer/A-IN_379_decentralised-renewable-nitrogen-fertilisers.pdf",
+    "final_url": "https://www.agora-industry.org/fileadmin/Projects/2025/2024-23_IND_Decentralized_Fertilizer/A-IN_379_decentralised-renewable-nitrogen-fertilisers.pdf",
+    "http_status": 200,
+    "content_type": "application/pdf",
+    "bytes": 6733551,
+    "sha256": "0722f1ba1aa17414784194edf291f0b45c2b5ddf815b6cc7d0db71dafbbbd108"
+  },
+  {
+    "name": "terlouw_2022.html",
+    "url": "https://pubs.rsc.org/en/content/articlehtml/2022/ee/d2ee01023b",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "name": "eth_2022.html",
+    "url": "https://www.research-collection.ethz.ch/entities/publication/95ab8f46-7427-404f-aac5-d776bf4d6e0c",
+    "error": "HTTP Error 500: Internal Server Error"
+  },
+  {
+    "name": "nrel_atb_2021.html",
+    "url": "https://atb.nrel.gov/electricity/2021/commercial_battery_storage",
+    "error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+  }
+]

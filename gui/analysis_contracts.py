@@ -79,6 +79,19 @@ def _parameters(metadata):
         for key, entry in metadata.get("model_parameters", {}).items() if isinstance(entry, dict)}
 
 
+def _battery_identity(metadata):
+    battery = metadata.get('battery')
+    if battery is None:
+        return None
+    result = json.loads(json.dumps(battery))
+    result.get('provenance', {}).pop('wacc_override', None)
+    return result
+
+
+def _configuration_digest(parameters, battery):
+    return _digest(parameters if battery is None else {'parameters': parameters, 'battery': battery})
+
+
 def _contained(root, raw):
     from .case_study_registry import contained_path
     return contained_path(root, raw)
@@ -102,7 +115,8 @@ def native_contract_fields(metadata, row, directory, root, *, input_cache=None):
     operation = transformation.get("operation") or row.get("parameter_operation")
     if not _present(operation):
         operation = "unchanged" if family_parameter == "baseline" else OPERATIONS.get(parameter, "replace_baseline_scalar")
-    fields = {"__native_configuration_sha256": _digest(params),
+    battery = _battery_identity(metadata)
+    fields = {"__native_configuration_sha256": _configuration_digest(params, battery),
         "__native_calendar_sha256": _digest(metadata.get("model_calendar", {})),
         "__native_software_sha256": _digest(metadata.get("software", {})),
         "__native_input_sha256": raw_input.get("sha256"),
@@ -133,7 +147,25 @@ def native_contract_fields(metadata, row, directory, root, *, input_cache=None):
                     baseline_params[key]["value"] = _number(base, "Nativer WACC-Basiswert")
         elif parameter in SCALAR_PATHS or parameter in {"uniform_real_wacc_fraction", "real_wacc_multiplier", "real_wacc_shift_fraction", "electrolyzer_capex_factor", "electrolyzer_specific_electricity_factor"}:
             fields["__oat_contract_error"] = "Rekonstruktion der eigenen nativen Basiskonfiguration fehlt."
-    fields["__baseline_configuration_sha256"] = _digest(baseline_params)
+    baseline_battery = json.loads(json.dumps(battery))
+    if battery and family_parameter != 'baseline':
+        if parameter == 'real_wacc_multiplier' and _present(value):
+            baseline_battery['real_wacc_fraction'] /= float(value)
+        elif parameter == 'real_wacc_shift_fraction' and _present(value):
+            baseline_battery['real_wacc_fraction'] -= float(value)
+        elif parameter == 'uniform_real_wacc_fraction':
+            if _present(row.get('baseline_parameter_value')):
+                baseline_battery['real_wacc_fraction'] = float(row['baseline_parameter_value'])
+            else:
+                fields['__oat_contract_error'] = 'Batterie-WACC-Basis ist nicht belegt.'
+        # Decimal noise from inverse transformations is not a new parameter.
+        baseline_battery['real_wacc_fraction'] = round(baseline_battery['real_wacc_fraction'], 12)
+    fields['battery_enabled'] = battery is not None
+    if battery:
+        fields['battery_cost_price_year'] = battery['provenance'].get('price_year')
+        fields['battery_cost_basis_status'] = battery['provenance'].get('status')
+        fields['battery_real_wacc_fraction'] = battery['real_wacc_fraction']
+    fields["__baseline_configuration_sha256"] = _configuration_digest(baseline_params, baseline_battery)
     if parameter in SCALAR_PATHS:
         fields["__native_base_value"] = baseline_params.get(SCALAR_PATHS[parameter], {}).get("value")
     receipt = provenance.get("baseline_configuration", {})
@@ -145,7 +177,7 @@ def native_contract_fields(metadata, row, directory, root, *, input_cache=None):
             snapshot = json.loads(snapshot_path.read_text(encoding="utf-8-sig"))
             # Validate the reconstructed values against the original snapshot.
             expected = _parameters(snapshot)
-            if _digest(expected) != fields["__baseline_configuration_sha256"]:
+            if _configuration_digest(expected, _battery_identity(snapshot)) != fields["__baseline_configuration_sha256"]:
                 raise ValueError("Native Variante passt nicht zur gesicherten Basiskonfiguration.")
             fields["__baseline_receipt_sha256"] = receipt["sha256"]
         except (OSError, ValueError, KeyError) as exc:
@@ -208,7 +240,7 @@ def parameter_presentation(frame, parameter):
         note += " Jede Stunde erhält denselben Tarif. Geldbasis gemäß ausgewähltem Fall."
     elif parameter == "h2_demand_multiplier":
         xlabel = "H₂-Jahresnachfrage [% der Basis]"
-    elif operation == "multiply_all_five_real_wacc_rates":
+    elif operation in ("multiply_all_five_real_wacc_rates", "multiply_all_five_real_wacc_rates_and_battery"):
         label = "Faktor aller Komponenten-WACC"
         xlabel = label + " [–]"
     elif relative:

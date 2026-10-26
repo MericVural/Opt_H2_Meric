@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "installed_modules": [
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\gui\\pipeline_walkthrough.py",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\gui\\pipeline_walkthrough_view.py",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\gui\\pipeline_readable_links.py"
+  ],
+  "checks": [
+    "Huelva weather with physical CSV views",
+    "Open actual original-data table from physical CSV card",
+    "Sequential next button to prices",
+    "Sequential previous button to weather",
+    "Installed diagram and exact-data export",
+    "Factor path stays separate from cost optimization",
+    "Installed Hamburg weather CSV binding",
+    "Installed separate H2 storage and optimal-zero battery"
+  ],
+  "interactions": 8,
+  "process_attempts": [],
+  "solver_calls": 0,
+  "scope": "Actual installed modules; real native EU runs, exact existing raw CSV bytes, dialog, sequential navigation and chart exports."
+}

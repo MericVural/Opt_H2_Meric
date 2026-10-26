@@ -1,0 +1,17 @@
+{
+  "command": [
+    "C:/Users/meric/anaconda3/envs/h2-model/python.exe",
+    "-B",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\gui\\restore_shared_data.py",
+    "--check"
+  ],
+  "observed_result": {
+    "status": "passed",
+    "snapshot_files": 1468,
+    "restored_files": 0,
+    "native_result_directories": 279,
+    "optimizer_calls": 0
+  },
+  "active_design": "input_data/h2_eu_case_studies_dynamic.json",
+  "historical_design_unchanged": true
+}

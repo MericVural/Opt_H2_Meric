@@ -1,0 +1,274 @@
+{
+  "timestamp_utc": "2026-10-19T18:37:03.096590+00:00",
+  "input_sha256": {
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_020603UTC_afc269fd5fec\\runs\\000_D0\\runs\\baseline\\scenario_comparison.csv": "0992b9eac70f4383b0a7a10c78487fef4cffa3900211b1fbf1e8d214908412da",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_020603UTC_afc269fd5fec\\runs\\000_D0\\runs\\baseline\\reference\\run_metadata.json": "3287a5372b24cdf663cef73955e26d90ad4cb7a0d6166b9bca8d7dc0c26be734",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_020603UTC_afc269fd5fec\\runs\\000_D0\\runs\\baseline\\reference\\summary.csv": "5633a16552a6404a6b399772c82b894376f6b4980848e78ec8be98f14f251918",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_020603UTC_afc269fd5fec\\runs\\000_D0\\runs\\baseline\\reference\\hourly_operation.csv": "6919858b2314c4fe7a99ee60b122374adea65b4d19a39208a96b1e6c0118e8e9",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_020603UTC_afc269fd5fec\\runs\\000_D0\\runs\\baseline\\red_monthly\\run_metadata.json": "7c4f36b589824d29e1a3d3f5377e2ecc72364db49bf7e7833f738f46afbc1065",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_020603UTC_afc269fd5fec\\runs\\000_D0\\runs\\baseline\\red_monthly\\summary.csv": "f282ad0e5f5dcbab9328ab07cdf65de16b2bcc65bf9f6093fe76d974b5594236",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_020603UTC_afc269fd5fec\\runs\\000_D0\\runs\\baseline\\red_monthly\\hourly_operation.csv": "145c7b3682559c9083347bad2ba43c116cb1845b9d191198d62962dcbe98430e",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_020603UTC_afc269fd5fec\\runs\\000_D0\\runs\\baseline\\red_hourly\\run_metadata.json": "d68e87131a96563463357b139c51c2e1be2a5e7f32041bc0187716a49955d5c2",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_020603UTC_afc269fd5fec\\runs\\000_D0\\runs\\baseline\\red_hourly\\summary.csv": "8f845662837a02c93916ba9f659cdc4c9956c1e4105d8709f34d91c1c0a2ebbb",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_020603UTC_afc269fd5fec\\runs\\000_D0\\runs\\baseline\\red_hourly\\hourly_operation.csv": "28f70dc60d82ffc5ea40b42cd1b700dbb0170e111b84099623c79ed06d2b5f96",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_020603UTC_afc269fd5fec\\runs\\000_D0\\runs\\baseline\\off_grid\\run_metadata.json": "02bbc4f1027937ad1c1e91f1faf89118a0d1846355236f2d608d49a5f0c31455",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_020603UTC_afc269fd5fec\\runs\\000_D0\\runs\\baseline\\off_grid\\summary.csv": "0a178e341c6321fefe2997819b5d25c61d610666b62d2d4771df662475740362",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_020603UTC_afc269fd5fec\\runs\\000_D0\\runs\\baseline\\off_grid\\hourly_operation.csv": "a929bd4b380495c5541e7df5743870500d0048e0238154cd2ce2f1dc40a236e0"
+  },
+  "checks": [
+    {
+      "check": "Hamburg–MoorburgS0 hours",
+      "actual": 8784,
+      "expected": 8784,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS0 step",
+      "actual": 8783,
+      "expected": 8783,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS0 annualization",
+      "actual": 1.0,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS0 delivered mass",
+      "actual": 3650000.0,
+      "expected": 3650000.0,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS0 grid energy",
+      "actual": 199145.10050251262,
+      "expected": 199145.1005025126,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS0 direct emission product",
+      "actual": 46368155.80333133,
+      "expected": 46368155.80333133,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS0 emission intensity",
+      "actual": 12.703604329679816,
+      "expected": 12.703604329679816,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS0 LCOH",
+      "actual": 4.2202626003135855,
+      "expected": 4.2202626003135855,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS0 mean/timing identity",
+      "actual": 12.703604329679818,
+      "expected": 12.703604329679816,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS1 hours",
+      "actual": 8784,
+      "expected": 8784,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS1 step",
+      "actual": 8783,
+      "expected": 8783,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS1 annualization",
+      "actual": 1.0,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS1 same factor series",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS1 delivered mass",
+      "actual": 3650000.0,
+      "expected": 3650000.0,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS1 grid energy",
+      "actual": 44868.517823675735,
+      "expected": 44868.517823675735,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS1 direct emission product",
+      "actual": 10068137.771027965,
+      "expected": 10068137.771027964,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS1 emission intensity",
+      "actual": 2.7583939098706756,
+      "expected": 2.758393909870675,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS1 LCOH",
+      "actual": 5.564070328408047,
+      "expected": 5.564070328408047,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS1 mean/timing identity",
+      "actual": 2.7583939098706756,
+      "expected": 2.7583939098706756,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS2 hours",
+      "actual": 8784,
+      "expected": 8784,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS2 step",
+      "actual": 8783,
+      "expected": 8783,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS2 annualization",
+      "actual": 1.0,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS2 same factor series",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS2 delivered mass",
+      "actual": 3650000.0,
+      "expected": 3650000.0,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS2 grid energy",
+      "actual": 24541.90554036171,
+      "expected": 24541.90554036171,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS2 direct emission product",
+      "actual": 2722940.2993394397,
+      "expected": 2722940.2993394397,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS2 emission intensity",
+      "actual": 0.746011040914915,
+      "expected": 0.746011040914915,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS2 LCOH",
+      "actual": 7.185871159469513,
+      "expected": 7.185871159469513,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS2 mean/timing identity",
+      "actual": 0.746011040914915,
+      "expected": 0.746011040914915,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS3 hours",
+      "actual": 8784,
+      "expected": 8784,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS3 step",
+      "actual": 8783,
+      "expected": 8783,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS3 annualization",
+      "actual": 1.0,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS3 same factor series",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS3 delivered mass",
+      "actual": 3650000.0,
+      "expected": 3650000.0,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS3 grid energy",
+      "actual": 0.0,
+      "expected": 0.0,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS3 direct emission product",
+      "actual": 0.0,
+      "expected": 0.0,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS3 emission intensity",
+      "actual": 0.0,
+      "expected": 0.0,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS3 LCOH",
+      "actual": 7.257374473953085,
+      "expected": 7.257374473953085,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–MoorburgS3 mean/timing identity",
+      "actual": 0.0,
+      "expected": 0.0,
+      "passed": true
+    },
+    {
+      "check": "Hamburg–Moorburg symmetric difference identity",
+      "actual": -2.0123828689557604,
+      "expected": -2.0123828689557604,
+      "passed": true
+    }
+  ],
+  "decomposition": [
+    {
+      "site": "Hamburg–Moorburg",
+      "comparison": "S2 minus S1",
+      "delta": -2.0123828689557604,
+      "specific_grid_amount_component": -0.9337507625016419,
+      "weighted_factor_component": -1.0786321064541187,
+      "lcoh_difference": 1.6218008310614662,
+      "note": "Algebraic decomposition of saved outcomes; not causal identification or system emissions."
+    }
+  ],
+  "model_runs_performed": 0,
+  "input_files_unchanged": true,
+  "scope": "Four saved Hamburg D0 cases; metadata-bound site and arithmetic checks, no full model validation"
+}

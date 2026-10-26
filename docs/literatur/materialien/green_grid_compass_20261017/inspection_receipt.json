@@ -1,0 +1,48 @@
+{
+  "checked_utc": "2026-10-17T13:18:09.224758+00:00",
+  "sources": [
+    "Q021",
+    "Q022",
+    "Q023"
+  ],
+  "browser_pages_read": [
+    "https://www.greengrid-compass.eu/zone/DE_LU",
+    "https://www.greengrid-compass.eu/methodology",
+    "https://www.greengrid-compass.eu/faq",
+    "https://www.greengrid-compass.eu/download",
+    "https://www.greengrid-compass.eu/terms-of-use",
+    "https://www.traxes.io/service/green-grid-compass/1.0.0/overview",
+    "https://www.traxes.io/service/green-grid-compass/1.0.0/technical-documentation",
+    "https://www.traxes.io/service/green-grid-compass/1.0.0/api-documentation"
+  ],
+  "export_attempt": {
+    "zone": "Germany/Luxembourg",
+    "format": "csv",
+    "granularity": "Hourly",
+    "type": "GHG emission intensity",
+    "mixes": [
+      "Production",
+      "Consumption"
+    ],
+    "scopes": [
+      "Operational",
+      "Life-cycle"
+    ],
+    "start_ui": "01/01/2024",
+    "end_ui": "31/12/2024",
+    "site_status": "Download complete",
+    "file_captured": false,
+    "event_wait_seconds": 30,
+    "csv_hash": null,
+    "row_count_checked": false,
+    "calendar_checked": false,
+    "ui_timezone_semantics_checked": false
+  },
+  "spain_catalog_selection_checked": true,
+  "spain_export_attempted": false,
+  "login_performed": false,
+  "api_called": false,
+  "new_assumptions_adopted": false,
+  "model_inputs_changed": false,
+  "methodology_version_status": "older 17.12.2024 report inspected; current method version remains unresolved"
+}

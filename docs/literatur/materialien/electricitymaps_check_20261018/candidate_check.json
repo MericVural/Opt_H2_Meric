@@ -1,0 +1,118 @@
+{
+  "checked_utc": "2026-10-18T11:16:30.338223+00:00",
+  "status": "candidate_evaluation_only",
+  "scope": "Official documentation only. No account, subscription, token, historical series retrieval, adapter, model or emissions calculation.",
+  "sources": [
+    {
+      "id": "Q028",
+      "type": "Electricity Maps API v4 documentation",
+      "urls": [
+        "https://app.electricitymaps.com/docs/concepts/temporal-granularity",
+        "https://app.electricitymaps.com/docs/concepts/emission-factors",
+        "https://app.electricitymaps.com/docs/concepts/flow-tracing",
+        "https://app.electricitymaps.com/docs/concepts/estimations",
+        "https://app.electricitymaps.com/docs/reference/carbon-intensity/past-range"
+      ],
+      "checked": [
+        "hourly timestamps describe the following hour",
+        "explicit direct vs default lifecycle",
+        "flowTraced=true for consumption and flows",
+        "isEstimated and estimationMethod",
+        "hourly past-range maximum 10 days per request"
+      ],
+      "limit": "No live API or concrete CSV schema checked; API contract is not proof of downloaded CSV compliance."
+    },
+    {
+      "id": "Q029",
+      "type": "Academic access and dataset help",
+      "urls": [
+        "https://help.electricitymaps.com/en/articles/13168512-academic-data-access-and-availability",
+        "https://help.electricitymaps.com/en/articles/13169264-datasets-and-csv-downloads",
+        "https://help.electricitymaps.com/en/articles/13460030-token-expired"
+      ],
+      "document_dates": [
+        "2026-08-03",
+        "2026-03-12",
+        "2026-01-22"
+      ],
+      "checked": [
+        "institutional email and academic eligibility",
+        "academic historical carbon-intensity CSV access",
+        "free approved research access in six-month periods",
+        "attribution and restrictions on sharing downloads with non-affiliated users"
+      ],
+      "limit": "No user entitlement, zone/year download or cost-bearing offer accepted or verified."
+    },
+    {
+      "id": "Q030",
+      "type": "Methodology and coverage",
+      "urls": [
+        "https://www.electricitymaps.com/data/methodology",
+        "https://app.electricitymaps.com/coverage",
+        "https://app.electricitymaps.com/docs/concepts/data-availability-coverage"
+      ],
+      "checked": [
+        "attributional, location-based, consumption-based method",
+        "DE and ES zone names present",
+        "Tier A does not exclude estimated hours",
+        "general historical data availability since 2017"
+      ],
+      "limit": "No full 2024 two-zone file coverage established. DE is not silently equated with DE_LU; ES country/mainland aggregation must be verified in actual export."
+    },
+    {
+      "id": "Q031",
+      "type": "Emission factors whitepaper",
+      "url": "https://145812793.fs1.hubspotusercontent-eu1.net/hubfs/145812793/Electricity%20Maps%20Methodology%20-%20Emission%20Factors.pdf",
+      "title": "Methodology for the Electricity Maps emission factors",
+      "published": "2024-03-19",
+      "title_page_revision": "2026-09-01",
+      "pdf_pages": 41,
+      "selected_pages_checked": [
+        {
+          "pdf_page": 8,
+          "section": "Life cycle emission factors",
+          "finding": "Transmission and distribution losses excluded."
+        },
+        {
+          "pdf_page": 12,
+          "section": "EU Emission factors",
+          "finding": "Regional EU-ETS data cover CO2, excluding other greenhouse gases; provider discusses limitation."
+        },
+        {
+          "pdf_page": 20,
+          "section": "CHP allocation",
+          "finding": "Allocation constrained by available heat data."
+        }
+      ],
+      "limit": "Selected sections only, no complete 41-page audit or numerical validation. Applicable factor/data release for historical 2024 export unconfirmed."
+    }
+  ],
+  "planned_data_request": {
+    "signal": "carbon intensity",
+    "granularity": "hourly",
+    "factor_type": "direct",
+    "flow_traced": true,
+    "zone_candidates": [
+      "DE",
+      "ES"
+    ],
+    "calendar": "local year 2024; explicit UTC intervals",
+    "start_utc_inclusive": "2023-12-31T23:00:00Z",
+    "end_utc_exclusive": "2024-12-31T23:00:00Z",
+    "required_intervals_per_site": 8784,
+    "yearly_csv_boundary_note": "If CSVs are UTC-calendar years, the 2023 file or a targeted 2023-12-31 23Z export is also needed. Preserve supplied time semantics and flags."
+  },
+  "open_checks": [
+    "user academic entitlement",
+    "actual 2024 and preceding boundary-hour availability",
+    "CSV columns and timestamp contract",
+    "direct/consumption method fields",
+    "zone boundary and country aggregation",
+    "per-hour estimation flags and handling",
+    "factor revision and gas/system boundary comparability"
+  ],
+  "recommendation": "Evaluate a complete Electricity Maps series as a separate method. Do not splice it into one missing GGC hour without an explicitly justified mixed-method design.",
+  "data_downloaded": false,
+  "scientific_release": false,
+  "active_static_results_unchanged": true
+}

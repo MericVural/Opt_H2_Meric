@@ -1,0 +1,19 @@
+{
+  "file": "Brandt2024_supplement.pdf",
+  "source_url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41560-024-01511-z/MediaObjects/41560_2024_1511_MOESM1_ESM.pdf",
+  "original_expected_sha256": "95f0b2220ace88fd1d840d21ad60229507a02fb22ace99186654b06d84939220",
+  "historical_reference_path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\parameter_consistency_review\\primary_sources\\Brandt2024_supplement.pdf",
+  "historical_reference_available": false,
+  "historical_manifest": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\parameter_consistency_review\\source_manifest.json",
+  "historical_manifest_sha256": "c7f12eb3ca6180d6cf959721637e5abac6bfd30ebc89850b10cdd445c3745214",
+  "retrieved_at_utc": "2026-10-22T17:35:06.472767+00:00",
+  "classification": "historical_bytes_recovered",
+  "downloaded": true,
+  "http_status": 200,
+  "final_url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41560-024-01511-z/MediaObjects/41560_2024_1511_MOESM1_ESM.pdf",
+  "content_type": "application/pdf",
+  "bytes": 4666080,
+  "actual_sha256": "95f0b2220ace88fd1d840d21ad60229507a02fb22ace99186654b06d84939220",
+  "recovered_path": "docs/literatur/materialien/pipeline_quellen_wiederfund_20261022/Brandt2024_supplement.pdf",
+  "scope": "Nachträglich wiederbeschafftes Originalmaterial; keine neue Optimierung und kein Nachweis eines damals gespeicherten Rohpfads."
+}

@@ -1,0 +1,91 @@
+{
+  "review_kind": "independent read-only final scope and coverage inspection",
+  "root": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2",
+  "solver_calls": 0,
+  "tests_repeated": 0,
+  "actual_inventory_counts": {
+    "configurations": 7,
+    "executions": 113,
+    "selectable_executions": 87,
+    "jobs": 5,
+    "assessments": 7,
+    "by_classification": {
+      "gui_job": 20,
+      "software_fixture": 26,
+      "registered": 51,
+      "historical_unregistered": 16
+    },
+    "by_solver": {
+      "scipy_highs": 107,
+      "scipy_highs_milp": 4,
+      "None": 1,
+      "gurobi": 1
+    },
+    "by_battery_state": {
+      "not_recorded_in_historical_schema": 102,
+      "enabled_optimal_zero": 4,
+      "disabled": 7
+    },
+    "by_profile": {
+      "D0": 83,
+      "D1": 7,
+      "None": 23
+    },
+    "issues": 26
+  },
+  "prior_final_inventory_counts_match": true,
+  "configuration_binding_sets_match": true,
+  "physical_execution_directories_match": true,
+  "fixtures_or_retired_selectable": [],
+  "junit": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "73",
+    "time": "70.876",
+    "timestamp": "2026-10-21T22:41:58.115215+02:00",
+    "hostname": "MericThinkpad"
+  },
+  "document_test_count_matches": true,
+  "installed_files": {
+    "gui/pipeline_inventory.py": "178e16f948bcf6857ab0eeca035c731026ddcd4f435bf758dcd3dfdd08230bc2",
+    "gui/pipeline_model.py": "562e6a33793ce5de43e23eff784a58ef127c4a860c4599d093d03b447a234dd2",
+    "gui/pipeline_view.py": "1ba721f3b6c5d0fabc647817458ccfe2b6f6bd794d3927ec57697ef13939a3dc"
+  },
+  "new_blocking_finding": false,
+  "notes": [
+    "Review ran current inventory once and inspected only path_status AST with actual saved metadata; did not import runner or model optimizer.",
+    "Staged documentation stale test count was reported to parent for finalization."
+  ],
+  "finding_interpretation": "The qualification node is the optional battery renewable-origin account, not the general S1/S2 correlation restriction. Therefore its graph state must be inactive with an explicit null battery and unproven when historical battery metadata are absent. General scenario correlation remains a separate active path in S1/S2.",
+  "parent_remediation": "Parent confirmed and is applying presentation-only graph state correction, distinct general-correlation edge, and short battery-account label; no scientific assumption or optimization change. Final installed state will be re-inspected without broad test rerun.",
+  "previous_qualification_graph_status_mismatch_count": 52,
+  "qualification_graph_status_mismatches_after_fix": [],
+  "real_selectable_metadata_statuses_inspected_after_fix": 87,
+  "qualification_fix_junit": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "5",
+    "time": "5.333",
+    "timestamp": "2026-10-21T23:56:21.991373+02:00",
+    "hostname": "MericThinkpad"
+  },
+  "short_battery_account_label_installed": true,
+  "general_correlation_edge_evidence": true,
+  "conclusion": "kein neuer blockierender Befund",
+  "full_final_junit_note": "75-test installed rerun is managed by parent; previous 73-test evidence retained separately and not relabelled.",
+  "subsequent_final_junit_confirmed_by_root": {
+    "proof": "installed_pipeline_tests.xml",
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "75",
+    "time": "48.906",
+    "timestamp": "2026-10-21T23:57:07.692347+02:00",
+    "hostname": "MericThinkpad"
+  }
+}

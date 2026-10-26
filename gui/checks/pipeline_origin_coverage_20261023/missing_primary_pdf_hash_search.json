@@ -1,0 +1,55 @@
+{
+  "expected": {
+    "EU2023_1185_original_2023.pdf": "c01d3bcd9eeb094c1a81a465818c63c4f2af9e0dbb61aad414a35caa0cdf39cd",
+    "IRENA_WACC_appendix_2023_real2021.pdf": "04b5c2e2960de8b0fd9d672fb5a9157df70bb9158636e5321b78c08d5811fef5",
+    "Brandt2024_supplement.pdf": "95f0b2220ace88fd1d840d21ad60229507a02fb22ace99186654b06d84939220"
+  },
+  "searched_roots": [
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-main-git"
+  ],
+  "physical_pdf_count": 6,
+  "archived_pdf_count": 0,
+  "physical_matches": [],
+  "archive_matches": [],
+  "physical_pdfs": [
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\GUI_BEDIENUNGSANLEITUNG.pdf",
+      "size_bytes": 108685,
+      "sha256": "54124716f49efb1eeb3bf751324cb77acc9c7217340d19d9cc3357b84ff902d4",
+      "expected_matches": []
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\H2_Modell_Uebersicht_Einfach_Erklaert.pdf",
+      "size_bytes": 90639,
+      "sha256": "b3ca1e99d20271493194aca45f30e4811f07f1c9ff176b3fb66808b12f445199",
+      "expected_matches": []
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\1-s2.0-S2352711025003280-main.pdf",
+      "size_bytes": 1848114,
+      "sha256": "14efb71192e45b6b0468311eade74c816c872eecb21effdc625b380e63a70520",
+      "expected_matches": []
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\batterie_capex_quellen_20261020\\agora_2025.pdf",
+      "size_bytes": 6733551,
+      "sha256": "0722f1ba1aa17414784194edf291f0b45c2b5ddf815b6cc7d0db71dafbbbd108",
+      "expected_matches": []
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\batterie_capex_quellen_20261020\\terlouw_2022.pdf",
+      "size_bytes": 4779996,
+      "sha256": "235ddff90a6e12c24c3fdb5e058376088ebee1477db4e4f1e8983700eef7108f",
+      "expected_matches": []
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\output\\pdf\\Schritt_19_Wissenschaftlicher_Modellausbau.pdf",
+      "size_bytes": 71862,
+      "sha256": "141affb02033e1cb1d401cb9666269aed63592cb3420cc83454a9449b3334027",
+      "expected_matches": []
+    }
+  ],
+  "archived_pdfs": [],
+  "no_extraction_or_restoration": true
+}

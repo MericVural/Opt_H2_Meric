@@ -1,0 +1,42 @@
+{
+  "schema_version": "electricitymaps-source-specific-review-1",
+  "reviewed_utc": "2026-10-18T14:10:37.949458+00:00",
+  "status": "accepted_for_provider_reported_direct_reference",
+  "metric_id": "electricitymaps_provider_direct_grid_contribution",
+  "complete_ghg_or_lca_equivalence_claimed": false,
+  "authorization_basis": "Explicit user instruction on2026-10-18: Anstelle von altem statische emmisionsfaelle bitte unsere dynamische Emmissionen benutzen und in unserem Modell integrieren. Existing consumption/Direct selection and unchanged cost optimization retained.",
+  "source_refs": [
+    "Q028",
+    "Q029",
+    "Q030",
+    "Q031",
+    "Q032"
+  ],
+  "accepted_use": "Active EU historical local-year2024 inputs for Hamburg/Huelva D0/D1/D2 and source-labelled reassessment of registered stored operating plans and demand/economic sensitivities on the identical8784-hour UTC calendar. No transfer to Namibia/other years, no new optimization objective or regulatory factor.",
+  "source_scope": "Electricity Maps historical Carbon Intensity dataset family, Direct / flow-traced consumption. No production-mix substitution and no combination with GGC factors.",
+  "time_review": "Q028 explicitly defines the following interval. Original Datetime(UTC) header declares UTC; normalization retains raw strings. Full four-file audit and calendar matching are complete.",
+  "quality_policy": "Only selected source flag false, preserved as SourceNotEstimated. No claim that a modelled intensity is a direct emissions measurement. All8784 selected flags per site false;24estimated DE2023 rows are outside selection.",
+  "spatial_review": "Source DE remains Germany and is separately associated with Hamburg model calendar DE_LU; source ES with Huelva model calendar ES. Provider-zone reference, not a measured plant-connection factor or claim of identical GGC geography.",
+  "version_review": "Both years and zones share snapshot date2026-02-10 in filenames. Original file hashes pin numerical data; exact internal provider code/EF revision is not asserted. Current methodology documents interpretation and limitations, not proof of server code used for that snapshot.",
+  "limitations": [
+    "Provider-reported Direct metric in published gCO2eq/kWh units; European regional factors use EU-ETS CO2 data and do not establish a fully complete multi-gas inventory.",
+    "No full H2 product LCA: own renewable infrastructure, plant construction and upstream pathways are outside this grid-only assessment; no regulatory certification inferred.",
+    "Transmission/distribution loss and CHP treatment follow provider limits; no unprovided correction factor added.",
+    "DE source zone is not relabelled DE_LU; provider-reference geography is not a plant measurement.",
+    "Comparisons with existing EEA-static or GGC values combine method/source and temporal differences; they do not isolate a pure time-resolution effect.",
+    "Snapshot naming is preserved but internal provider factor/version details are not independently supplied; interpretation is limited accordingly."
+  ],
+  "evidence_documents": {
+    "Q028": "https://app.electricitymaps.com/docs/concepts/temporal-granularity",
+    "Q030": "https://www.electricitymaps.com/data/methodology",
+    "Q031": "Official emission-factors whitepaper title revision2026-09-01, selected PDF pages8/12/20; original source URL in project register.",
+    "Q032": "Original CSVs and full preparation/source-row comparisons, pinned below in release receipts."
+  },
+  "independent_empirical_validation_claimed": false,
+  "new_scientific_numeric_assumptions": [],
+  "previous_review": {
+    "file": "docs/literatur/materialien/electricitymaps_assessment_20261018/source_specific_review.json",
+    "sha256": "ce0fd091a2271ea7aee79f4bc7180d62469e67f2ac1a6cc6435e6b6e63284493"
+  },
+  "change_from_previous": "Application scope extended on explicit user instruction; original factor numbers, gas/system/geographic limits, snapshot and quality policy unchanged."
+}

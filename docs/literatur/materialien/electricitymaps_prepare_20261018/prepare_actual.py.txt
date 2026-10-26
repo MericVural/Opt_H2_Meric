@@ -1,0 +1,86 @@
+"""Run the tested adapter on four hash-bound, unchanged user originals."""
+import csv
+from datetime import datetime, timedelta, timezone
+from decimal import Decimal
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+import prepare_electricitymaps_emission_factors as adapter
+
+
+HERE = Path(__file__).resolve().parent
+REPO = Path(r"C:\Forschungsarbeit\Opt_H2_Meric-h2")
+SOURCE = REPO / "docs/Csv_Daten_Elekricitymaps"
+BASIS = REPO / "outputs_h2/eu_case_studies/historical_2024/verification_runs/basis_20261004_121938UTC"
+SOURCE_HASHES = {
+    "DE": {2023: "086d430fd0e89756f18399b92e62afc9829697cb85ba36002f3f34c479c19ed7", 2024: "300a82a9433299c993053c15b8890f7dc0cc76c0281a153dd869a16ba1c9c493"},
+    "ES": {2023: "e4b8efd7d120893924b27a1df912e52d7c5d5f390ce318558c00dab80b060a51", 2024: "d380368021fbbb73e8758a85302abd14d36e39b275c5bbcdc61ad122f718b68c"},
+}
+MODEL_HASHES = {"hamburg_moorburg": "5dcaa47da26c2f9aef89d919e217eeb623656343b72189f7770431fef461d615", "huelva_la_rabida": "05c900078b146db8c52ba08307b2ca70a5d87d67b49b0ef72b769a2e22a9c504"}
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def main():
+    test_receipt = json.loads((HERE / "software_test_receipt.json").read_text(encoding="utf-8"))
+    assert test_receipt['exit_code'] == 0 and 'Ran 32 tests' in test_receipt['output']
+    assert sha(HERE / 'prepare_electricitymaps_emission_factors.py') == test_receipt['files']['prepare_electricitymaps_emission_factors.py']
+    receipt = {'adapter_sha256': sha(HERE / 'prepare_electricitymaps_emission_factors.py'), 'test_receipt_sha256': sha(HERE / 'software_test_receipt.json'), 'cases': []}
+    for zone, site in [('DE', 'hamburg_moorburg'), ('ES', 'huelva_la_rabida')]:
+        paths = [SOURCE / f'snapshots_2026-02-10_{zone}-{year}-hourly.csv' for year in (2023, 2024)]
+        model = BASIS / f'evidence/inputs/{site}_D0_static_factors.csv'
+        result = adapter.prepare_csvs(paths, expected_source_sha256={path: SOURCE_HASHES[zone][year] for path,year in zip(paths,(2023,2024))},
+                                      expected_zone=zone, model_input_path=model, expected_model_sha256=MODEL_HASHES[site])
+        assert result.report['preparation_completed'], result.report.get('error')
+        assert result.report['label_coverage_complete'] and result.report['factor_values_complete']
+        assert result.report['quality_status_counts'] == {'SourceNotEstimated': 8784, 'SourceEstimated': 0}
+        output = HERE / 'actual' / site
+        adapter.write_preparation(result, output)
+        # Independent row-level re-read: CSV fields/lines, hashes, times and Decimal values.
+        source_rows = {}
+        source_digests = {}
+        for path in paths:
+            source_digests[str(path.resolve())] = sha(path)
+            with path.open(encoding='utf-8-sig', newline='') as stream:
+                source_rows[str(path.resolve())] = list(csv.DictReader(stream))
+        with model.open(encoding='utf-8-sig', newline='') as stream:
+            model_times = [datetime.fromisoformat(row['timestamp']) for row in csv.DictReader(stream)]
+        normalized = output / 'electricitymaps_factors_unreleased.csv'
+        with normalized.open(encoding='utf-8', newline='') as stream:
+            actual = list(csv.DictReader(stream))
+        assert len(actual) == len(model_times) == 8784
+        for row, target in zip(actual, model_times):
+            original = source_rows[row['source_csv_file']][int(row['source_csv_row'])-2]
+            assert row['source_csv_sha256'] == source_digests[row['source_csv_file']]
+            stamp = datetime.fromisoformat(original['Datetime (UTC)']).replace(tzinfo=timezone.utc)
+            assert datetime.fromisoformat(row['interval_start_utc']) == stamp == target
+            assert datetime.fromisoformat(row['interval_end_utc']) == stamp+timedelta(hours=1)
+            assert row['source_factor_raw'] == original[adapter.HEADER[4]]
+            assert Decimal(row['factor_kg_co2e_per_mwh']) == Decimal(original[adapter.HEADER[4]])
+            assert row['source_quality_estimated_raw'] == original['Data estimated'] == 'false'
+            assert row['source_estimation_method'] == original['Data estimation method'] == ''
+            assert row['zone'] == original['Zone id'] == zone
+        assert all(sha(Path(path)) == expected for path, expected in source_digests.items())
+        report_path = output / 'preparation_report.json'
+        on_disk = json.loads(report_path.read_text(encoding='utf-8'))
+        assert on_disk['output']['sha256'] == sha(normalized)
+        assert [entry['selected_rows'] for entry in on_disk['source_files']] == [1,8783]
+        assert [entry['excluded_rows'] for entry in on_disk['source_files']] == [8759,1]
+        assert not on_disk['scientific_release'] and not on_disk['model_input_written']
+        receipt['cases'].append({'site': site, 'zone': zone, 'output_csv': str(normalized), 'output_sha256': sha(normalized),
+                                 'report': str(report_path), 'report_sha256': sha(report_path), 'rows': len(actual),
+                                 'independent_original_row_comparisons': len(actual), 'first_row': actual[0], 'last_timestamp_utc': actual[-1]['interval_start_utc'],
+                                 'source_row_selection': [1,8783], 'raw_source_flag_counts': {str(entry['year']): entry['quality_flag_counts_all_source_rows'] for entry in on_disk['source_files']}})
+    with (HERE / 'actual_preparation_receipt.json').open('x', encoding='utf-8') as output:
+        json.dump(receipt, output, ensure_ascii=False, indent=2)
+        output.write('\n')
+    print(json.dumps({'cases': [{key: entry[key] for key in ['site','zone','rows','independent_original_row_comparisons','source_row_selection']} for entry in receipt['cases']], 'scientific_release': False},ensure_ascii=True))
+
+
+if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8')
+    main()

@@ -1,0 +1,24 @@
+{
+  "protected_files_unchanged": 117,
+  "dynamic_input_count": 6,
+  "real_result_rows_evaluated": 305,
+  "model_tests_passed": 130,
+  "gui_adapter_tests_passed": 19,
+  "real_gui_checks_passed": 2,
+  "followup_design_tests_passed": 53,
+  "snapshot_files_checked": 1468,
+  "active_design_cli_and_gui": true,
+  "new_full_year_optimization_runs": 0,
+  "data_push_commit": "6425df6c7b301023163611441066420e48c35cba",
+  "model_code_changes_remain_local": true,
+  "code_sha256": {
+    "h2_dynamic_emissions.py": "efa7ab0651226ae0fecdcf7ff527ea513a6e492227baacf7d1d9739673d25105",
+    "prepare_eu_dynamic_inputs.py": "fb495304cd8008ebbb61f3d94130ecb61b9df2405e36581c71aae8fd17ac6cf7",
+    "run_single_site_h2.py": "bc75fc12717e20eb29c4f29d1ea97acd07d6aebb31abca89101a46e8e10b3018",
+    "validate_h2_results.py": "0dab6b78b3b151c66b9fb4de4b8c712458d7d4ea97794acd633ff6f915191dcf",
+    "eu_site_configuration.py": "d17f83899fc728708faf9d9783f839e8557cca3124a2f26c03ed48f41054b5e2",
+    "gui/result_loader.py": "9cc1b7fba2b04dc8c92fadb3562e08cffbbf994e7a7b463f2b071defb38c61a3",
+    "gui/research_workspace.py": "d8caaeda897aaaf56482f2a19a5ed0beb0ffb3ec48092c0562df687c66abf2e3",
+    "gui/case_study_registry.py": "3a096aa19b38d2ffef352e1a8bbd874c0a2a286fd08ef4a195b7d585fd02acd2"
+  }
+}

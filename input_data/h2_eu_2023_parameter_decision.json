@@ -1,0 +1,38 @@
+{
+  "schema_version": "eu-2023-parameter-decision-1",
+  "status": "approved",
+  "proposed_action": "Retain existing technology/finance values with their real source years while switching operation/weather/market/emissions to 2023.",
+  "technology_price_year": 2023,
+  "wacc_reference_year": 2021,
+  "battery_price_year": 2025,
+  "complete_harmonization": false,
+  "user_approval": "2026-10-25: explicit continuation instruction and conditional source-supported parameter alignment",
+  "approval_scope": "Continue 2023 time-series integration using existing documented numerical parameters; substitute 2023 parameter values only where supported by local sources.",
+  "user_response": "Wenn du die quellen auch belegen kannst dann auf 2023 abstimmen",
+  "subsequent_user_instruction": "Bitte mit der Integration von 2023 datein, die ich zur Verfügung gestellt habe, weitermachen",
+  "authorization_interpretation": "Continue integration; no unverified replacement values and no relabelling of source years. Existing previously approved parameter values retained because locally reviewed evidence does not support a complete replacement.",
+  "harmonization_status": "not_established_for_WACC_and_battery",
+  "local_findings": {
+    "technology": "Existing Brandt package already real EUR2023; no numerical change.",
+    "wacc": "196 DE/ES records in supplied Steffen database; financing years 2000-2020, zero 2023 records. IRENA appendix published 2023 reports 2021 real benchmarks. Other archived alternatives have unresolved real/nominal comparability.",
+    "battery": "Existing 560 EUR/kWh and 100 EUR/kW explicitly EUR2025 in Q005; upstream rounding/component-boundary and 100 EUR/kW derivation unresolved. No unverified deflator or substitute CAPEX introduced."
+  },
+  "evidence": [
+    {
+      "file": "input_data/SteffenEtAl2025_WACC_database.csv",
+      "sha256": "87d960d9a29458a080e12bbe891f64fb1c1d165c563fea0f94e1b8b9e4ec9338"
+    },
+    {
+      "file": "input_data/h2_battery_cost_basis.json",
+      "sha256": "b5aa39323de7d511e8c4a80a6add6c4f7b144af34d3ab8625f06f720c62eb408"
+    },
+    {
+      "file": "outputs_h2/eu_case_studies/historical_2024/step19/parameter_consistency_review/PARAMETERKONSISTENZ_2024_BELEGE.json",
+      "sha256": "bea8571a2b073b68bb1bcb36cecc995f68f2404fbcaf88a672cf075b94ec4364"
+    },
+    {
+      "file": "docs/literatur/materialien/batterie_capex_quellen_20261020/review.json",
+      "sha256": "99ce97b44fb50358bb6b3a09ac2724e3a42e32cdda93013204f9d48cba436fc9"
+    }
+  ]
+}

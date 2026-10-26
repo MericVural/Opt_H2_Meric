@@ -1,0 +1,22 @@
+[
+  {
+    "path": "gui/jobs.py",
+    "before_sha256": "a5dfcfbd9816920a8f545546a66541473422e7e4e8090c358f4c5fac37d8c148",
+    "after_sha256": "bab768b6fed3b31ab8db771242fe19dc92aa7d55cb250592bbffc94f49ff76df"
+  },
+  {
+    "path": "gui/model_adapter.py",
+    "before_sha256": "f87070fb38ae1bce3d005215457329fee1471ed1c26d3e49b4ae1564caa7ce9c",
+    "after_sha256": "5fd2af80dc0addd3ce86547527c4c4293b283ac175ecbca83daa18bd4d901e28"
+  },
+  {
+    "path": "reassess_h2_grid_emissions.py",
+    "before_sha256": "43f502c87faf637a3b552e62fc88c62f64d143277ff799981b74f6efc8ad33ec",
+    "after_sha256": "0939c6483d9d32534855bf20f02ead499c5add6da27da89bf7b27ee698d9c80b"
+  },
+  {
+    "path": "tests/test_gui_dynamic_job_snapshot.py",
+    "before_sha256": null,
+    "after_sha256": "5e5036a92b67ddf5679e39a07935c69fd36829986d85e2d2992f5dcd038fb2c3"
+  }
+]

@@ -4,3 +4,7 @@
 input_data/** -text whitespace=cr-at-eol
 tests/fixtures/** -text whitespace=cr-at-eol
 gui/** -text whitespace=cr-at-eol
+
+# Preserve exact source/evidence bytes in the research pipeline and documentation.
+docs/** -text whitespace=cr-at-eol
+Pipeline_Dateien/** -text whitespace=cr-at-eol

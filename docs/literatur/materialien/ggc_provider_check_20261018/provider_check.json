@@ -1,0 +1,46 @@
+{
+  "checked_utc": "2026-10-18T10:28:38.381044+00:00",
+  "scope": "Targeted public primary-source check of GGC time-label semantics, no source-series retrieval or reassessment.",
+  "sources": [
+    {
+      "id": "Q026",
+      "url": "https://opendata.elia.be/explore/dataset/ods192/",
+      "indexed_variants": [
+        "https://opendata.elia.be/explore/dataset/ods192/?flg=nl-nl",
+        "https://opendata.elia.be/explore/dataset/ods192/?flg=fr-fr"
+      ],
+      "title": "Production-Based CO2 Intensity and Consumption-Based CO2 Intensity Belgium (Historical)",
+      "publisher_as_indexed": "Green Grid Compass",
+      "field": "datetime",
+      "field_definition": "Time at which the interval starts.",
+      "granularity_as_indexed": "1 hour",
+      "timezone_as_indexed": "Europe/Brussels",
+      "region": "Belgium",
+      "access_limit": "Full field and JSON schema read in search-index rendering of the official page. Direct page rendering exposed dataset description and schema shell, alongside a technical-issue message; metadata API unavailable via web tool.",
+      "applies_to_de_lu_es_xlsx": "not demonstrated"
+    },
+    {
+      "id": "Q027",
+      "url": "https://www.ffe.de/en/projects/green-grid-compass-stuendlich-aufgeloeste-daten-zur-stromerzeugung-in-europaeischen-stromgebotszonen/",
+      "used_sections": "FfE content in the Project; public project contacts",
+      "used_for": "Official methodological project role and an identified public project contact for the proposed time-definition question.",
+      "contact_name": "Regina Reck",
+      "contact_email": "rreck@ffe.de",
+      "access": "Official page text read directly."
+    }
+  ],
+  "unresolved_direct_documentation_checks": [
+    "https://www.greengrid-compass.eu/faq",
+    "https://www.greengrid-compass.eu/methodology",
+    "https://www.traxes.io/service/green-grid-compass/1.0.0/technical-documentation",
+    "https://www.traxes.io/service/green-grid-compass/1.0.0/api-documentation",
+    "https://www.traxes.io/service/green-grid-compass/1.0.0/technicaldocumentation",
+    "https://www.traxes.io/service/green-grid-compass/1.0.0/apidocumentation"
+  ],
+  "documentation_check_limit": "Targeted web-tool accesses failed or provided no directly usable export-specific definition. No general service unavailability inferred.",
+  "provider_question_prepared_not_sent": "Bezeichnet timestamp_utc im historischen stündlichen GGC-XLSX-Export (DE_LU und ES, Datenjahr 2024, Consumption/Operational) den Beginn oder das Ende der Stunde? Bezieht sich 2024-01-01T00:00:00Z auf [00:00,01:00) UTC oder auf [2023-12-31 23:00,2024-01-01 00:00) UTC? Gilt die im Elia-Datensatz ods192 dokumentierte Intervallanfang-Konvention auch für diese XLSX-Exporte? Bitte bestätigen Sie dies mit einem Dokumentationsverweis oder einer schriftlichen Erläuterung.",
+  "interval_position_for_project_verified": false,
+  "email_sent": false,
+  "input_or_result_data_modified": false,
+  "scientific_release": false
+}

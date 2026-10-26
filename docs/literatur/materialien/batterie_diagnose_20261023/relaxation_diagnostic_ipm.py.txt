@@ -1,0 +1,82 @@
+"""Exact frozen matrix audit. Auxiliary LP bound, never a production result."""
+from pathlib import Path
+import argparse, hashlib, inspect, json, sys, time
+import numpy as np
+from scipy.optimize import linprog
+import scipy.optimize
+
+ROOT=Path('C:/Forschungsarbeit/Opt_H2_Meric-h2')
+JOB=ROOT/'outputs_h2/gui_runs/20261021_150949UTC_d7d524aa896a'
+OUT=Path(__file__).resolve().parent
+sys.path.insert(0,str(JOB/'evidence/code'))
+from run_single_site_h2 import run_single_site_h2
+
+class MatrixCaptured(Exception): pass
+capture={}
+
+def intercept(c,*,integrality,bounds,constraints,options):
+    frame=inspect.currentframe().f_back.f_locals
+    capture.update(c=np.asarray(c),integrality=integrality,bounds=bounds,constraints=constraints,
+        block=frame['battery'],count=frame['number_of_hours'],
+        config=frame['config'],data=frame['data'])
+    raise MatrixCaptured()
+
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument('scenario');parser.add_argument('--probe',action='store_true')
+    args=parser.parse_args();scenario=args.scenario
+    target=OUT/(scenario+('_probe_ipm' if args.probe else '_relaxation_ipm')+'.json')
+    assert not target.exists(),target
+    scipy.optimize.milp=intercept
+    try:
+        run_single_site_h2(JOB/'runs/000_D0/case_inputs/baseline.csv',OUT/'NOT_CREATED',scenario=scenario,
+            solver_backend='scipy-highs',require_separate_emission_factors=True,
+            emission_factor_metadata_path=JOB/'runs/000_D0/case_inputs/baseline.metadata.json',
+            eu_site='hamburg_moorburg',eu_design_path=JOB/'evidence/profile_000/design.json')
+    except MatrixCaptured:pass
+    assert capture,'Native matrix was not captured'
+    c=capture['c'];block=capture['block'];bound=capture['bounds'];con=capture['constraints']
+    A=con.A.tocsr();eq=con.lb==con.ub;ub=~eq
+    assert np.all(np.isneginf(con.lb[ub]))
+    be=con.ub[eq];bu=con.ub[ub];Ae=A[eq];Au=A[ub]
+    bounds=np.column_stack((bound.lb,bound.ub))
+    # Normalized 1 MWh test lower bound, technical feasibility probe only.
+    if args.probe:bounds[block['energy_capacity'],0]=1.
+    start=time.perf_counter()
+    print('SOLVING',scenario,'unit_probe' if args.probe else 'continuous_bound',A.shape,flush=True)
+    sol=linprog(c,A_ub=Au,b_ub=bu,A_eq=Ae,b_eq=be,bounds=bounds,method='highs-ipm',options={'time_limit':240})
+    elapsed=time.perf_counter()-start
+    record=dict(scenario=scenario,method='auxiliary_continuous_relaxation',probe_min_energy_mwh=1. if args.probe else None,
+        status=int(sol.status),message=sol.message,seconds=elapsed,shape=list(A.shape),nnz=A.nnz,
+        algorithm='highs-ipm', script_sha256=sha(Path(__file__)), integer_variables_relaxed=int(np.count_nonzero(capture['integrality'])),
+        source_sha256={str(JOB/p):sha(JOB/p) for p in ('evidence/code/opt_hydrogen_functions.py','evidence/code/h2_battery.py','evidence/profile_000/design.json','runs/000_D0/case_inputs/baseline.csv')})
+    if sol.success:
+        x=sol.x
+        lp= float(sol.fun)
+        old=json.loads((JOB/'runs/000_D0/runs/baseline'/scenario/'run_metadata.json').read_text())
+        dual=float(np.dot(bu,sol.ineqlin.marginals)+np.dot(be,sol.eqlin.marginals)+np.dot(bounds[:,0],sol.lower.marginals))
+        finite=np.isfinite(bounds[:,1]);dual+=float(np.dot(bounds[finite,1],sol.upper.marginals[finite]))
+        stationarity=c-Au.T@sol.ineqlin.marginals-Ae.T@sol.eqlin.marginals-sol.lower.marginals-sol.upper.marginals
+        diagnostics=dict(max_dual_sign_violation=float(max(0, np.max(sol.ineqlin.marginals), np.max(-sol.lower.marginals), np.max(sol.upper.marginals))), max_eq_residual=float(np.max(np.abs(Ae@x-be))),max_inequality_violation=float(max(0,np.max(Au@x-bu))),
+            max_lower_violation=float(max(0,np.max(bounds[:,0]-x))),max_upper_violation=float(max(0,np.max(x[finite]-bounds[finite,1]))),
+            max_stationarity_residual=float(np.max(np.abs(stationarity))),dual_objective=dual,primal_dual_difference=lp-dual)
+        values={k:(float(x[v]) if not isinstance(v,list) else dict(sum=float(x[v].sum()),max=float(np.max(x[v])))) for k,v in block.items()}
+        caps={k:dict(value=float(x[block[k]]),objective_coefficient=float(c[block[k]]),lower_marginal=float(sol.lower.marginals[block[k]]),upper_marginal=float(sol.upper.marginals[block[k]]),bounds=bounds[block[k]].tolist()) for k in ('energy_capacity','power_capacity')}
+        simultaneous=float(np.max(np.minimum(x[block['charge']],x[block['discharge']])))
+        integer_x=x.copy()
+        integer_x[block['mode']]=(x[block['charge']]>1e-8).astype(float)
+        lhs=A@integer_x
+        original_violation=float(max(0,np.max(con.lb-lhs),np.max(lhs-con.ub),np.max(bound.lb-integer_x),np.max(integer_x-bound.ub)))
+        diagnostics['original_milp_violation_after_rounding_only_modes']=original_violation
+        diagnostics['integer_feasible_after_rounding_only_modes']=bool(original_violation<1e-6)
+        np.savez_compressed(target.with_suffix('.npz'),x=x,c=c,dual_ineq=sol.ineqlin.marginals,dual_eq=sol.eqlin.marginals,dual_lower=sol.lower.marginals,dual_upper=sol.upper.marginals)
+        record.update(objective=lp,saved_milp_objective=old['result']['objective_eur_per_year'],difference_from_saved=lp-old['result']['objective_eur_per_year'],
+            capacities=caps,block=values,simultaneous_charge_discharge_max=simultaneous,diagnostics=diagnostics,
+            h2_capacity_kg=float(x[4]),h2_capacity_annual_unit_cost=float(c[4]),electrolyzer_capacity_mw=float(x[2]))
+        # Exact nonnegative dual lower bound on cost for any feasible battery capacity.
+        print(json.dumps({k:record[k] for k in ('scenario','objective','difference_from_saved','capacities','simultaneous_charge_discharge_max','diagnostics')},ensure_ascii=False),flush=True)
+    target.write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    if not sol.success: print(json.dumps(record,ensure_ascii=False),flush=True)
+
+if __name__=='__main__':main()

@@ -1,0 +1,43 @@
+"""Read-only runner preflight of six archived parents; no emissions products."""
+from pathlib import Path
+import hashlib
+import json
+import sys
+from unittest.mock import patch
+
+sys.stdout.reconfigure(encoding="utf-8")
+BASE = Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE / "payload"))
+import reassess_h2_grid_emissions as runner
+
+REPO = Path(r"C:\Forschungsarbeit\Opt_H2_Meric-h2")
+ARCHIVE = REPO / "outputs_h2/eu_case_studies/historical_2024/verification_runs/basis_20261004_121938UTC"
+ARCHIVE_SHA = "ef04b12bc2950cd2de46130898f135f450e6ece001e5b6432be59fc3659e0890"
+OUTPUT = BASE / "preflight_v4"
+assert not OUTPUT.exists()
+records = []
+with patch.object(runner, "calculate_grid_emissions", side_effect=AssertionError("Real emissions arithmetic must not run")) as calculator:
+    for site, zone in (("hamburg_moorburg", "DE_LU"), ("huelva_la_rabida", "ES")):
+        for scenario in ("S0_reference", "S1_red_monthly", "S2_red_hourly"):
+            parent = ARCHIVE / "runs" / site / "D0" / scenario
+            preparation = REPO / "outputs_h2/eu_case_studies/historical_2024/emissions_diagnostics_20261017" / zone
+            result = runner.assess(parent, ARCHIVE / "archive_manifest.json", expected_archive_sha256=ARCHIVE_SHA,
+                                   preparation_directory=preparation)
+            assert result.report.get("parent", {}).get("historical_validation_binding_verified") is True, result.report
+            assert result.report["blocker"]["code"] == "unreleased_preparation", result.report
+            assert result.report["new_emission_result_created"] is False and not result.hourly and not result.summary
+            folder = OUTPUT / site / scenario
+            runner.write_assessment(result, folder)
+            assert {p.name for p in folder.iterdir()} == {"reassessment_report.json"}
+            records.append({"site": site, "scenario": scenario, "parent": result.report["parent"],
+                            "blocker": result.report["blocker"], "report": str(folder / "reassessment_report.json"),
+                            "report_sha256": runner.sha(folder / "reassessment_report.json")})
+            print(json.dumps({"site": site, "scenario": scenario, "parent_binding": "passed", "evaluation": "blocked_before_multiplication"}), flush=True)
+    assert calculator.call_count == 0
+report = {"reader_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+          "runner_sha256": runner.sha(BASE / "payload/reassess_h2_grid_emissions.py"),
+          "archive_manifest_sha256": ARCHIVE_SHA, "cases": records, "arithmetic_calls": calculator.call_count,
+          "scope": "Technical read-only preflight only; no scientific parent-case selection or new emissions result",
+          "scientific_factor_release_created": False, "solver_run": False}
+with (BASE / "actual_parent_preflight_v4.json").open("x", encoding="utf-8") as handle:
+    json.dump(report, handle, ensure_ascii=False, indent=2)

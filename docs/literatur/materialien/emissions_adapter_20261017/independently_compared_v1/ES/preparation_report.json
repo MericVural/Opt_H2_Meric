@@ -1,0 +1,184 @@
+{
+  "schema_version": "ggc-xlsx-diagnostic-1",
+  "preparation_completed": true,
+  "label_coverage_complete": true,
+  "factor_values_complete": false,
+  "scientific_release": false,
+  "interval_position_verified": false,
+  "source": {
+    "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\csv_werte_GGC\\ES_GhgEmissionIntensity_Hour_10_17_2026 8_31_07 PM.xlsx",
+    "expected_sha256": "db22915fa72aa720a273f6dc457e112de9a6965001ee80f2d5937a0bc3a2a01a",
+    "sha256": "db22915fa72aa720a273f6dc457e112de9a6965001ee80f2d5937a0bc3a2a01a",
+    "bytes": 5054617
+  },
+  "source_refs": [
+    "Q021"
+  ],
+  "model_input_written": false,
+  "solver_run": false,
+  "release_blockers": [
+    {
+      "code": "interval_position_unverified",
+      "message": "UTC labels do not prove interval start/end."
+    },
+    {
+      "code": "quality_status_unreported",
+      "message": "No per-hour quality flags in this inspected XLSX schema."
+    },
+    {
+      "code": "method_and_spatial_evidence_unresolved",
+      "message": "Concrete method/version/spatial evidence remains open; see docs/DYNAMISCHE_EMISSIONEN.md."
+    },
+    {
+      "code": "missing_factor_values",
+      "message": "1 selected totals missing; no replacement applied."
+    }
+  ],
+  "metadata": {
+    "dataset": "GHG_Emission_Intensity",
+    "generated_utc": "2026-10-17T20:31:07Z",
+    "period_start_utc": "2023-12-31T00:00:00Z",
+    "period_end_utc": "2025-01-01T23:59:59Z",
+    "latest_data_update_utc": "2026-07-24T00:22:36Z",
+    "row_count": "35328",
+    "bidding_zone": "ES",
+    "electricity_flow": "Consumption, Production",
+    "emission_type": "Lifecycle, Operational",
+    "aggregation_level": "Hourly",
+    "unit": "gCO2eqPerkWh",
+    "numeric_format": "0,0000",
+    "rounding_rule": "4 decimals, midpoint away from zero",
+    "timestamp_timezone": "UTC"
+  },
+  "source_header": [
+    "timestamp_utc",
+    "bidding_zone_code",
+    "electricity_flow",
+    "emission_type",
+    "biomass",
+    "brown_coal_lignite",
+    "coal_derived_gas",
+    "natural_gas",
+    "hard_coal",
+    "oil",
+    "oil_shale",
+    "peat",
+    "geothermal",
+    "hydro_pumped_storage",
+    "hydro_run_of_river",
+    "hydro_reservoir",
+    "marine_energy",
+    "nuclear",
+    "other_renewables",
+    "solar",
+    "waste",
+    "offshore_wind",
+    "onshore_wind",
+    "other_sources",
+    "total_ghg_emission_intensity",
+    "unit",
+    "aggregation_level",
+    "last_updated"
+  ],
+  "excel_epoch": "1899-12-30T00:00:00Z",
+  "dictionary_relevant": {
+    "timestamp_utc": {
+      "definition": "Timestamp of the measurement interval in Coordinated Universal Time.",
+      "unit": "UTC",
+      "data_type": "datetime",
+      "format": "yyyy-mm-dd\"T\"hh:mm:ss\"Z\""
+    },
+    "total_ghg_emission_intensity": {
+      "definition": "Sum of all source columns for the row; empty when any source value is missing or the intensity is estimated.",
+      "unit": "gCO2eqPerkWh",
+      "data_type": "number",
+      "format": "0,0000"
+    },
+    "last_updated": {
+      "definition": "Timestamp when the row was last calculated by the source service.",
+      "unit": "UTC",
+      "data_type": "datetime",
+      "format": "yyyy-mm-dd\"T\"hh:mm:ss\"Z\""
+    }
+  },
+  "selection": {
+    "zone": "ES",
+    "mix": "Consumption",
+    "scope": "Operational",
+    "local_model_year": 2024,
+    "site_timezone": "Europe/Madrid"
+  },
+  "target_label_count": 8784,
+  "selected_label_count": 8784,
+  "missing_target_labels": [],
+  "missing_factor_values": [
+    {
+      "source_utc_label": "2023-12-31T23:00:00Z",
+      "source_cell": "Data!Y95"
+    }
+  ],
+  "finite_selected_factors": 8783,
+  "quality_status_counts": {
+    "NotReported": 8784
+  },
+  "group_counts": [
+    {
+      "mix": "Consumption",
+      "scope": "Lifecycle",
+      "rows": 8832
+    },
+    {
+      "mix": "Consumption",
+      "scope": "Operational",
+      "rows": 8832
+    },
+    {
+      "mix": "Production",
+      "scope": "Lifecycle",
+      "rows": 8832
+    },
+    {
+      "mix": "Production",
+      "scope": "Operational",
+      "rows": 8832
+    }
+  ],
+  "missing_numeric_cells_by_field": {
+    "biomass": 2,
+    "brown_coal_lignite": 2,
+    "coal_derived_gas": 2,
+    "natural_gas": 2,
+    "hard_coal": 2,
+    "oil": 2,
+    "oil_shale": 2,
+    "peat": 2,
+    "geothermal": 2,
+    "hydro_pumped_storage": 2,
+    "hydro_run_of_river": 2,
+    "hydro_reservoir": 2,
+    "marine_energy": 2,
+    "nuclear": 2,
+    "other_renewables": 2,
+    "solar": 2,
+    "waste": 2,
+    "offshore_wind": 2,
+    "onshore_wind": 2,
+    "other_sources": 2,
+    "total_ghg_emission_intensity": 2
+  },
+  "source_unit": "gCO2eqPerkWh",
+  "diagnostic_factor_unit": "kg_CO2e/MWh",
+  "unit_scale": "1",
+  "calendar_comparison_is_label_only": true,
+  "max_excel_serial_rounding_seconds": "2.30400E-7",
+  "original_unchanged": true,
+  "adapter_sha256": "02e43852f4935979e4558f288362b9002f99d14707281c899adc9b0f7f35a664",
+  "calendar_module_sha256": "f7f287f520481088c0eb80a907ba8e83a07753de4b082811d4dcae89715948e7",
+  "checked_utc": "2026-10-17T21:10:54.368473+00:00",
+  "output": {
+    "path": "ggc_source_labels_unreleased.csv",
+    "sha256": "68e0c450ca13f754c951f0eec4690e2c83d929f41e00c6e94b1bcf0f6591cbed",
+    "rows": 8784,
+    "usable_as_model_input": false
+  }
+}

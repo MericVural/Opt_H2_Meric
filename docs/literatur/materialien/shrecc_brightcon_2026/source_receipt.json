@@ -1,0 +1,25 @@
+{
+  "repository": "https://github.com/Tubias-Close/brightcon-2026-material",
+  "directory": "conference/friday/shrecc",
+  "commit": "6b9c873500ae67955818286de72230e9edd3da38",
+  "commit_date": "2026-09-24T11:31:13Z",
+  "retrieved_utc": "2026-10-17T11:05:38.938771+00:00",
+  "files": [
+    {
+      "path": "conference/friday/shrecc/requirements-shrecc.txt",
+      "url": "https://raw.githubusercontent.com/Tubias-Close/brightcon-2026-material/6b9c873500ae67955818286de72230e9edd3da38/conference/friday/shrecc/requirements-shrecc.txt",
+      "html_url": "https://github.com/Tubias-Close/brightcon-2026-material/blob/6b9c873500ae67955818286de72230e9edd3da38/conference/friday/shrecc/requirements-shrecc.txt",
+      "bytes": 82,
+      "git_blob_sha1": "feb285b71a82c6b0dd61edb94bfbb5cba1af08d3",
+      "sha256": "f90f02d0b145849e3e7ec256d17f56f51529e057441a93810d88632195c8f1b9"
+    },
+    {
+      "path": "conference/friday/shrecc/shrecc_brightcon.ipynb",
+      "url": "https://raw.githubusercontent.com/Tubias-Close/brightcon-2026-material/6b9c873500ae67955818286de72230e9edd3da38/conference/friday/shrecc/shrecc_brightcon.ipynb",
+      "html_url": "https://github.com/Tubias-Close/brightcon-2026-material/blob/6b9c873500ae67955818286de72230e9edd3da38/conference/friday/shrecc/shrecc_brightcon.ipynb",
+      "bytes": 17471,
+      "git_blob_sha1": "7c370e9b91b272b34a3399194ce834569ebae2b5",
+      "sha256": "24614cc744460f0869829f86f7e4229e6daa13183e5f5d2b2c275d381ef6390c"
+    }
+  ]
+}

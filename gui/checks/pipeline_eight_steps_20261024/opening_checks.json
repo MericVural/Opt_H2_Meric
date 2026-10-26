@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "checks": [
+    "Huelva weather opens actual preparation",
+    "Prices open same actual combined writer",
+    "Factors open actual source-matching preparation",
+    "Optimization opens existing model core",
+    "Configured view still has no computed chart"
+  ],
+  "interactions": 5,
+  "solver_calls": 0,
+  "process_attempts": [],
+  "module_path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\gui\\pipeline_walkthrough_view.py",
+  "scope": "Fresh installed process after final chapter-opening selection change."
+}

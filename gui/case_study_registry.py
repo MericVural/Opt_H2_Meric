@@ -291,7 +291,7 @@ def load_registry(repo_root: str | Path, registry_path: str | Path | None = None
                 profiles[profile] = InputReference(profile, data_path, meta_path, meta)
                 if not profiles[profile].exists:
                     warnings.append(f"Input/Metadaten fehlen: {study_id}/{site_id}/{profile}")
-            basis_meta_path = row.get("baseline_metadata")
+            basis_meta_path = row.get("baseline_metadata") or entry.get("baseline_metadata_template", "").format(site_id=site_id)
             if basis_meta_path:
                 basis_path = contained_path(root, basis_meta_path)
                 baseline = read_json(basis_path) if basis_path.is_file() else {}
@@ -309,6 +309,7 @@ def load_registry(repo_root: str | Path, registry_path: str | Path | None = None
                                 baseline = read_json(p)
                             break
             metadata = {"design": design, "site_record": row,
+                "operational_emissions": entry.get("operational_emissions", {}),
                 "input_metadata": next(iter(profiles.values())).metadata if profiles else {}, "baseline_metadata": baseline}
             historical = entry.get("role") == "historical"
             inputs_exist = bool(profiles) and all(p.exists for p in profiles.values())
@@ -325,7 +326,7 @@ def load_registry(repo_root: str | Path, registry_path: str | Path | None = None
         studies[study_id] = CaseStudy(study_id, entry.get("label", study_id), entry.get("role", "documented"), sites, doc)
     known = {s.documentation_path.resolve() for s in studies.values()}
     # Do not silently declare an unconfigured MD-only study runnable.
-    for doc in (root / "fallstudien").glob("FALLSTUDIE_*.md"):
+    for doc in (root / "docs" / "fallstudien").glob("FALLSTUDIE_*.md"):
         if doc.resolve() not in known:
             study_id = "documented_" + doc.stem.lower()
             studies[study_id] = CaseStudy(study_id, doc.stem.replace("FALLSTUDIE_", "").replace("_", " "), "documented", {}, doc)

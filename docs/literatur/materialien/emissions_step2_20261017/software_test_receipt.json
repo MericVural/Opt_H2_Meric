@@ -1,0 +1,18 @@
+{
+  "checked_utc": "2026-10-17T15:37:27.949543+00:00",
+  "scope": "Software tests of the declared local CSV auditor; synthetic fixtures only",
+  "python_version": "3.12.14",
+  "working_directory_role": "staging/code; same files copied to repository with SHA-256 verification",
+  "reproduction_command": "python -B -m unittest discover -s tests -p test_dynamic_emission_factors.py -v",
+  "exit_code": 0,
+  "tests_run": 26,
+  "unittest_reported_success": true,
+  "files": {
+    "dynamic_emission_factors.py": "f7f287f520481088c0eb80a907ba8e83a07753de4b082811d4dcae89715948e7",
+    "tests/test_dynamic_emission_factors.py": "0d1318b90eaac4321364c6f44746037cb46b567c8b367340b911efec510fa1fa"
+  },
+  "test_log_sha256": "7e39f27545617649049701e2d0deb9d89cd9a8cbadd863b23bca20c1dca45a1d",
+  "original_ggc_data_audited": false,
+  "scientific_release": false,
+  "solver_run": false
+}

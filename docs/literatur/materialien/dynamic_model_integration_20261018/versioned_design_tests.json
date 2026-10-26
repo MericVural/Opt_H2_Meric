@@ -1,0 +1,17 @@
+{
+  "command": [
+    "C:/Users/meric/anaconda3/envs/h2-model/python.exe",
+    "-m",
+    "pytest",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\tests\\test_eu_site_configuration.py",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\tests\\test_eu_site_runner_configuration.py",
+    "-q",
+    "--tb=short",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp",
+    "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\dynamic_active_20261018\\pytest-versioned-design"
+  ],
+  "exit_code": 0,
+  "output": ".....................................................                    [100%]\n53 passed in 9.58s\n"
+}

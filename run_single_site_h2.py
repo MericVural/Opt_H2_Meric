@@ -235,6 +235,31 @@ def _load_emission_factor_metadata(
         raise H2RunError("Emissionsfaktor-Metadaten müssen getrennte Faktoren oder regulatory_only deklarieren.")
     data.attrs["emission_factor_mode"] = metadata["emission_factor_mode"]
     data.attrs["emission_factor_sources"] = metadata.get("emission_factor_sources")
+    sources = metadata.get("emission_factor_sources")
+    operational_source = sources.get("operational", {}) if isinstance(sources, dict) else {}
+    if (isinstance(operational_source, dict)
+            and (operational_source.get("method") == "electricitymaps_provider_direct_grid_contribution"
+                 or operational_source.get("provider") == "Electricity Maps"
+                 or str(operational_source.get("release_id", "")).startswith("electricitymaps-"))):
+        # This verifies the registered file chain and every input factor before
+        # optimization. It is not an empirical validation of provider data.
+        from h2_dynamic_emissions import validate_dynamic_input
+        try:
+            binding = validate_dynamic_input(data, operational_source)
+            if not isinstance(binding, dict) or not binding:
+                raise ValueError("Dynamischer Quellenvertrag lieferte keine registrierte Bindung.")
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            raise H2RunError("Dynamische Emissionsfaktoren widersprechen der registrierten Quellenkette: " + str(exc)) from exc
+        data.attrs["dynamic_emission_binding"] = binding
+    if operational_source.get("application_year") == 2023 and operational_source.get("provider") == "Electricity Maps":
+        if not metadata.get("local_2023_import"):
+            raise H2RunError("2023 input requires its local weather/price/preparation source contract.")
+        from eu_local_2023 import verify_input_provenance
+        try:
+            watched = verify_input_provenance(metadata, input_sha256)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            raise H2RunError("2023 input release: " + str(exc)) from exc
+        data.attrs["local_input_binding"] = watched
     data.attrs["emission_factor_metadata"] = {
         "source_path": str(source), "sha256": _sha256(source)
     }
@@ -407,6 +432,9 @@ def _build_summary(
             result.max_red_iii_temporal_deficit_mwh
         ),
     }
+    if "battery_charge_mwh" in result.hourly_operation:
+        for flow in ("charge","discharge","loss"):
+            summary["annual_battery_"+flow+"_mwh"]=float(result.hourly_operation["battery_"+flow+"_mwh"].sum())*result.annualization_factor
     summary.update(result.capacities)
     summary.update(result.annual_costs)
     return pd.DataFrame([summary])
@@ -432,7 +460,7 @@ def _build_metadata(
     }
     gurobi_version = ".".join(str(part) for part in gp.gurobi.version())
     return {
-        "schema_version": "1.7",
+        "schema_version": "1.8" if config.battery is not None else "1.7",
         **({"sensitivity_override": validated_input.attrs["sensitivity_override"]}
            if "sensitivity_override" in validated_input.attrs else {}),
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -449,6 +477,10 @@ def _build_metadata(
             "emissions_reporting": result.emissions_reporting,
             "emission_factor_sources": validated_input.attrs.get("emission_factor_sources", {}),
             "emission_factor_metadata": validated_input.attrs.get("emission_factor_metadata"),
+            **({"dynamic_emission_binding": validated_input.attrs["dynamic_emission_binding"]}
+               if "dynamic_emission_binding" in validated_input.attrs else {}),
+            **({"local_input_binding": validated_input.attrs["local_input_binding"]}
+               if "local_input_binding" in validated_input.attrs else {}),
             "legacy_shared_factor": (
                 validated_input.attrs["emission_factor_mode"] == LEGACY_EMISSION_MODE
             ),
@@ -469,6 +501,7 @@ def _build_metadata(
                 "factor": result.annualization_factor,
                 "period_interpretation": ("complete_historical_calendar_year"
                     if result.annualization_basis == "historical_calendar_year" and result.modeled_hours == result.annual_hours
+                    else "finite_period_annualization_with_original_battery_boundary" if config.battery is not None
                     else "cyclic_period_reference_annualization"),
             },
             "requested_site_timezone": (validated_input.attrs.get("eu_site_configuration") or {}).get("calendar_timezone"),
@@ -481,6 +514,8 @@ def _build_metadata(
                 and config.study.temporal_correlation_timezone != "UTC"),
             "note": "S1 korreliert die gesamte Elektrolyse- und Kompressorstrommenge je konfiguriertem Kalender-Monat; S2 prüft jede physische UTC-Stunde separat.",
         },
+        "battery": config.battery.metadata() if config.battery is not None else None,
+        "battery_carbon_account": result.hourly_operation.attrs.get("battery_carbon_account"),
         "software": {
             "python": sys.version.split()[0],
             "pandas": pd.__version__,
@@ -488,6 +523,7 @@ def _build_metadata(
             "gurobi": gurobi_version,
         },
         "result": {
+            "optimization_class": "MILP" if config.battery is not None else "LP",
             "emissions_reporting": result.emissions_reporting,
             "operational_emissions_status": result.operational_emissions_status,
             "solver_status": result.solver_status,
@@ -498,6 +534,11 @@ def _build_metadata(
             "lcoh_eur_per_kg_h2": result.lcoh_eur_per_kg_h2,
             "emissions": {
                 "factor_mode": validated_input.attrs["emission_factor_mode"],
+                **({
+                    "operational_metric_id": validated_input.attrs["dynamic_emission_binding"]["metric_id"],
+                    "operational_assessment_scope": validated_input.attrs["dynamic_emission_binding"]["assessment_scope"],
+                    "operational_source_limitations": validated_input.attrs["dynamic_emission_binding"]["limitations"],
+                } if "dynamic_emission_binding" in validated_input.attrs else {}),
                 "operational_grid_emissions_kg_co2e_per_year": (
                     result.annual_grid_emissions_kg_co2e
                 ),

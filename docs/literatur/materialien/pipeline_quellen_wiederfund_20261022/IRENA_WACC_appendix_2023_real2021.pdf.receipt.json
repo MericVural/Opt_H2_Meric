@@ -1,0 +1,19 @@
+{
+  "file": "IRENA_WACC_appendix_2023_real2021.pdf",
+  "source_url": "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2023/May/IRENA_Cost_of_financing_renewable_power_Appendix_2023.pdf",
+  "original_expected_sha256": "04b5c2e2960de8b0fd9d672fb5a9157df70bb9158636e5321b78c08d5811fef5",
+  "historical_reference_path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\parameter_consistency_review\\primary_sources\\IRENA_WACC_appendix_2023_real2021.pdf",
+  "historical_reference_available": false,
+  "historical_manifest": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\parameter_consistency_review\\source_manifest.json",
+  "historical_manifest_sha256": "c7f12eb3ca6180d6cf959721637e5abac6bfd30ebc89850b10cdd445c3745214",
+  "retrieved_at_utc": "2026-10-22T17:35:05.617486+00:00",
+  "classification": "historical_bytes_recovered",
+  "downloaded": true,
+  "http_status": 200,
+  "final_url": "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2023/May/IRENA_Cost_of_financing_renewable_power_Appendix_2023.pdf",
+  "content_type": "application/pdf",
+  "bytes": 442755,
+  "actual_sha256": "04b5c2e2960de8b0fd9d672fb5a9157df70bb9158636e5321b78c08d5811fef5",
+  "recovered_path": "docs/literatur/materialien/pipeline_quellen_wiederfund_20261022/IRENA_WACC_appendix_2023_real2021.pdf",
+  "scope": "Nachträglich wiederbeschafftes Originalmaterial; keine neue Optimierung und kein Nachweis eines damals gespeicherten Rohpfads."
+}

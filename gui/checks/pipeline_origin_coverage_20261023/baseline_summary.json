@@ -1,0 +1,81 @@
+{
+  "baseline_before_source_recovery": true,
+  "summary": {
+    "configured_contexts": 7,
+    "saved_contexts": 87,
+    "errors": 0,
+    "artifact_signatures_all": 730,
+    "visible_artifact_signatures": 566,
+    "visible_unique_concrete_paths": 519,
+    "origin_counts_unique_visible_signatures": {
+      "unproven": 398,
+      "external_data_or_library": 84,
+      "adapted_from_ammonia": 9,
+      "h2_project": 69,
+      "original_copy": 6
+    },
+    "origin_counts_visible_occurrences": {
+      "original_copy": 81,
+      "h2_project": 683,
+      "external_data_or_library": 3654,
+      "adapted_from_ammonia": 53,
+      "unproven": 3367
+    },
+    "unproven_unique_visible_signatures": 398,
+    "unproven_by_reason": {
+      "file_path_not_recorded": 2,
+      "present_script_origin_rule_or_documentation_gap": 64,
+      "present_data_file_generation_or_source_mapping_gap": 309,
+      "present_json_parameter_or_contract_origin_mapping_gap": 13,
+      "historical_code_not_archived": 10
+    },
+    "unproven_by_extension": {
+      "no_path": 2,
+      ".py": 74,
+      ".csv": 309,
+      ".json": 13
+    },
+    "unproven_by_availability": {
+      "file_path_not_recorded": 2,
+      "present_in_repository": 372,
+      "present_outside_repository": 14,
+      "historical_code_not_archived": 10
+    },
+    "physical_missing_visible_paths": [],
+    "legacy_contexts_without_code_archive": 67,
+    "in_memory_artifacts_not_origin_badged": 1
+  },
+  "unknown_concrete_paths": 372,
+  "csv_unproven_by_basename": {
+    "hamburg_moorburg_D0_static_factors.csv": 1,
+    "electricitymaps_factors_unreleased.csv": 7,
+    "hamburg_moorburg_D1_static_factors.csv": 1,
+    "hamburg_moorburg_D2_static_factors.csv": 1,
+    "huelva_la_rabida_D0_static_factors.csv": 1,
+    "huelva_la_rabida_D1_static_factors.csv": 1,
+    "huelva_la_rabida_D2_static_factors.csv": 1,
+    "cases.csv": 5,
+    "validated_input.csv": 87,
+    "hourly_operation.csv": 90,
+    "summary.csv": 87,
+    "scenario_comparison.csv": 9,
+    "baseline.csv": 1,
+    "sensitivity_comparison.csv": 1,
+    "electricity_price_high.csv": 1,
+    "electricity_price_low.csv": 1,
+    "electrolyzer_capex_high.csv": 1,
+    "electrolyzer_capex_low.csv": 1,
+    "electrolyzer_energy_high.csv": 1,
+    "electrolyzer_energy_low.csv": 1,
+    "pv_capex_high.csv": 1,
+    "pv_capex_low.csv": 1,
+    "storage_capex_high.csv": 1,
+    "storage_capex_low.csv": 1,
+    "wacc_high.csv": 1,
+    "wacc_low.csv": 1,
+    "wind_capex_half.csv": 1,
+    "wind_capex_high.csv": 1,
+    "wind_capex_quarter.csv": 1,
+    "h2_namibia_168.csv": 1
+  }
+}

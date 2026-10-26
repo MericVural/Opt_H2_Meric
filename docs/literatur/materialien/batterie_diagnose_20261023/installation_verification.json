@@ -1,0 +1,178 @@
+{
+  "created_at_utc": "2026-10-23T19:01:39.081907+00:00",
+  "documents": [
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\DYNAMISCHE_EMISSIONEN.md",
+      "before_sha256": "4567fd78f4ba984e33eeae40fcb9e7bf0aa7f708c46e0600f13aed9dcd95b36e",
+      "after_sha256": "600b38cf33a296da725687902d9e464cb253e379eaa004c71844c043c8325ea7",
+      "change": "append only"
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\Quellen.md",
+      "before_sha256": "871e38c4cb9c2568eca6ba5b7a22543e61f13c04833f7d951fab06e10f392905",
+      "after_sha256": "a135ab798ba72b03f4493ed6a6d607b267c1d95440142e71fa272da79c81abee",
+      "change": "append only"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\batterie_diagnose_20261023\\component_cost_comparison.json",
+      "sha256": "520feecb55569933d34668a5d7f721daf18abdcad9620906086d6702a7d0db38",
+      "unchanged_copy": true
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\batterie_diagnose_20261023\\diagnosis_receipt.json",
+      "sha256": "ba04a79d76aff3a95f7193039b5c2ed7f242c6f59af2e9b24a0e51bc39eea4a9",
+      "unchanged_copy": true
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\batterie_diagnose_20261023\\diagnostic_plan.json",
+      "sha256": "84d440c9548d826c7a4d06387c342739218c3beb8db9b47d4088f15002108d27",
+      "unchanged_copy": true
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\batterie_diagnose_20261023\\feasible_cycle.py.txt",
+      "sha256": "911e4067d15491181a390e5dc8ad2d92d66880bf9061439db078611f35ef929b",
+      "unchanged_copy": true
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\batterie_diagnose_20261023\\feasible_cycles.json",
+      "sha256": "8684bcb719be6f4ba9d481aa4f380b32ba261b3305c2e105d0ec4ad6c47c3712",
+      "unchanged_copy": true
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\batterie_diagnose_20261023\\finalize_diagnosis.py.txt",
+      "sha256": "4970900e4471db37679bc1f0f2cb52c5122d5f26eafd985f9320b3c936abd717",
+      "unchanged_copy": true
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\batterie_diagnose_20261023\\full_inventory.json",
+      "sha256": "1d24589731be0e4f9279410f083ef18608562c08cd0fc582397623b309256baa",
+      "unchanged_copy": true
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\batterie_diagnose_20261023\\inventory.json",
+      "sha256": "694e5bdd48c5a373087ab5c8dd5f5bf81d439300856a891766964590cbfff35e",
+      "unchanged_copy": true
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\batterie_diagnose_20261023\\off_grid_probe_ipm.json",
+      "sha256": "de0f4f4edd25d7d6e8aa862705b938b228814192c15963830bca216e27b8d3c5",
+      "unchanged_copy": true
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\batterie_diagnose_20261023\\off_grid_relaxation.json",
+      "sha256": "fc61d0753a1a3573b13bc70a579d51946cf91ded343880f0e4abdc3dea68c50a",
+      "unchanged_copy": true
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\batterie_diagnose_20261023\\offgrid_feasible_cycle.json",
+      "sha256": "d8f98de546072c90ea2f33d1792f29f3385b97ba7b41fceddd1dbe8952220151",
+      "unchanged_copy": true
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\batterie_diagnose_20261023\\offgrid_feasible_cycle.py.txt",
+      "sha256": "61a9373654fe07d45bc66996110ae02b11724b96755dcbf0afd82dd418dbc05a",
+      "unchanged_copy": true
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\batterie_diagnose_20261023\\original_equations_tests.xml",
+      "sha256": "ddc765154f8194bc762ea04b3578983cf45445778114a9b73b4a48278b6ba294",
+      "unchanged_copy": true
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\batterie_diagnose_20261023\\original_equations_tests_02.xml",
+      "sha256": "b2336adb966133919212b50d0c3acd95a76f57f6124bc04f5d35488f15289096",
+      "unchanged_copy": true
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\batterie_diagnose_20261023\\prepare_ipm_diagnostic.py.txt",
+      "sha256": "36d1cf6691b11e84e33c724db8ba4023cbd209e7ca87031150fe2b93466d0916",
+      "unchanged_copy": true
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\batterie_diagnose_20261023\\protected_hashes.json",
+      "sha256": "3e2e26083c8df1d0dccb0ec1c6a5cf39665594001545af4e9f67c64217540801",
+      "unchanged_copy": true
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\batterie_diagnose_20261023\\red_hourly_relaxation.json",
+      "sha256": "9fca1bb22c673dd5b668bedae311703f22a58ceb6af158721d1917bc6b378611",
+      "unchanged_copy": true
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\batterie_diagnose_20261023\\red_hourly_relaxation_ipm.json",
+      "sha256": "e5e18c17fad63cdb72f25e9b70140926acc9729a3fc38646b12aaa7a6e1a8c30",
+      "unchanged_copy": true
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\batterie_diagnose_20261023\\red_monthly_relaxation.json",
+      "sha256": "9b55dc55c6ee82820058e5060f2f905028c59ea2b807a3d4a9698af119e8aa49",
+      "unchanged_copy": true
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\batterie_diagnose_20261023\\red_monthly_relaxation_ipm.json",
+      "sha256": "a2a732dd607586094f225c1802db198e1d573b38866ef03748ea606aea7ed100",
+      "unchanged_copy": true
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\batterie_diagnose_20261023\\reference_relaxation.json",
+      "sha256": "b0c46ef9a4974f270b53eae3707ef33109f5601cf52cbd3942630861db27ee3d",
+      "unchanged_copy": true
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\batterie_diagnose_20261023\\relaxation_diagnostic.py.txt",
+      "sha256": "0c08be12c8ced931cbcab14de2405553c38c91a0ae1f1aa6ae59d31dc572a308",
+      "unchanged_copy": true
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\batterie_diagnose_20261023\\relaxation_diagnostic_ipm.py.txt",
+      "sha256": "bcd465ae6574248c7982ff5c6f203716598929fc745df41c344499b7d978646e",
+      "unchanged_copy": true
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\batterie_diagnose_20261023\\source_review.json",
+      "sha256": "87923d9f2ace5a096b9349421e733a89ade3760128eeb501c892b7167fe27c4b",
+      "unchanged_copy": true
+    }
+  ],
+  "protected": {
+    "files_checked": 31,
+    "changed": [],
+    "sha256": {
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\h2_battery.py": "3650c71e59db3eefd90b8d590f218e5c48bc20bbceadfa365904a3821f1ac273",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\h2_battery_carbon.py": "c0a6a9516dd68a9db4a71612eba6d92a7c31909ca6ad36c561b2830a96d4878d",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\h2_battery_validation.py": "717617af647e77c1d538ba8c76cde61053040462ef47c44686f2d5e42d7bbe15",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\opt_hydrogen_functions.py": "52fd75e73ecf2b436cc497b9dd0825078efd7e647e08da4c36efa22fd6761ce5",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\config_h2.py": "bcc0524bcbe282c8b4a83bb4fddafee0808273409474a0ec9c064b2a787a25fc",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\eu_site_configuration.py": "41e276b34ae2cb56e784fb7ef68d6a04d69927cd8f58994d31fb9fc1048668b9",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\gui\\research_workspace.py": "6e1c632eac2eb711232d35de3971213ae17ef4ba05f3e31f1d2cb02fcef7a463",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_eu_case_studies_battery_dynamic.json": "73a2fd7c1094ca1c0832be89a76712c2c66f635c75c950aeaffb57459658690e",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\off_grid\\hourly_operation.csv": "e82ae8ff31a6209c5e22a13a09ffbaed3e135be9aa7ed0c2769d0f4d85b5a93a",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\off_grid\\summary.csv": "663925b87311ea57e7cbf9c6a9db1d7409676a657eb3ff604129c4ef6d4d9f17",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\off_grid\\validated_input.csv": "805e13c686cb5e4831c6b316306bae832882e1ec4c895d73fa284c380000fec8",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\red_hourly\\hourly_operation.csv": "0c3a70801ae36959f0ce41763b891cd98a2a2f5d7a7db69fd7554631abe2b67f",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\red_hourly\\summary.csv": "6d9238e0f30f74e2960ae9ed66b0aeb19b62bbc09344cc3279ec4e084a44b841",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\red_hourly\\validated_input.csv": "805e13c686cb5e4831c6b316306bae832882e1ec4c895d73fa284c380000fec8",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\red_monthly\\hourly_operation.csv": "0e923d3f130354b49f23d0a33210ac7d9594a8a00e0cc4c307d2eb26d53d75f4",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\red_monthly\\summary.csv": "8ea535d66e3dda4f9a9330fddca28328c261cebb7ef357ac7a938ae642ee79f3",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\red_monthly\\validated_input.csv": "805e13c686cb5e4831c6b316306bae832882e1ec4c895d73fa284c380000fec8",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\reference\\hourly_operation.csv": "444333984dcd5a7fcde16c55193b21033c442d9b41b90e8cb548f7859c909bb3",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\reference\\summary.csv": "4e4fbb039ed2e36b50513f11f8ed8a166c6bd7f5b3a04c77cb0fc0a0eedafea5",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\reference\\validated_input.csv": "805e13c686cb5e4831c6b316306bae832882e1ec4c895d73fa284c380000fec8",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\validation\\validation_checks.csv": "52cea180885c3c2fc4eaedd0ab09fbe5c3cb728059a709fb57a40bed26e2a28d",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\validation\\validation_samples.csv": "6129ec56f3cc3abe951b6784fb4ad8dad0b0f6dc7b70f149f1714ad93e1332c3",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\off_grid\\run_metadata.json": "e6fc59d9ec08194746e9a3d9379389a63a97cd2f504b6bd7824569f6b7f96211",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\red_hourly\\run_metadata.json": "c7235c1ac6b206f97e1ae2c26a7d965149c7d41f16f10da35098c5f0c5a88e2e",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\red_monthly\\run_metadata.json": "b5e9c9b93b30a9ab0ca924f15e38f8af8dad89d3bb42b1fd5893ab71ff30be8f",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\reference\\run_metadata.json": "4259f35aacc4ad727b88f7494255fc4889295dcd787718002e7e1e9194b896b2",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\validation\\validation_report.json": "8bd4d82a4f017e5dc236d7f6ab3802f615e04252c8aff2cf37bc018195f75ffe",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-main-git\\opt_ammonia_functions.py": "7752507ebdfae96c917870312ddc90958447134570d3b50f897d2657dc582726",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-main-git\\energy_data_processor.py": "fe2e8eb87e9e81211c92c98835972f39a70d88d0c08f27e61cc07aa8b6e3422c",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-main-git\\config.py": "069fdf46d333cf836071fa61f471d27e38e98e4769b93724c6825376cbdade5c",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-main-git\\input_data\\technology_costs.xlsx": "19bdf7beb9e1722928ab029f6e8aab3a1ed5e455210e6cb1d3101356b6f06194"
+    }
+  },
+  "new_model_runs": false,
+  "production_code_changes": false
+}

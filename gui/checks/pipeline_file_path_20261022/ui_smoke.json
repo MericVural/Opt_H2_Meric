@@ -1,0 +1,49 @@
+{
+  "configured_and_saved_views": true,
+  "linear_file_path": true,
+  "retrospective_parameter_evidence_labeled": true,
+  "direct_result_open": true,
+  "exceptions": [],
+  "saved_selection": [
+    [
+      "Fallstudie",
+      "eu_2024"
+    ],
+    [
+      "Standort",
+      "hamburg_moorburg"
+    ],
+    [
+      "Gespeichertes Nachfrageprofil",
+      "D0"
+    ],
+    [
+      "Gespeichertes Szenario",
+      "reference"
+    ],
+    [
+      "Basis / Sensitivitätsparameter",
+      "baseline"
+    ],
+    [
+      "Konkrete Ausführung (Ablage und Solver bleiben getrennt)",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\reference"
+    ],
+    [
+      "Inventarbestand",
+      "configurations"
+    ],
+    [
+      "Bis zu welcher Grafik den Rechenweg verfolgen?",
+      "lcoh"
+    ],
+    [
+      "Pipeline-Schritt",
+      "context"
+    ],
+    [
+      "Konkreten Dateibeleg herunterladen",
+      "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\reference\\run_metadata.json"
+    ]
+  ]
+}

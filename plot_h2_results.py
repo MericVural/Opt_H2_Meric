@@ -104,6 +104,17 @@ COST_COMPONENTS: Final[tuple[tuple[str, str, tuple[str, ...], str], ...]] = (
 )
 
 
+def cost_components_for(frame):
+    """Keep legacy costs; require all battery costs when battery is exported."""
+    from h2_battery_validation import BATTERY_COST_COLUMNS
+    if "battery_energy_capacity_mwh" in frame or any(c in frame for c in BATTERY_COST_COLUMNS):
+        missing=set(BATTERY_COST_COLUMNS)-set(frame)
+        if missing:
+            raise ValueError("Unvollständige Batteriekosten: "+", ".join(sorted(missing)))
+        return COST_COMPONENTS+(("battery","Batterie",BATTERY_COST_COLUMNS,"#7e22ce"),)
+    return COST_COMPONENTS
+
+
 class H2PlotError(RuntimeError):
     """Verständlicher Fehler beim Lesen oder Darstellen der Ergebnisse."""
 
@@ -237,7 +248,7 @@ def _validate_comparison(comparison: pd.DataFrame) -> None:
     }
     required.update(
         column
-        for _, _, columns, _ in COST_COMPONENTS
+        for _, _, columns, _ in cost_components_for(comparison)
         for column in columns
     )
     missing = sorted(required.difference(comparison.columns))
@@ -383,6 +394,12 @@ def _plot_lcoh(
 def _plot_capacities(
     comparison: pd.DataFrame, path: Path, dpi: int, source_note: str
 ) -> None:
+    if "battery_energy_capacity_mwh" in comparison:
+        from gui.plotting import capacity_figure
+        fig=capacity_figure(comparison)
+        fig.savefig(path,dpi=dpi,bbox_inches="tight")
+        plt.close(fig)
+        return
     fig, (ax_mw, ax_storage) = plt.subplots(1, 2, figsize=(14, 6.5), gridspec_kw={"width_ratios": [2.2, 1.0]})
     x = np.arange(len(comparison))
     technologies = (
@@ -417,7 +434,7 @@ def _plot_cost_components(
     x = np.arange(len(comparison))
     annual_h2 = comparison["annual_h2_delivered_kg"].to_numpy(dtype=float)
     bottom = np.zeros(len(comparison))
-    for _, label, columns, color in COST_COMPONENTS:
+    for _, label, columns, color in cost_components_for(comparison):
         annual_cost = comparison[list(columns)].sum(axis=1).to_numpy(dtype=float)
         contribution = annual_cost / annual_h2
         ax.bar(x, contribution, bottom=bottom, label=label, color=color, width=0.64)
@@ -556,6 +573,13 @@ def _plot_hourly_operation(
     dpi: int,
     source_note: str,
 ) -> None:
+    if any("battery_energy_mwh" in h for h in selected_hourly.values()):
+        from gui.battery_plotting import battery_operation_figure
+        data=pd.concat([h.assign(selection_scenario_id=sid) for sid,h in selected_hourly.items()],ignore_index=True)
+        fig=battery_operation_figure(data,title="Stündlicher Betrieb mit Batterie")
+        fig.savefig(path,dpi=dpi,bbox_inches="tight")
+        plt.close(fig)
+        return
     number_of_scenarios = len(comparison)
     fig, axes = plt.subplots(number_of_scenarios + 1, 1, figsize=(16, 3.0 * number_of_scenarios + 3.5), sharex=True)
     for ax, row in zip(axes[:-1], comparison.itertuples(index=False), strict=True):

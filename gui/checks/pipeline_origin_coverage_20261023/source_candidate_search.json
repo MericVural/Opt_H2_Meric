@@ -1,0 +1,103 @@
+{
+  "read_only": true,
+  "search_roots": [
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-main-git"
+  ],
+  "excluded_dirs": [
+    ".git",
+    ".pytest_cache",
+    ".venv-gui",
+    "__pycache__",
+    "node_modules"
+  ],
+  "files_indexed": 5633,
+  "candidate_files": [
+    {
+      "root": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2",
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\gpp_2025_country_pages_numeric.json",
+      "relative": "input_data/gpp_2025_country_pages_numeric.json",
+      "size_bytes": 31155
+    },
+    {
+      "root": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2",
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\parameter_consistency_review\\primary_sources\\EU2023_1185_original_2023.html",
+      "relative": "outputs_h2/eu_case_studies/historical_2024/step19/parameter_consistency_review/primary_sources/EU2023_1185_original_2023.html",
+      "size_bytes": 0
+    },
+    {
+      "root": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2",
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\parameter_consistency_review\\primary_sources\\EU2023_1185_original_2023.html.receipt.json",
+      "relative": "outputs_h2/eu_case_studies/historical_2024/step19/parameter_consistency_review/primary_sources/EU2023_1185_original_2023.html.receipt.json",
+      "size_bytes": 475
+    },
+    {
+      "root": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2",
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\parameter_consistency_review\\primary_sources\\EU2023_1185_original_2023.pdf.receipt.json",
+      "relative": "outputs_h2/eu_case_studies/historical_2024/step19/parameter_consistency_review/primary_sources/EU2023_1185_original_2023.pdf.receipt.json",
+      "size_bytes": 506
+    },
+    {
+      "root": "C:\\Forschungsarbeit\\Opt_H2_Meric-main-git",
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-main-git\\input_data\\gpp_2025_country_pages_numeric.json",
+      "relative": "input_data/gpp_2025_country_pages_numeric.json",
+      "size_bytes": 31155
+    }
+  ],
+  "potential_weather_binary_candidates_not_deserialized": [
+    {
+      "root": "C:\\Forschungsarbeit\\Opt_H2_Meric-main-git",
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-main-git\\input_data\\input_data_Mingolla\\2020_synthetic_nitrogen_tonnes.h5",
+      "relative": "input_data/input_data_Mingolla/2020_synthetic_nitrogen_tonnes.h5",
+      "size_bytes": 37326848
+    }
+  ],
+  "archives": [
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\gui\\data_snapshot\\part-001.zip",
+      "entries_count": 198,
+      "candidate_entries": []
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\gui\\data_snapshot\\part-002.zip",
+      "entries_count": 210,
+      "candidate_entries": []
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\gui\\data_snapshot\\part-003.zip",
+      "entries_count": 225,
+      "candidate_entries": []
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\gui\\data_snapshot\\part-004.zip",
+      "entries_count": 276,
+      "candidate_entries": []
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\gui\\data_snapshot\\part-005.zip",
+      "entries_count": 220,
+      "candidate_entries": []
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\gui\\data_snapshot\\part-006.zip",
+      "entries_count": 287,
+      "candidate_entries": []
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\gui\\data_snapshot\\part-007.zip",
+      "entries_count": 41,
+      "candidate_entries": []
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\gui\\data_snapshot\\part-008.zip",
+      "entries_count": 11,
+      "candidate_entries": []
+    },
+    {
+      "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\parameter_consistency_review\\primary_sources\\EurObservER_LCOE_data_edition2024.zip",
+      "entries_count": 1,
+      "candidate_entries": []
+    }
+  ],
+  "archive_policy": "ZIP member names inspected only; no extraction, restoration or pickle deserialization."
+}

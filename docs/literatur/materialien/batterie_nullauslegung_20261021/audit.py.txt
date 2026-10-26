@@ -1,0 +1,56 @@
+"""Read-only audit of existing annual results; starts no optimizer."""
+from pathlib import Path
+from dataclasses import fields
+import hashlib, json, sys
+import pandas as pd
+
+ROOT = Path('C:/Forschungsarbeit/Opt_H2_Meric-h2')
+JOB = ROOT/'outputs_h2/gui_runs/20261021_150949UTC_d7d524aa896a'
+BASE = JOB/'runs/000_D0/runs/baseline'
+OUT = Path(__file__).resolve().parent
+sys.path.insert(0, str(JOB/'evidence/code'))
+from h2_battery import BatteryConfig, cost_coefficients
+from h2_battery_validation import check_battery_export
+
+def sha(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+result = {'scope':'Read-only audit of Hamburg D0 2024 S0-S3; no new optimization or parameter change',
+          'job':str(JOB), 'date':'2026-10-21', 'cases':[], 'files':{},
+          'interpretation_limit':'Individual causal contributions of CAPEX, H2 flexibility and efficiency have not been isolated by sensitivity runs.'}
+for scenario in ('reference','red_monthly','red_hourly','off_grid'):
+    p=BASE/scenario
+    for name in ('summary.csv','hourly_operation.csv','run_metadata.json'):
+        result['files'][str(p/name)]=sha(p/name)
+    s=pd.read_csv(p/'summary.csv').iloc[0]
+    h=pd.read_csv(p/'hourly_operation.csv')
+    m=json.loads((p/'run_metadata.json').read_text())
+    b=BatteryConfig(**{f.name:m['battery'][f.name] for f in fields(BatteryConfig)})
+    checks=check_battery_export(h,s,m)
+    assert all(c[3] for c in checks), checks
+    physical=('battery_charge_mwh','battery_discharge_mwh','battery_energy_mwh')
+    result['cases'].append(dict(scenario=scenario,hours=len(h),
+        solver_status=s['solver_status'],gap=float(s['optimality_gap_fraction']),
+        battery_capacity_mwh=float(s['battery_energy_capacity_mwh']),
+        battery_capacity_mw=float(s['battery_power_capacity_mw']),
+        hourly_absolute_maxima={c:float(h[c].abs().max()) for c in physical},
+        lcoh=float(s['lcoh_eur_per_kg_h2']),h2_storage_kg=float(s['h2_storage_capacity_kg']),
+        h2_production_range_kg_per_hour=[float(h.h2_production_kg.min()),float(h.h2_production_kg.max())],
+        battery_validation_checks=len(checks),battery_validation_passed=True,
+        battery_bounds={'energy_mwh':[0,b.max_energy_mwh],'power_mw':[0,b.max_power_mw]},
+        battery_cost_coefficients=cost_coefficients(b),
+        roundtrip_efficiency_excluding_standby=b.charge_efficiency*b.discharge_efficiency,
+        cost_price_basis=m['battery']['provenance']))
+report=BASE/'validation/validation_report.json'
+result['saved_validation']=json.loads(report.read_text())
+result['files'][str(report)]=sha(report)
+result['frozen_code_matches_current']={n:sha(ROOT/n)==sha(JOB/'evidence/code'/n)
+    for n in ('h2_battery.py','h2_battery_carbon.py','h2_battery_validation.py','opt_hydrogen_functions.py')}
+result['code_sha256']={n:sha(JOB/'evidence/code'/n) for n in result['frozen_code_matches_current']}
+assert all(sha(Path(p))==h for p,h in result['files'].items())
+result['audited_results_unchanged']=True
+result['audit_script_sha256']=sha(Path(__file__))
+(OUT/'audit.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+print(json.dumps({'cases':len(result['cases']),'battery_checks_passed':sum(c['battery_validation_checks'] for c in result['cases']),
+                 'all_battery_capacities_zero':all(c['battery_capacity_mwh']==c['battery_capacity_mw']==0 for c in result['cases']),
+                 'files_unchanged':len(result['files'])}))

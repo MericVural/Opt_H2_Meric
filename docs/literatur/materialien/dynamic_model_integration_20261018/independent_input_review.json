@@ -1,0 +1,151 @@
+{
+  "schema_version": "independent-dynamic-input-review-1",
+  "status": "passed",
+  "scope": "Independent standard-library CSV field-string, UTC, source-row and hash verification; not empirical validation of provider factors or a new solver run",
+  "reviewed_input_folder": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\dynamic_active_20261018\\actual_inputs_v2",
+  "source_release_ids": [
+    "electricitymaps-direct-consumption-2024-de-snapshot-20260210-v2",
+    "electricitymaps-direct-consumption-2024-es-snapshot-20260210-v2"
+  ],
+  "applicability_or_active_release_approval_asserted": false,
+  "review_stage": "V2 active-input transformation; source-contract applicability remains covered by the separately curated v2 source review",
+  "code_review": {
+    "cache": "Every cache hit rechecks all bound files, including registry, both originals, prepared factors, method decision and adapter",
+    "source_scope": "Direct provider reference, geographic distinction and all documented limitations preserved",
+    "blocking_findings": [],
+    "checked_code_hashes": {
+      "h2_dynamic_emissions.py": "efa7ab0651226ae0fecdcf7ff527ea513a6e492227baacf7d1d9739673d25105",
+      "prepare_eu_dynamic_inputs.py": "fb495304cd8008ebbb61f3d94130ecb61b9df2405e36581c71aae8fd17ac6cf7"
+    }
+  },
+  "input_count": 6,
+  "direct_factor_original_rows_checked": 52704,
+  "unchanged_non_grid_field_strings_compared": 316224,
+  "original_csv_file_count": 4,
+  "observed_file_count": 43,
+  "all_observed_hashes_unchanged_after_audit": true,
+  "read_only_source_access": true,
+  "inputs": [
+    {
+      "input": "hamburg_moorburg_D0",
+      "rows": 8784,
+      "headers_unchanged": true,
+      "non_grid_field_strings_identical": true,
+      "regulatory_source_identical": true,
+      "metadata_changes_only_expected": true,
+      "changed_grid_rows": 8784,
+      "operational_source_matches_curated_receipt_and_decision": true,
+      "source_zone": "DE",
+      "model_calendar_zone": "DE_LU",
+      "release_id": "electricitymaps-direct-consumption-2024-de-snapshot-20260210-v2",
+      "source_year_counts": {
+        "2023": 1,
+        "2024": 8783
+      },
+      "direct_factor_original_csv_rows_checked": 8784,
+      "input_sha256": "aedf4cc7bb14385fb1bbbbe689cfa0f2b0af8c5cd48f9ebfa0de399a9a4b0ced",
+      "metadata_sha256": "d3a22428e0ff1f919816e03d6fab5856f59e155172d33311a0b6b9b77b210464"
+    },
+    {
+      "input": "hamburg_moorburg_D1",
+      "rows": 8784,
+      "headers_unchanged": true,
+      "non_grid_field_strings_identical": true,
+      "regulatory_source_identical": true,
+      "metadata_changes_only_expected": true,
+      "changed_grid_rows": 8784,
+      "operational_source_matches_curated_receipt_and_decision": true,
+      "source_zone": "DE",
+      "model_calendar_zone": "DE_LU",
+      "release_id": "electricitymaps-direct-consumption-2024-de-snapshot-20260210-v2",
+      "source_year_counts": {
+        "2023": 1,
+        "2024": 8783
+      },
+      "direct_factor_original_csv_rows_checked": 8784,
+      "input_sha256": "d9f227b52eb672ffd8f96c4046ed14dc360aa8fef512a39410c6352f5459d685",
+      "metadata_sha256": "28bd0df698be6cce6d476459cdce18526b1dc284a4e29e8acda8c0427c7f10d2"
+    },
+    {
+      "input": "hamburg_moorburg_D2",
+      "rows": 8784,
+      "headers_unchanged": true,
+      "non_grid_field_strings_identical": true,
+      "regulatory_source_identical": true,
+      "metadata_changes_only_expected": true,
+      "changed_grid_rows": 8784,
+      "operational_source_matches_curated_receipt_and_decision": true,
+      "source_zone": "DE",
+      "model_calendar_zone": "DE_LU",
+      "release_id": "electricitymaps-direct-consumption-2024-de-snapshot-20260210-v2",
+      "source_year_counts": {
+        "2023": 1,
+        "2024": 8783
+      },
+      "direct_factor_original_csv_rows_checked": 8784,
+      "input_sha256": "59a38642d2a73fe514256e66f4624b6d1107deaac0f03f0e6b139ca6edde57f4",
+      "metadata_sha256": "664856f15b05f92208545ad1d1e32311287d4b9d1ab0408b7d2e56488e984e9b"
+    },
+    {
+      "input": "huelva_la_rabida_D0",
+      "rows": 8784,
+      "headers_unchanged": true,
+      "non_grid_field_strings_identical": true,
+      "regulatory_source_identical": true,
+      "metadata_changes_only_expected": true,
+      "changed_grid_rows": 8784,
+      "operational_source_matches_curated_receipt_and_decision": true,
+      "source_zone": "ES",
+      "model_calendar_zone": "ES",
+      "release_id": "electricitymaps-direct-consumption-2024-es-snapshot-20260210-v2",
+      "source_year_counts": {
+        "2023": 1,
+        "2024": 8783
+      },
+      "direct_factor_original_csv_rows_checked": 8784,
+      "input_sha256": "e303020b420d6aa5559bd0f05ee5950c660365637360a969eb3670425a058135",
+      "metadata_sha256": "e13f4dd46a486e27eaa21c12a286406c7a2f7571488ff40aca444fd3f5324336"
+    },
+    {
+      "input": "huelva_la_rabida_D1",
+      "rows": 8784,
+      "headers_unchanged": true,
+      "non_grid_field_strings_identical": true,
+      "regulatory_source_identical": true,
+      "metadata_changes_only_expected": true,
+      "changed_grid_rows": 8784,
+      "operational_source_matches_curated_receipt_and_decision": true,
+      "source_zone": "ES",
+      "model_calendar_zone": "ES",
+      "release_id": "electricitymaps-direct-consumption-2024-es-snapshot-20260210-v2",
+      "source_year_counts": {
+        "2023": 1,
+        "2024": 8783
+      },
+      "direct_factor_original_csv_rows_checked": 8784,
+      "input_sha256": "0fdab488e82547b392a9fa740861ad04ce020be2f5806174759c5e3d488158e9",
+      "metadata_sha256": "1acd4433653cd191fdf7b3df4f9c1129d2fd74f22c390818d336dca16640db12"
+    },
+    {
+      "input": "huelva_la_rabida_D2",
+      "rows": 8784,
+      "headers_unchanged": true,
+      "non_grid_field_strings_identical": true,
+      "regulatory_source_identical": true,
+      "metadata_changes_only_expected": true,
+      "changed_grid_rows": 8784,
+      "operational_source_matches_curated_receipt_and_decision": true,
+      "source_zone": "ES",
+      "model_calendar_zone": "ES",
+      "release_id": "electricitymaps-direct-consumption-2024-es-snapshot-20260210-v2",
+      "source_year_counts": {
+        "2023": 1,
+        "2024": 8783
+      },
+      "direct_factor_original_csv_rows_checked": 8784,
+      "input_sha256": "763478c435467c0790e5d37e7fee4347f4760af5ce7579002a8e1cfcea92f321",
+      "metadata_sha256": "4c5325f30f878bcaaff40e6606a914b61f72f2659f1b91502dbe389a5abb41bc"
+    }
+  ],
+  "audit_code_sha256": "1cf22806102731d751e140fdf3dc8585e01133dbf33b7b2a805654bca70bc365"
+}

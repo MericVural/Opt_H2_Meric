@@ -1,0 +1,44 @@
+{
+  "scope": "Only reachable Git objects; no reflog/dangling-object recovery, no version substitution.",
+  "repositories": [
+    {
+      "root": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2",
+      "argv": [
+        "git",
+        "-C",
+        "C:\\Forschungsarbeit\\Opt_H2_Meric-h2",
+        "rev-list",
+        "--all",
+        "--objects"
+      ],
+      "exit_code": 0,
+      "objects_listed": 357,
+      "matching_paths": [
+        "fe8ce87106afef3f32d3c3e6f5e163294918bcf3 docs/CSV_Datein_WETTER_NETZ/csv_netzbezug_wetter_2024_20261018/Hamburg_Moorburg/01_Wetter/hamburg_moorburg_weather_midpoints.csv",
+        "6c2010be68fae33438eb4710ac024e1fd7a68568 docs/CSV_Datein_WETTER_NETZ/csv_netzbezug_wetter_2024_20261018/Huelva_La_Rabida/01_Wetter/huelva_la_rabida_weather_midpoints.csv",
+        "57e51a38e47d3a64c315bcb9ccfe02df5dbcbea4 fallstudien/FALLSTUDIE_NAMIBIA.md"
+      ],
+      "stderr": ""
+    },
+    {
+      "root": "C:\\Forschungsarbeit\\Opt_H2_Meric-main-git",
+      "argv": [
+        "git",
+        "-C",
+        "C:\\Forschungsarbeit\\Opt_H2_Meric-main-git",
+        "rev-list",
+        "--all",
+        "--objects"
+      ],
+      "exit_code": 0,
+      "objects_listed": 357,
+      "matching_paths": [
+        "fe8ce87106afef3f32d3c3e6f5e163294918bcf3 docs/CSV_Datein_WETTER_NETZ/csv_netzbezug_wetter_2024_20261018/Hamburg_Moorburg/01_Wetter/hamburg_moorburg_weather_midpoints.csv",
+        "6c2010be68fae33438eb4710ac024e1fd7a68568 docs/CSV_Datein_WETTER_NETZ/csv_netzbezug_wetter_2024_20261018/Huelva_La_Rabida/01_Wetter/huelva_la_rabida_weather_midpoints.csv",
+        "57e51a38e47d3a64c315bcb9ccfe02df5dbcbea4 fallstudien/FALLSTUDIE_NAMIBIA.md"
+      ],
+      "stderr": ""
+    }
+  ],
+  "solver_calls": 0
+}

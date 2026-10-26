@@ -1,0 +1,63 @@
+"""Bind prepared UTC factors to six unchanged archived D0 operating plans."""
+import csv
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+
+HERE = Path(__file__).resolve().parent
+REPO = Path(r"C:\Forschungsarbeit\Opt_H2_Meric-h2")
+sys.path.insert(0, str(REPO))
+import reassess_h2_grid_emissions as parent_reader
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def main():
+    archive = REPO / 'outputs_h2/eu_case_studies/historical_2024/verification_runs/basis_20261004_121938UTC'
+    manifest = archive / 'archive_manifest.json'
+    expected = 'ef04b12bc2950cd2de46130898f135f450e6ece001e5b6432be59fc3659e0890'
+    arithmetic_calls = 0
+
+    def forbidden_arithmetic(*args, **kwargs):
+        nonlocal arithmetic_calls
+        arithmetic_calls += 1
+        raise RuntimeError('This check only binds existing inputs; no emissions arithmetic permitted.')
+
+    parent_reader.calculate_grid_emissions = forbidden_arithmetic
+    watched = {}
+    cases = []
+    for site in ('hamburg_moorburg', 'huelva_la_rabida'):
+        factor_file = HERE / 'actual' / site / 'electricitymaps_factors_unreleased.csv'
+        with factor_file.open(encoding='utf-8', newline='') as stream:
+            factors = list(csv.DictReader(stream))
+        factor_times = tuple(datetime.fromisoformat(row['interval_start_utc']) for row in factors)
+        factor_sha = sha(factor_file)
+        for scenario in ('S0_reference', 'S1_red_monthly', 'S2_red_hourly'):
+            parent_path = archive / f'runs/{site}/D0/{scenario}'
+            parent = parent_reader.check_parent(parent_path, manifest, expected, watched)
+            assert parent_reader.time_index(parent['hourly']) == factor_times
+            assert len(factors) == parent['report']['hours'] == 8784
+            cases.append({'parent_directory': str(parent_path), 'parent': parent['report'],
+                          'factor_csv_sha256': factor_sha, 'factor_zone': factors[0]['zone'],
+                          'factor_hour_match': True, 'factor_rows': len(factors),
+                          'factor_values_complete': all(row['factor_kg_co2e_per_mwh'] != '' for row in factors),
+                          'scientific_release': False, 'new_emissions_calculated': False})
+    assert arithmetic_calls == 0 and all(sha(Path(path)) == expected_sha for path, expected_sha in watched.items())
+    report = {'checked_utc': datetime.now(timezone.utc).isoformat(), 'cases': cases,
+              'parent_binding_checks_passed': len(cases), 'arithmetic_calls': arithmetic_calls,
+              'original_archive_unchanged': True, 'watched_archive_files': len(watched),
+              'archive_manifest_sha256': expected, 'parent_reader_sha256': sha(Path(parent_reader.__file__)),
+              'scientific_release': False, 'purpose': 'Immutable parent-file and exact factor-hour binding only, not a new model validation or emissions result.'}
+    with (HERE/'parent_coverage_preflight.json').open('x', encoding='utf-8') as stream:
+        json.dump(report, stream, ensure_ascii=False, indent=2)
+        stream.write('\n')
+    print(json.dumps({key: report[key] for key in ['parent_binding_checks_passed','arithmetic_calls','original_archive_unchanged','watched_archive_files']}, ensure_ascii=True))
+
+
+if __name__ == '__main__':
+    main()

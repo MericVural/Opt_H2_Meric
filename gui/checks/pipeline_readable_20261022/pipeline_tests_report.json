@@ -1,0 +1,45 @@
+{
+  "command_argv": [
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\.venv-gui\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\pipeline_work\\staged\\tests\\test_pipeline_display_data.py",
+    "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\pipeline_work\\staged\\tests\\test_pipeline_origins.py",
+    "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\pipeline_work\\staged\\tests\\test_pipeline_readable_files.py",
+    "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\pipeline_work\\staged\\tests\\test_pipeline_file_inspector.py",
+    "-q",
+    "--tb=short",
+    "--basetemp",
+    "C:\\Users\\meric\\AppData\\Local\\Temp\\hp22_e99dd0f",
+    "--junitxml=C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\pipeline_work\\revision_20261022_readable\\pipeline_tests.xml"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 53.54699999999957,
+  "junit": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "71",
+    "time": "50.285",
+    "timestamp": "2026-10-22T19:13:06.553465+02:00",
+    "hostname": "MericThinkpad"
+  },
+  "solver_runs": 0,
+  "module_sha256": {
+    "pipeline_diagram_flow.py": "d214b2fa2bd75a6fd001fe0060a9ce23544b7b1b66eb9406ee6f6850fe9cf5d1",
+    "pipeline_display_data.py": "3d615eb979620af957b3a82f889fe656613192bf4c8c23f0619aa018ce1baab8",
+    "pipeline_execution_flow.py": "10f00a571f5ba2be10e5e5937568e289ebf5fb0cc00faaff1b440c0772b21b10",
+    "pipeline_file_flow.py": "c751d973cd37ba15cbeaff8ce96a3994f5c07b60443d7256efcbac835a689d0b",
+    "pipeline_file_inspector.py": "61e731655c84239b3aa99b96579f93b97fa97a41ba7702e0602a2d641c8ff8f9",
+    "pipeline_file_view.py": "9330ba87fa5e20579c90cc04fdaca7c0a9f1bf890881b138f10323dcb7e2e625",
+    "pipeline_inventory.py": "178e16f948bcf6857ab0eeca035c731026ddcd4f435bf758dcd3dfdd08230bc2",
+    "pipeline_model.py": "562e6a33793ce5de43e23eff784a58ef127c4a860c4599d093d03b447a234dd2",
+    "pipeline_origins.py": "983e493023f2191dcc4075896e06445776f87490b690c6f90bcd9952462c35f6",
+    "pipeline_provenance.py": "0d774b7b8c90ed33e749c8a3d847aeb3b88e58ce7a0116f1b8693171a4662e56",
+    "pipeline_readable_files.py": "d08ddc3919a2c16c6497c8471984b37ae83447d5c609529d7fa7fa84674947da",
+    "pipeline_view.py": "8204b014289c737941f2c3408395c56af5896026666d8ecf65a8fcd0da0c1a08"
+  },
+  "scope": "Targeted human-readable file presentation, source classification and read-only inspection; real files and explicitly labeled software fixtures."
+}

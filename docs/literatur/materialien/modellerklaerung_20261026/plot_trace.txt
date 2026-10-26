@@ -1,0 +1,13 @@
+Existing GUI plotting functions reused; no GUI application or optimizer started.
+24 plotted intervals, 8 scientific columns matched exactly to saved hourly export.
+Hourly view: Europe/Berlin, 2023-01-01 00:00 through 2023-01-02 00:00.
+One unchanged saved S0 cost row supplied to cost_components_figure.
+Subprocess and socket creation blocked during load/render.
+Existing job completed 2026-10-26T11:38:56.143063+00:00; stored native validation_status=passed. No job started by this script.
+e71157dfc1f04263d6b98e6e6e9e4549018ac68fcb238698853f8b3e7080165d C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\reference\summary.csv
+92f6eb340e211ae10f3e39b4a448e6dc9f11f030086f67fa77e852c2046753a7 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\reference\hourly_operation.csv
+cdc9d823b9fbc6752d9c4ccf7fc456e44f4b2df413913c9aebe400d40f9e80d2 C:\Forschungsarbeit\Opt_H2_Meric-h2\gui\plotting.py
+8de9dc7a0cee3a306aabe44d2e92ac06dd68d080ac4fb7bb5127ace14d297d72 C:\Forschungsarbeit\Opt_H2_Meric-h2\gui\battery_plotting.py
+7a7872b2d5d7da3edd46aeddcfe03e9ec0f082c3350736d9708f03a2393864ea C:\Forschungsarbeit\Opt_H2_Meric-h2\gui\result_loader.py
+a280f19a15dbcaff82feeab348875c12b0cbc96ff103a255c61f4bbb7dfb82c5 C:\Users\meric\OneDrive - Students RWTH Aachen University\Dokumente\ChatGPT\Forschungsarbeit\model_walkthrough_20261026\Stundenbeispiel.png
+80cb832b60f907855180142b808bed0ecdf8f88db8ebf99885a70e1f85582c0f C:\Users\meric\OneDrive - Students RWTH Aachen University\Dokumente\ChatGPT\Forschungsarbeit\model_walkthrough_20261026\Kostenbeispiel.png

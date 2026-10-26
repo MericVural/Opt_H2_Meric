@@ -1,0 +1,24 @@
+{
+  "client_date": "2026-10-19",
+  "argv": [
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\.venv-gui\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\analysis_reset_20261019\\tests\\test_snapshot_retirement.py",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp",
+    "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\analysis_reset_20261019\\.test_final_restore",
+    "--tb=short"
+  ],
+  "exit_code": 0,
+  "output": ".......                                                                  [100%]\n7 passed in 0.15s\n",
+  "scope": "Seven snapshot retirement software tests. Registry/path/Namibia/source integrity are independently checked by finalize_reset.py. Optional broader Streamlit/historical revaluation attempts interrupted while concurrent new annual user jobs ran; no completed UI test claimed.",
+  "optimizer_calls": 0,
+  "code_sha256": {
+    "gui/restore_shared_data.py": "7c463381c77ab0260229c9d01eadec503b452e6fb5321575ce9b57b31b4e9d50",
+    "gui/case_study_registry.py": "dd74e200acc7650bfddbd1b1e3693c148633c740e1e82adc0778d1a42f043e09",
+    "gui/case_studies.json": "a536de3a47d6bef83c56f13e5b00d588487c91dc5e8eee04a14a565f0f85a9e8"
+  }
+}

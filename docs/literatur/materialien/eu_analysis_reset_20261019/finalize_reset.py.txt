@@ -1,0 +1,68 @@
+from pathlib import Path
+import hashlib
+import json
+import shutil
+import sys
+
+repo=Path(r'C:\Forschungsarbeit\Opt_H2_Meric-h2')
+stage=Path(__file__).resolve().parent
+sys.path.insert(0,str(repo))
+from gui import jobs
+from gui.case_study_registry import load_registry
+from gui.restore_shared_data import restore
+
+evidence=repo/'docs/literatur/materialien/eu_analysis_reset_20261019'
+verification=json.loads((stage/'verification_tests.json').read_text(encoding='utf-8'))
+assert verification['exit_code']==0,verification['output'][-2000:]
+deletion=json.loads((evidence/'deletion_receipt.json').read_text(encoding='utf-8-sig'))
+assert deletion['state']=='deleted_namibia_and_sources_unchanged'
+for path,expected in {**deletion['namibia_sha256'],**deletion['protected_source_files']}.items():
+    assert hashlib.sha256(Path(path).read_bytes()).hexdigest()==expected,path
+registry=load_registry(repo)
+for site in registry.studies['eu_2024'].sites.values():
+    assert not site.result_sources and not site.sensitivity_sources and site.can_run
+assert not list((repo/'outputs_h2/eu_case_studies').rglob('summary.csv'))
+assert not list((repo/'outputs_h2/cross_case_consistency').rglob('summary.csv'))
+before=json.loads((evidence/'gui_case_studies.json.before.txt').read_text(encoding='utf-8'))
+current=json.loads((repo/'gui/case_studies.json').read_text(encoding='utf-8'))
+assert next(x for x in before['studies'] if x['study_id']=='namibia')==next(x for x in current['studies'] if x['study_id']=='namibia')
+remaining=jobs.list_jobs(repo/'outputs_h2/gui_runs')
+report={'client_date':'2026-10-19','status':'passed','removed_native_eu_results':deletion['native_results'],
+        'removed_files':len(deletion['deleted_files']),'preserved_namibia_files':len(deletion['namibia_sha256']),
+        'preserved_source_files':len(deletion['protected_source_files']),'eu_registered_result_refs':0,
+        'old_eu_native_results':0,'namibia_registry_unchanged':True,
+        'snapshot':restore(repo,check_only=True),
+        'concurrent_new_user_jobs_preserved':[{'job_id':item['job_id'],'state':item['state'],'completed_cases':item['completed_cases']} for item in remaining],
+        'optimizer_calls_by_this_cleanup':0}
+(evidence/'verification.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+shutil.copy2(stage/'verification_tests.json',evidence)
+for relative in ('prepare_reset.py','reset_eu_results.ps1','run_reset_checks.py','finalize_reset.py',
+                 'tests/test_snapshot_retirement.py','tests/test_eu_analysis_reset.py'):
+    shutil.copy2(stage/relative,evidence/(relative.replace('/','_')+'.txt'))
+for relative in ('gui/case_study_registry.py','gui/restore_shared_data.py','gui/case_studies.json'):
+    shutil.copy2(repo/relative,evidence/(relative.replace('/','_')+'.after.txt'))
+note='''
+
+### Vollständiger EU-Ergebnisreset; Namibia erhalten, 19.10.2026
+
+Der Nutzer hat die Bereinigung auf sämtliche bisherigen Hamburg-/Huelva-Analysen erweitert und Namibia ausdrücklich ausgenommen. Daraufhin wurden 232 native EU-Ergebnisfälle, zugehörige Tabellen/Grafiken und die beiden bis dahin vorhandenen GUI-Aufträge entfernt: insgesamt 1.627 Dateien. Auch die zuletzt erzeugten vier dynamischen Hamburg-Fälle gehören zu diesem abgeschlossenen Reset. Die EU-Registry enthält keine registrierten alten Basis-/Sensitivitätsreihen mehr; ohne einen neuen Auftrag sind ihre Ergebnisansichten leer. [Exakte Löschliste und Hashes](literatur/materialien/eu_analysis_reset_20261019/deletion_receipt.json).
+
+Namibia bleibt vollständig erhalten: 328 Dateien und sämtliche Registry-Verweise wurden byte- beziehungsweise strukturidentisch geprüft. Gemeinsame Tabellen, die Namibia benötigt, bleiben erhalten; sie werden nicht mehr als EU-Ergebnisquelle registriert. Die 27 aktiven Quellen-/Inputdateien einschließlich der beiden historischen, im Emissionsvertrag gebundenen Kalendereingänge bleiben ebenfalls byteidentisch. Die vorhandenen EU-Parameter werden separat als Konfigurationsreferenz ohne Ergebnisfelder erhalten; neue dynamische Berechnungen bleiben möglich. Keine neue wissenschaftliche Annahme, Änderung von Parametern oder Datenwerten.
+
+Die ursprünglichen Snapshot-ZIP-Dateien und ihr Manifest bleiben unverändert. `gui/data_snapshot/retired_results.json` bindet 1.131 absichtlich gelöschte Ergebnisdateien an ihre Originalhashes. Die Einrichtung überspringt sie, sodass alte EU-Ergebnisse nicht automatisch wiederhergestellt werden. Die Quellen-/Inputprüfung und Namibia-Wiederherstellung bleiben aktiv. Sieben ausgeführte Softwaretests prüfen die Pfad-/Hashbindung und die Ablehnung einer Unterdrückung von Eingabedateien. Die GUI wurde tatsächlich neu gestartet, damit vorherige Diagramme nicht im Sitzungsspeicher bleiben. Namibia wurde durch Dateihashes und unveränderte Registry-Verweise geprüft. Weitergehende automatische Streamlit-/historische Neuauswertungsprüfungen wurden während paralleler neuer Jahresläufe abgebrochen und werden nicht als bestanden ausgegeben; eine vollständige erneute Auswertung aller historischen Namibia-Diagramme ist nicht Bestandteil dieser Abnahme.
+
+Während der Nachprüfung wurden unabhängig davon zwei neue Hamburg-Aufträge gestartet (`20261019_020603UTC_afc269fd5fec`, `20261019_020707UTC_00d51df7a7c4`). Diese nach dem Reset gestarteten Aufträge bleiben erhalten und dürfen neue Werte erzeugen. Exakte ausgeführte Tests, Grenzen und Codehashes: [Softwareprüfung](literatur/materialien/eu_analysis_reset_20261019/verification_tests.json); [Datei-/Registry-/Snapshotprüfung](literatur/materialien/eu_analysis_reset_20261019/verification.json). Diese Bereinigung selbst startet keinen Optimierer. Frühere Zahlen, Auswertungen und Abnahmen in der Dokumentation sind historische Nachweise und keine aktuell gespeicherten EU-Analysen.
+'''
+main=repo/'docs/DYNAMISCHE_EMISSIONEN.md'
+content=main.read_text(encoding='utf-8')
+first,rest=content.split('\n',1)
+status='\n**Ergebnisstand nach Nutzerreset19.10.2026:** Bisherige Hamburg-/Huelva-Analysen sind gelöscht; ihre GUI-Ansichten zeigen ausschließlich danach neu berechnete Fälle. Namibia ist unverändert erhalten. Eingabedaten und dynamische Quellenverträge bleiben aktiv. Einzelheiten und Prüfgrenzen im letzten Abschnitt dieser Datei.\n'
+main.write_text(first+'\n'+status+rest+note,encoding='utf-8')
+for relative in ('docs/gui/GUI_README.md','docs/FORSCHUNGSARBEITSPLAN.md','docs/fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md'):
+    path=repo/relative
+    content=path.read_text(encoding='utf-8')
+    first,rest=content.split('\n',1)
+    link='../DYNAMISCHE_EMISSIONEN.md' if relative.startswith(('docs/gui/','docs/fallstudien/')) else 'DYNAMISCHE_EMISSIONEN.md'
+    brief=f'\n**Ergebnisreset19.10.2026:** Alle bis zum Reset gespeicherten Hamburg-/Huelva-Analysen wurden auf Nutzerauftrag gelöscht und aus der GUI-Registry entfernt. Namibia bleibt vollständig erhalten. Neue dynamische Aufträge erzeugen wieder eigene Ergebnisse; Eingabedaten und Parameter sind unverändert. [Nachweis und Umfang]({link}).\n'
+    path.write_text(first+'\n'+brief+rest,encoding='utf-8')
+print(json.dumps(report,indent=2))

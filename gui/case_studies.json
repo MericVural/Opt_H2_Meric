@@ -2,55 +2,82 @@
   "schema_version": 1,
   "studies": [
     {
-      "study_id": "eu_2024",
-      "label": "EU-Vergleich 2024",
+      "study_id": "eu_2023",
+      "label": "EU-Vergleich 2023",
       "role": "current",
       "runner_kind": "eu",
       "can_run": true,
-      "documentation": "fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md",
-      "design": "input_data/h2_eu_case_studies.json",
+      "documentation": "docs/fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md",
+      "design": "input_data/h2_eu_case_studies_2023_dynamic.json",
       "sites_from_design": true,
       "profiles": [
         "D0",
         "D1",
         "D2"
       ],
-      "input_template": "outputs_h2/eu_case_studies/historical_2024/step19/static_factors_20261003/released_inputs/{site_id}_{profile}_static_factors.csv",
-      "input_metadata_template": "outputs_h2/eu_case_studies/historical_2024/step19/static_factors_20261003/released_inputs/{site_id}_{profile}_static_factors.metadata.json",
-      "results": [
-        {
-          "label": "Frische validierte D0-Jahresfälle",
-          "path": "outputs_h2/eu_case_studies/historical_2024/verification_runs/basis_20261004_121938UTC/runs/{site_id}/D0/scenario_comparison.csv",
-          "kind": "scenario_comparison",
-          "profile": "D0"
+      "input_template": "outputs_h2/eu_case_studies/historical_2023/local_sources_20261025/inputs/{site_id}_{profile}_dynamic_factors.csv",
+      "input_metadata_template": "outputs_h2/eu_case_studies/historical_2023/local_sources_20261025/inputs/{site_id}_{profile}_dynamic_factors.metadata.json",
+      "results": [],
+      "sensitivities": [],
+      "operational_emissions": {
+        "method": "electricitymaps_provider_direct_grid_contribution",
+        "provider": "Electricity Maps",
+        "release_ids": {
+          "hamburg_moorburg": "electricitymaps-direct-consumption-2023-de-snapshot-20260210-v1",
+          "huelva_la_rabida": "electricitymaps-direct-consumption-2023-es-snapshot-20260210-v1"
         },
-        {
-          "label": "Validierte Nachfrageprofile",
-          "path": "outputs_h2/eu_case_studies/historical_2024/step24/sensitivities_20261004/results/demand_profile_comparison.csv",
-          "kind": "accepted_table",
-          "exclude_profiles": [
-            "D0"
-          ]
-        }
+        "assessment": "Explicit Direct revaluation of the same saved dispatch; native cost/regulatory/archive evidence preserved",
+        "limitations": [
+          "Provider-reported Direct metric in published gCO2eq/kWh units; European regional factors use EU-ETS CO2 data and do not establish a fully complete multi-gas inventory.",
+          "No full H2 product LCA: own renewable infrastructure, plant construction and upstream pathways are outside this grid-only assessment; no regulatory certification inferred.",
+          "Transmission/distribution loss and CHP treatment follow provider limits; no unprovided correction factor added.",
+          "DE source zone is not relabelled DE_LU; provider-reference geography is not a plant measurement.",
+          "Comparisons with existing EEA-static or GGC values combine method/source and temporal differences; they do not isolate a pure time-resolution effect.",
+          "Snapshot naming is preserved but internal provider factor/version details are not independently supplied; interpretation is limited accordingly."
+        ],
+        "quality_note": "DE: 24 vom Anbieter geschätzte Stunden, vom Nutzer am 25.10.2026 unverändert akzeptiert; Originalkennzeichen bleiben erhalten."
+      },
+      "baseline_metadata_template": "input_data/gui_configurations/{site_id}_2023.json",
+      "run_limitation": "2023-Zeitreihen aktiv. Technik EUR2023; WACC 2021-Proxy; optionale Batterie vorläufig EUR2025. Keine vollständige Kostenharmonisierung."
+    },
+    {
+      "study_id": "eu_2024",
+      "label": "Historischer EU-Vergleich 2024",
+      "role": "historical",
+      "runner_kind": "eu",
+      "can_run": false,
+      "documentation": "docs/fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md",
+      "design": "input_data/h2_eu_case_studies_dynamic.json",
+      "sites_from_design": true,
+      "profiles": [
+        "D0",
+        "D1",
+        "D2"
       ],
-      "sensitivities": [
-        {
-          "label": "Schritt 24: ursprüngliche OAT-Varianten",
-          "path": "outputs_h2/eu_case_studies/historical_2024/step24/sensitivities_20261004/runs/{site_id}/economic/sensitivity_comparison.csv",
-          "kind": "sensitivity_comparison"
+      "input_template": "outputs_h2/eu_case_studies/historical_2024/dynamic_factors_20261018/released_inputs/{site_id}_{profile}_dynamic_factors.csv",
+      "input_metadata_template": "outputs_h2/eu_case_studies/historical_2024/dynamic_factors_20261018/released_inputs/{site_id}_{profile}_dynamic_factors.metadata.json",
+      "results": [],
+      "sensitivities": [],
+      "operational_emissions": {
+        "method": "electricitymaps_provider_direct_grid_contribution",
+        "provider": "Electricity Maps",
+        "release_ids": {
+          "hamburg_moorburg": "electricitymaps-direct-consumption-2024-de-snapshot-20260210-v2",
+          "huelva_la_rabida": "electricitymaps-direct-consumption-2024-es-snapshot-20260210-v2"
         },
-        {
-          "label": "Gemeinsames 3-Fallstudien-Versuchsdesign",
-          "path": "outputs_h2/cross_case_consistency/alignment_20261004/results/common_sensitivity_comparison.csv",
-          "kind": "accepted_table",
-          "optional": true
-        },
-        {
-          "label": "H₂-Jahresnachfrage: 50–150 % (2024)",
-          "path": "outputs_h2/eu_case_studies/historical_2024/demand_quantity_20261005/results/demand_quantity_comparison.csv",
-          "kind": "accepted_table"
-        }
-      ]
+        "assessment": "Explicit Direct revaluation of the same saved dispatch; native cost/regulatory/archive evidence preserved",
+        "limitations": [
+          "Provider-reported Direct metric in published gCO2eq/kWh units; European regional factors use EU-ETS CO2 data and do not establish a fully complete multi-gas inventory.",
+          "No full H2 product LCA: own renewable infrastructure, plant construction and upstream pathways are outside this grid-only assessment; no regulatory certification inferred.",
+          "Transmission/distribution loss and CHP treatment follow provider limits; no unprovided correction factor added.",
+          "DE source zone is not relabelled DE_LU; provider-reference geography is not a plant measurement.",
+          "Comparisons with existing EEA-static or GGC values combine method/source and temporal differences; they do not isolate a pure time-resolution effect.",
+          "Snapshot naming is preserved but internal provider factor/version details are not independently supplied; interpretation is limited accordingly."
+        ]
+      },
+      "saved_analysis_reset": "2026-10-19: all previously saved analyses deleted at user request; no registered historical result fallback",
+      "baseline_metadata_template": "input_data/gui_configurations/{site_id}.json",
+      "run_limitation": "Historischer 2024-Stand; neue Untersuchungen verwenden die gesonderte 2023-Studie."
     },
     {
       "study_id": "namibia",
@@ -60,7 +87,7 @@
       "can_run": true,
       "require_archived_config_compatibility": true,
       "run_limitation": "Historischer Entwicklungsfall; Neu-Ausführung nur bei bestandener aktueller Konfigurations-/Input-Kompatibilitätsprüfung und explizitem archiviertem WACC.",
-      "documentation": "fallstudien/FALLSTUDIE_NAMIBIA.md",
+      "documentation": "docs/fallstudien/FALLSTUDIE_NAMIBIA.md",
       "sites": [
         {
           "site_id": "namibia",

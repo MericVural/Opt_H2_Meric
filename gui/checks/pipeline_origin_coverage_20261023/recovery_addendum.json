@@ -1,0 +1,103 @@
+{
+  "schema_version": "origin-recovery-addendum-1",
+  "checked_at_utc": "2026-10-22T17:45:33.240361+00:00",
+  "read_only": true,
+  "network_calls": 0,
+  "solver_calls": 0,
+  "baseline_inventory_sha256": "344e2284b8f02d64fa94adb86613fcef23828116c4dcba42f0fcefb5249f7c2a",
+  "recovery_record": {
+    "path": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\pipeline_work\\staged\\docs\\literatur\\materialien\\pipeline_quellen_wiederfund_20261022\\source_recovery.json",
+    "is_file": true,
+    "size_bytes": 7911,
+    "sha256": "492bc114e398a7b2ad539e585b93d7c1c415f7e64fbd8c6e374110ad593b1222"
+  },
+  "sources": [
+    {
+      "file": "IRENA_RPGC_2024_published_2025.pdf",
+      "historical_reference": {
+        "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\parameter_consistency_review\\primary_sources\\IRENA_RPGC_2024_published_2025.pdf",
+        "is_file": false,
+        "size_bytes": null,
+        "sha256": null
+      },
+      "expected_historical_sha256": "ffe8ce4bde29616f3edf9ef1a86dbb6ae2d5381a0ecb9bb1f71bb20204b6bada",
+      "recovery_record_classification": "historical_bytes_recovered",
+      "new_staged_copy": {
+        "path": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\pipeline_work\\staged\\docs\\literatur\\materialien\\pipeline_quellen_wiederfund_20261022\\IRENA_RPGC_2024_published_2025.pdf",
+        "is_file": true,
+        "size_bytes": 51516161,
+        "sha256": "ffe8ce4bde29616f3edf9ef1a86dbb6ae2d5381a0ecb9bb1f71bb20204b6bada"
+      },
+      "matches_historical_hash": true
+    },
+    {
+      "file": "EurObservER_edition2024_23rd_report_published2025.pdf",
+      "historical_reference": {
+        "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\parameter_consistency_review\\primary_sources\\EurObservER_edition2024_23rd_report_published2025.pdf",
+        "is_file": false,
+        "size_bytes": null,
+        "sha256": null
+      },
+      "expected_historical_sha256": "4aa717589a5aac088b8eb050a7a0daac46d2fa32adb295ec32535737cac59443",
+      "recovery_record_classification": "historical_bytes_recovered",
+      "new_staged_copy": {
+        "path": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\pipeline_work\\staged\\docs\\literatur\\materialien\\pipeline_quellen_wiederfund_20261022\\EurObservER_edition2024_23rd_report_published2025.pdf",
+        "is_file": true,
+        "size_bytes": 13274147,
+        "sha256": "4aa717589a5aac088b8eb050a7a0daac46d2fa32adb295ec32535737cac59443"
+      },
+      "matches_historical_hash": true
+    },
+    {
+      "file": "EU2023_1185_original_2023.pdf",
+      "historical_reference": {
+        "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\parameter_consistency_review\\primary_sources\\EU2023_1185_original_2023.pdf",
+        "is_file": false,
+        "size_bytes": null,
+        "sha256": null
+      },
+      "expected_historical_sha256": "c01d3bcd9eeb094c1a81a465818c63c4f2af9e0dbb61aad414a35caa0cdf39cd",
+      "recovery_record_classification": "response_does_not_match_historical_bytes",
+      "matches_historical_hash": false,
+      "recovery_status": "No matching PDF bytes: recorded HTTP202 empty HTML response"
+    },
+    {
+      "file": "IRENA_WACC_appendix_2023_real2021.pdf",
+      "historical_reference": {
+        "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\parameter_consistency_review\\primary_sources\\IRENA_WACC_appendix_2023_real2021.pdf",
+        "is_file": false,
+        "size_bytes": null,
+        "sha256": null
+      },
+      "expected_historical_sha256": "04b5c2e2960de8b0fd9d672fb5a9157df70bb9158636e5321b78c08d5811fef5",
+      "recovery_record_classification": "historical_bytes_recovered",
+      "new_staged_copy": {
+        "path": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\pipeline_work\\staged\\docs\\literatur\\materialien\\pipeline_quellen_wiederfund_20261022\\IRENA_WACC_appendix_2023_real2021.pdf",
+        "is_file": true,
+        "size_bytes": 442755,
+        "sha256": "04b5c2e2960de8b0fd9d672fb5a9157df70bb9158636e5321b78c08d5811fef5"
+      },
+      "matches_historical_hash": true
+    },
+    {
+      "file": "Brandt2024_supplement.pdf",
+      "historical_reference": {
+        "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\parameter_consistency_review\\primary_sources\\Brandt2024_supplement.pdf",
+        "is_file": false,
+        "size_bytes": null,
+        "sha256": null
+      },
+      "expected_historical_sha256": "95f0b2220ace88fd1d840d21ad60229507a02fb22ace99186654b06d84939220",
+      "recovery_record_classification": "historical_bytes_recovered",
+      "new_staged_copy": {
+        "path": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\pipeline_work\\staged\\docs\\literatur\\materialien\\pipeline_quellen_wiederfund_20261022\\Brandt2024_supplement.pdf",
+        "is_file": true,
+        "size_bytes": 4666080,
+        "sha256": "95f0b2220ace88fd1d840d21ad60229507a02fb22ace99186654b06d84939220"
+      },
+      "matches_historical_hash": true
+    }
+  ],
+  "matching_new_staged_pdf_count": 4,
+  "note": "Separate later recovery. Historical input/output directories and original paths were not changed. Source suitability and historical use are separate questions."
+}

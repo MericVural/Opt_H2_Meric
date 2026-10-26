@@ -1,0 +1,541 @@
+{
+  "source_path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\csv_werte_GGC\\ES_GhgEmissionIntensity_Hour_10_17_2026 8_31_07 PM.xlsx",
+  "source_sha256": "db22915fa72aa720a273f6dc457e112de9a6965001ee80f2d5937a0bc3a2a01a",
+  "source_bytes": 5054617,
+  "auditor_sha256": "ccb50aeb3541c47e334eb6f91cc18b8b9796338b3e6bdda38f93d82d042ff771",
+  "reader": "stdlib zipfile + ElementTree streaming XML; Decimal raw numeric values",
+  "scientific_release": false,
+  "interval_start_assumed": false,
+  "interval_semantics": "not established by this audit",
+  "issues": [],
+  "workbook_date1904_attribute": null,
+  "serial_epoch": "1899-12-30 (modern dates in Excel 1900 system)",
+  "metadata": {
+    "dataset": "GHG_Emission_Intensity",
+    "generated_utc": "2026-10-17T20:31:07Z",
+    "period_start_utc": "2023-12-31T00:00:00Z",
+    "period_end_utc": "2025-01-01T23:59:59Z",
+    "latest_data_update_utc": "2026-07-24T00:22:36Z",
+    "row_count": "35328",
+    "bidding_zone": "ES",
+    "electricity_flow": "Consumption, Production",
+    "emission_type": "Lifecycle, Operational",
+    "aggregation_level": "Hourly",
+    "unit": "gCO2eqPerkWh",
+    "numeric_format": "0,0000",
+    "rounding_rule": "4 decimals, midpoint away from zero",
+    "timestamp_timezone": "UTC"
+  },
+  "expected_zone": "ES",
+  "site_timezone_context": "Europe/Madrid",
+  "dictionary": [
+    {
+      "row": 2,
+      "field_name": "timestamp_utc",
+      "definition": "Timestamp of the measurement interval in Coordinated Universal Time.",
+      "unit": "UTC",
+      "data_type": "datetime",
+      "format": "yyyy-mm-dd\"T\"hh:mm:ss\"Z\""
+    },
+    {
+      "row": 3,
+      "field_name": "bidding_zone_code",
+      "definition": "ENTSO-E bidding zone code.",
+      "unit": "",
+      "data_type": "string",
+      "format": "text"
+    },
+    {
+      "row": 4,
+      "field_name": "electricity_flow",
+      "definition": "Power flow perspective used to compute values (Production or Consumption).",
+      "unit": "",
+      "data_type": "string",
+      "format": "text"
+    },
+    {
+      "row": 5,
+      "field_name": "emission_type",
+      "definition": "Emission accounting scope used in the calculation (Operational or Lifecycle).",
+      "unit": "",
+      "data_type": "string",
+      "format": "text"
+    },
+    {
+      "row": 6,
+      "field_name": "biomass",
+      "definition": "Electricity or emissions attributed to biomass generation.",
+      "unit": "gCO2eqPerkWh",
+      "data_type": "number",
+      "format": "0,0000"
+    },
+    {
+      "row": 7,
+      "field_name": "brown_coal_lignite",
+      "definition": "Electricity or emissions attributed to brown coal or lignite generation.",
+      "unit": "gCO2eqPerkWh",
+      "data_type": "number",
+      "format": "0,0000"
+    },
+    {
+      "row": 8,
+      "field_name": "coal_derived_gas",
+      "definition": "Electricity or emissions attributed to coal-derived gas generation.",
+      "unit": "gCO2eqPerkWh",
+      "data_type": "number",
+      "format": "0,0000"
+    },
+    {
+      "row": 9,
+      "field_name": "natural_gas",
+      "definition": "Electricity or emissions attributed to natural gas generation.",
+      "unit": "gCO2eqPerkWh",
+      "data_type": "number",
+      "format": "0,0000"
+    },
+    {
+      "row": 10,
+      "field_name": "hard_coal",
+      "definition": "Electricity or emissions attributed to hard coal generation.",
+      "unit": "gCO2eqPerkWh",
+      "data_type": "number",
+      "format": "0,0000"
+    },
+    {
+      "row": 11,
+      "field_name": "oil",
+      "definition": "Electricity or emissions attributed to oil generation.",
+      "unit": "gCO2eqPerkWh",
+      "data_type": "number",
+      "format": "0,0000"
+    },
+    {
+      "row": 12,
+      "field_name": "oil_shale",
+      "definition": "Electricity or emissions attributed to oil shale generation.",
+      "unit": "gCO2eqPerkWh",
+      "data_type": "number",
+      "format": "0,0000"
+    },
+    {
+      "row": 13,
+      "field_name": "peat",
+      "definition": "Electricity or emissions attributed to peat generation.",
+      "unit": "gCO2eqPerkWh",
+      "data_type": "number",
+      "format": "0,0000"
+    },
+    {
+      "row": 14,
+      "field_name": "geothermal",
+      "definition": "Electricity or emissions attributed to geothermal generation.",
+      "unit": "gCO2eqPerkWh",
+      "data_type": "number",
+      "format": "0,0000"
+    },
+    {
+      "row": 15,
+      "field_name": "hydro_pumped_storage",
+      "definition": "Electricity or emissions attributed to hydro pumped-storage generation.",
+      "unit": "gCO2eqPerkWh",
+      "data_type": "number",
+      "format": "0,0000"
+    },
+    {
+      "row": 16,
+      "field_name": "hydro_run_of_river",
+      "definition": "Electricity or emissions attributed to hydro run-of-river generation.",
+      "unit": "gCO2eqPerkWh",
+      "data_type": "number",
+      "format": "0,0000"
+    },
+    {
+      "row": 17,
+      "field_name": "hydro_reservoir",
+      "definition": "Electricity or emissions attributed to hydro reservoir generation.",
+      "unit": "gCO2eqPerkWh",
+      "data_type": "number",
+      "format": "0,0000"
+    },
+    {
+      "row": 18,
+      "field_name": "marine_energy",
+      "definition": "Electricity or emissions attributed to marine energy generation.",
+      "unit": "gCO2eqPerkWh",
+      "data_type": "number",
+      "format": "0,0000"
+    },
+    {
+      "row": 19,
+      "field_name": "nuclear",
+      "definition": "Electricity or emissions attributed to nuclear generation.",
+      "unit": "gCO2eqPerkWh",
+      "data_type": "number",
+      "format": "0,0000"
+    },
+    {
+      "row": 20,
+      "field_name": "other_renewables",
+      "definition": "Electricity or emissions attributed to other renewable generation.",
+      "unit": "gCO2eqPerkWh",
+      "data_type": "number",
+      "format": "0,0000"
+    },
+    {
+      "row": 21,
+      "field_name": "solar",
+      "definition": "Electricity or emissions attributed to solar generation.",
+      "unit": "gCO2eqPerkWh",
+      "data_type": "number",
+      "format": "0,0000"
+    },
+    {
+      "row": 22,
+      "field_name": "waste",
+      "definition": "Electricity or emissions attributed to waste-based generation.",
+      "unit": "gCO2eqPerkWh",
+      "data_type": "number",
+      "format": "0,0000"
+    },
+    {
+      "row": 23,
+      "field_name": "offshore_wind",
+      "definition": "Electricity or emissions attributed to offshore wind generation.",
+      "unit": "gCO2eqPerkWh",
+      "data_type": "number",
+      "format": "0,0000"
+    },
+    {
+      "row": 24,
+      "field_name": "onshore_wind",
+      "definition": "Electricity or emissions attributed to onshore wind generation.",
+      "unit": "gCO2eqPerkWh",
+      "data_type": "number",
+      "format": "0,0000"
+    },
+    {
+      "row": 25,
+      "field_name": "other_sources",
+      "definition": "Electricity or emissions attributed to sources not listed separately.",
+      "unit": "gCO2eqPerkWh",
+      "data_type": "number",
+      "format": "0,0000"
+    },
+    {
+      "row": 26,
+      "field_name": "total_ghg_emission_intensity",
+      "definition": "Sum of all source columns for the row; empty when any source value is missing or the intensity is estimated.",
+      "unit": "gCO2eqPerkWh",
+      "data_type": "number",
+      "format": "0,0000"
+    },
+    {
+      "row": 27,
+      "field_name": "unit",
+      "definition": "Measurement unit used for numeric values in the row.",
+      "unit": "",
+      "data_type": "string",
+      "format": "text"
+    },
+    {
+      "row": 28,
+      "field_name": "aggregation_level",
+      "definition": "Temporal aggregation level of the measurement.",
+      "unit": "",
+      "data_type": "string",
+      "format": "text"
+    },
+    {
+      "row": 29,
+      "field_name": "last_updated",
+      "definition": "Timestamp when the row was last calculated by the source service.",
+      "unit": "UTC",
+      "data_type": "datetime",
+      "format": "yyyy-mm-dd\"T\"hh:mm:ss\"Z\""
+    }
+  ],
+  "header": {
+    "A": "timestamp_utc",
+    "B": "bidding_zone_code",
+    "C": "electricity_flow",
+    "D": "emission_type",
+    "E": "biomass",
+    "F": "brown_coal_lignite",
+    "G": "coal_derived_gas",
+    "H": "natural_gas",
+    "I": "hard_coal",
+    "J": "oil",
+    "K": "oil_shale",
+    "L": "peat",
+    "M": "geothermal",
+    "N": "hydro_pumped_storage",
+    "O": "hydro_run_of_river",
+    "P": "hydro_reservoir",
+    "Q": "marine_energy",
+    "R": "nuclear",
+    "S": "other_renewables",
+    "T": "solar",
+    "U": "waste",
+    "V": "offshore_wind",
+    "W": "onshore_wind",
+    "X": "other_sources",
+    "Y": "total_ghg_emission_intensity",
+    "Z": "unit",
+    "AA": "aggregation_level",
+    "AB": "last_updated"
+  },
+  "duplicate_header_names": [],
+  "quality_fields": [],
+  "groups": [
+    {
+      "rows": 8832,
+      "total_missing": 1,
+      "total_nonfinite": 0,
+      "total_invalid_type": 0,
+      "total_negative": 0,
+      "total_zero": 0,
+      "total_valid": 8831,
+      "total_problem_samples": [
+        {
+          "source_row": 94,
+          "timestamp_label_utc": "2023-12-31T23:00:00+00:00",
+          "problem": "missing"
+        }
+      ],
+      "minimum": "73.2476",
+      "maximum": "331.3984",
+      "source_value_issue_counts": {
+        "biomass:missing": 1,
+        "brown_coal_lignite:missing": 1,
+        "coal_derived_gas:missing": 1,
+        "natural_gas:missing": 1,
+        "hard_coal:missing": 1,
+        "oil:missing": 1,
+        "oil_shale:missing": 1,
+        "peat:missing": 1,
+        "geothermal:missing": 1,
+        "hydro_pumped_storage:missing": 1,
+        "hydro_run_of_river:missing": 1,
+        "hydro_reservoir:missing": 1,
+        "marine_energy:missing": 1,
+        "nuclear:missing": 1,
+        "other_renewables:missing": 1,
+        "solar:missing": 1,
+        "waste:missing": 1,
+        "offshore_wind:missing": 1,
+        "onshore_wind:missing": 1,
+        "other_sources:missing": 1
+      },
+      "total_vs_source_sum_compared": 8831,
+      "max_abs_total_vs_source_sum_delta": "0",
+      "zone": "ES",
+      "mix": "Consumption",
+      "scope": "Lifecycle",
+      "distinct_timestamp_labels": 8832,
+      "first_label_utc": "2023-12-31T00:00:00+00:00",
+      "last_label_utc": "2025-01-01T23:00:00+00:00",
+      "duplicate_timestamp_labels": 0,
+      "descending_adjacent_pairs": 0,
+      "gap_seconds": [
+        3600.0
+      ],
+      "approved_target_label_matches": 8784,
+      "approved_target_missing_label_count": 0,
+      "approved_target_missing_label_samples": [],
+      "outside_approved_target_label_count": 48,
+      "outside_approved_target_label_samples": [
+        "2023-12-31T00:00:00+00:00",
+        "2023-12-31T01:00:00+00:00",
+        "2023-12-31T02:00:00+00:00",
+        "2023-12-31T03:00:00+00:00"
+      ],
+      "quality_status": "NotReported"
+    },
+    {
+      "rows": 8832,
+      "total_missing": 1,
+      "total_nonfinite": 0,
+      "total_invalid_type": 0,
+      "total_negative": 0,
+      "total_zero": 0,
+      "total_valid": 8831,
+      "total_problem_samples": [
+        {
+          "source_row": 95,
+          "timestamp_label_utc": "2023-12-31T23:00:00+00:00",
+          "problem": "missing"
+        }
+      ],
+      "minimum": "31.4005",
+      "maximum": "234.7481",
+      "source_value_issue_counts": {
+        "biomass:missing": 1,
+        "brown_coal_lignite:missing": 1,
+        "coal_derived_gas:missing": 1,
+        "natural_gas:missing": 1,
+        "hard_coal:missing": 1,
+        "oil:missing": 1,
+        "oil_shale:missing": 1,
+        "peat:missing": 1,
+        "geothermal:missing": 1,
+        "hydro_pumped_storage:missing": 1,
+        "hydro_run_of_river:missing": 1,
+        "hydro_reservoir:missing": 1,
+        "marine_energy:missing": 1,
+        "nuclear:missing": 1,
+        "other_renewables:missing": 1,
+        "solar:missing": 1,
+        "waste:missing": 1,
+        "offshore_wind:missing": 1,
+        "onshore_wind:missing": 1,
+        "other_sources:missing": 1
+      },
+      "total_vs_source_sum_compared": 8831,
+      "max_abs_total_vs_source_sum_delta": "0",
+      "zone": "ES",
+      "mix": "Consumption",
+      "scope": "Operational",
+      "distinct_timestamp_labels": 8832,
+      "first_label_utc": "2023-12-31T00:00:00+00:00",
+      "last_label_utc": "2025-01-01T23:00:00+00:00",
+      "duplicate_timestamp_labels": 0,
+      "descending_adjacent_pairs": 0,
+      "gap_seconds": [
+        3600.0
+      ],
+      "approved_target_label_matches": 8784,
+      "approved_target_missing_label_count": 0,
+      "approved_target_missing_label_samples": [],
+      "outside_approved_target_label_count": 48,
+      "outside_approved_target_label_samples": [
+        "2023-12-31T00:00:00+00:00",
+        "2023-12-31T01:00:00+00:00",
+        "2023-12-31T02:00:00+00:00",
+        "2023-12-31T03:00:00+00:00"
+      ],
+      "quality_status": "NotReported"
+    },
+    {
+      "rows": 8832,
+      "total_missing": 0,
+      "total_nonfinite": 0,
+      "total_invalid_type": 0,
+      "total_negative": 0,
+      "total_zero": 0,
+      "total_valid": 8832,
+      "total_problem_samples": [],
+      "minimum": "74.2247",
+      "maximum": "349.8815",
+      "source_value_issue_counts": {},
+      "total_vs_source_sum_compared": 8832,
+      "max_abs_total_vs_source_sum_delta": "0",
+      "zone": "ES",
+      "mix": "Production",
+      "scope": "Lifecycle",
+      "distinct_timestamp_labels": 8832,
+      "first_label_utc": "2023-12-31T00:00:00+00:00",
+      "last_label_utc": "2025-01-01T23:00:00+00:00",
+      "duplicate_timestamp_labels": 0,
+      "descending_adjacent_pairs": 0,
+      "gap_seconds": [
+        3600.0
+      ],
+      "approved_target_label_matches": 8784,
+      "approved_target_missing_label_count": 0,
+      "approved_target_missing_label_samples": [],
+      "outside_approved_target_label_count": 48,
+      "outside_approved_target_label_samples": [
+        "2023-12-31T00:00:00+00:00",
+        "2023-12-31T01:00:00+00:00",
+        "2023-12-31T02:00:00+00:00",
+        "2023-12-31T03:00:00+00:00"
+      ],
+      "quality_status": "NotReported"
+    },
+    {
+      "rows": 8832,
+      "total_missing": 0,
+      "total_nonfinite": 0,
+      "total_invalid_type": 0,
+      "total_negative": 0,
+      "total_zero": 0,
+      "total_valid": 8832,
+      "total_problem_samples": [],
+      "minimum": "31.4005",
+      "maximum": "247.6589",
+      "source_value_issue_counts": {},
+      "total_vs_source_sum_compared": 8832,
+      "max_abs_total_vs_source_sum_delta": "0",
+      "zone": "ES",
+      "mix": "Production",
+      "scope": "Operational",
+      "distinct_timestamp_labels": 8832,
+      "first_label_utc": "2023-12-31T00:00:00+00:00",
+      "last_label_utc": "2025-01-01T23:00:00+00:00",
+      "duplicate_timestamp_labels": 0,
+      "descending_adjacent_pairs": 0,
+      "gap_seconds": [
+        3600.0
+      ],
+      "approved_target_label_matches": 8784,
+      "approved_target_missing_label_count": 0,
+      "approved_target_missing_label_samples": [],
+      "outside_approved_target_label_count": 48,
+      "outside_approved_target_label_samples": [
+        "2023-12-31T00:00:00+00:00",
+        "2023-12-31T01:00:00+00:00",
+        "2023-12-31T02:00:00+00:00",
+        "2023-12-31T03:00:00+00:00"
+      ],
+      "quality_status": "NotReported"
+    }
+  ],
+  "data_rows": 35328,
+  "duplicate_composite_keys": 0,
+  "formula_cells": 0,
+  "category_values": {
+    "bidding_zone_code": [
+      "ES"
+    ],
+    "electricity_flow": [
+      "Consumption",
+      "Production"
+    ],
+    "emission_type": [
+      "Lifecycle",
+      "Operational"
+    ],
+    "unit": [
+      "gCO2eqPerkWh"
+    ],
+    "aggregation_level": [
+      "Hourly"
+    ]
+  },
+  "raw_time_samples": [
+    {
+      "serial": "45291",
+      "label_utc": "2023-12-31T00:00:00+00:00",
+      "serial_residual_from_second_seconds": "0"
+    },
+    {
+      "serial": "45291.041666666664",
+      "label_utc": "2023-12-31T01:00:00+00:00",
+      "serial_residual_from_second_seconds": "2.30400E-7"
+    },
+    {
+      "serial": "45291.083333333336",
+      "label_utc": "2023-12-31T02:00:00+00:00",
+      "serial_residual_from_second_seconds": "2.30400E-7"
+    },
+    {
+      "serial": "45291.125",
+      "label_utc": "2023-12-31T03:00:00+00:00",
+      "serial_residual_from_second_seconds": "0.000"
+    }
+  ],
+  "max_serial_residual_from_second_seconds": "2.30400E-7",
+  "datetime_decoding": "UTC labels rendered at Dictionary-declared second precision from Decimal serials; not interval positioning",
+  "interval_position_not_established": true,
+  "original_unchanged": true
+}

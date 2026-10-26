@@ -1,0 +1,555 @@
+MODEL EXPLANATION: READ-ONLY NUMERICAL TRACE
+Observed UTC: 2026-10-26T11:54:51.875536+00:00
+hamburg_moorburg D0: 8760 h; delivery 3650000.000000 kg; 8760 active; 416.666666667 kg/active hour
+hamburg_moorburg D1: 8760 h; delivery 3650000.000000 kg; 4380 active; 833.333333333 kg/active hour
+hamburg_moorburg D2: 8760 h; delivery 3650000.000000 kg; 3120 active; 1169.871794872 kg/active hour
+hamburg_moorburg: raw weather 8784 rows; PV FLH 1114.937583972; wind FLH 2153.418495964; price mean 95.175452055 EUR2023/MWh; negative hours 301; factor flags {'false': 8736, 'true': 24}
+INPUT HOUR 2023-01-01 14:00:00+00:00
+Raw weather start: {'time': '2023-01-01T14:00', 'temperature_2m (°C)': 12.4, 'surface_pressure (hPa)': 1012.4, 'wind_speed_10m (m/s)': 5.5, 'shortwave_radiation (W/m²)': 72.0, 'direct_normal_irradiance (W/m²)': 185.7, 'diffuse_radiation (W/m²)': 44.0}
+Raw weather end: {'time': '2023-01-01T15:00', 'temperature_2m (°C)': 11.5, 'surface_pressure (hPa)': 1013.0, 'wind_speed_10m (m/s)': 5.14, 'shortwave_radiation (W/m²)': 25.0, 'direct_normal_irradiance (W/m²)': 146.0, 'diffuse_radiation (W/m²)': 15.0}
+Prepared midpoint: {'timestamp': '2023-01-01 14:30:00+00:00', 'temp_air': 11.95, 'ghi': 25, 'dni': 146.0, 'dhi': 15, 'wind_speed': 5.32, 'pressure': 101270.0}
+Prepared D2 input: {'timestamp': '2023-01-01 14:00:00+00:00', 'pv_capacity_factor': 0.0574685747155196, 'wind_capacity_factor': 0.436104656119891, 'electricity_price': 23.53, 'h2_demand': 0.0, 'grid_emission_factor': 157.9, 'regulatory_grid_emission_factor': 357.48}
+Physical weather start/end CSV rows 43/44; prepared input row 17
+huelva_la_rabida D0: 8760 h; delivery 3650000.000000 kg; 8760 active; 416.666666667 kg/active hour
+huelva_la_rabida D1: 8760 h; delivery 3650000.000000 kg; 4380 active; 833.333333333 kg/active hour
+huelva_la_rabida D2: 8760 h; delivery 3650000.000000 kg; 3120 active; 1169.871794872 kg/active hour
+huelva_la_rabida: raw weather 8784 rows; PV FLH 1902.598456010; wind FLH 1140.506443482; price mean 87.098423516 EUR2023/MWh; negative hours 0; factor flags {'false': 8760}
+INPUT HOUR 2023-01-01 14:00:00+00:00
+Raw weather start: {'time': '2023-01-01T14:00', 'temperature_2m (°C)': 18.9, 'surface_pressure (hPa)': 1019.2, 'wind_speed_10m (m/s)': 5.26, 'shortwave_radiation (W/m²)': 463.0, 'direct_normal_irradiance (W/m²)': 824.7, 'diffuse_radiation (W/m²)': 75.0}
+Raw weather end: {'time': '2023-01-01T15:00', 'temperature_2m (°C)': 18.7, 'surface_pressure (hPa)': 1019.0, 'wind_speed_10m (m/s)': 5.08, 'shortwave_radiation (W/m²)': 377.0, 'direct_normal_irradiance (W/m²)': 775.2, 'diffuse_radiation (W/m²)': 68.0}
+Prepared midpoint: {'timestamp': '2023-01-01 14:30:00+00:00', 'temp_air': 18.8, 'ghi': 377, 'dni': 775.2, 'dhi': 68, 'wind_speed': 5.17, 'pressure': 101910.0}
+Prepared D2 input: {'timestamp': '2023-01-01 14:00:00+00:00', 'pv_capacity_factor': 0.6370354305557641, 'wind_capacity_factor': 0.394686852549051, 'electricity_price': 0.01, 'h2_demand': 0.0, 'grid_emission_factor': 75.05, 'regulatory_grid_emission_factor': 194.76}
+Physical weather start/end CSV rows 43/44; prepared input row 17
+CURRENT JOB STATUS AT READ: {"job_id": "20261026_111414UTC_77f1bd7725d0", "state": "completed", "created_at_utc": "2026-10-26T11:14:15.960300+00:00", "completed_cases": 4, "total_cases": 4, "progress": 1, "solver": "scipy-highs", "current_case": {"study_id": "eu_2023", "site_id": "hamburg_moorburg", "profile_id": "D0", "last_completed": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261026_111414UTC_77f1bd7725d0\\runs\\000_D0\\runs\\baseline\\reference"}, "validation_status": "passed", "started_at_utc": "2026-10-26T11:14:17.179764+00:00", "worker_pid": 24356, "elapsed_seconds": 1478.953, "validation": [{"case_id": "baseline", "directory": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261026_111414UTC_77f1bd7725d0\\runs\\000_D0\\runs\\baseline", "all_checks_passed": true, "report_path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261026_111414UTC_77f1bd7725d0\\runs\\000_D0\\runs\\baseline\\validation\\validation_report.json"}], "finished_at_utc": "2026-10-26T11:38:56.143063+00:00"}
+
+RUN outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\off_grid
+Year 2023; solver scipy_highs_milp; status optimal; gap 0.0; software {'python': '3.11.15', 'pandas': '3.0.5', 'scipy': '1.17.1', 'gurobi': '13.0.3'}
+{'number_of_hours': np.int64(8760), 'objective_eur_per_year': np.float64(24116294.15126388), 'lcoh_eur_per_kg_h2': np.float64(6.607203877058598), 'annual_h2_delivered_kg': np.float64(3649999.999999999), 'annual_h2_produced_kg': np.float64(3668341.70854271), 'pv_capacity_mw': np.float64(81.23284176637884), 'wind_capacity_mw': np.float64(76.81832781398347), 'electrolyzer_capacity_mw': np.float64(48.63245642625893), 'compressor_capacity_mw': np.float64(1.6558193497511966), 'h2_storage_capacity_kg': np.float64(89397.15646452564), 'battery_energy_capacity_mwh': np.float64(0.0), 'battery_power_capacity_mw': np.float64(0.0), 'operational_emission_intensity_kg_co2e_per_kg_h2': np.float64(0.0), 'regulatory_emission_intensity_kg_co2e_per_kg_h2': np.float64(0.0)}
+SAVED VALIDATOR outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\validation\validation_checks.csv rows=344 failed=0
+
+RUN outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_hourly
+Year 2023; solver scipy_highs_milp; status optimal; gap 0.0; software {'python': '3.11.15', 'pandas': '3.0.5', 'scipy': '1.17.1', 'gurobi': '13.0.3'}
+{'number_of_hours': np.int64(8760), 'objective_eur_per_year': np.float64(23922246.84453789), 'lcoh_eur_per_kg_h2': np.float64(6.554040231380247), 'annual_h2_delivered_kg': np.float64(3649999.999999999), 'annual_h2_produced_kg': np.float64(3668341.708542712), 'pv_capacity_mw': np.float64(80.91873183613443), 'wind_capacity_mw': np.float64(76.6485773186199), 'electrolyzer_capacity_mw': np.float64(48.80894651711776), 'compressor_capacity_mw': np.float64(1.6618284171304376), 'h2_storage_capacity_kg': np.float64(89639.33544944673), 'battery_energy_capacity_mwh': np.float64(0.0), 'battery_power_capacity_mw': np.float64(0.0), 'operational_emission_intensity_kg_co2e_per_kg_h2': np.float64(0.5565827038800366), 'regulatory_emission_intensity_kg_co2e_per_kg_h2': np.float64(0.0)}
+SAVED VALIDATOR outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\validation\validation_checks.csv rows=344 failed=0
+
+RUN outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_monthly
+Year 2023; solver scipy_highs_milp; status optimal; gap 0.0; software {'python': '3.11.15', 'pandas': '3.0.5', 'scipy': '1.17.1', 'gurobi': '13.0.3'}
+{'number_of_hours': np.int64(8760), 'objective_eur_per_year': np.float64(19148200.86315751), 'lcoh_eur_per_kg_h2': np.float64(5.246082428262333), 'annual_h2_delivered_kg': np.float64(3649999.999999999), 'annual_h2_produced_kg': np.float64(3668341.708542712), 'pv_capacity_mw': np.float64(91.98906910449256), 'wind_capacity_mw': np.float64(54.69363816766248), 'electrolyzer_capacity_mw': np.float64(42.48912900602422), 'compressor_capacity_mw': np.float64(1.446653678062253), 'h2_storage_capacity_kg': np.float64(17512.388736403747), 'battery_energy_capacity_mwh': np.float64(0.0), 'battery_power_capacity_mw': np.float64(0.0), 'operational_emission_intensity_kg_co2e_per_kg_h2': np.float64(2.8306965638022388), 'regulatory_emission_intensity_kg_co2e_per_kg_h2': np.float64(0.0)}
+SAVED VALIDATOR outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\validation\validation_checks.csv rows=344 failed=0
+
+RUN outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\reference
+Year 2023; solver scipy_highs_milp; status optimal; gap 0.0; software {'python': '3.11.15', 'pandas': '3.0.5', 'scipy': '1.17.1', 'gurobi': '13.0.3'}
+{'number_of_hours': np.int64(8760), 'objective_eur_per_year': np.float64(17323572.06930929), 'lcoh_eur_per_kg_h2': np.float64(4.746184128577889), 'annual_h2_delivered_kg': np.float64(3649999.999999999), 'annual_h2_produced_kg': np.float64(3668341.708542713), 'pv_capacity_mw': np.float64(84.57882221158997), 'wind_capacity_mw': np.float64(7.604419045028917), 'electrolyzer_capacity_mw': np.float64(48.00501059066019), 'compressor_capacity_mw': np.float64(1.6344563129677157), 'h2_storage_capacity_kg': np.float64(13053.08926625297), 'battery_energy_capacity_mwh': np.float64(0.0), 'battery_power_capacity_mw': np.float64(0.0), 'operational_emission_intensity_kg_co2e_per_kg_h2': np.float64(7.511298567816808), 'regulatory_emission_intensity_kg_co2e_per_kg_h2': np.float64(10.249660344450575)}
+RESULT SAMPLE CSV ROW 17
+{'timestamp': '2023-01-01 14:00:00+00:00', 'pv_available_mwh': 4.860624363617407, 'pv_generation_mwh': 4.860624363617407, 'pv_self_consumption_mwh': 4.860624363617407, 'pv_curtailment_mwh': 0.0, 'wind_available_mwh': 3.3163225526238858, 'wind_generation_mwh': 3.3163225526238858, 'wind_self_consumption_mwh': 3.3163225526238858, 'wind_curtailment_mwh': 0.0, 'grid_import_mwh': 14.556512045232711, 'renewable_surplus_mwh': 0.0, 'eligible_renewable_electricity_mwh': 8.176946916241292, 'rf_nbo_electricity_mwh': 22.733458961474003, 'electrolyzer_electricity_mwh': 21.984924623115543, 'compressor_electricity_mwh': 0.7485343383584577, 'h2_production_kg': 418.7604690117247, 'h2_after_compression_kg': 416.66666666666606, 'h2_loss_kg': 2.0938023450586254, 'h2_demand_kg': 416.6666666666666, 'h2_storage_level_kg': 13053.08926625297, 'electricity_price_eur_per_mwh': 23.53, 'regulatory_grid_emission_factor_kg_co2e_per_mwh': 357.48, 'grid_emission_factor_kg_co2e_per_mwh': 157.9, 'battery_charge_mwh': 0.0, 'battery_discharge_mwh': 0.0, 'battery_energy_mwh': 0.0, 'battery_charge_mode': 0.0, 'battery_qualified_charge_mwh': 0.0, 'battery_qualified_discharge_mwh': 0.0, 'battery_qualified_energy_mwh': 0.0, 'battery_loss_mwh': 0.0, 'battery_original_balance_residual_mwh': 0.0, 'red_required_electricity_mwh': 22.733458961474003, 'red_eligible_electricity_mwh': 8.176946916241292, 'battery_grid_charge_mwh': 0.0, 'battery_co2_charge_kg_co2e': 0.0, 'battery_co2_known_stock_kg_co2e': 0.0, 'battery_unknown_origin_energy_mwh': 0.0, 'battery_grid_origin_energy_mwh': 0.0, 'battery_co2_discharge_known_kg_co2e': 0.0, 'battery_co2_loss_known_kg_co2e': 0.0, 'battery_co2_charge_loss_kg_co2e': 0.0, 'battery_co2_standby_loss_known_kg_co2e': 0.0, 'battery_co2_discharge_loss_known_kg_co2e': 0.0, 'battery_unknown_origin_discharge_mwh': 0.0, 'battery_co2_stock_kg_co2e': 0.0, 'battery_co2_intensity_kg_co2e_per_mwh': nan, 'battery_co2_stock_complete': True, 'battery_co2_cumulative_charge_kg_co2e': 0.0, 'battery_co2_account_method': 'hourly_grid_contribution_proportional_bus_and_stock_v1', 'operational_grid_emissions_kg_co2e': 2298.473251942245, 'regulatory_non_renewable_electricity_mwh': 14.556512045232711, 'regulatory_renewable_electricity_mwh': 8.176946916241292, 'regulatory_emissions_kg_co2e': 5203.66192592979}
+PREVIOUS H2 STOCK 13053.08926625297
+COST CONTRIBUTIONS {'pv_annualized_capex_eur_per_year': 3152360.229694834, 'pv_fixed_opex_eur_per_year': 1277140.2153950084, 'pv_variable_opex_eur_per_year': 0.0, 'wind_annualized_capex_eur_per_year': 637477.2295839487, 'wind_fixed_opex_eur_per_year': 172164.04717945468, 'wind_variable_opex_eur_per_year': 113039.4939589578, 'electrolyzer_annualized_capex_eur_per_year': 3301000.93073332, 'electrolyzer_fixed_opex_eur_per_year': 969701.2139313358, 'compressor_annualized_capex_eur_per_year': 640396.0641538888, 'compressor_fixed_opex_eur_per_year': 299268.95090438874, 'h2_storage_annualized_capex_eur_per_year': 568381.103483472, 'h2_storage_fixed_opex_eur_per_year': 191488.81953593105, 'grid_electricity_eur_per_year': 5809079.398895454, 'water_eur_per_year': 192074.37185929643, 'battery_energy_capital_eur_per_year': 0.0, 'battery_energy_replacement_eur_per_year': 0.0, 'battery_energy_fixed_opex_eur_per_year': 0.0, 'battery_power_capital_eur_per_year': 0.0, 'battery_power_replacement_eur_per_year': 0.0, 'battery_power_fixed_opex_eur_per_year': 0.0}
+CURRENT/FROZEN CODE opt_hydrogen_functions.py equal=True SHA256=52fd75e73ecf2b436cc497b9dd0825078efd7e647e08da4c36efa22fd6761ce5
+CURRENT/FROZEN CODE h2_battery.py equal=True SHA256=3650c71e59db3eefd90b8d590f218e5c48bc20bbceadfa365904a3821f1ac273
+CURRENT/FROZEN CODE h2_battery_carbon.py equal=True SHA256=c0a6a9516dd68a9db4a71612eba6d92a7c31909ca6ad36c561b2830a96d4878d
+CURRENT/FROZEN CODE config_h2.py equal=True SHA256=bcc0524bcbe282c8b4a83bb4fddafee0808273409474a0ec9c064b2a787a25fc
+CURRENT/FROZEN CODE eu_site_configuration.py equal=True SHA256=561fcce1fdbf6cde42e7f636006a1a48d8dfd425912fc37aa892cfd3f289ba6a
+CURRENT/FROZEN CODE run_single_site_h2.py equal=True SHA256=ccf2624c947a2a499f8a87a98546771cef425b600ded5916f22a1e8dfbb75aa2
+SAVED VALIDATOR outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\validation\validation_checks.csv rows=344 failed=0
+
+RUN outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\off_grid
+Year 2024; solver scipy_highs_milp; status optimal; gap 0.0; software {'python': '3.11.15', 'pandas': '3.0.5', 'scipy': '1.17.1', 'gurobi': '13.0.3'}
+{'number_of_hours': np.int64(8784), 'objective_eur_per_year': np.float64(26489416.82993161), 'lcoh_eur_per_kg_h2': np.float64(7.257374473953866), 'annual_h2_delivered_kg': np.float64(3650000.0), 'annual_h2_produced_kg': np.float64(3668341.70854272), 'pv_capacity_mw': np.float64(91.51412683362456), 'wind_capacity_mw': np.float64(73.79512465510687), 'electrolyzer_capacity_mw': np.float64(49.50207293960151), 'compressor_capacity_mw': np.float64(1.6854277215150033), 'h2_storage_capacity_kg': np.float64(126264.0192349564), 'battery_energy_capacity_mwh': np.float64(0.0), 'battery_power_capacity_mw': np.float64(0.0), 'operational_emission_intensity_kg_co2e_per_kg_h2': np.float64(0.0), 'regulatory_emission_intensity_kg_co2e_per_kg_h2': np.float64(0.0)}
+SAVED VALIDATOR outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\validation\validation_checks.csv rows=344 failed=0
+
+RUN outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_hourly
+Year 2024; solver scipy_highs_milp; status optimal; gap 0.0; software {'python': '3.11.15', 'pandas': '3.0.5', 'scipy': '1.17.1', 'gurobi': '13.0.3'}
+{'number_of_hours': np.int64(8784), 'objective_eur_per_year': np.float64(26228429.732060965), 'lcoh_eur_per_kg_h2': np.float64(7.185871159468758), 'annual_h2_delivered_kg': np.float64(3650000.0), 'annual_h2_produced_kg': np.float64(3668341.7085427153), 'pv_capacity_mw': np.float64(91.14501322770218), 'wind_capacity_mw': np.float64(73.65277073501997), 'electrolyzer_capacity_mw': np.float64(49.664446365391065), 'compressor_capacity_mw': np.float64(1.690956150059743), 'h2_storage_capacity_kg': np.float64(126536.64048753728), 'battery_energy_capacity_mwh': np.float64(0.0), 'battery_power_capacity_mw': np.float64(0.0), 'operational_emission_intensity_kg_co2e_per_kg_h2': np.float64(0.745977313406146), 'regulatory_emission_intensity_kg_co2e_per_kg_h2': np.float64(0.0)}
+SAVED VALIDATOR outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\validation\validation_checks.csv rows=344 failed=0
+
+RUN outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_monthly
+Year 2024; solver scipy_highs_milp; status optimal; gap 0.0; software {'python': '3.11.15', 'pandas': '3.0.5', 'scipy': '1.17.1', 'gurobi': '13.0.3'}
+{'number_of_hours': np.int64(8784), 'objective_eur_per_year': np.float64(20308856.698685367), 'lcoh_eur_per_kg_h2': np.float64(5.56407032840695), 'annual_h2_delivered_kg': np.float64(3650000.0), 'annual_h2_produced_kg': np.float64(3668341.7085427134), 'pv_capacity_mw': np.float64(84.90231673546067), 'wind_capacity_mw': np.float64(76.44803032679947), 'electrolyzer_capacity_mw': np.float64(38.65537610517928), 'compressor_capacity_mw': np.float64(1.31612351977158), 'h2_storage_capacity_kg': np.float64(15641.026628871206), 'battery_energy_capacity_mwh': np.float64(0.0), 'battery_power_capacity_mw': np.float64(0.0), 'operational_emission_intensity_kg_co2e_per_kg_h2': np.float64(2.7548012359597664), 'regulatory_emission_intensity_kg_co2e_per_kg_h2': np.float64(0.0)}
+SAVED VALIDATOR outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\validation\validation_checks.csv rows=344 failed=0
+
+RUN outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\reference
+Year 2024; solver scipy_highs_milp; status optimal; gap 0.0; software {'python': '3.11.15', 'pandas': '3.0.5', 'scipy': '1.17.1', 'gurobi': '13.0.3'}
+{'number_of_hours': np.int64(8784), 'objective_eur_per_year': np.float64(15403958.491146926), 'lcoh_eur_per_kg_h2': np.float64(4.220262600314226), 'annual_h2_delivered_kg': np.float64(3650000.0), 'annual_h2_produced_kg': np.float64(3668341.7085427134), 'pv_capacity_mw': np.float64(0.0), 'wind_capacity_mw': np.float64(0.0), 'electrolyzer_capacity_mw': np.float64(43.13086529125068), 'compressor_capacity_mw': np.float64(1.4685032706306775), 'h2_storage_capacity_kg': np.float64(11062.587715369236), 'battery_energy_capacity_mwh': np.float64(0.0), 'battery_power_capacity_mw': np.float64(0.0), 'operational_emission_intensity_kg_co2e_per_kg_h2': np.float64(12.703604329679813), 'regulatory_emission_intensity_kg_co2e_per_kg_h2': np.float64(19.504216582914573)}
+SAVED VALIDATOR outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\validation\validation_checks.csv rows=344 failed=0
+
+RUN outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\off_grid
+Year 2024; solver scipy_highs; status optimal; gap 0.0; software {'python': '3.11.15', 'pandas': '3.0.5', 'scipy': '1.17.1', 'gurobi': '13.0.3'}
+{'number_of_hours': np.int64(8784), 'objective_eur_per_year': np.float64(23621511.11030287), 'lcoh_eur_per_kg_h2': np.float64(6.471646879535033), 'annual_h2_delivered_kg': np.float64(3650000.0), 'annual_h2_produced_kg': np.float64(3668341.708542716), 'pv_capacity_mw': np.float64(151.03194752772984), 'wind_capacity_mw': np.float64(10.43525132294244), 'electrolyzer_capacity_mw': np.float64(75.7829368095508), 'compressor_capacity_mw': np.float64(2.580228562801372), 'h2_storage_capacity_kg': np.float64(34000.227554251105), 'operational_emission_intensity_kg_co2e_per_kg_h2': np.float64(0.0), 'regulatory_emission_intensity_kg_co2e_per_kg_h2': np.float64(0.0)}
+SAVED VALIDATOR outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\validation\validation_checks.csv rows=152 failed=0
+
+RUN outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_hourly
+Year 2024; solver scipy_highs; status optimal; gap 0.0; software {'python': '3.11.15', 'pandas': '3.0.5', 'scipy': '1.17.1', 'gurobi': '13.0.3'}
+{'number_of_hours': np.int64(8784), 'objective_eur_per_year': np.float64(23614045.471263275), 'lcoh_eur_per_kg_h2': np.float64(6.46960149897624), 'annual_h2_delivered_kg': np.float64(3650000.0), 'annual_h2_produced_kg': np.float64(3668341.708542716), 'pv_capacity_mw': np.float64(151.03194752772978), 'wind_capacity_mw': np.float64(10.435251322942452), 'electrolyzer_capacity_mw': np.float64(75.78293680955075), 'compressor_capacity_mw': np.float64(2.58022856280137), 'h2_storage_capacity_kg': np.float64(34000.22755425116), 'operational_emission_intensity_kg_co2e_per_kg_h2': np.float64(0.5145079197596814), 'regulatory_emission_intensity_kg_co2e_per_kg_h2': np.float64(0.0)}
+SAVED VALIDATOR outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\validation\validation_checks.csv rows=152 failed=0
+
+RUN outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_monthly
+Year 2024; solver scipy_highs; status optimal; gap 0.0; software {'python': '3.11.15', 'pandas': '3.0.5', 'scipy': '1.17.1', 'gurobi': '13.0.3'}
+{'number_of_hours': np.int64(8784), 'objective_eur_per_year': np.float64(17753632.411986727), 'lcoh_eur_per_kg_h2': np.float64(4.864008879996364), 'annual_h2_delivered_kg': np.float64(3650000.0), 'annual_h2_produced_kg': np.float64(3668341.708542715), 'pv_capacity_mw': np.float64(138.63252796270174), 'wind_capacity_mw': np.float64(0.0), 'electrolyzer_capacity_mw': np.float64(48.08801766572746), 'compressor_capacity_mw': np.float64(1.6372825062378633), 'h2_storage_capacity_kg': np.float64(9449.84487910915), 'operational_emission_intensity_kg_co2e_per_kg_h2': np.float64(1.3086895222016934), 'regulatory_emission_intensity_kg_co2e_per_kg_h2': np.float64(0.0)}
+SAVED VALIDATOR outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\validation\validation_checks.csv rows=152 failed=0
+
+RUN outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\reference
+Year 2024; solver scipy_highs; status optimal; gap 0.0; software {'python': '3.11.15', 'pandas': '3.0.5', 'scipy': '1.17.1', 'gurobi': '13.0.3'}
+{'number_of_hours': np.int64(8784), 'objective_eur_per_year': np.float64(14193372.926631369), 'lcoh_eur_per_kg_h2': np.float64(3.888595322364758), 'annual_h2_delivered_kg': np.float64(3650000.0), 'annual_h2_produced_kg': np.float64(3668341.708542714), 'pv_capacity_mw': np.float64(43.46674035532256), 'wind_capacity_mw': np.float64(0.0), 'electrolyzer_capacity_mw': np.float64(33.14919358872817), 'compressor_capacity_mw': np.float64(1.1286511150447922), 'h2_storage_capacity_kg': np.float64(6116.056613283957), 'operational_emission_intensity_kg_co2e_per_kg_h2': np.float64(3.1809215095228085), 'regulatory_emission_intensity_kg_co2e_per_kg_h2': np.float64(7.357254740947016)}
+SAVED VALIDATOR outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\validation\validation_checks.csv rows=152 failed=0
+
+RUN outputs_h2\namibia_case_study\scenarios_wacc11\S0_reference
+Year legacy; solver scipy_highs; status optimal; gap 0.0; software {'python': '3.11.15', 'pandas': '3.0.5', 'scipy': '1.17.1', 'gurobi': '13.0.3'}
+{'number_of_hours': np.int64(8760), 'objective_eur_per_year': np.float64(25424933.950150285), 'lcoh_eur_per_kg_h2': np.float64(6.965735328808298), 'annual_h2_delivered_kg': np.float64(3650000.0), 'annual_h2_produced_kg': np.float64(3668341.708542714), 'pv_capacity_mw': np.float64(36.49663991773144), 'wind_capacity_mw': np.float64(0.0), 'electrolyzer_capacity_mw': np.float64(24.67801792339191), 'compressor_capacity_mw': np.float64(0.8402277531059624), 'h2_storage_capacity_kg': np.float64(274.89372089916435), 'operational_emission_intensity_kg_co2e_per_kg_h2': np.float64(7.495903636612901), 'regulatory_emission_intensity_kg_co2e_per_kg_h2': np.float64(7.495903636612901)}
+SAVED VALIDATOR outputs_h2\namibia_case_study\scenarios_wacc11\validation\validation_checks.csv rows=61 failed=0
+
+RUN outputs_h2\namibia_case_study\scenarios_wacc11\S1_red_monthly
+Year legacy; solver scipy_highs; status optimal; gap 0.0; software {'python': '3.11.15', 'pandas': '3.0.5', 'scipy': '1.17.1', 'gurobi': '13.0.3'}
+{'number_of_hours': np.int64(8760), 'objective_eur_per_year': np.float64(25669967.29569689), 'lcoh_eur_per_kg_h2': np.float64(7.032867752245725), 'annual_h2_delivered_kg': np.float64(3650000.0), 'annual_h2_produced_kg': np.float64(3668341.708542714), 'pv_capacity_mw': np.float64(97.2650735553326), 'wind_capacity_mw': np.float64(0.0), 'electrolyzer_capacity_mw': np.float64(61.40417401298196), 'compressor_capacity_mw': np.float64(2.090665924727719), 'h2_storage_capacity_kg': np.float64(5729.176175389057), 'operational_emission_intensity_kg_co2e_per_kg_h2': np.float64(0.4743749433585559), 'regulatory_emission_intensity_kg_co2e_per_kg_h2': np.float64(0.0)}
+SAVED VALIDATOR outputs_h2\namibia_case_study\scenarios_wacc11\validation\validation_checks.csv rows=61 failed=0
+
+RUN outputs_h2\namibia_case_study\scenarios_wacc11\S2_red_hourly
+Year legacy; solver scipy_highs; status optimal; gap 0.0; software {'python': '3.11.15', 'pandas': '3.0.5', 'scipy': '1.17.1', 'gurobi': '13.0.3'}
+{'number_of_hours': np.int64(8760), 'objective_eur_per_year': np.float64(27108153.558040567), 'lcoh_eur_per_kg_h2': np.float64(7.42689138576454), 'annual_h2_delivered_kg': np.float64(3650000.0), 'annual_h2_produced_kg': np.float64(3668341.708542713), 'pv_capacity_mw': np.float64(102.72711875388394), 'wind_capacity_mw': np.float64(0.0), 'electrolyzer_capacity_mw': np.float64(63.8707073986486), 'compressor_capacity_mw': np.float64(2.1746455138111305), 'h2_storage_capacity_kg': np.float64(18482.348287479992), 'operational_emission_intensity_kg_co2e_per_kg_h2': np.float64(-8.993719011538804e-18), 'regulatory_emission_intensity_kg_co2e_per_kg_h2': np.float64(0.0)}
+SAVED VALIDATOR outputs_h2\namibia_case_study\scenarios_wacc11\validation\validation_checks.csv rows=61 failed=0
+
+CHECKS
+PASS | original hash emissions_DE_2022 | max_abs=0 | tolerance=0
+PASS | original hash emissions_DE_2023 | max_abs=0 | tolerance=0
+PASS | original hash emissions_ES_2022 | max_abs=0 | tolerance=0
+PASS | original hash emissions_ES_2023 | max_abs=0 | tolerance=0
+PASS | original hash weather_DE | max_abs=0 | tolerance=0
+PASS | original hash weather_ES | max_abs=0 | tolerance=0
+PASS | original hash prices_DE | max_abs=0 | tolerance=0
+PASS | original hash prices_ES | max_abs=0 | tolerance=0
+PASS | original hash prices_ES_parent | max_abs=0 | tolerance=0
+PASS | hamburg_moorburg midpoint timestamps | max_abs=0 | tolerance=0
+PASS | hamburg_moorburg weather temp_air | max_abs=3.5527136788e-15 | tolerance=1e-08
+PASS | hamburg_moorburg weather pressure | max_abs=1.45519152284e-11 | tolerance=1e-08
+PASS | hamburg_moorburg weather wind_speed | max_abs=1.7763568394e-15 | tolerance=1e-08
+PASS | hamburg_moorburg weather ghi | max_abs=0 | tolerance=1e-09
+PASS | hamburg_moorburg weather dni | max_abs=1.13686837722e-13 | tolerance=1e-09
+PASS | hamburg_moorburg weather dhi | max_abs=0 | tolerance=1e-09
+PASS | hamburg_moorburg ordered local price starts | max_abs=0 | tolerance=0
+PASS | hamburg_moorburgD0 input timestamps | max_abs=0 | tolerance=0
+PASS | hamburg_moorburgD0 price transfer | max_abs=1.42108547152e-14 | tolerance=1e-09
+PASS | hamburg_moorburgD0 factor transfer | max_abs=0 | tolerance=1e-09
+PASS | hamburg_moorburgD0 demand | max_abs=5.68434188608e-14 | tolerance=1e-08
+PASS | hamburg_moorburgD0 annual delivery | max_abs=9.31322574615e-10 | tolerance=1e-06
+PASS | hamburg_moorburgD1 input timestamps | max_abs=0 | tolerance=0
+PASS | hamburg_moorburgD1 price transfer | max_abs=1.42108547152e-14 | tolerance=1e-09
+PASS | hamburg_moorburgD1 factor transfer | max_abs=0 | tolerance=1e-09
+PASS | hamburg_moorburgD1 demand | max_abs=1.13686837722e-13 | tolerance=1e-08
+PASS | hamburg_moorburgD1 annual delivery | max_abs=4.65661287308e-10 | tolerance=1e-06
+PASS | hamburg_moorburgD1 same renewable profiles | max_abs=0 | tolerance=1e-12
+PASS | hamburg_moorburgD2 input timestamps | max_abs=0 | tolerance=0
+PASS | hamburg_moorburgD2 price transfer | max_abs=1.42108547152e-14 | tolerance=1e-09
+PASS | hamburg_moorburgD2 factor transfer | max_abs=0 | tolerance=1e-09
+PASS | hamburg_moorburgD2 demand | max_abs=2.27373675443e-13 | tolerance=1e-08
+PASS | hamburg_moorburgD2 annual delivery | max_abs=9.31322574615e-10 | tolerance=1e-06
+PASS | hamburg_moorburgD2 same renewable profiles | max_abs=0 | tolerance=1e-12
+PASS | huelva_la_rabida midpoint timestamps | max_abs=0 | tolerance=0
+PASS | huelva_la_rabida weather temp_air | max_abs=7.1054273576e-15 | tolerance=1e-08
+PASS | huelva_la_rabida weather pressure | max_abs=1.45519152284e-11 | tolerance=1e-08
+PASS | huelva_la_rabida weather wind_speed | max_abs=1.7763568394e-15 | tolerance=1e-08
+PASS | huelva_la_rabida weather ghi | max_abs=0 | tolerance=1e-09
+PASS | huelva_la_rabida weather dni | max_abs=1.13686837722e-13 | tolerance=1e-09
+PASS | huelva_la_rabida weather dhi | max_abs=0 | tolerance=1e-09
+PASS | huelva_la_rabida UTC price starts | max_abs=0 | tolerance=0
+PASS | huelva_la_rabida subset in supplied parent | max_abs=0 | tolerance=0
+PASS | huelva_la_rabidaD0 input timestamps | max_abs=0 | tolerance=0
+PASS | huelva_la_rabidaD0 price transfer | max_abs=1.42108547152e-14 | tolerance=1e-09
+PASS | huelva_la_rabidaD0 factor transfer | max_abs=0 | tolerance=1e-09
+PASS | huelva_la_rabidaD0 demand | max_abs=5.68434188608e-14 | tolerance=1e-08
+PASS | huelva_la_rabidaD0 annual delivery | max_abs=9.31322574615e-10 | tolerance=1e-06
+PASS | huelva_la_rabidaD1 input timestamps | max_abs=0 | tolerance=0
+PASS | huelva_la_rabidaD1 price transfer | max_abs=1.42108547152e-14 | tolerance=1e-09
+PASS | huelva_la_rabidaD1 factor transfer | max_abs=0 | tolerance=1e-09
+PASS | huelva_la_rabidaD1 demand | max_abs=1.13686837722e-13 | tolerance=1e-08
+PASS | huelva_la_rabidaD1 annual delivery | max_abs=4.65661287308e-10 | tolerance=1e-06
+PASS | huelva_la_rabidaD1 same renewable profiles | max_abs=0 | tolerance=1e-12
+PASS | huelva_la_rabidaD2 input timestamps | max_abs=0 | tolerance=0
+PASS | huelva_la_rabidaD2 price transfer | max_abs=1.42108547152e-14 | tolerance=1e-09
+PASS | huelva_la_rabidaD2 factor transfer | max_abs=0 | tolerance=1e-09
+PASS | huelva_la_rabidaD2 demand | max_abs=2.27373675443e-13 | tolerance=1e-08
+PASS | huelva_la_rabidaD2 annual delivery | max_abs=9.31322574615e-10 | tolerance=1e-06
+PASS | huelva_la_rabidaD2 same renewable profiles | max_abs=0 | tolerance=1e-12
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\off_grid electricity balance | max_abs=2.77560197048e-11 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\off_grid H2 storage balance | max_abs=1.9321646505e-09 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\off_grid electrolysis | max_abs=1.42108547152e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\off_grid compression | max_abs=6.66133814775e-16 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\off_grid available pv | max_abs=7.1054273576e-15 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\off_grid curtailment pv | max_abs=1.46549439251e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\off_grid available wind | max_abs=7.1054273576e-15 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\off_grid curtailment wind | max_abs=1.42108547152e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\off_grid grid cost | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\off_grid annual delivery | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\off_grid annual emission | max_abs=0 | tolerance=0.0001
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\off_grid LCOH | max_abs=8.881784197e-16 | tolerance=1e-10
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\off_grid sum exported cost contributions | max_abs=3.72529029846e-09 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\off_grid annuity pv | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\off_grid annuity wind | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\off_grid annuity electrolyzer | max_abs=4.65661287308e-10 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\off_grid annuity compressor | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\off_grid annuity h2_storage | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\off_grid battery balance | max_abs=0 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_hourly electricity balance | max_abs=1.63101088191e-10 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_hourly H2 storage balance | max_abs=1.56830992637e-10 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_hourly electrolysis | max_abs=1.42108547152e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_hourly compression | max_abs=6.66133814775e-16 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_hourly available pv | max_abs=7.1054273576e-15 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_hourly curtailment pv | max_abs=2.84217094304e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_hourly available wind | max_abs=7.1054273576e-15 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_hourly curtailment wind | max_abs=5.25801624462e-13 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_hourly grid cost | max_abs=6.2573235482e-09 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_hourly annual delivery | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_hourly annual emission | max_abs=4.42378222942e-09 | tolerance=0.0001
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_hourly LCOH | max_abs=8.881784197e-16 | tolerance=1e-10
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_hourly sum exported cost contributions | max_abs=3.72529029846e-09 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_hourly annuity pv | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_hourly annuity wind | max_abs=9.31322574615e-10 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_hourly annuity electrolyzer | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_hourly annuity compressor | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_hourly annuity h2_storage | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_hourly battery balance | max_abs=0 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_hourly correlation deficiency | max_abs=1.68576264059e-11 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_monthly electricity balance | max_abs=4.20802281909e-13 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_monthly H2 storage balance | max_abs=6.11805717199e-10 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_monthly electrolysis | max_abs=1.42108547152e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_monthly compression | max_abs=4.4408920985e-16 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_monthly available pv | max_abs=2.13162820728e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_monthly curtailment pv | max_abs=2.13162820728e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_monthly available wind | max_abs=7.1054273576e-15 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_monthly curtailment wind | max_abs=1.42108547152e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_monthly grid cost | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_monthly annual delivery | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_monthly annual emission | max_abs=0 | tolerance=0.0001
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_monthly LCOH | max_abs=0 | tolerance=1e-10
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_monthly sum exported cost contributions | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_monthly annuity pv | max_abs=4.65661287308e-10 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_monthly annuity wind | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_monthly annuity electrolyzer | max_abs=4.65661287308e-10 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_monthly annuity compressor | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_monthly annuity h2_storage | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_monthly battery balance | max_abs=0 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_monthly correlation deficiency | max_abs=4.60467219909e-11 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\reference electricity balance | max_abs=2.33146835171e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\reference H2 storage balance | max_abs=3.16617843055e-11 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\reference electrolysis | max_abs=1.42108547152e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\reference compression | max_abs=4.4408920985e-16 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\reference available pv | max_abs=7.1054273576e-15 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\reference curtailment pv | max_abs=1.59872115546e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\reference available wind | max_abs=8.881784197e-16 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\reference curtailment wind | max_abs=8.881784197e-16 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\reference grid cost | max_abs=9.31322574615e-10 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\reference annual delivery | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\reference annual emission | max_abs=0 | tolerance=0.0001
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\reference LCOH | max_abs=0 | tolerance=1e-10
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\reference sum exported cost contributions | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\reference annuity pv | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\reference annuity wind | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\reference annuity electrolyzer | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\reference annuity compressor | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\reference annuity h2_storage | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\reference battery balance | max_abs=0 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\off_grid electricity balance | max_abs=1.70974345792e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\off_grid H2 storage balance | max_abs=8.49638581712e-10 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\off_grid electrolysis | max_abs=1.42108547152e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\off_grid compression | max_abs=6.66133814775e-16 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\off_grid available pv | max_abs=7.1054273576e-15 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\off_grid curtailment pv | max_abs=2.84217094304e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\off_grid available wind | max_abs=7.1054273576e-15 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\off_grid curtailment wind | max_abs=1.44328993201e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\off_grid grid cost | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\off_grid annual delivery | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\off_grid annual emission | max_abs=0 | tolerance=0.0001
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\off_grid LCOH | max_abs=0 | tolerance=1e-10
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\off_grid sum exported cost contributions | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\off_grid annuity pv | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\off_grid annuity wind | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\off_grid annuity electrolyzer | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\off_grid annuity compressor | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\off_grid annuity h2_storage | max_abs=9.31322574615e-10 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\off_grid battery balance | max_abs=0 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_hourly electricity balance | max_abs=1.25286891972e-10 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_hourly H2 storage balance | max_abs=2.54232190855e-09 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_hourly electrolysis | max_abs=1.42108547152e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_hourly compression | max_abs=6.66133814775e-16 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_hourly available pv | max_abs=7.1054273576e-15 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_hourly curtailment pv | max_abs=2.13162820728e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_hourly available wind | max_abs=7.1054273576e-15 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_hourly curtailment wind | max_abs=1.42108547152e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_hourly grid cost | max_abs=2.59024091065e-09 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_hourly annual delivery | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_hourly annual emission | max_abs=1.02445483208e-08 | tolerance=0.0001
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_hourly LCOH | max_abs=0 | tolerance=1e-10
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_hourly sum exported cost contributions | max_abs=3.72529029846e-09 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_hourly annuity pv | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_hourly annuity wind | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_hourly annuity electrolyzer | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_hourly annuity compressor | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_hourly annuity h2_storage | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_hourly battery balance | max_abs=0 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_hourly correlation deficiency | max_abs=4.1920245053e-11 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_monthly electricity balance | max_abs=6.37268016135e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_monthly H2 storage balance | max_abs=4.26894075645e-11 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_monthly electrolysis | max_abs=1.06581410364e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_monthly compression | max_abs=4.4408920985e-16 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_monthly available pv | max_abs=7.1054273576e-15 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_monthly curtailment pv | max_abs=2.84217094304e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_monthly available wind | max_abs=7.1054273576e-15 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_monthly curtailment wind | max_abs=1.42108547152e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_monthly grid cost | max_abs=2.32830643654e-10 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_monthly annual delivery | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_monthly annual emission | max_abs=0 | tolerance=0.0001
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_monthly LCOH | max_abs=0 | tolerance=1e-10
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_monthly sum exported cost contributions | max_abs=3.72529029846e-09 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_monthly annuity pv | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_monthly annuity wind | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_monthly annuity electrolyzer | max_abs=4.65661287308e-10 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_monthly annuity compressor | max_abs=5.82076609135e-11 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_monthly annuity h2_storage | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_monthly battery balance | max_abs=0 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_monthly correlation deficiency | max_abs=6.68132216219e-11 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\reference electricity balance | max_abs=8.881784197e-15 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\reference H2 storage balance | max_abs=8.35598257254e-12 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\reference electrolysis | max_abs=7.1054273576e-15 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\reference compression | max_abs=4.4408920985e-16 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\reference available pv | max_abs=0 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\reference curtailment pv | max_abs=0 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\reference available wind | max_abs=0 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\reference curtailment wind | max_abs=0 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\reference grid cost | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\reference annual delivery | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\reference annual emission | max_abs=7.45058059692e-09 | tolerance=0.0001
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\reference LCOH | max_abs=0 | tolerance=1e-10
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\reference sum exported cost contributions | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\reference annuity pv | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\reference annuity wind | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\reference annuity electrolyzer | max_abs=4.65661287308e-10 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\reference annuity compressor | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\reference annuity h2_storage | max_abs=5.82076609135e-11 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\reference battery balance | max_abs=0 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\off_grid electricity balance | max_abs=1.95399252334e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\off_grid H2 storage balance | max_abs=1.43785428008e-09 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\off_grid electrolysis | max_abs=2.84217094304e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\off_grid compression | max_abs=8.881784197e-16 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\off_grid available pv | max_abs=1.42108547152e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\off_grid curtailment pv | max_abs=2.84217094304e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\off_grid available wind | max_abs=1.7763568394e-15 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\off_grid curtailment wind | max_abs=1.33226762955e-15 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\off_grid grid cost | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\off_grid annual delivery | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\off_grid annual emission | max_abs=0 | tolerance=0.0001
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\off_grid LCOH | max_abs=0 | tolerance=1e-10
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\off_grid sum exported cost contributions | max_abs=1.31502747536e-06 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\off_grid annuity pv | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\off_grid annuity wind | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\off_grid annuity electrolyzer | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\off_grid annuity compressor | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\off_grid annuity h2_storage | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_hourly electricity balance | max_abs=1.7763568394e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_hourly H2 storage balance | max_abs=1.1775114217e-09 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_hourly electrolysis | max_abs=2.84217094304e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_hourly compression | max_abs=8.881784197e-16 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_hourly available pv | max_abs=2.84217094304e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_hourly curtailment pv | max_abs=2.84217094304e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_hourly available wind | max_abs=1.7763568394e-15 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_hourly curtailment wind | max_abs=4.4408920985e-16 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_hourly grid cost | max_abs=6.18456397206e-11 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_hourly annual delivery | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_hourly annual emission | max_abs=0 | tolerance=0.0001
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_hourly LCOH | max_abs=0 | tolerance=1e-10
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_hourly sum exported cost contributions | max_abs=1.37463212013e-06 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_hourly annuity pv | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_hourly annuity wind | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_hourly annuity electrolyzer | max_abs=9.31322574615e-10 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_hourly annuity compressor | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_hourly annuity h2_storage | max_abs=2.32830643654e-10 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_hourly correlation deficiency | max_abs=2.13162820728e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_monthly electricity balance | max_abs=1.50990331349e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_monthly H2 storage balance | max_abs=7.36122274247e-11 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_monthly electrolysis | max_abs=3.81987774745e-11 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_monthly compression | max_abs=6.66133814775e-16 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_monthly available pv | max_abs=1.42108547152e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_monthly curtailment pv | max_abs=1.42108547152e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_monthly available wind | max_abs=0 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_monthly curtailment wind | max_abs=0 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_monthly grid cost | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_monthly annual delivery | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_monthly annual emission | max_abs=0 | tolerance=0.0001
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_monthly LCOH | max_abs=0 | tolerance=1e-10
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_monthly sum exported cost contributions | max_abs=4.62308526039e-06 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_monthly annuity pv | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_monthly annuity wind | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_monthly annuity electrolyzer | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_monthly annuity compressor | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_monthly annuity h2_storage | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_monthly correlation deficiency | max_abs=6.95763446856e-11 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\reference electricity balance | max_abs=1.13242748512e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\reference H2 storage balance | max_abs=1.46087586472e-11 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\reference electrolysis | max_abs=1.06581410364e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\reference compression | max_abs=4.4408920985e-16 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\reference available pv | max_abs=7.1054273576e-15 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\reference curtailment pv | max_abs=1.42108547152e-14 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\reference available wind | max_abs=0 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\reference curtailment wind | max_abs=0 | tolerance=1e-06
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\reference grid cost | max_abs=1.86264514923e-09 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\reference annual delivery | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\reference annual emission | max_abs=1.86264514923e-09 | tolerance=0.0001
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\reference LCOH | max_abs=4.4408920985e-16 | tolerance=1e-10
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\reference sum exported cost contributions | max_abs=7.15255737305e-07 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\reference annuity pv | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\reference annuity wind | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\reference annuity electrolyzer | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\reference annuity compressor | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\reference annuity h2_storage | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S0_reference electricity balance | max_abs=1.02140518266e-14 | tolerance=1e-06
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S0_reference H2 storage balance | max_abs=1.70530256582e-13 | tolerance=1e-06
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S0_reference electrolysis | max_abs=1.06581410364e-14 | tolerance=1e-06
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S0_reference compression | max_abs=2.22044604925e-16 | tolerance=1e-06
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S0_reference available pv | max_abs=1.06581410364e-14 | tolerance=1e-06
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S0_reference curtailment pv | max_abs=1.42108547152e-14 | tolerance=1e-06
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S0_reference available wind | max_abs=0 | tolerance=1e-06
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S0_reference curtailment wind | max_abs=0 | tolerance=1e-06
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S0_reference grid cost | max_abs=1.86264514923e-09 | tolerance=1e-05
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S0_reference annual delivery | max_abs=4.65661287308e-10 | tolerance=1e-05
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S0_reference annual emission | max_abs=0 | tolerance=0.0001
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S0_reference LCOH | max_abs=8.881784197e-16 | tolerance=1e-10
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S0_reference sum exported cost contributions | max_abs=3.66941094398e-06 | tolerance=1e-05
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S0_reference annuity pv | max_abs=9.31322574615e-10 | tolerance=1e-05
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S0_reference annuity wind | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S0_reference annuity electrolyzer | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S0_reference annuity compressor | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S0_reference annuity h2_storage | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S1_red_monthly electricity balance | max_abs=1.82076576039e-14 | tolerance=1e-06
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S1_red_monthly H2 storage balance | max_abs=1.89572801901e-10 | tolerance=1e-06
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S1_red_monthly electrolysis | max_abs=2.13162820728e-14 | tolerance=1e-06
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S1_red_monthly compression | max_abs=8.881784197e-16 | tolerance=1e-06
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S1_red_monthly available pv | max_abs=7.1054273576e-15 | tolerance=1e-06
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S1_red_monthly curtailment pv | max_abs=7.1054273576e-15 | tolerance=1e-06
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S1_red_monthly available wind | max_abs=0 | tolerance=1e-06
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S1_red_monthly curtailment wind | max_abs=0 | tolerance=1e-06
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S1_red_monthly grid cost | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S1_red_monthly annual delivery | max_abs=4.65661287308e-10 | tolerance=1e-05
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S1_red_monthly annual emission | max_abs=0 | tolerance=0.0001
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S1_red_monthly LCOH | max_abs=8.881784197e-16 | tolerance=1e-10
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S1_red_monthly sum exported cost contributions | max_abs=2.27615237236e-06 | tolerance=1e-05
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S1_red_monthly annuity pv | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S1_red_monthly annuity wind | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S1_red_monthly annuity electrolyzer | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S1_red_monthly annuity compressor | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S1_red_monthly annuity h2_storage | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S1_red_monthly correlation deficiency | max_abs=0 | tolerance=1e-06
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S2_red_hourly electricity balance | max_abs=1.73194791842e-14 | tolerance=1e-06
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S2_red_hourly H2 storage balance | max_abs=2.22939888772e-10 | tolerance=1e-06
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S2_red_hourly electrolysis | max_abs=2.84217094304e-14 | tolerance=1e-06
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S2_red_hourly compression | max_abs=1.33226762955e-15 | tolerance=1e-06
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S2_red_hourly available pv | max_abs=1.42108547152e-14 | tolerance=1e-06
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S2_red_hourly curtailment pv | max_abs=0 | tolerance=1e-06
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S2_red_hourly available wind | max_abs=0 | tolerance=1e-06
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S2_red_hourly curtailment wind | max_abs=0 | tolerance=1e-06
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S2_red_hourly grid cost | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S2_red_hourly annual delivery | max_abs=4.65661287308e-10 | tolerance=1e-05
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S2_red_hourly annual emission | max_abs=0 | tolerance=0.0001
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S2_red_hourly LCOH | max_abs=8.881784197e-16 | tolerance=1e-10
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S2_red_hourly sum exported cost contributions | max_abs=2.46614217758e-06 | tolerance=1e-05
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S2_red_hourly annuity pv | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S2_red_hourly annuity wind | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S2_red_hourly annuity electrolyzer | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S2_red_hourly annuity compressor | max_abs=2.32830643654e-10 | tolerance=1e-05
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S2_red_hourly annuity h2_storage | max_abs=0 | tolerance=1e-05
+PASS | outputs_h2\namibia_case_study\scenarios_wacc11\S2_red_hourly correlation deficiency | max_abs=2.13162820728e-14 | tolerance=1e-06
+Read files: 94; changed during read: []
+Numeric/hash checks: 346; failures: 0
+No solver, native validator, weather-yield model or source downloader was run.
+
+FILE BINDINGS (SHA256)
+b1a2de0426b4d41dcbf62044a335afe111a6f5ad0689e7b3fe347b75de694319 C:\Forschungsarbeit\Opt_H2_Meric-h2\input_data\h2_eu_2023_sources.json
+7dd1e60e9ba44fe650b7ca2f77000c1058f26dc11c427a1bc1a5d76c2a301e25 C:\Forschungsarbeit\Opt_H2_Meric-h2\docs\2023 Wetter_Netz_Emmissionen\Dynamische Emmisionen\Deutschland\snapshots_2026-02-10_DE-2022-hourly.csv
+086d430fd0e89756f18399b92e62afc9829697cb85ba36002f3f34c479c19ed7 C:\Forschungsarbeit\Opt_H2_Meric-h2\docs\2023 Wetter_Netz_Emmissionen\Dynamische Emmisionen\Deutschland\snapshots_2026-02-10_DE-2023-hourly.csv
+60770d5b22faa70cf97d21d75982be483e8af37f230ea83ca6429b5c87d30158 C:\Forschungsarbeit\Opt_H2_Meric-h2\docs\2023 Wetter_Netz_Emmissionen\Dynamische Emmisionen\Spanien\snapshots_2026-02-10_ES-2022-hourly.csv
+e4b8efd7d120893924b27a1df912e52d7c5d5f390ce318558c00dab80b060a51 C:\Forschungsarbeit\Opt_H2_Meric-h2\docs\2023 Wetter_Netz_Emmissionen\Dynamische Emmisionen\Spanien\snapshots_2026-02-10_ES-2023-hourly.csv
+d480f2bd55ad1d8ed09e6a15b8436fc79cd0c703017de292e940a473566d0139 C:\Forschungsarbeit\Opt_H2_Meric-h2\docs\2023 Wetter_Netz_Emmissionen\Wetterdaten\ERA5_Hamburg\open-meteo-53.50N10.00E10m.csv
+187b07c5a0852f2c94de37f7025fffb47e8c96836083283a0ff294ed54bceacc C:\Forschungsarbeit\Opt_H2_Meric-h2\docs\2023 Wetter_Netz_Emmissionen\Wetterdaten\ERA5_Huelva\open-meteo-37.25N7.00W17m.csv
+1ce4fc7302a23cb91d03549af59dc5b7426daf22ce37ea45223788b84eb35fd0 C:\Forschungsarbeit\Opt_H2_Meric-h2\docs\2023 Wetter_Netz_Emmissionen\Strompreise\Smard_DE_LU\Gro_handelspreise_202301010000_202401010000_Stunde (3).csv
+07b263584430453dbffe8516d4f8399197bf095d262def6e2938be871f25f214 C:\Forschungsarbeit\Opt_H2_Meric-h2\docs\2023 Wetter_Netz_Emmissionen\Strompreise\Ember_Ispanya\Spain_Strompreise_2023_lokales_Kalenderjahr.csv
+2c9a1384239a223617aa2c37f345894441cd0232ed8145302f82cbc0bbfcb34c C:\Forschungsarbeit\Opt_H2_Meric-h2\docs\2023 Wetter_Netz_Emmissionen\Strompreise\Ember_Ispanya\Spain_gesamter_Zeitraum.csv
+9d6e9b3973d5ea56c137acc86f79749cb3fc548129c5e061261482e383a2e25e C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\eu_case_studies\historical_2023\local_sources_20261025\hamburg_moorburg_weather_midpoints.csv
+2c7682d926b68cefd1fb4939490ad9c2b1067d19b4aa09194fd3b25408cbfa1d C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\eu_case_studies\historical_2023\local_sources_20261025\inputs\hamburg_moorburg_D0_dynamic_factors.csv
+50ae1bcca21302c3ce2eaa740baec570bc709ec35a1fd3cf32d1e40098bf8c5a C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\eu_case_studies\historical_2023\local_sources_20261025\inputs\hamburg_moorburg_D1_dynamic_factors.csv
+7b7381456b2226180d93276c65b93613767da9bf2108c28f218374cd96062fe0 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\eu_case_studies\historical_2023\local_sources_20261025\inputs\hamburg_moorburg_D2_dynamic_factors.csv
+1c3687e3619108e13277f3ac2d0d227db12130a2f9eca767c7b4b77143481618 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\eu_case_studies\historical_2023\local_sources_20261025\huelva_la_rabida_weather_midpoints.csv
+bfee8ef3627ba0387aa68e04d22999b2539ce9ff9ecbd128201bcabd2f3d23e8 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\eu_case_studies\historical_2023\local_sources_20261025\inputs\huelva_la_rabida_D0_dynamic_factors.csv
+c7384e3cea20f4445883519aa47d0c4ac06a7b6d9f1a1ade2e5ffa1aedc2486b C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\eu_case_studies\historical_2023\local_sources_20261025\inputs\huelva_la_rabida_D1_dynamic_factors.csv
+992f6e39155108d06982cef2922b865a4f3c5d515c9fd7fcf165c95b4bc20783 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\eu_case_studies\historical_2023\local_sources_20261025\inputs\huelva_la_rabida_D2_dynamic_factors.csv
+56760f3dc6d19d41c61e87b8040c0a966db106369050a99ae76b202172a7a545 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\off_grid\summary.csv
+65fc7dede1e4fd5376c52c51126d60c9f949972b41828d6e47a0e45a10f338e8 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\off_grid\hourly_operation.csv
+3700c24cd06c5106f92bcc63804f471b539f744783170eb1fd89005ca15f48d6 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\off_grid\validated_input.csv
+74cfe610db07ddc682f2206f3a6d4d565992a3858ff1518a427bd0e42c5dadb0 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\off_grid\run_metadata.json
+cf003832e48d5522b83509bd6c185f1ac52c549715f1d1cf8b8bc7e67c2b1c20 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\validation\validation_checks.csv
+51ac71d8eb222f70320a66c5897f8a9654a1f8d5f13f356e66cfa0be0219e98a C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_hourly\summary.csv
+6fd67408f21736bbf6622a2e95d31eb8ff2a0677a27d78316c37d02fd096ddb2 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_hourly\hourly_operation.csv
+3700c24cd06c5106f92bcc63804f471b539f744783170eb1fd89005ca15f48d6 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_hourly\validated_input.csv
+f60e5d86dbcdc8cd9e6762b46b20d9248ad7be4251a777120f7f3f67adee3066 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_hourly\run_metadata.json
+45f4b9e84f1db337856849346f2e5456160c2d16195dd5c6e150bc4aa933cee9 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_monthly\summary.csv
+8a859eba122c8a80f015332e38b2394b6d09a0657d5a868039e94c06333b6626 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_monthly\hourly_operation.csv
+3700c24cd06c5106f92bcc63804f471b539f744783170eb1fd89005ca15f48d6 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_monthly\validated_input.csv
+0e7bc6913c574cee226fab31c04c268199706480b5777ae8a44fa44fac68f52f C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\red_monthly\run_metadata.json
+e71157dfc1f04263d6b98e6e6e9e4549018ac68fcb238698853f8b3e7080165d C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\reference\summary.csv
+92f6eb340e211ae10f3e39b4a448e6dc9f11f030086f67fa77e852c2046753a7 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\reference\hourly_operation.csv
+3700c24cd06c5106f92bcc63804f471b539f744783170eb1fd89005ca15f48d6 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\reference\validated_input.csv
+088c7693125871d69ffc3b3916447efc2207a373a4dbf81d6029d66fe9e44893 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\runs\000_D0\runs\baseline\reference\run_metadata.json
+52fd75e73ecf2b436cc497b9dd0825078efd7e647e08da4c36efa22fd6761ce5 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\evidence\code\opt_hydrogen_functions.py
+52fd75e73ecf2b436cc497b9dd0825078efd7e647e08da4c36efa22fd6761ce5 C:\Forschungsarbeit\Opt_H2_Meric-h2\opt_hydrogen_functions.py
+3650c71e59db3eefd90b8d590f218e5c48bc20bbceadfa365904a3821f1ac273 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\evidence\code\h2_battery.py
+3650c71e59db3eefd90b8d590f218e5c48bc20bbceadfa365904a3821f1ac273 C:\Forschungsarbeit\Opt_H2_Meric-h2\h2_battery.py
+c0a6a9516dd68a9db4a71612eba6d92a7c31909ca6ad36c561b2830a96d4878d C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\evidence\code\h2_battery_carbon.py
+c0a6a9516dd68a9db4a71612eba6d92a7c31909ca6ad36c561b2830a96d4878d C:\Forschungsarbeit\Opt_H2_Meric-h2\h2_battery_carbon.py
+bcc0524bcbe282c8b4a83bb4fddafee0808273409474a0ec9c064b2a787a25fc C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\evidence\code\config_h2.py
+bcc0524bcbe282c8b4a83bb4fddafee0808273409474a0ec9c064b2a787a25fc C:\Forschungsarbeit\Opt_H2_Meric-h2\config_h2.py
+561fcce1fdbf6cde42e7f636006a1a48d8dfd425912fc37aa892cfd3f289ba6a C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\evidence\code\eu_site_configuration.py
+561fcce1fdbf6cde42e7f636006a1a48d8dfd425912fc37aa892cfd3f289ba6a C:\Forschungsarbeit\Opt_H2_Meric-h2\eu_site_configuration.py
+ccf2624c947a2a499f8a87a98546771cef425b600ded5916f22a1e8dfbb75aa2 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261026_111414UTC_77f1bd7725d0\evidence\code\run_single_site_h2.py
+ccf2624c947a2a499f8a87a98546771cef425b600ded5916f22a1e8dfbb75aa2 C:\Forschungsarbeit\Opt_H2_Meric-h2\run_single_site_h2.py
+663925b87311ea57e7cbf9c6a9db1d7409676a657eb3ff604129c4ef6d4d9f17 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\off_grid\summary.csv
+e82ae8ff31a6209c5e22a13a09ffbaed3e135be9aa7ed0c2769d0f4d85b5a93a C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\off_grid\hourly_operation.csv
+805e13c686cb5e4831c6b316306bae832882e1ec4c895d73fa284c380000fec8 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\off_grid\validated_input.csv
+e6fc59d9ec08194746e9a3d9379389a63a97cd2f504b6bd7824569f6b7f96211 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\off_grid\run_metadata.json
+52cea180885c3c2fc4eaedd0ab09fbe5c3cb728059a709fb57a40bed26e2a28d C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\validation\validation_checks.csv
+6d9238e0f30f74e2960ae9ed66b0aeb19b62bbc09344cc3279ec4e084a44b841 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_hourly\summary.csv
+0c3a70801ae36959f0ce41763b891cd98a2a2f5d7a7db69fd7554631abe2b67f C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_hourly\hourly_operation.csv
+805e13c686cb5e4831c6b316306bae832882e1ec4c895d73fa284c380000fec8 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_hourly\validated_input.csv
+c7235c1ac6b206f97e1ae2c26a7d965149c7d41f16f10da35098c5f0c5a88e2e C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_hourly\run_metadata.json
+8ea535d66e3dda4f9a9330fddca28328c261cebb7ef357ac7a938ae642ee79f3 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_monthly\summary.csv
+0e923d3f130354b49f23d0a33210ac7d9594a8a00e0cc4c307d2eb26d53d75f4 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_monthly\hourly_operation.csv
+805e13c686cb5e4831c6b316306bae832882e1ec4c895d73fa284c380000fec8 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_monthly\validated_input.csv
+b5e9c9b93b30a9ab0ca924f15e38f8af8dad89d3bb42b1fd5893ab71ff30be8f C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\red_monthly\run_metadata.json
+4e4fbb039ed2e36b50513f11f8ed8a166c6bd7f5b3a04c77cb0fc0a0eedafea5 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\reference\summary.csv
+444333984dcd5a7fcde16c55193b21033c442d9b41b90e8cb548f7859c909bb3 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\reference\hourly_operation.csv
+805e13c686cb5e4831c6b316306bae832882e1ec4c895d73fa284c380000fec8 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\reference\validated_input.csv
+4259f35aacc4ad727b88f7494255fc4889295dcd787718002e7e1e9194b896b2 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261021_150949UTC_d7d524aa896a\runs\000_D0\runs\baseline\reference\run_metadata.json
+8a3268cdb713b52f63e7f9450b3871675c6367e50791486cc79a410dc0968736 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\off_grid\summary.csv
+12c87e1a1c25f02ecef2fac9f3d17d2780ba551c738f1c60d7f0156952e06428 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\off_grid\hourly_operation.csv
+74c4240fa0ea478053bf1e7a3fb6555c96ee33eb3f0fc7763303b12afc46113d C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\off_grid\validated_input.csv
+f1b25e18185d7e80d714e5b61c3b3a89f6d5dc0aa3fd50bceddd60dbf053a900 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\off_grid\run_metadata.json
+6724890af87e5951af8e2b54afec323a55a7ce0838134a7fc4ebe705355a44fb C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\validation\validation_checks.csv
+c767a81267b89fb0a81e631b7927532268b9b9fb03e6ca00d0978d6fea125748 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_hourly\summary.csv
+56f35a66d5dde33180ec2c7a1fbd9dc6388a50e5f444badbf6b4e885759f18a8 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_hourly\hourly_operation.csv
+74c4240fa0ea478053bf1e7a3fb6555c96ee33eb3f0fc7763303b12afc46113d C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_hourly\validated_input.csv
+91c48a5b8a8e1c8e7872fe02fed73f7baf19a81e11280b4fbcb1633a060443ce C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_hourly\run_metadata.json
+7825c4d8c38ee1b3197191bd54ba02fc09fab645180969ad628aa34847a49e4c C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_monthly\summary.csv
+a3675cf7aa58ff954c8ce615186acc106c2e073150d78d9074d97a5c0bc03706 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_monthly\hourly_operation.csv
+74c4240fa0ea478053bf1e7a3fb6555c96ee33eb3f0fc7763303b12afc46113d C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_monthly\validated_input.csv
+1f186c972ac048d157c2ae5fdd2d053c7b48deb85360474103e485d3ea6309f2 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\red_monthly\run_metadata.json
+7746d1c5023df7064ac3681ac48784ccff186f16e14251058d4ce105f39b2075 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\reference\summary.csv
+d2f29ddbb06bd444db3bb0dc2c5e6a5048029e3dc6b64362aa55c789c9706ee2 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\reference\hourly_operation.csv
+74c4240fa0ea478053bf1e7a3fb6555c96ee33eb3f0fc7763303b12afc46113d C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\reference\validated_input.csv
+e26890a9b0dfa3b6b375ff8c981f7424d5205bd5cabbb8ce63d036ec4d23f079 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\gui_runs\20261019_200910UTC_4d3a15324dc4\runs\000_D0\runs\baseline\reference\run_metadata.json
+37133d2d3d7258b7fc1aa6975c0e3f8a7e60ca8cb0406e5074b985b769ee83a2 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\namibia_case_study\scenarios_wacc11\S0_reference\summary.csv
+c45d10c56b7c9a69d0666e321bcefb2d4169f7cae06a708cec5aa89a49aa9fdc C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\namibia_case_study\scenarios_wacc11\S0_reference\hourly_operation.csv
+88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\namibia_case_study\scenarios_wacc11\S0_reference\validated_input.csv
+7ed315722a896f7df2dda3bbacce7cbc3432ac70aa40d01879c2f8e657145424 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\namibia_case_study\scenarios_wacc11\S0_reference\run_metadata.json
+4f12b8a06ba86007ae205d9def2d8dfaba1e3def83f6a7681ece05e83b47aa19 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\namibia_case_study\scenarios_wacc11\validation\validation_checks.csv
+ca461a41eb49985730ef151aaeeb5229073adcb382bf946e07a013c51b709517 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\namibia_case_study\scenarios_wacc11\S1_red_monthly\summary.csv
+9125e6bb19366fb53392d52326094a968052d745713e972ea631756c6e6ba9a7 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\namibia_case_study\scenarios_wacc11\S1_red_monthly\hourly_operation.csv
+88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\namibia_case_study\scenarios_wacc11\S1_red_monthly\validated_input.csv
+a424c53abde0b7e8ab55250e368235783fcfd531f1ddfea7b7f58379f9e64f94 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\namibia_case_study\scenarios_wacc11\S1_red_monthly\run_metadata.json
+28685a4fe3e15f482c2472500e7a21ad586de48e5fc0649e28de4f64610fc398 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\namibia_case_study\scenarios_wacc11\S2_red_hourly\summary.csv
+2bb9e7e2140feff82e355546060e2ed643cbc3eea165eef156b464268af223a8 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\namibia_case_study\scenarios_wacc11\S2_red_hourly\hourly_operation.csv
+88c3964c3058aee4f387dbb3c2b13d77a2c74e7baec895b4fbb68b6f7bc07f7f C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\namibia_case_study\scenarios_wacc11\S2_red_hourly\validated_input.csv
+0389209ff49a136d3543f5066805943ce2ec064dae26a3240efb89888483ee27 C:\Forschungsarbeit\Opt_H2_Meric-h2\outputs_h2\namibia_case_study\scenarios_wacc11\S2_red_hourly\run_metadata.json

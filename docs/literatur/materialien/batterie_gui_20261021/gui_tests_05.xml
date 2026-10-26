@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="2" failures="0" skipped="0" tests="2" time="0.432" timestamp="2026-10-20T23:03:36.846851+02:00" hostname="MericThinkpad"><testcase classname="gui_acceptance" name="test_real_gui_battery_toggle_and_sensitivity_forwarding" time="0.003"><error message="failed on setup with &quot;FileNotFoundError: [WinError 3] Das System kann den angegebenen Pfad nicht finden: 'C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_validation\\battery_gui_20261020\\acceptance_tmp'&quot;">self = WindowsPath('C:/Forschungsarbeit/Opt_H2_Meric-h2/outputs_h2/gui_validation/battery_gui_20261020/acceptance_tmp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+&gt;           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] Das System kann den angegebenen Pfad nicht finden: 'C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_validation\\battery_gui_20261020\\acceptance_tmp'
+
+C:\Users\meric\anaconda3\envs\h2-model\Lib\pathlib.py:1116: FileNotFoundError</error></testcase><testcase classname="gui_acceptance" name="test_real_both_sites_all_profiles_frozen_battery_contract" time="0.002"><error message="failed on setup with &quot;FileNotFoundError: [WinError 3] Das System kann den angegebenen Pfad nicht finden: 'C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_validation\\battery_gui_20261020\\acceptance_tmp'&quot;">self = WindowsPath('C:/Forschungsarbeit/Opt_H2_Meric-h2/outputs_h2/gui_validation/battery_gui_20261020/acceptance_tmp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+&gt;           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] Das System kann den angegebenen Pfad nicht finden: 'C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_validation\\battery_gui_20261020\\acceptance_tmp'
+
+C:\Users\meric\anaconda3\envs\h2-model\Lib\pathlib.py:1116: FileNotFoundError</error></testcase></testsuite></testsuites>

@@ -1,0 +1,27 @@
+{
+  "installed": [
+    "gui/pipeline_catalog.json",
+    "gui/pipeline_inventory.py",
+    "gui/pipeline_provenance.py",
+    "gui/pipeline_model.py",
+    "gui/pipeline_view.py",
+    "gui/research_workspace.py",
+    "tests/test_pipeline_inventory.py",
+    "tests/test_pipeline_provenance.py",
+    "tests/test_pipeline_model.py"
+  ],
+  "installed_hashes": {
+    "gui/pipeline_catalog.json": "e66743a934d3e0479b75a87e96e6e6a0bedd8048f923462ee7e69b119a769720",
+    "gui/pipeline_inventory.py": "178e16f948bcf6857ab0eeca035c731026ddcd4f435bf758dcd3dfdd08230bc2",
+    "gui/pipeline_provenance.py": "0d774b7b8c90ed33e749c8a3d847aeb3b88e58ce7a0116f1b8693171a4662e56",
+    "gui/pipeline_model.py": "91af807a651f6cc428c44ef6120744e0901eb9af6d0f45254585a3d3b1e9841b",
+    "gui/pipeline_view.py": "85b2311060615a3e64e6a09b4ce8fed79f34cbf8d230ad13b6b305a3eecc60bd",
+    "gui/research_workspace.py": "1f4edc8c815d594b6dfcf151dcbedd6fefb1929ace28ed6a004d8ecb84ab1e80",
+    "tests/test_pipeline_inventory.py": "fd9f2267e19fe823bbb30e09fe7ce48cdfdc8f7760ba3d713dede2cdf3bd05c6",
+    "tests/test_pipeline_provenance.py": "d548eb49ac1b5095a7898fcdd8257b1f94ad7a95cf2ade20a5d0a79f2365f94a",
+    "tests/test_pipeline_model.py": "d885a630593ba406f90702a71c34b60917fd913c8cbe1e881a8d65ebfa45e511"
+  },
+  "protected_files_checked": 500,
+  "protected_mismatches": [],
+  "solver_calls": 0
+}

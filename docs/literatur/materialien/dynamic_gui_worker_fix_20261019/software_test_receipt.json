@@ -1,0 +1,64 @@
+{
+  "client_date": "2026-10-19",
+  "python": "C:\\Users\\meric\\anaconda3\\envs\\h2-model\\python.exe",
+  "checks": {
+    "emission_contracts": {
+      "argv": [
+        "C:\\Users\\meric\\anaconda3\\envs\\h2-model\\python.exe",
+        "-m",
+        "pytest",
+        "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\tests\\test_reassess_h2_grid_emissions.py",
+        "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\tests\\test_electricitymaps_reassessment.py",
+        "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\tests\\test_h2_dynamic_emissions.py",
+        "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\tests\\test_dynamic_emission_contract_integration.py",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "C:\\Users\\meric\\AppData\\Local\\Temp\\h2wf_20261019\\emission_contracts",
+        "--tb=short"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 39.5,
+      "output": ".......................................................... [ 56%]\n............................................                             [100%]\n102 passed, 86 subtests passed in 38.59s\n"
+    },
+    "gui_worker_and_adapter": {
+      "argv": [
+        "C:\\Users\\meric\\anaconda3\\envs\\h2-model\\python.exe",
+        "-m",
+        "pytest",
+        "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\tests\\test_model_adapter.py",
+        "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\tests\\test_gui_dynamic_job_snapshot.py",
+        "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\gui\\checks\\status_io_regression.py",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "C:\\Users\\meric\\AppData\\Local\\Temp\\h2wf_20261019\\gui_worker_and_adapter",
+        "--tb=short"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 85.5630000000001,
+      "output": ".......................................                                  [100%]\n39 passed in 83.89s (0:01:23)\n"
+    }
+  },
+  "code_sha256_before": {
+    "gui/jobs.py": "bab768b6fed3b31ab8db771242fe19dc92aa7d55cb250592bbffc94f49ff76df",
+    "gui/model_adapter.py": "5fd2af80dc0addd3ce86547527c4c4293b283ac175ecbca83daa18bd4d901e28",
+    "reassess_h2_grid_emissions.py": "0939c6483d9d32534855bf20f02ead499c5add6da27da89bf7b27ee698d9c80b",
+    "tests/test_gui_dynamic_job_snapshot.py": "52af11ccb68a1b06697b5b6397e25524919caf173ea02a4faf31ecbe75e81e3e",
+    "opt_hydrogen_functions.py": "ebae5375403397dfecfda30f7e6d1375ff3087c81b4d104f62bc08a1345c74dd",
+    "config_h2.py": "c0b7ba28b187319e9c7eb2f68a9ef09e5acd4c94066b45a2210e5bda01edc493"
+  },
+  "code_sha256_after": {
+    "gui/jobs.py": "bab768b6fed3b31ab8db771242fe19dc92aa7d55cb250592bbffc94f49ff76df",
+    "gui/model_adapter.py": "5fd2af80dc0addd3ce86547527c4c4293b283ac175ecbca83daa18bd4d901e28",
+    "reassess_h2_grid_emissions.py": "0939c6483d9d32534855bf20f02ead499c5add6da27da89bf7b27ee698d9c80b",
+    "tests/test_gui_dynamic_job_snapshot.py": "52af11ccb68a1b06697b5b6397e25524919caf173ea02a4faf31ecbe75e81e3e",
+    "opt_hydrogen_functions.py": "ebae5375403397dfecfda30f7e6d1375ff3087c81b4d104f62bc08a1345c74dd",
+    "config_h2.py": "c0b7ba28b187319e9c7eb2f68a9ef09e5acd4c94066b45a2210e5bda01edc493"
+  },
+  "code_unchanged_during_tests": true,
+  "new_full_year_optimizer_calls": 0,
+  "scope": "Synthetic short solver regression plus actual two-zone 8784h frozen-worker preflight, no full-year optimization"
+}

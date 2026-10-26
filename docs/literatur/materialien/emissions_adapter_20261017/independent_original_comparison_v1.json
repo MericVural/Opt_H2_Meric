@@ -1,0 +1,131 @@
+{
+  "schema_version": "independent-original-comparison-1",
+  "checked_utc": "2026-10-17T21:13:13.463331+00:00",
+  "read_only_comparison": true,
+  "adapter_or_model_imported": false,
+  "script": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\emissions_adapter_20261017\\independent_original_comparison_v1.py",
+  "script_sha256": "3d34dcdeacd70d7234ec161e905871997b7c9e52c18a09c1bacba91e8dedc5a3",
+  "python_version": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "openpyxl_version": "3.1.5",
+  "label_comparison_only": true,
+  "interval_semantics_inferred": false,
+  "target_start_inclusive": "2023-12-31T23:00:00Z",
+  "target_end_exclusive": "2024-12-31T23:00:00Z",
+  "target_label_count": 8784,
+  "cases": [
+    {
+      "case": "DE_LU",
+      "zone": "DE_LU",
+      "original_file": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\csv_werte_GGC\\DE_LU_GhgEmissionIntensity_Hour_10_17_2026 8_31_54 PM.xlsx",
+      "prepared_csv": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\emissions_adapter_20261017\\runs_v1\\DE_LU\\ggc_source_labels_unreleased.csv",
+      "preparation_report": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\emissions_adapter_20261017\\runs_v1\\DE_LU\\preparation_report.json",
+      "target_rows": 8784,
+      "original_selected_rows": 8784,
+      "csv_selected_rows": 8784,
+      "exact_float_comparisons": 8783,
+      "original_none_preserved_as_blank": [
+        {
+          "source_utc_label": "2023-12-31T23:00:00Z",
+          "source_cell": "Data!Y95"
+        }
+      ],
+      "quality_status_counts": {
+        "NotReported": 8784
+      },
+      "source_row_and_cell_checked_for_every_row": true,
+      "interval_timestamp_created": false,
+      "scientific_release": false,
+      "hashes_before": {
+        "original": "859d6b03d8f5b2570b621954d2356ed7ec584072667d0479ee738129722a92b5",
+        "csv": "fc86e55c102af7d7e6f88e28c0278bbccf7a5b97f7a43570126288379ef3e310",
+        "report": "0bae1830d230d2e447584e2092d23d0d1fd6b7ea8bc08c4ae2c621a775b88b03"
+      },
+      "hashes_after": {
+        "original": "859d6b03d8f5b2570b621954d2356ed7ec584072667d0479ee738129722a92b5",
+        "csv": "fc86e55c102af7d7e6f88e28c0278bbccf7a5b97f7a43570126288379ef3e310",
+        "report": "0bae1830d230d2e447584e2092d23d0d1fd6b7ea8bc08c4ae2c621a775b88b03"
+      },
+      "files_unchanged": true,
+      "passed": true,
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "case": "ES",
+      "zone": "ES",
+      "original_file": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\csv_werte_GGC\\ES_GhgEmissionIntensity_Hour_10_17_2026 8_31_07 PM.xlsx",
+      "prepared_csv": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\emissions_adapter_20261017\\runs_v1\\ES\\ggc_source_labels_unreleased.csv",
+      "preparation_report": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\emissions_adapter_20261017\\runs_v1\\ES\\preparation_report.json",
+      "target_rows": 8784,
+      "original_selected_rows": 8784,
+      "csv_selected_rows": 8784,
+      "exact_float_comparisons": 8783,
+      "original_none_preserved_as_blank": [
+        {
+          "source_utc_label": "2023-12-31T23:00:00Z",
+          "source_cell": "Data!Y95"
+        }
+      ],
+      "quality_status_counts": {
+        "NotReported": 8784
+      },
+      "source_row_and_cell_checked_for_every_row": true,
+      "interval_timestamp_created": false,
+      "scientific_release": false,
+      "hashes_before": {
+        "original": "db22915fa72aa720a273f6dc457e112de9a6965001ee80f2d5937a0bc3a2a01a",
+        "csv": "68e0c450ca13f754c951f0eec4690e2c83d929f41e00c6e94b1bcf0f6591cbed",
+        "report": "7963336f14a0547675b64e44efb8d8af0bfa3a6a25263c6b36fa2e9bcb1bce36"
+      },
+      "hashes_after": {
+        "original": "db22915fa72aa720a273f6dc457e112de9a6965001ee80f2d5937a0bc3a2a01a",
+        "csv": "68e0c450ca13f754c951f0eec4690e2c83d929f41e00c6e94b1bcf0f6591cbed",
+        "report": "7963336f14a0547675b64e44efb8d8af0bfa3a6a25263c6b36fa2e9bcb1bce36"
+      },
+      "files_unchanged": true,
+      "passed": true,
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "case": "DE_LU_control",
+      "zone": "DE_LU",
+      "original_file": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\csv_werte_GGC\\DE_LU_GhgEmissionIntensity_Hour_10_17_2026 8_46_19 PM.xlsx",
+      "prepared_csv": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\emissions_adapter_20261017\\runs_v1\\DE_LU_control\\ggc_source_labels_unreleased.csv",
+      "preparation_report": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\emissions_adapter_20261017\\runs_v1\\DE_LU_control\\preparation_report.json",
+      "target_rows": 8784,
+      "original_selected_rows": 8784,
+      "csv_selected_rows": 8784,
+      "exact_float_comparisons": 8783,
+      "original_none_preserved_as_blank": [
+        {
+          "source_utc_label": "2023-12-31T23:00:00Z",
+          "source_cell": "Data!Y191"
+        }
+      ],
+      "quality_status_counts": {
+        "NotReported": 8784
+      },
+      "source_row_and_cell_checked_for_every_row": true,
+      "interval_timestamp_created": false,
+      "scientific_release": false,
+      "hashes_before": {
+        "original": "4e260ca6c8ed512d1001975cf53e8f10f3c0c491e59d0d75aa4657a75ad1e533",
+        "csv": "2ff2608dca0f4cf47848cfdb83008a13235610e3f243fa1f4a1e5e74b8c44f20",
+        "report": "73d4d8446fae26c034581ebd79f073c28f4d03b99e79f4c2331f308812bd2f36"
+      },
+      "hashes_after": {
+        "original": "4e260ca6c8ed512d1001975cf53e8f10f3c0c491e59d0d75aa4657a75ad1e533",
+        "csv": "2ff2608dca0f4cf47848cfdb83008a13235610e3f243fa1f4a1e5e74b8c44f20",
+        "report": "73d4d8446fae26c034581ebd79f073c28f4d03b99e79f4c2331f308812bd2f36"
+      },
+      "files_unchanged": true,
+      "passed": true,
+      "error_count": 0,
+      "errors": []
+    }
+  ],
+  "passed": true,
+  "model_runs": 0,
+  "scientific_factor_release": false
+}

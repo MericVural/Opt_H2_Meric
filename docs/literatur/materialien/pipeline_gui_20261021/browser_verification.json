@@ -1,0 +1,28 @@
+{
+  "url": "http://127.0.0.1:8510/",
+  "observed_case": "Huelva–La Rábida, D0, S0",
+  "observed_execution": "20261019_200910UTC_4d3a15324dc4",
+  "observed_node": "Physische Strombilanz und EE-Mengen",
+  "observed_chart_title_contains_case_execution_and_context": true,
+  "checked_hamburg_optimal_zero_status": true,
+  "solver_started": false,
+  "selected_controls": [
+    "\t\t\t\t\t225 combo box (collapsed, settable) Description: Fallstudie, Value: EU-Vergleich 2024, ID: react-aria2799779069-:rk:, Secondary Actions: Expand",
+    "\t\t\t\t\t228 combo box (collapsed, settable) Description: Standort, Value: Huelva–La Rábida / Palos de la Frontera, ID: react-aria2799779069-:r2k:, Secondary Actions: Expand",
+    "\t\t\t\t\t243 combo box (collapsed, settable) Description: Ergebnisbestände, ID: react-aria2799779069-:rdk:, Secondary Actions: Expand",
+    "\t\t\t\t\t247 combo box (collapsed, settable) Description: Gespeichertes Nachfrageprofil, Value: D0, ID: react-aria2799779069-:re4:, Secondary Actions: Expand",
+    "\t\t\t\t\t250 combo box (collapsed, settable) Description: Gespeichertes Szenario, Value: S0 · Wirtschaftliche Referenz ohne modellierte zeitliche RED-Korrelation, ID: react-aria2799779069-:rei:, Secondary Actions: Expand",
+    "\t\t\t\t\t253 combo box (collapsed, settable) Description: Basis / Sensitivitätsparameter, Value: baseline, ID: react-aria2799779069-:rf0:, Secondary Actions: Expand",
+    "\t\t\t\t\t256 combo box (collapsed, settable) Description: Konkrete Ausführung (Ablage und Solver bleiben getrennt), Value: 20261019_200910UTC_4d3a15324dc4 · scipy_highs · 8784 · not_recorded_in_historical_schema, ID: react-aria2799779069-:rfe:, Secondary Actions: Expand",
+    "\t\t\t\t261 text Kontext-ID: 67e96bd29eb4328a · Wirtschaftliche Referenz ohne modellierte zeitliche RED-Korrelation",
+    "\t\t\t\t262 text Batteriestatus historisch nicht ausdrücklich protokolliert",
+    "\t\t\t\t\t397 combo box (collapsed, settable) Description: Pipeline-Schritt, Value: Physische Strombilanz und EE-Mengen, ID: react-aria2799779069-:rh2:, Secondary Actions: Expand"
+  ],
+  "screenshots": [
+    "browser_hamburg_pipeline.png",
+    "browser_huelva_context.png",
+    "browser_huelva_pipeline.png"
+  ],
+  "last_browser_access": "disabled_in_Work_settings_after_recorded_observations",
+  "subsequent_software_verification": "Final optional branch colors/dashes and separate general correlation edge passed Streamlit AppTest and 75 tests; not re-captured live in browser"
+}

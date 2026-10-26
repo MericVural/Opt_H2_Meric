@@ -1,0 +1,165 @@
+"""Read-only independent field/UTC/original-row audit of six staged inputs."""
+from collections import Counter
+import csv
+from datetime import datetime, timedelta, timezone
+from decimal import Decimal
+import hashlib
+import io
+import json
+from pathlib import Path
+
+stage = Path(__file__).resolve().parent.parent
+repo = Path(r'C:\Forschungsarbeit\Opt_H2_Meric-h2')
+folder = stage / 'actual_inputs_v2'
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def table(path):
+    reader = csv.DictReader(io.StringIO(Path(path).read_text(encoding='utf-8-sig'), newline=''))
+    return reader.fieldnames, list(reader)
+
+
+report_path = folder / 'dynamic_factor_release_report.json'
+release = json.loads(report_path.read_text(encoding='utf-8'))
+observed = {str(report_path): sha(report_path)}
+for filename in ('h2_dynamic_emissions.py', 'prepare_eu_dynamic_inputs.py'):
+    observed[str(stage / filename)] = sha(stage / filename)
+for path, expected in release['bound_files'].items():
+    assert sha(path) == expected, ('bound_hash', path)
+    observed[path] = expected
+parent_report_path = Path(release['parent_release_report']['file'])
+assert sha(parent_report_path) == release['parent_release_report']['sha256']
+parent_release = json.loads(parent_report_path.read_text(encoding='utf-8'))
+assert set(release['sites']) == {f'{site}_{profile}'
+    for site in ('hamburg_moorburg', 'huelva_la_rabida') for profile in ('D0', 'D1', 'D2')}
+
+raw_cache, normalized_cache, results = {}, {}, []
+total_unchanged_strings = total_original_factor_rows = 0
+for identity, record in release['sites'].items():
+    parent = parent_release['sites'][identity]
+    dynamic_path, metadata_path = folder / record['input_file'], folder / record['metadata_file']
+    parent_csv = parent_report_path.parent / parent['input_file']
+    parent_metadata_path = parent_report_path.parent / parent['metadata_file']
+    for path, expected in ((dynamic_path, record['input_sha256']), (metadata_path, record['metadata_sha256']),
+                           (parent_csv, parent['input_sha256']), (parent_metadata_path, parent['metadata_sha256'])):
+        assert sha(path) == expected, ('input_or_parent_hash', identity, path)
+        observed[str(path)] = expected
+    headers, rows = table(dynamic_path)
+    parent_headers, parent_rows = table(parent_csv)
+    assert headers == parent_headers and len(rows) == len(parent_rows) == 8784
+    metadata = json.loads(metadata_path.read_text(encoding='utf-8'))
+    parent_metadata = json.loads(parent_metadata_path.read_text(encoding='utf-8'))
+    source = metadata['emission_factor_sources']['operational']
+    site = metadata['site_id']
+    expected_zone = 'DE' if site == 'hamburg_moorburg' else 'ES'
+    expected_calendar = 'DE_LU' if expected_zone == 'DE' else 'ES'
+    assert source['source_zone'] == source['spatial_scope'] == expected_zone
+    assert source['model_calendar_zone'] == expected_calendar
+    assert source['method'] == source['metric_id'] == 'electricitymaps_provider_direct_grid_contribution'
+    assert source['complete_h2_lca'] is False and source['independent_empirical_provider_validation'] is False
+    registry = json.loads((repo / 'input_data/h2_dynamic_factor_releases.json').read_text(encoding='utf-8'))
+    registration = registry['releases'][source['release_id']]
+    source_receipt_path = repo / registration['receipt']
+    assert sha(source_receipt_path) == registration['sha256'] == source['release_receipt_sha256']
+    source_receipt = json.loads(source_receipt_path.read_text(encoding='utf-8'))
+    assert source_receipt['release_id'] == source['release_id']
+    assert source_receipt['provider'] == source['provider'] == 'Electricity Maps'
+    assert source_receipt['source_zone'] == expected_zone and source_receipt['zone'] == expected_calendar
+    assert source_receipt['mix'] == 'Consumption' and source_receipt['scope'] == 'Operational'
+    assert source_receipt['unit'] == source['unit'] == 'kg_CO2e/MWh'
+    assert source_receipt['method_version'] == source['method_version']
+    assert source_receipt['source_files'] == source['source_files']
+    assert source_receipt['csv']['sha256'] == source['normalized_sha256']
+    assert source['quality_counts'] == {'SourceNotEstimated': 8784}
+    assert source['source_refs'] == ['Q028', 'Q029', 'Q030', 'Q031', 'Q032']
+    decision_path = repo / source_receipt['decision']['file']
+    assert sha(decision_path) == source_receipt['decision']['sha256']
+    decision = json.loads(decision_path.read_text(encoding='utf-8'))
+    assert source['limitations'] == decision['limitations']
+    assert metadata['emission_factor_sources']['regulatory'] == parent_metadata['emission_factor_sources']['regulatory']
+    allowed_metadata_changes = {'input_sha256', 'emission_factor_sources', 'operational_factor_interpretation'}
+    assert all(metadata[key] == value for key, value in parent_metadata.items() if key not in allowed_metadata_changes)
+    assert set(metadata) - set(parent_metadata) == {'dynamic_emission_provenance'}
+    provenance = metadata['dynamic_emission_provenance']
+    assert Path(provenance['parent_input_file']) == parent_csv
+    assert provenance['parent_input_sha256'] == parent['input_sha256']
+    assert Path(provenance['parent_metadata_file']) == parent_metadata_path
+    assert provenance['parent_metadata_sha256'] == parent['metadata_sha256']
+    assert provenance['input_preparation_code_sha256'] == sha(stage / 'prepare_eu_dynamic_inputs.py')
+    assert provenance['changed_columns'] == ['grid_emission_factor']
+    preparation = repo / 'outputs_h2/eu_case_studies/historical_2024/electricitymaps_prepared_20261018' / site
+    normalized_path = preparation / 'electricitymaps_factors_unreleased.csv'
+    assert sha(normalized_path) == source['normalized_sha256'] == provenance['prepared_factors_sha256']
+    if site not in normalized_cache:
+        normalized_cache[site] = table(normalized_path)[1]
+    normalized = normalized_cache[site]
+    assert len(normalized) == len(rows)
+    selected_source_years = Counter()
+    changed_rows = 0
+    for index, (row, original, factor) in enumerate(zip(rows, parent_rows, normalized)):
+        for column in headers:
+            if column != 'grid_emission_factor':
+                assert row[column] == original[column], (identity, index, column)
+                total_unchanged_strings += 1
+        model_stamp = datetime.fromisoformat(row['timestamp'])
+        assert model_stamp.tzinfo is not None
+        assert model_stamp == datetime(2023, 12, 31, 23, tzinfo=timezone.utc) + timedelta(hours=index)
+        assert model_stamp == datetime.fromisoformat(factor['interval_start_utc'])
+        assert Decimal(row['grid_emission_factor']) == Decimal(factor['factor_kg_co2e_per_mwh'])
+        source_path = Path(factor['source_csv_file'])
+        if not source_path.is_absolute():
+            source_path = repo / source_path
+        if source_path not in raw_cache:
+            assert sha(source_path) == factor['source_csv_sha256']
+            raw_cache[source_path] = table(source_path)[1]
+            observed[str(source_path)] = factor['source_csv_sha256']
+        raw = raw_cache[source_path][int(factor['source_csv_row']) - 2]
+        assert raw['Zone id'] == factor['zone'] == expected_zone
+        assert raw['Datetime (UTC)'] == factor['source_timestamp_raw']
+        raw_stamp = datetime.fromisoformat(raw['Datetime (UTC)'])
+        if raw_stamp.tzinfo is None:
+            raw_stamp = raw_stamp.replace(tzinfo=timezone.utc)  # Explicit CSV column UTC, not a local-time guess.
+        assert raw_stamp == model_stamp
+        assert raw['Carbon intensity gCO₂eq/kWh (direct)'] == factor['source_factor_raw']
+        assert Decimal(row['grid_emission_factor']) == Decimal(raw['Carbon intensity gCO₂eq/kWh (direct)'])
+        assert raw['Data estimated'] == factor['source_quality_estimated_raw'] == 'false'
+        assert raw['Data estimation method'] == factor['source_estimation_method'] == ''
+        assert raw['Data source'] == factor['source_data_source']
+        selected_source_years[raw_stamp.year] += 1
+        changed_rows += row['grid_emission_factor'] != original['grid_emission_factor']
+        total_original_factor_rows += 1
+    assert selected_source_years == {2023: 1, 2024: 8783}
+    assert len({row['grid_emission_factor'] for row in rows}) > 1
+    results.append({'input': identity, 'rows': len(rows), 'headers_unchanged': True,
+        'non_grid_field_strings_identical': True, 'regulatory_source_identical': True,
+        'metadata_changes_only_expected': True, 'changed_grid_rows': changed_rows,
+        'operational_source_matches_curated_receipt_and_decision': True,
+        'source_zone': expected_zone, 'model_calendar_zone': expected_calendar,
+        'release_id': source['release_id'],
+        'source_year_counts': dict(selected_source_years),
+        'direct_factor_original_csv_rows_checked': len(rows),
+        'input_sha256': record['input_sha256'], 'metadata_sha256': record['metadata_sha256']})
+
+assert all(sha(path) == expected for path, expected in observed.items())
+result = {'schema_version': 'independent-dynamic-input-review-1', 'status': 'passed',
+    'scope': 'Independent standard-library CSV field-string, UTC, source-row and hash verification; not empirical validation of provider factors or a new solver run',
+    'reviewed_input_folder': str(folder),
+    'source_release_ids': sorted({item['release_id'] for item in results}),
+    'applicability_or_active_release_approval_asserted': False,
+    'review_stage': 'V2 active-input transformation; source-contract applicability remains covered by the separately curated v2 source review',
+    'code_review': {'cache': 'Every cache hit rechecks all bound files, including registry, both originals, prepared factors, method decision and adapter',
+                    'source_scope': 'Direct provider reference, geographic distinction and all documented limitations preserved',
+                    'blocking_findings': [],
+                    'checked_code_hashes': {name: sha(stage / name) for name in ('h2_dynamic_emissions.py', 'prepare_eu_dynamic_inputs.py')}},
+    'input_count': len(results), 'direct_factor_original_rows_checked': total_original_factor_rows,
+    'unchanged_non_grid_field_strings_compared': total_unchanged_strings,
+    'original_csv_file_count': len(raw_cache), 'observed_file_count': len(observed),
+    'all_observed_hashes_unchanged_after_audit': True, 'read_only_source_access': True,
+    'inputs': results, 'audit_code_sha256': sha(Path(__file__))}
+output = Path(__file__).resolve().parent / 'independent_input_review_v2.json'
+output.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding='utf-8')
+print(json.dumps({key: result[key] for key in ('status', 'input_count', 'direct_factor_original_rows_checked',
+    'unchanged_non_grid_field_strings_compared', 'observed_file_count')}, indent=2))

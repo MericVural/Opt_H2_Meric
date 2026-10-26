@@ -1,0 +1,19 @@
+{
+  "file": "EurObservER_edition2024_23rd_report_published2025.pdf",
+  "source_url": "https://www.eurobserv-er.org/pdf/23rd-state-of-renewable-energies-in-europe/?tmstv=1740741792",
+  "original_expected_sha256": "4aa717589a5aac088b8eb050a7a0daac46d2fa32adb295ec32535737cac59443",
+  "historical_reference_path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\parameter_consistency_review\\primary_sources\\EurObservER_edition2024_23rd_report_published2025.pdf",
+  "historical_reference_available": false,
+  "historical_manifest": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\parameter_consistency_review\\source_manifest.json",
+  "historical_manifest_sha256": "c7f12eb3ca6180d6cf959721637e5abac6bfd30ebc89850b10cdd445c3745214",
+  "retrieved_at_utc": "2026-10-22T17:35:05.440745+00:00",
+  "classification": "historical_bytes_recovered",
+  "downloaded": true,
+  "http_status": 200,
+  "final_url": "https://www.eurobserv-er.org/pdf/23rd-state-of-renewable-energies-in-europe/?tmstv=1740741792",
+  "content_type": "application/pdf",
+  "bytes": 13274147,
+  "actual_sha256": "4aa717589a5aac088b8eb050a7a0daac46d2fa32adb295ec32535737cac59443",
+  "recovered_path": "docs/literatur/materialien/pipeline_quellen_wiederfund_20261022/EurObservER_edition2024_23rd_report_published2025.pdf",
+  "scope": "Nachträglich wiederbeschafftes Originalmaterial; keine neue Optimierung und kein Nachweis eines damals gespeicherten Rohpfads."
+}

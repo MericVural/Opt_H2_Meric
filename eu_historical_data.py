@@ -61,7 +61,7 @@ def local_year_index(year: int, timezone_name: str) -> pd.DatetimeIndex:
 
 
 def validate_design(design: Mapping[str, object]) -> None:
-    """Validate an explicit 2024 or 2025 EU historical source-year contract.
+    """Validate an explicit 2023, 2024 or 2025 EU historical source-year contract.
 
     Required sites are Hamburg/Moorburg and Huelva/La Rabida. Calendar counts
     follow the declared year; historical source years must agree with it.
@@ -74,8 +74,8 @@ def validate_design(design: Mapping[str, object]) -> None:
     if not isinstance(contract, Mapping):
         raise HistoricalDataError("Design requires a time mapping.")
     year = contract.get("historical_year")
-    if isinstance(year, bool) or not isinstance(year, Integral) or year not in (2024, 2025):
-        raise HistoricalDataError("time.historical_year must explicitly be 2024 or 2025.")
+    if isinstance(year, bool) or not isinstance(year, Integral) or year not in (2023, 2024, 2025):
+        raise HistoricalDataError("time.historical_year must explicitly be 2023, 2024 or 2025.")
     expected_hours = 8784 if calendar.isleap(int(year)) else 8760
     required = {
         "historical_year": year,

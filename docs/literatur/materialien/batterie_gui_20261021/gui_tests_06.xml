@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="103.524" timestamp="2026-10-20T23:03:55.674144+02:00" hostname="MericThinkpad"><testcase classname="gui_acceptance" name="test_real_gui_battery_toggle_and_sensitivity_forwarding" time="40.290" /><testcase classname="gui_acceptance" name="test_real_both_sites_all_profiles_frozen_battery_contract" time="63.052"><failure message="FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_validation\\battery_gui_20261020\\acceptance06\\test_real_both_sites_all_profi0\\jobs\\20261020_210538UTC_1b2281003349\\evidence\\code\\docs\\literatur\\materialien\\dynamic_model_integration_20261018\\source_specific_review.json'">tmp_path = WindowsPath('C:/Forschungsarbeit/Opt_H2_Meric-h2/outputs_h2/gui_validation/battery_gui_20261020/acceptance06/test_real_both_sites_all_profi0')
+
+    def test_real_both_sites_all_profiles_frozen_battery_contract(tmp_path):
+     from gui.app import build_analysis_plan
+     reg=load_registry(ROOT);children=[]
+     for sid in ('hamburg_moorburg','huelva_la_rabida'):
+      site=reg.get_site('eu_2024',sid)
+      result=build_analysis_plan(site,['D0','D1','D2'],['reference','red_monthly','red_hourly','off_grid'],'scipy-highs',[],battery_enabled=True)
+      children.extend(result['plans'])
+&gt;    job=jobs.prepare_job(model_adapter.combine_plans(children),tmp_path/'jobs')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\meric\OneDrive - Students RWTH Aachen University\Dokumente\ChatGPT\Forschungsarbeit\output\battery_gui_20261020\gui_acceptance.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+gui\jobs.py:90: in prepare_job
+    _freeze_dynamic_sources(checks, repo, code, sources)
+gui\jobs.py:54: in _freeze_dynamic_sources
+    shutil.copy2(original, target)
+C:\Users\meric\anaconda3\envs\h2-model\Lib\shutil.py:448: in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = WindowsPath('C:/Forschungsarbeit/Opt_H2_Meric-h2/docs/literatur/materialien/dynamic_model_integration_20261018/source_specific_review.json')
+dst = WindowsPath('C:/Forschungsarbeit/Opt_H2_Meric-h2/outputs_h2/gui_validation/battery_gui_20261020/acceptance06/test_real..._1b2281003349/evidence/code/docs/literatur/materialien/dynamic_model_integration_20261018/source_specific_review.json')
+follow_symlinks = True
+
+    def copyfile(src, dst, *, follow_symlinks=True):
+        """Copy data from src to dst in the most efficient way possible.
+    
+        If follow_symlinks is not set and src is a symbolic link, a new
+        symlink will be created instead of copying the file it points to.
+    
+        """
+        sys.audit("shutil.copyfile", src, dst)
+    
+        if _samefile(src, dst):
+            raise SameFileError("{!r} and {!r} are the same file".format(src, dst))
+    
+        file_size = 0
+        for i, fn in enumerate([src, dst]):
+            try:
+                st = _stat(fn)
+            except OSError:
+                # File most likely does not exist
+                pass
+            else:
+                # XXX What about other special files? (sockets, devices...)
+                if stat.S_ISFIFO(st.st_mode):
+                    fn = fn.path if isinstance(fn, os.DirEntry) else fn
+                    raise SpecialFileError("`%s` is a named pipe" % fn)
+                if _WINDOWS and i == 0:
+                    file_size = st.st_size
+    
+        if not follow_symlinks and _islink(src):
+            os.symlink(os.readlink(src), dst)
+        else:
+            with open(src, 'rb') as fsrc:
+                try:
+&gt;                   with open(dst, 'wb') as fdst:
+                         ^^^^^^^^^^^^^^^
+E                   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_validation\\battery_gui_20261020\\acceptance06\\test_real_both_sites_all_profi0\\jobs\\20261020_210538UTC_1b2281003349\\evidence\\code\\docs\\literatur\\materialien\\dynamic_model_integration_20261018\\source_specific_review.json'
+
+C:\Users\meric\anaconda3\envs\h2-model\Lib\shutil.py:258: FileNotFoundError</failure></testcase></testsuite></testsuites>

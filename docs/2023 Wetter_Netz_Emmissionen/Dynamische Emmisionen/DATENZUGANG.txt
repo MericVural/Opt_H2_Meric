@@ -1,0 +1,21 @@
+Electricity Maps: lokale Originaldaten fuer den EU-Modellkalender 2023
+Stand: 26.10.2026
+
+Die vier Original-CSVs bleiben lokal. Eine besondere Freigabe zur oeffentlichen
+Weitergabe ist im Projekt nicht belegt. Sie werden nicht durch die Codelizenz
+dieses Repositories freigegeben. Bestehende Entscheidung: docs/Quellen.md, Q035,
+und docs/DYNAMISCHE_EMISSIONEN.md, Datenweitergabe vom 19.10.2026.
+Anbieterbedingungen: https://help.electricitymaps.com/en/articles/11750446-terms-of-service
+
+Fuer eine Reproduktion mit eigenem berechtigten Zugang die Originale unter den
+unten genannten relativen Pfaden ablegen und die SHA-256-Werte vergleichen.
+Ein Hash prueft Dateiintegritaet, nicht wissenschaftliche Eignung oder Rechte.
+Das lokale Modelljahr 2023 umfasst UTC [2022-12-31T23:00Z,2023-12-31T23:00Z).
+Verwendetes Datenfeld: Carbon intensity gCO2eq/kWh (direct), Originalschreibweise
+mit CO2-Tiefstellung in der CSV. Die Originaldateien nicht veraendern.
+
+Originaldateien (relativ zu diesem Ordner) und SHA-256:
+Deutschland/snapshots_2026-02-10_DE-2022-hourly.csv  7dd1e60e9ba44fe650b7ca2f77000c1058f26dc11c427a1bc1a5d76c2a301e25
+Deutschland/snapshots_2026-02-10_DE-2023-hourly.csv  086d430fd0e89756f18399b92e62afc9829697cb85ba36002f3f34c479c19ed7
+Spanien/snapshots_2026-02-10_ES-2022-hourly.csv  60770d5b22faa70cf97d21d75982be483e8af37f230ea83ca6429b5c87d30158
+Spanien/snapshots_2026-02-10_ES-2023-hourly.csv  e4b8efd7d120893924b27a1df912e52d7c5d5f390ce318558c00dab80b060a51

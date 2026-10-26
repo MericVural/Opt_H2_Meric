@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "studies": [
+    {
+      "study_id": "eu_2024",
+      "label": "EU-Vergleich 2024",
+      "role": "current",
+      "runner_kind": "eu",
+      "can_run": true,
+      "documentation": "docs/fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md",
+      "design": "input_data/h2_eu_case_studies_dynamic.json",
+      "sites_from_design": true,
+      "profiles": [
+        "D0",
+        "D1",
+        "D2"
+      ],
+      "input_template": "outputs_h2/eu_case_studies/historical_2024/dynamic_factors_20261018/released_inputs/{site_id}_{profile}_dynamic_factors.csv",
+      "input_metadata_template": "outputs_h2/eu_case_studies/historical_2024/dynamic_factors_20261018/released_inputs/{site_id}_{profile}_dynamic_factors.metadata.json",
+      "results": [],
+      "sensitivities": [],
+      "operational_emissions": {
+        "method": "electricitymaps_provider_direct_grid_contribution",
+        "provider": "Electricity Maps",
+        "release_ids": {
+          "hamburg_moorburg": "electricitymaps-direct-consumption-2024-de-snapshot-20260210-v2",
+          "huelva_la_rabida": "electricitymaps-direct-consumption-2024-es-snapshot-20260210-v2"
+        },
+        "assessment": "Explicit Direct revaluation of the same saved dispatch; native cost/regulatory/archive evidence preserved",
+        "limitations": [
+          "Provider-reported Direct metric in published gCO2eq/kWh units; European regional factors use EU-ETS CO2 data and do not establish a fully complete multi-gas inventory.",
+          "No full H2 product LCA: own renewable infrastructure, plant construction and upstream pathways are outside this grid-only assessment; no regulatory certification inferred.",
+          "Transmission/distribution loss and CHP treatment follow provider limits; no unprovided correction factor added.",
+          "DE source zone is not relabelled DE_LU; provider-reference geography is not a plant measurement.",
+          "Comparisons with existing EEA-static or GGC values combine method/source and temporal differences; they do not isolate a pure time-resolution effect.",
+          "Snapshot naming is preserved but internal provider factor/version details are not independently supplied; interpretation is limited accordingly."
+        ]
+      },
+      "saved_analysis_reset": "2026-10-19: all previously saved analyses deleted at user request; no registered historical result fallback",
+      "baseline_metadata_template": "input_data/gui_configurations/{site_id}.json"
+    },
+    {
+      "study_id": "namibia",
+      "label": "Namibia",
+      "role": "historical",
+      "runner_kind": "legacy",
+      "can_run": true,
+      "require_archived_config_compatibility": true,
+      "run_limitation": "Historischer Entwicklungsfall; Neu-Ausführung nur bei bestandener aktueller Konfigurations-/Input-Kompatibilitätsprüfung und explizitem archiviertem WACC.",
+      "documentation": "docs/fallstudien/FALLSTUDIE_NAMIBIA.md",
+      "sites": [
+        {
+          "site_id": "namibia",
+          "label": "Dokumentierter Namibia-Referenzstandort (1°-Zelle)",
+          "input": "outputs_h2/namibia_case_study/namibia_input_1deg.csv",
+          "input_metadata": "outputs_h2/namibia_case_study/namibia_input_1deg_metadata.json",
+          "baseline_metadata": "outputs_h2/namibia_case_study/scenarios_wacc11/S0_reference/run_metadata.json",
+          "profiles": [
+            "D0"
+          ]
+        }
+      ],
+      "results": [
+        {
+          "label": "Historische validierte Namibia-Szenarien",
+          "path": "outputs_h2/namibia_case_study/scenarios_wacc11/scenario_comparison.csv",
+          "kind": "scenario_comparison",
+          "profile": "D0"
+        }
+      ],
+      "sensitivities": [
+        {
+          "label": "Historische Namibia-OAT-Varianten",
+          "path": "outputs_h2/namibia_case_study/sensitivity_step14/sensitivity_comparison.csv",
+          "kind": "sensitivity_comparison"
+        },
+        {
+          "label": "Gemeinsames 3-Fallstudien-Versuchsdesign",
+          "path": "outputs_h2/cross_case_consistency/alignment_20261004/results/common_sensitivity_comparison.csv",
+          "kind": "accepted_table",
+          "optional": true
+        }
+      ]
+    }
+  ]
+}

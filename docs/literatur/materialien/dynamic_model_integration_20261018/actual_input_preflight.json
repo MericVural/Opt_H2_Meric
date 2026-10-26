@@ -1,0 +1,48 @@
+{
+  "source_chain_and_eu_context_preflight_passed": 6,
+  "solver_calls": 0,
+  "cases": [
+    {
+      "site_id": "hamburg_moorburg",
+      "profile": "D0",
+      "hours": 8784,
+      "factor_distinct_values": 7926,
+      "release_id": "electricitymaps-direct-consumption-2024-de-snapshot-20260210-v2"
+    },
+    {
+      "site_id": "hamburg_moorburg",
+      "profile": "D1",
+      "hours": 8784,
+      "factor_distinct_values": 7926,
+      "release_id": "electricitymaps-direct-consumption-2024-de-snapshot-20260210-v2"
+    },
+    {
+      "site_id": "hamburg_moorburg",
+      "profile": "D2",
+      "hours": 8784,
+      "factor_distinct_values": 7926,
+      "release_id": "electricitymaps-direct-consumption-2024-de-snapshot-20260210-v2"
+    },
+    {
+      "site_id": "huelva_la_rabida",
+      "profile": "D0",
+      "hours": 8784,
+      "factor_distinct_values": 6264,
+      "release_id": "electricitymaps-direct-consumption-2024-es-snapshot-20260210-v2"
+    },
+    {
+      "site_id": "huelva_la_rabida",
+      "profile": "D1",
+      "hours": 8784,
+      "factor_distinct_values": 6264,
+      "release_id": "electricitymaps-direct-consumption-2024-es-snapshot-20260210-v2"
+    },
+    {
+      "site_id": "huelva_la_rabida",
+      "profile": "D2",
+      "hours": 8784,
+      "factor_distinct_values": 6264,
+      "release_id": "electricitymaps-direct-consumption-2024-es-snapshot-20260210-v2"
+    }
+  ]
+}

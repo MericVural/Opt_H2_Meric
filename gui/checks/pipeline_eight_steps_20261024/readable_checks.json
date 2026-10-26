@@ -1,0 +1,17 @@
+{
+  "raw_csv_views": 68,
+  "identity_and_negative_binding_checks": 205,
+  "local_links_checked": 16381,
+  "missing_links": [],
+  "python_sources_parsed": [
+    "pipeline_file_view.py",
+    "pipeline_readable_links.py",
+    "pipeline_view.py",
+    "pipeline_walkthrough.py",
+    "pipeline_walkthrough_view.py",
+    "research_workspace.py",
+    "__init__.py"
+  ],
+  "solver_calls": 0,
+  "passed": true
+}

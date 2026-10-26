@@ -1,0 +1,99 @@
+{
+  "adapter_sha256": "193b5bee41cb5026afd8fee76a48aa683dfd58c98d3698096fc77787acc67ce8",
+  "test_receipt_sha256": "2719fc9bc190208b4f7c0619a3d4755bdc55b5c1c1124e86e6313029179615fa",
+  "cases": [
+    {
+      "site": "hamburg_moorburg",
+      "zone": "DE",
+      "output_csv": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\electricitymaps_prepare_20261018\\actual\\hamburg_moorburg\\electricitymaps_factors_unreleased.csv",
+      "output_sha256": "f3b68b39e8d0f2305d9f52004620731610faf1e80bfb85407c7ba60fecf2c6ea",
+      "report": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\electricitymaps_prepare_20261018\\actual\\hamburg_moorburg\\preparation_report.json",
+      "report_sha256": "0e3c227a0e52c23b9e52e1e28c9fde2ebd78d1579824786f5ab3f6c6bf1061db",
+      "rows": 8784,
+      "independent_original_row_comparisons": 8784,
+      "first_row": {
+        "interval_start_utc": "2023-12-31T23:00:00Z",
+        "interval_end_utc": "2024-01-01T00:00:00Z",
+        "zone": "DE",
+        "model_calendar_zone": "DE_LU",
+        "site_id": "hamburg_moorburg",
+        "site_timezone": "Europe/Berlin",
+        "mix": "Consumption",
+        "scope": "Operational",
+        "factor_kg_co2e_per_mwh": "140.84",
+        "source_factor_raw": "140.84",
+        "source_unit": "g_CO2eq/kWh",
+        "unit_scale": "1",
+        "source_timestamp_raw": "2023-12-31T23:00:00.000000",
+        "source_csv_file": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\Csv_Daten_Elekricitymaps\\snapshots_2026-02-10_DE-2023-hourly.csv",
+        "source_csv_sha256": "086d430fd0e89756f18399b92e62afc9829697cb85ba36002f3f34c479c19ed7",
+        "source_csv_row": "8761",
+        "source_factor_column": "Carbon intensity gCO₂eq/kWh (direct)",
+        "source_quality_estimated_raw": "false",
+        "source_estimation_method": "",
+        "source_data_source": "entsoe.eu",
+        "quality_status": "SourceNotEstimated"
+      },
+      "last_timestamp_utc": "2024-12-31T22:00:00Z",
+      "source_row_selection": [
+        1,
+        8783
+      ],
+      "raw_source_flag_counts": {
+        "2023": {
+          "false": 8736,
+          "true": 24
+        },
+        "2024": {
+          "false": 8784
+        }
+      }
+    },
+    {
+      "site": "huelva_la_rabida",
+      "zone": "ES",
+      "output_csv": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\electricitymaps_prepare_20261018\\actual\\huelva_la_rabida\\electricitymaps_factors_unreleased.csv",
+      "output_sha256": "0772b2fada478a8acfd2fbab4996b27130a6b47ceb25abf0186c171474ea617f",
+      "report": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\tmp\\electricitymaps_prepare_20261018\\actual\\huelva_la_rabida\\preparation_report.json",
+      "report_sha256": "b8e74de07806b73ed0d03ccd374cd103b7722d9ba040a488764e5652fdb3dfe5",
+      "rows": 8784,
+      "independent_original_row_comparisons": 8784,
+      "first_row": {
+        "interval_start_utc": "2023-12-31T23:00:00Z",
+        "interval_end_utc": "2024-01-01T00:00:00Z",
+        "zone": "ES",
+        "model_calendar_zone": "ES",
+        "site_id": "huelva_la_rabida",
+        "site_timezone": "Europe/Madrid",
+        "mix": "Consumption",
+        "scope": "Operational",
+        "factor_kg_co2e_per_mwh": "93.06",
+        "source_factor_raw": "93.06",
+        "source_unit": "g_CO2eq/kWh",
+        "unit_scale": "1",
+        "source_timestamp_raw": "2023-12-31T23:00:00.000000",
+        "source_csv_file": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\Csv_Daten_Elekricitymaps\\snapshots_2026-02-10_ES-2023-hourly.csv",
+        "source_csv_sha256": "e4b8efd7d120893924b27a1df912e52d7c5d5f390ce318558c00dab80b060a51",
+        "source_csv_row": "8761",
+        "source_factor_column": "Carbon intensity gCO₂eq/kWh (direct)",
+        "source_quality_estimated_raw": "false",
+        "source_estimation_method": "",
+        "source_data_source": "entsoe.eu",
+        "quality_status": "SourceNotEstimated"
+      },
+      "last_timestamp_utc": "2024-12-31T22:00:00Z",
+      "source_row_selection": [
+        1,
+        8783
+      ],
+      "raw_source_flag_counts": {
+        "2023": {
+          "false": 8760
+        },
+        "2024": {
+          "false": 8784
+        }
+      }
+    }
+  ]
+}

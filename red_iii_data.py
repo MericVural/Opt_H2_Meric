@@ -566,6 +566,9 @@ def operation_from_optimizer_output(hourly_operation: pd.DataFrame) -> pd.DataFr
             ),
         }
     )
+    if "red_required_electricity_mwh" in hourly_operation:
+        translated[RFNBO_ELECTRICITY_COLUMN] = hourly_operation["red_required_electricity_mwh"]
+        translated[ELIGIBLE_RENEWABLE_ELECTRICITY_COLUMN] = hourly_operation["red_eligible_electricity_mwh"]
     return _validated_operation(translated)
 
 

@@ -1,0 +1,180 @@
+{
+  "passed": true,
+  "installed_files_checked": 39,
+  "installed_mismatches": [],
+  "protected_files_checked": 803,
+  "protected_mismatches": [],
+  "original_ammonia_files_checked": 4,
+  "original_ammonia_mismatches": [],
+  "gui_health_ok": true,
+  "inventory_counts": {
+    "configurations": 7,
+    "executions": 113,
+    "selectable_executions": 87,
+    "jobs": 5,
+    "assessments": 7,
+    "by_classification": {
+      "gui_job": 20,
+      "software_fixture": 26,
+      "registered": 51,
+      "historical_unregistered": 16
+    },
+    "by_solver": {
+      "scipy_highs": 107,
+      "scipy_highs_milp": 4,
+      "None": 1,
+      "gurobi": 1
+    },
+    "by_battery_state": {
+      "not_recorded_in_historical_schema": 102,
+      "enabled_optimal_zero": 4,
+      "disabled": 7
+    },
+    "by_profile": {
+      "D0": 83,
+      "D1": 7,
+      "None": 23
+    },
+    "issues": 26
+  },
+  "source_binding_cases": [
+    {
+      "case": "Hamburg battery zero",
+      "context": {
+        "result_directory": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\reference",
+        "execution_id": "20261021_150949UTC_d7d524aa896a",
+        "scenario": "reference",
+        "metadata_sha256": "4259f35aacc4ad727b88f7494255fc4889295dcd787718002e7e1e9194b896b2",
+        "schema_version": "1.8",
+        "selection": "Konkrete native Ablage; keine Vermischung identischer Ausführungen"
+      },
+      "counts": {
+        "files": 115,
+        "present": 112,
+        "missing": 3,
+        "unrecorded": 3,
+        "origin_open_present": 8
+      },
+      "recovered_sources": [
+        "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\pipeline_quellen_wiederfund_20261022\\Brandt2024_supplement.pdf",
+        "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\pipeline_quellen_wiederfund_20261022\\IRENA_WACC_appendix_2023_real2021.pdf"
+      ],
+      "missing_paths": [
+        "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\parameter_consistency_review\\primary_sources\\EU2023_1185_original_2023.pdf",
+        "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\parameter_consistency_review\\primary_sources\\Brandt2024_supplement.pdf",
+        "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\parameter_consistency_review\\primary_sources\\IRENA_WACC_appendix_2023_real2021.pdf"
+      ],
+      "passed": true
+    },
+    {
+      "case": "Huelva native",
+      "context": {
+        "result_directory": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_200910UTC_4d3a15324dc4\\runs\\000_D0\\runs\\baseline\\reference",
+        "execution_id": "20261019_200910UTC_4d3a15324dc4",
+        "scenario": "reference",
+        "metadata_sha256": "e26890a9b0dfa3b6b375ff8c981f7424d5205bd5cabbb8ce63d036ec4d23f079",
+        "schema_version": "1.7",
+        "selection": "Konkrete native Ablage; keine Vermischung identischer Ausführungen"
+      },
+      "counts": {
+        "files": 73,
+        "present": 70,
+        "missing": 3,
+        "unrecorded": 3,
+        "origin_open_present": 8
+      },
+      "recovered_sources": [
+        "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\pipeline_quellen_wiederfund_20261022\\Brandt2024_supplement.pdf",
+        "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\pipeline_quellen_wiederfund_20261022\\IRENA_WACC_appendix_2023_real2021.pdf"
+      ],
+      "missing_paths": [
+        "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\parameter_consistency_review\\primary_sources\\EU2023_1185_original_2023.pdf",
+        "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\parameter_consistency_review\\primary_sources\\Brandt2024_supplement.pdf",
+        "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\parameter_consistency_review\\primary_sources\\IRENA_WACC_appendix_2023_real2021.pdf"
+      ],
+      "passed": true
+    },
+    {
+      "case": "Namibia OAT",
+      "context": {
+        "result_directory": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wind_capex_quarter\\reference",
+        "execution_id": "outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wind_capex_quarter\\reference",
+        "scenario": "reference",
+        "metadata_sha256": "fb5d9172a5505b50834e4f11557dd11871a9e2145f7882b87b792d3fa8ce2c77",
+        "schema_version": "1.3",
+        "selection": "Konkrete native Ablage; keine Vermischung identischer Ausführungen"
+      },
+      "counts": {
+        "files": 14,
+        "present": 13,
+        "missing": 1,
+        "unrecorded": 17,
+        "origin_open_present": 5
+      },
+      "recovered_sources": [
+        "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\pipeline_quellen_wiederfund_20261022\\Brandt2024_supplement.pdf"
+      ],
+      "missing_paths": [
+        "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\parameter_consistency_review\\primary_sources\\Brandt2024_supplement.pdf"
+      ],
+      "passed": true
+    },
+    {
+      "case": "Namibia Gurobi 168 h",
+      "context": {
+        "result_directory": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\step9_namibia_red_monthly_168_gurobi",
+        "execution_id": "outputs_h2\\step9_namibia_red_monthly_168_gurobi",
+        "scenario": "red_monthly",
+        "metadata_sha256": "dd13e2a4334d60f00a47e06b1475a6cfc2cc3da67c84c113c4f16f9b31644c45",
+        "schema_version": "1.1",
+        "selection": "Konkrete native Ablage; keine Vermischung identischer Ausführungen"
+      },
+      "counts": {
+        "files": 12,
+        "present": 11,
+        "missing": 1,
+        "unrecorded": 16,
+        "origin_open_present": 5
+      },
+      "recovered_sources": [
+        "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\pipeline_quellen_wiederfund_20261022\\Brandt2024_supplement.pdf"
+      ],
+      "missing_paths": [
+        "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\parameter_consistency_review\\primary_sources\\Brandt2024_supplement.pdf"
+      ],
+      "passed": true
+    },
+    {
+      "case": "Huelva D2 configured",
+      "context": {
+        "study_id": "eu_2024",
+        "site_id": "huelva_la_rabida",
+        "profile": "D2",
+        "scenario": "red_hourly",
+        "solver_requested": "scipy-highs",
+        "can_run": true,
+        "run_limitation": "",
+        "execution_id": null,
+        "configuration_status": "Vorhandene Konfiguration; keine Berechnung ausgeführt"
+      },
+      "counts": {
+        "files": 56,
+        "present": 53,
+        "missing": 3,
+        "unrecorded": 13,
+        "origin_open_present": 8
+      },
+      "recovered_sources": [
+        "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\pipeline_quellen_wiederfund_20261022\\Brandt2024_supplement.pdf",
+        "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\docs\\literatur\\materialien\\pipeline_quellen_wiederfund_20261022\\IRENA_WACC_appendix_2023_real2021.pdf"
+      ],
+      "missing_paths": [
+        "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\parameter_consistency_review\\primary_sources\\EU2023_1185_original_2023.pdf",
+        "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\parameter_consistency_review\\primary_sources\\Brandt2024_supplement.pdf",
+        "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\parameter_consistency_review\\primary_sources\\IRENA_WACC_appendix_2023_real2021.pdf"
+      ],
+      "passed": true
+    }
+  ],
+  "solver_calls": 0
+}

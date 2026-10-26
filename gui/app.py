@@ -79,11 +79,13 @@ def base_kwargs(site,profile,scenarios,solver):
         kwargs.update(uniform_wacc_percent=100*float(p['value']),uniform_wacc_source=p.get('source'),source_note=p.get('note',''))
     return kwargs
 
-def build_analysis_plan(site,profiles,scenarios,solver,variants,compare_solvers=False):
+def build_analysis_plan(site,profiles,scenarios,solver,variants,compare_solvers=False,battery_enabled=False):
     plans=[]
     for backend in (['scipy-highs','gurobi'] if compare_solvers else [solver]):
         for profile in profiles:
             kw=base_kwargs(site,profile,scenarios,backend)
+            if battery_enabled:
+                kw["design_json"]=model_adapter.select_battery_design(REPO,site,True)
             if variants:
                 plan=model_adapter.build_sensitivity_plan(**kw,variants=variants)
             else:
@@ -1013,7 +1015,7 @@ def legacy_main():
         scope=figure.get('scope',{}) if figure else {}
         if figure and scope.get('page')!='Vergleich' and (scope.get('study_id')!=study_id or scope.get('site_id')!=site_id):clear_chart_export()
     st.session_state.setdefault(identity+':settings',defaults_for('scenario_comparison',site.profiles))
-    if site.historical:st.info('Historische Namibia-Fallstudie: TMY-Wetterbasis und dokumentierte Proxies. Vergleichbarkeit mit EU 2024 ist eingeschränkt.')
+    if site.historical:st.info('Historische Fallstudie: Die ursprüngliche Daten- und Jahresbasis bleibt erhalten. Vergleichsgrundlagen beachten.')
     for warning in registry.warnings:st.sidebar.caption(warning)
     if page=='Analyse':
         source=st.radio('Analysemodus',['Neue Berechnung','Gespeicherte Ergebnisse'],horizontal=True,key=identity+':analysis_source')
@@ -1059,7 +1061,7 @@ def legacy_main():
     elif page=='Vergleich':comparison_view(registry)
     elif page=='Quellen':sources_view(registry,study,site,identity)
     elif page=='Export':export_view(registry,site,identity)
-    manual=REPO/'GUI_BEDIENUNGSANLEITUNG.md'
+    manual=REPO/'docs/gui/GUI_BEDIENUNGSANLEITUNG.md'
     if manual.is_file():st.sidebar.download_button('GUI-Anleitung (Markdown)',manual.read_bytes(),manual.name,'text/markdown',key='download_GUI_BEDIENUNGSANLEITUNG.md')
     previous_pdf=REPO/'GUI_BEDIENUNGSANLEITUNG.pdf'
     if previous_pdf.is_file():st.sidebar.download_button('Frühere GUI-Anleitung (PDF)',previous_pdf.read_bytes(),previous_pdf.name,'application/pdf',key='download_GUI_BEDIENUNGSANLEITUNG.pdf')

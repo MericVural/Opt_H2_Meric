@@ -1,0 +1,54 @@
+"""Positive off-grid battery witness against every frozen native MILP row."""
+import json
+import numpy as np
+import pandas as pd
+import scipy.optimize
+import relaxation_diagnostic as d
+
+scenario='off_grid';scipy.optimize.milp=d.intercept
+try:
+    d.run_single_site_h2(d.JOB/'runs/000_D0/case_inputs/baseline.csv',d.OUT/'NOT_CREATED',scenario=scenario,
+        solver_backend='scipy-highs',require_separate_emission_factors=True,
+        emission_factor_metadata_path=d.JOB/'runs/000_D0/case_inputs/baseline.metadata.json',
+        eu_site='hamburg_moorburg',eu_design_path=d.JOB/'evidence/profile_000/design.json')
+except d.MatrixCaptured:pass
+a=d.capture;block=a['block'];n=a['count'];b=a['config'].battery
+h=pd.read_csv(d.JOB/'runs/000_D0/runs/baseline'/scenario/'hourly_operation.csv')
+s=pd.read_csv(d.JOB/'runs/000_D0/runs/baseline'/scenario/'summary.csv').iloc[0]
+x=np.zeros(len(a['c']))
+for i,key in enumerate(('pv_capacity_mw','wind_capacity_mw','electrolyzer_capacity_mw','compressor_capacity_mw','h2_storage_capacity_kg')):x[i]=s[key]
+cols=('pv_generation_mwh','wind_generation_mwh','pv_self_consumption_mwh','wind_self_consumption_mwh','grid_import_mwh','electrolyzer_electricity_mwh','compressor_electricity_mwh','h2_production_kg','h2_storage_level_kg')
+for i,key in enumerate(cols):x[5+i*n:5+(i+1)*n]=h[key]
+before=float(a['c']@x)
+cf=a['data'].wind_capacity_factor.to_numpy();survival=1-b.standby_loss_per_hour
+assert cf[0]>0
+possible=np.flatnonzero((h.wind_self_consumption_mwh.to_numpy()[2:]>1)&(cf[1:-1]>0))+2
+assert len(possible)
+t=int(possible[0]);energy=np.zeros(n);ch=np.zeros(n);dis=np.zeros(n)
+energy[0]=.1;ch[0]=b.standby_loss_per_hour*energy[0]/b.charge_efficiency
+for k in range(1,n):
+    eprev=energy[k-1]
+    if k==t:
+        energy[k]=.5;dis[k]=(survival*eprev-.5)*b.discharge_efficiency
+    elif cf[k]>0:
+        energy[k]=b.soc_max if k==t-1 else .5
+        ch[k]=(energy[k]-survival*eprev)/b.charge_efficiency
+    else:energy[k]=survival*eprev
+assert dis[t]>0 and np.all(ch>=0)
+x[block['energy_capacity']]=1.;x[block['power_capacity']]=max(ch.max(),dis.max())
+x[block['charge']]=ch;x[block['discharge']]=dis;x[block['energy']]=energy;x[block['mode']]=(ch>0).astype(float)
+for i in (1,3):x[5+i*n:5+(i+1)*n]+=ch-dis
+gen=x[5+n:5+2*n];positive=cf>0
+x[1]=max(x[1],float(np.max(gen[positive]/cf[positive])))
+con=a['constraints'];bound=a['bounds'];lhs=con.A@x
+violation=max(0.,float(np.max(con.lb-lhs)),float(np.max(lhs-con.ub)),float(np.max(bound.lb-x)),float(np.max(x-bound.ub)))
+integer_error=float(np.max(np.abs(x[a['integrality']!=0]-np.round(x[a['integrality']!=0]))))
+assert violation<1e-6 and integer_error==0,(violation,integer_error)
+row=dict(scenario=scenario,normalized_energy_mwh=1.,power_mw=float(x[block['power_capacity']]),
+    charge_mwh=float(ch.sum()),discharge_mwh=float(dis.sum()),cycle_hours=[t-1,t],
+    max_all_original_constraint_violation=violation,integer_error=integer_error,
+    additional_wind_capacity_mw=float(x[1]-s['wind_capacity_mw']),
+    objective_increase_eur_per_year=float(a['c']@x)-before,
+    interpretation='Mathematical feasibility witness: renewable-charged positive battery, scaled wind capacity, no grid import, all original constraints checked; not an optimal or proposed design.')
+(d.OUT/'offgrid_feasible_cycle.json').write_text(json.dumps(row,indent=2)+'\n',encoding='utf-8')
+print(json.dumps(row),flush=True)

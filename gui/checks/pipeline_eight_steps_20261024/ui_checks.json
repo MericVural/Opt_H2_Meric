@@ -1,0 +1,153 @@
+{
+  "tests": [
+    {
+      "label": "Huelva configured initial weather chapter",
+      "seconds": 12.204
+    },
+    {
+      "label": "Huelva D2 configured",
+      "seconds": 6.234
+    },
+    {
+      "label": "open chapter 2",
+      "seconds": 6.25
+    },
+    {
+      "label": "open chapter 3",
+      "seconds": 6.125
+    },
+    {
+      "label": "open chapter 4",
+      "seconds": 6.094
+    },
+    {
+      "label": "open chapter 5",
+      "seconds": 6.125
+    },
+    {
+      "label": "open chapter 6",
+      "seconds": 6.437
+    },
+    {
+      "label": "open chapter 7",
+      "seconds": 5.437
+    },
+    {
+      "label": "open chapter 8",
+      "seconds": 5.062
+    },
+    {
+      "label": "Huelva real saved execution",
+      "seconds": 12.562
+    },
+    {
+      "label": "open chapter 1",
+      "seconds": 9.187
+    },
+    {
+      "label": "open chapter 2",
+      "seconds": 9.609
+    },
+    {
+      "label": "open chapter 3",
+      "seconds": 9.125
+    },
+    {
+      "label": "open chapter 4",
+      "seconds": 9.25
+    },
+    {
+      "label": "open chapter 5",
+      "seconds": 9.047
+    },
+    {
+      "label": "open chapter 6",
+      "seconds": 9.469
+    },
+    {
+      "label": "open chapter 7",
+      "seconds": 9.562
+    },
+    {
+      "label": "open chapter 8",
+      "seconds": 10.281
+    },
+    {
+      "label": "Huelva hourly diagram",
+      "seconds": 11.703
+    },
+    {
+      "label": "Huelva exact 24-hour plot slice",
+      "seconds": 13.562
+    },
+    {
+      "label": "Namibia wind_capex_quarter/reference",
+      "seconds": 8.937
+    },
+    {
+      "label": "open chapter 6",
+      "seconds": 5.328
+    },
+    {
+      "label": "open chapter 8",
+      "seconds": 6.25
+    },
+    {
+      "label": "Namibia outputs_h2/step9_namibia_red_monthly_168_gurobi",
+      "seconds": 4.984
+    },
+    {
+      "label": "open chapter 6",
+      "seconds": 1.812
+    },
+    {
+      "label": "open chapter 8",
+      "seconds": 2.922
+    },
+    {
+      "label": "Hamburg battery zero reference",
+      "seconds": 15.375
+    },
+    {
+      "label": "open chapter 6",
+      "seconds": 11.5
+    },
+    {
+      "label": "Hamburg battery zero red_monthly",
+      "seconds": 14.344
+    },
+    {
+      "label": "open chapter 6",
+      "seconds": 11.296
+    },
+    {
+      "label": "Hamburg battery zero red_hourly",
+      "seconds": 14.11
+    },
+    {
+      "label": "open chapter 6",
+      "seconds": 11.625
+    },
+    {
+      "label": "Hamburg battery zero off_grid",
+      "seconds": 14.062
+    },
+    {
+      "label": "open chapter 6",
+      "seconds": 11.329
+    },
+    {
+      "label": "open chapter 8",
+      "seconds": 12.062
+    },
+    {
+      "label": "Battery carbon chart from complete saved account",
+      "seconds": 14.672
+    }
+  ],
+  "interactions": 36,
+  "passed": true,
+  "process_attempts": [],
+  "solver_calls": 0,
+  "scope": "Serial Streamlit AppTest with real native files; no browser screenshot claimed."
+}

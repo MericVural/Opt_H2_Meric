@@ -1,0 +1,33 @@
+{
+  "client_date": "2026-10-19",
+  "status": "passed",
+  "removed_native_eu_results": 232,
+  "removed_files": 1627,
+  "preserved_namibia_files": 328,
+  "preserved_source_files": 27,
+  "eu_registered_result_refs": 0,
+  "old_eu_native_results": 0,
+  "namibia_registry_unchanged": true,
+  "snapshot": {
+    "status": "passed",
+    "snapshot_files": 337,
+    "retired_snapshot_files": 1131,
+    "original_snapshot_files": 1468,
+    "restored_files": 0,
+    "native_result_directories": 51,
+    "optimizer_calls": 0
+  },
+  "concurrent_new_user_jobs_preserved": [
+    {
+      "job_id": "20261019_020707UTC_00d51df7a7c4",
+      "state": "completed",
+      "completed_cases": 4
+    },
+    {
+      "job_id": "20261019_020603UTC_afc269fd5fec",
+      "state": "completed",
+      "completed_cases": 4
+    }
+  ],
+  "optimizer_calls_by_this_cleanup": 0
+}

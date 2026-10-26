@@ -1,0 +1,145 @@
+{
+  "checked_utc": "2026-10-18T13:17:00.877650+00:00",
+  "cases": [
+    {
+      "parent_directory": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\verification_runs\\basis_20261004_121938UTC\\runs\\hamburg_moorburg\\D0\\S0_reference",
+      "parent": {
+        "zone": "DE_LU",
+        "site_id": "hamburg_moorburg",
+        "scenario": "reference",
+        "hours": 8784,
+        "archive_files_verified": 85,
+        "original_input_sha256": "5dcaa47da26c2f9aef89d919e217eeb623656343b72189f7770431fef461d615",
+        "historical_validation_binding_verified": true,
+        "new_parent_validation_performed": false,
+        "archived_code_binding_verified": true,
+        "current_model_code_equality_not_assumed": true
+      },
+      "factor_csv_sha256": "f3b68b39e8d0f2305d9f52004620731610faf1e80bfb85407c7ba60fecf2c6ea",
+      "factor_zone": "DE",
+      "factor_hour_match": true,
+      "factor_rows": 8784,
+      "factor_values_complete": true,
+      "scientific_release": false,
+      "new_emissions_calculated": false
+    },
+    {
+      "parent_directory": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\verification_runs\\basis_20261004_121938UTC\\runs\\hamburg_moorburg\\D0\\S1_red_monthly",
+      "parent": {
+        "zone": "DE_LU",
+        "site_id": "hamburg_moorburg",
+        "scenario": "red_monthly",
+        "hours": 8784,
+        "archive_files_verified": 85,
+        "original_input_sha256": "5dcaa47da26c2f9aef89d919e217eeb623656343b72189f7770431fef461d615",
+        "historical_validation_binding_verified": true,
+        "new_parent_validation_performed": false,
+        "archived_code_binding_verified": true,
+        "current_model_code_equality_not_assumed": true
+      },
+      "factor_csv_sha256": "f3b68b39e8d0f2305d9f52004620731610faf1e80bfb85407c7ba60fecf2c6ea",
+      "factor_zone": "DE",
+      "factor_hour_match": true,
+      "factor_rows": 8784,
+      "factor_values_complete": true,
+      "scientific_release": false,
+      "new_emissions_calculated": false
+    },
+    {
+      "parent_directory": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\verification_runs\\basis_20261004_121938UTC\\runs\\hamburg_moorburg\\D0\\S2_red_hourly",
+      "parent": {
+        "zone": "DE_LU",
+        "site_id": "hamburg_moorburg",
+        "scenario": "red_hourly",
+        "hours": 8784,
+        "archive_files_verified": 85,
+        "original_input_sha256": "5dcaa47da26c2f9aef89d919e217eeb623656343b72189f7770431fef461d615",
+        "historical_validation_binding_verified": true,
+        "new_parent_validation_performed": false,
+        "archived_code_binding_verified": true,
+        "current_model_code_equality_not_assumed": true
+      },
+      "factor_csv_sha256": "f3b68b39e8d0f2305d9f52004620731610faf1e80bfb85407c7ba60fecf2c6ea",
+      "factor_zone": "DE",
+      "factor_hour_match": true,
+      "factor_rows": 8784,
+      "factor_values_complete": true,
+      "scientific_release": false,
+      "new_emissions_calculated": false
+    },
+    {
+      "parent_directory": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\verification_runs\\basis_20261004_121938UTC\\runs\\huelva_la_rabida\\D0\\S0_reference",
+      "parent": {
+        "zone": "ES",
+        "site_id": "huelva_la_rabida",
+        "scenario": "reference",
+        "hours": 8784,
+        "archive_files_verified": 85,
+        "original_input_sha256": "05c900078b146db8c52ba08307b2ca70a5d87d67b49b0ef72b769a2e22a9c504",
+        "historical_validation_binding_verified": true,
+        "new_parent_validation_performed": false,
+        "archived_code_binding_verified": true,
+        "current_model_code_equality_not_assumed": true
+      },
+      "factor_csv_sha256": "0772b2fada478a8acfd2fbab4996b27130a6b47ceb25abf0186c171474ea617f",
+      "factor_zone": "ES",
+      "factor_hour_match": true,
+      "factor_rows": 8784,
+      "factor_values_complete": true,
+      "scientific_release": false,
+      "new_emissions_calculated": false
+    },
+    {
+      "parent_directory": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\verification_runs\\basis_20261004_121938UTC\\runs\\huelva_la_rabida\\D0\\S1_red_monthly",
+      "parent": {
+        "zone": "ES",
+        "site_id": "huelva_la_rabida",
+        "scenario": "red_monthly",
+        "hours": 8784,
+        "archive_files_verified": 85,
+        "original_input_sha256": "05c900078b146db8c52ba08307b2ca70a5d87d67b49b0ef72b769a2e22a9c504",
+        "historical_validation_binding_verified": true,
+        "new_parent_validation_performed": false,
+        "archived_code_binding_verified": true,
+        "current_model_code_equality_not_assumed": true
+      },
+      "factor_csv_sha256": "0772b2fada478a8acfd2fbab4996b27130a6b47ceb25abf0186c171474ea617f",
+      "factor_zone": "ES",
+      "factor_hour_match": true,
+      "factor_rows": 8784,
+      "factor_values_complete": true,
+      "scientific_release": false,
+      "new_emissions_calculated": false
+    },
+    {
+      "parent_directory": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\verification_runs\\basis_20261004_121938UTC\\runs\\huelva_la_rabida\\D0\\S2_red_hourly",
+      "parent": {
+        "zone": "ES",
+        "site_id": "huelva_la_rabida",
+        "scenario": "red_hourly",
+        "hours": 8784,
+        "archive_files_verified": 85,
+        "original_input_sha256": "05c900078b146db8c52ba08307b2ca70a5d87d67b49b0ef72b769a2e22a9c504",
+        "historical_validation_binding_verified": true,
+        "new_parent_validation_performed": false,
+        "archived_code_binding_verified": true,
+        "current_model_code_equality_not_assumed": true
+      },
+      "factor_csv_sha256": "0772b2fada478a8acfd2fbab4996b27130a6b47ceb25abf0186c171474ea617f",
+      "factor_zone": "ES",
+      "factor_hour_match": true,
+      "factor_rows": 8784,
+      "factor_values_complete": true,
+      "scientific_release": false,
+      "new_emissions_calculated": false
+    }
+  ],
+  "parent_binding_checks_passed": 6,
+  "arithmetic_calls": 0,
+  "original_archive_unchanged": true,
+  "watched_archive_files": 86,
+  "archive_manifest_sha256": "ef04b12bc2950cd2de46130898f135f450e6ece001e5b6432be59fc3659e0890",
+  "parent_reader_sha256": "c9b3ca98a828b03cd80bb72ca3b91123d67a637d951f738a690c2c22a909fdb0",
+  "scientific_release": false,
+  "purpose": "Immutable parent-file and exact factor-hour binding only, not a new model validation or emissions result."
+}

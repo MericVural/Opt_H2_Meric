@@ -117,7 +117,7 @@ def _profile_input_receipt(site, profiles):
 def build_oat_profile_plan(repo_root, site, base_profiles, scenarios,
                            solver="scipy-highs", *, variants=(),
                            profile_levels=(), compare_solvers=False,
-                           model_python=None):
+                           model_python=None, battery_enabled=False):
     """Compose existing native plans without introducing factorial cases.
 
     Each requested basis profile is an explicit parallel numeric OAT context.
@@ -145,6 +145,8 @@ def build_oat_profile_plan(repo_root, site, base_profiles, scenarios,
             numeric_context = profile in scope["base_profiles"]
             options = _base_kwargs(repo_root, site, profile, scope["scenarios"],
                                    backend, model_python)
+            if battery_enabled:
+                options["design_json"] = model_adapter.select_battery_design(repo_root, site, True)
             if numeric_context and scope["variants"]:
                 child = model_adapter.build_sensitivity_plan(
                     **options, variants=scope["variants"])

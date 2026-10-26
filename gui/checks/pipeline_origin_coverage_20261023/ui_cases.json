@@ -1,0 +1,1212 @@
+{
+  "kind": "readable_file_path_ui_cases_20261022",
+  "solver_calls": 0,
+  "process_launch_attempts": [],
+  "tests": [
+    {
+      "name": "Huelva D2 configured and coherent JSON/ZIP exports",
+      "passed": true,
+      "context": {
+        "study_id": "eu_2024",
+        "site_id": "huelva_la_rabida",
+        "profile": "D2",
+        "scenario": "reference",
+        "solver_requested": "scipy-highs",
+        "can_run": true,
+        "run_limitation": "",
+        "execution_id": null,
+        "configuration_status": "Vorhandene Konfiguration; keine Berechnung ausgeführt"
+      },
+      "context_hash": "a9d35a93a0e64694d8c68b2add2ef025a5ecc3af65c735f9865684a911701637",
+      "mode": "configured",
+      "downloads": [
+        {
+          "name": "h2_pipeline_inventar.json",
+          "bytes": 1304212,
+          "sha256": "3258814a006231ecc508c8c2039d253766d7b63456d209bd14b410f48e0c6495"
+        },
+        {
+          "name": "h2_dateien_a9d35a93a0e6.csv",
+          "bytes": 29002,
+          "sha256": "e1afdba9baf3789e15f0ee6d8655a5037497261010c5968025ea9638f95df9a5"
+        },
+        {
+          "name": "h2_parameter_a9d35a93a0e6.csv",
+          "bytes": 31640,
+          "sha256": "35e54d01c95c6426a43f1809985885ed2c27fc8ae02450fa4472ff220197af73"
+        },
+        {
+          "name": "h2_rechenweg_bdaccdb21414.html",
+          "bytes": 56863,
+          "sha256": "eaac000f7c6acdb6c44a9d01296cde7f1ea6b756ff18e05f464dea9ebe652e05"
+        },
+        {
+          "name": "huelva_la_rabida_D2_dynamic_factors.csv",
+          "bytes": 894484,
+          "sha256": "763478c435467c0790e5d37e7fee4347f4760af5ce7579002a8e1cfcea92f321"
+        },
+        {
+          "name": "h2_pipeline_a9d35a93a0e6.json",
+          "bytes": 1573772,
+          "sha256": "9d26ffa514867f58b08065eaab7eb3bf2c93e4bd3cc6c5a60485646a4a94dd43"
+        },
+        {
+          "name": "h2_pipeline_a9d35a93a0e6.zip",
+          "bytes": 287688,
+          "sha256": "d64c5c837f8d4555c2aed6e15614d852c9b12425d18f99a22263499281d65bc7"
+        }
+      ],
+      "selectboxes": [
+        {
+          "label": "Nachfrageprofil",
+          "value": "D2"
+        },
+        {
+          "label": "Szenario",
+          "value": "reference"
+        },
+        {
+          "label": "Vorgesehener Solver",
+          "value": "scipy-highs"
+        },
+        {
+          "label": "Inventarbestand",
+          "value": "configurations"
+        },
+        {
+          "label": "Pipeline-Schritt",
+          "value": "context"
+        },
+        {
+          "label": "Konkreten Dateibeleg herunterladen",
+          "value": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\eu_case_studies\\historical_2024\\dynamic_factors_20261018\\released_inputs\\huelva_la_rabida_D2_dynamic_factors.csv"
+        }
+      ]
+    },
+    {
+      "name": "Huelva exact stored execution replaces configured D2 context",
+      "passed": true,
+      "context": {
+        "study_id": "eu_2024",
+        "site_id": "huelva_la_rabida",
+        "profile": "D0",
+        "classification": "gui_job",
+        "case_id": "baseline",
+        "sensitivity_parameter": "baseline",
+        "sensitivity_value": null,
+        "result_directory": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_200910UTC_4d3a15324dc4\\runs\\000_D0\\runs\\baseline\\reference",
+        "execution_id": "20261019_200910UTC_4d3a15324dc4",
+        "scenario": "reference",
+        "metadata_sha256": "e26890a9b0dfa3b6b375ff8c981f7424d5205bd5cabbb8ce63d036ec4d23f079",
+        "schema_version": "1.7",
+        "selection": "Konkrete native Ablage; keine Vermischung identischer Ausführungen"
+      },
+      "context_hash": "6605c46b75cb15c6c0beaec4a2bafc7e9fe3f294e22e1b4c2a0090d044454639",
+      "mode": "result",
+      "downloads": [
+        {
+          "name": "h2_pipeline_inventar.json",
+          "bytes": 1304212,
+          "sha256": "3258814a006231ecc508c8c2039d253766d7b63456d209bd14b410f48e0c6495"
+        },
+        {
+          "name": "h2_dateien_6605c46b75cb.csv",
+          "bytes": 36435,
+          "sha256": "81d4b252954aa4d2fb7f2299f603198e97ced3c750327506a9d57c3fcb88b984"
+        },
+        {
+          "name": "h2_parameter_6605c46b75cb.csv",
+          "bytes": 8684,
+          "sha256": "a649f7d6df645049b4258ccbd7efabbe04457e614c80ebaade465d872db0058e"
+        },
+        {
+          "name": "h2_rechenweg_0d2433cfda1d.html",
+          "bytes": 69271,
+          "sha256": "c8bf1af355f9aeff1236ff95c001d8b706dcfb0daaffcc67c61fb7a2aba937ed"
+        },
+        {
+          "name": "h2_rechenweg_0d2433cfda1d.png",
+          "bytes": 59052,
+          "sha256": "9d3fa4b638c77784a5b5b183396a797a9e0be5cd915d05eed9a011df0cbdf045"
+        },
+        {
+          "name": "h2_rechenweg_0d2433cfda1d.svg",
+          "bytes": 57703,
+          "sha256": "2ec11806b68134a09f507e8e119ca3c21ddac2c2c7b9d1e95aec5461253ce956"
+        },
+        {
+          "name": "h2_rechenweg_0d2433cfda1d.csv",
+          "bytes": 3266,
+          "sha256": "272a0b4745b47c495bd44d3960e344ca6f60102c5abedcba10291a653046fce6"
+        },
+        {
+          "name": "h2_rechenweg_0d2433cfda1d.json",
+          "bytes": 643591,
+          "sha256": "1b0a70395514174e88717788b4dd60bcb2374ee8220b4966f51070ab5bbc0c83"
+        },
+        {
+          "name": "run_metadata.json",
+          "bytes": 38299,
+          "sha256": "e26890a9b0dfa3b6b375ff8c981f7424d5205bd5cabbb8ce63d036ec4d23f079"
+        },
+        {
+          "name": "h2_pipeline_6605c46b75cb.json",
+          "bytes": 1947715,
+          "sha256": "f042c40b341ba349ac35625ced3bcd4b68ccc45dba230b1af45c4e91573e9ed8"
+        },
+        {
+          "name": "h2_pipeline_6605c46b75cb.zip",
+          "bytes": 373595,
+          "sha256": "beef994034f822ab319d3c9c48f5f8b632ce42a03b071c6a1a863eddc7bec9cd"
+        }
+      ],
+      "selectboxes": [
+        {
+          "label": "Gespeichertes Nachfrageprofil",
+          "value": "D0"
+        },
+        {
+          "label": "Gespeichertes Szenario",
+          "value": "reference"
+        },
+        {
+          "label": "Basis / Sensitivitätsparameter",
+          "value": "baseline"
+        },
+        {
+          "label": "Konkrete Ausführung (Ablage und Solver bleiben getrennt)",
+          "value": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_200910UTC_4d3a15324dc4\\runs\\000_D0\\runs\\baseline\\reference"
+        },
+        {
+          "label": "Inventarbestand",
+          "value": "configurations"
+        },
+        {
+          "label": "Bis zu welcher Grafik den Rechenweg verfolgen?",
+          "value": "lcoh"
+        },
+        {
+          "label": "Pipeline-Schritt",
+          "value": "context"
+        },
+        {
+          "label": "Konkreten Dateibeleg herunterladen",
+          "value": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_200910UTC_4d3a15324dc4\\runs\\000_D0\\runs\\baseline\\reference\\run_metadata.json"
+        }
+      ]
+    },
+    {
+      "name": "Huelva exact hourly plot and PNG/SVG/CSV file-path exports",
+      "passed": true,
+      "context": {
+        "study_id": "eu_2024",
+        "site_id": "huelva_la_rabida",
+        "profile": "D0",
+        "classification": "gui_job",
+        "case_id": "baseline",
+        "sensitivity_parameter": "baseline",
+        "sensitivity_value": null,
+        "result_directory": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_200910UTC_4d3a15324dc4\\runs\\000_D0\\runs\\baseline\\reference",
+        "execution_id": "20261019_200910UTC_4d3a15324dc4",
+        "scenario": "reference",
+        "metadata_sha256": "e26890a9b0dfa3b6b375ff8c981f7424d5205bd5cabbb8ce63d036ec4d23f079",
+        "schema_version": "1.7",
+        "selection": "Konkrete native Ablage; keine Vermischung identischer Ausführungen"
+      },
+      "context_hash": "6605c46b75cb15c6c0beaec4a2bafc7e9fe3f294e22e1b4c2a0090d044454639",
+      "mode": "result",
+      "downloads": [
+        {
+          "name": "h2_pipeline_inventar.json",
+          "bytes": 1304212,
+          "sha256": "3258814a006231ecc508c8c2039d253766d7b63456d209bd14b410f48e0c6495"
+        },
+        {
+          "name": "h2_dateien_6605c46b75cb.csv",
+          "bytes": 36650,
+          "sha256": "aaa425bcd9d1115d44c82da7f675703b88e37fc235fab6af12d586cd6a30c00f"
+        },
+        {
+          "name": "h2_parameter_6605c46b75cb.csv",
+          "bytes": 8684,
+          "sha256": "a649f7d6df645049b4258ccbd7efabbe04457e614c80ebaade465d872db0058e"
+        },
+        {
+          "name": "h2_rechenweg_b86e8ec158bc.html",
+          "bytes": 70935,
+          "sha256": "fee77837289cdb6915b9b226504b8bf7fc070a96969ff827ef98e37202687933"
+        },
+        {
+          "name": "h2_rechenweg_b86e8ec158bc.png",
+          "bytes": 144884,
+          "sha256": "10b8b622db1e6f91e6523707c85075ca2a22536d94592ac6a0adcbef14e39490"
+        },
+        {
+          "name": "h2_rechenweg_b86e8ec158bc.svg",
+          "bytes": 129879,
+          "sha256": "d79e6b29f38ebac3d3bce28041f4e4e406d5c612d59837b4acc1c38039e2564b"
+        },
+        {
+          "name": "h2_rechenweg_b86e8ec158bc.csv",
+          "bytes": 31724,
+          "sha256": "a06fb0b41cfd2b1b0f903e59a7794ad026972d4bcc9a3e25d0b1c4b5dfe7a397"
+        },
+        {
+          "name": "h2_rechenweg_b86e8ec158bc.json",
+          "bytes": 658851,
+          "sha256": "2b42ce3cd8492d061ddf9279b0b70a2eeca7d8746cba86b68a4a2dab7b58cd74"
+        },
+        {
+          "name": "run_metadata.json",
+          "bytes": 38299,
+          "sha256": "e26890a9b0dfa3b6b375ff8c981f7424d5205bd5cabbb8ce63d036ec4d23f079"
+        },
+        {
+          "name": "h2_pipeline_6605c46b75cb.json",
+          "bytes": 1963735,
+          "sha256": "3f5b3704c303d2f38d455dcf66e3540a3d5080f27ef311d64f57b0448c8fa079"
+        },
+        {
+          "name": "h2_pipeline_6605c46b75cb.zip",
+          "bytes": 376282,
+          "sha256": "064e0dd41182f4a7147aff770ded4f5bba07268226c4aa99adbaf9c9a68b3b01"
+        }
+      ],
+      "selectboxes": [
+        {
+          "label": "Gespeichertes Nachfrageprofil",
+          "value": "D0"
+        },
+        {
+          "label": "Gespeichertes Szenario",
+          "value": "reference"
+        },
+        {
+          "label": "Basis / Sensitivitätsparameter",
+          "value": "baseline"
+        },
+        {
+          "label": "Konkrete Ausführung (Ablage und Solver bleiben getrennt)",
+          "value": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_200910UTC_4d3a15324dc4\\runs\\000_D0\\runs\\baseline\\reference"
+        },
+        {
+          "label": "Inventarbestand",
+          "value": "configurations"
+        },
+        {
+          "label": "Bis zu welcher Grafik den Rechenweg verfolgen?",
+          "value": "hourly"
+        },
+        {
+          "label": "Diagrammzeitraum [h]",
+          "value": "24"
+        },
+        {
+          "label": "Zeitachse der Grafik",
+          "value": "UTC"
+        },
+        {
+          "label": "Pipeline-Schritt",
+          "value": "context"
+        },
+        {
+          "label": "Konkreten Dateibeleg herunterladen",
+          "value": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_200910UTC_4d3a15324dc4\\runs\\000_D0\\runs\\baseline\\reference\\run_metadata.json"
+        }
+      ]
+    },
+    {
+      "name": "Huelva 24-hour saved-dispatch slice and exact CSV export",
+      "passed": true,
+      "context": {
+        "study_id": "eu_2024",
+        "site_id": "huelva_la_rabida",
+        "profile": "D0",
+        "classification": "gui_job",
+        "case_id": "baseline",
+        "sensitivity_parameter": "baseline",
+        "sensitivity_value": null,
+        "result_directory": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_200910UTC_4d3a15324dc4\\runs\\000_D0\\runs\\baseline\\reference",
+        "execution_id": "20261019_200910UTC_4d3a15324dc4",
+        "scenario": "reference",
+        "metadata_sha256": "e26890a9b0dfa3b6b375ff8c981f7424d5205bd5cabbb8ce63d036ec4d23f079",
+        "schema_version": "1.7",
+        "selection": "Konkrete native Ablage; keine Vermischung identischer Ausführungen"
+      },
+      "context_hash": "6605c46b75cb15c6c0beaec4a2bafc7e9fe3f294e22e1b4c2a0090d044454639",
+      "mode": "result",
+      "downloads": [
+        {
+          "name": "h2_pipeline_inventar.json",
+          "bytes": 1304212,
+          "sha256": "3258814a006231ecc508c8c2039d253766d7b63456d209bd14b410f48e0c6495"
+        },
+        {
+          "name": "h2_dateien_6605c46b75cb.csv",
+          "bytes": 36650,
+          "sha256": "aaa425bcd9d1115d44c82da7f675703b88e37fc235fab6af12d586cd6a30c00f"
+        },
+        {
+          "name": "h2_parameter_6605c46b75cb.csv",
+          "bytes": 8684,
+          "sha256": "a649f7d6df645049b4258ccbd7efabbe04457e614c80ebaade465d872db0058e"
+        },
+        {
+          "name": "h2_rechenweg_b86e8ec158bc.html",
+          "bytes": 70935,
+          "sha256": "fee77837289cdb6915b9b226504b8bf7fc070a96969ff827ef98e37202687933"
+        },
+        {
+          "name": "h2_rechenweg_b86e8ec158bc.png",
+          "bytes": 144884,
+          "sha256": "10b8b622db1e6f91e6523707c85075ca2a22536d94592ac6a0adcbef14e39490"
+        },
+        {
+          "name": "h2_rechenweg_b86e8ec158bc.svg",
+          "bytes": 129879,
+          "sha256": "ea4e33844786f7127739ee24da2dab7561d48db38c2f1f023427c084e62e553c"
+        },
+        {
+          "name": "h2_rechenweg_b86e8ec158bc.csv",
+          "bytes": 31724,
+          "sha256": "a06fb0b41cfd2b1b0f903e59a7794ad026972d4bcc9a3e25d0b1c4b5dfe7a397"
+        },
+        {
+          "name": "h2_rechenweg_b86e8ec158bc.json",
+          "bytes": 658851,
+          "sha256": "2b42ce3cd8492d061ddf9279b0b70a2eeca7d8746cba86b68a4a2dab7b58cd74"
+        },
+        {
+          "name": "run_metadata.json",
+          "bytes": 38299,
+          "sha256": "e26890a9b0dfa3b6b375ff8c981f7424d5205bd5cabbb8ce63d036ec4d23f079"
+        },
+        {
+          "name": "pipeline_stunden_6605c46b75cb.csv",
+          "bytes": 1917,
+          "sha256": "cda026d09e56eea9c65a1a58d104f806aec99fb16611ea8e194352984e957085"
+        },
+        {
+          "name": "h2_pipeline_6605c46b75cb.json",
+          "bytes": 1963735,
+          "sha256": "3f5b3704c303d2f38d455dcf66e3540a3d5080f27ef311d64f57b0448c8fa079"
+        },
+        {
+          "name": "h2_pipeline_6605c46b75cb.zip",
+          "bytes": 376282,
+          "sha256": "1e66d352bb9d0f6a8b6bae8706dac062e6e135258c77d2d6993ac9f1d5366275"
+        }
+      ],
+      "selectboxes": [
+        {
+          "label": "Gespeichertes Nachfrageprofil",
+          "value": "D0"
+        },
+        {
+          "label": "Gespeichertes Szenario",
+          "value": "reference"
+        },
+        {
+          "label": "Basis / Sensitivitätsparameter",
+          "value": "baseline"
+        },
+        {
+          "label": "Konkrete Ausführung (Ablage und Solver bleiben getrennt)",
+          "value": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_200910UTC_4d3a15324dc4\\runs\\000_D0\\runs\\baseline\\reference"
+        },
+        {
+          "label": "Inventarbestand",
+          "value": "configurations"
+        },
+        {
+          "label": "Bis zu welcher Grafik den Rechenweg verfolgen?",
+          "value": "hourly"
+        },
+        {
+          "label": "Diagrammzeitraum [h]",
+          "value": "24"
+        },
+        {
+          "label": "Zeitachse der Grafik",
+          "value": "UTC"
+        },
+        {
+          "label": "Pipeline-Schritt",
+          "value": "context"
+        },
+        {
+          "label": "Konkreten Dateibeleg herunterladen",
+          "value": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_200910UTC_4d3a15324dc4\\runs\\000_D0\\runs\\baseline\\reference\\run_metadata.json"
+        },
+        {
+          "label": "Welche Bilanz verfolgen?",
+          "value": "H₂-Produktion, Lieferung und Bestand"
+        }
+      ],
+      "slice_start": 24,
+      "slice_hours": 24
+    },
+    {
+      "name": "Namibia wind CAPEX OAT with own exact stored baseline",
+      "passed": true,
+      "context": {
+        "study_id": "namibia",
+        "site_id": "namibia",
+        "profile": "D0",
+        "classification": "registered",
+        "case_id": "wind_capex_quarter",
+        "sensitivity_parameter": "wind_capex_eur_per_kw",
+        "sensitivity_value": 444.875,
+        "result_directory": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wind_capex_quarter\\reference",
+        "execution_id": "outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wind_capex_quarter\\reference",
+        "scenario": "reference",
+        "metadata_sha256": "fb5d9172a5505b50834e4f11557dd11871a9e2145f7882b87b792d3fa8ce2c77",
+        "schema_version": "1.3",
+        "selection": "Konkrete native Ablage; keine Vermischung identischer Ausführungen"
+      },
+      "context_hash": "045868f4cd788521156f51349d45175025f3976a1c043158cba5ef7cbaca2b9d",
+      "mode": "result",
+      "downloads": [
+        {
+          "name": "h2_pipeline_inventar.json",
+          "bytes": 1304212,
+          "sha256": "3258814a006231ecc508c8c2039d253766d7b63456d209bd14b410f48e0c6495"
+        },
+        {
+          "name": "h2_dateien_045868f4cd78.csv",
+          "bytes": 14585,
+          "sha256": "d057530ddcb4d974715bcfc120991056d7c1c033f34735872ac79e9a0939f372"
+        },
+        {
+          "name": "h2_parameter_045868f4cd78.csv",
+          "bytes": 6908,
+          "sha256": "31cd3bf27ab470ac29ce44fd85b32eb18a0b8687e6086c514f1f1af7b9c6da8e"
+        },
+        {
+          "name": "h2_rechenweg_76ac34801944.html",
+          "bytes": 29182,
+          "sha256": "6588d10939052e812233e1f0068f927ce7d2d7da67e37a11912a978b9087dbcd"
+        },
+        {
+          "name": "h2_rechenweg_76ac34801944.png",
+          "bytes": 63260,
+          "sha256": "c5e152bf8e4ffa9bc2b8a97f4976ebdc3a920b4c09b73b62528359eafd9bd050"
+        },
+        {
+          "name": "h2_rechenweg_76ac34801944.svg",
+          "bytes": 63203,
+          "sha256": "85583950283b0d60fc9fce1392b698b58b9e1306b2cc7e69c31c3a4584b4ab66"
+        },
+        {
+          "name": "h2_rechenweg_76ac34801944.csv",
+          "bytes": 3092,
+          "sha256": "886debe5567f253060c057bb494a06c0d3a8a12077a74c11be55c596b05697a0"
+        },
+        {
+          "name": "h2_rechenweg_76ac34801944.json",
+          "bytes": 311106,
+          "sha256": "5b81a1ff969c815b245a30f6c50af44a248c429e88ca8889472cb67928df08b6"
+        },
+        {
+          "name": "run_metadata.json",
+          "bytes": 15681,
+          "sha256": "fb5d9172a5505b50834e4f11557dd11871a9e2145f7882b87b792d3fa8ce2c77"
+        },
+        {
+          "name": "h2_pipeline_045868f4cd78.json",
+          "bytes": 1240119,
+          "sha256": "9b18d622d4ca5893085ad20654267112164d2b092a25e9ae531a49ae54ae3d24"
+        },
+        {
+          "name": "h2_pipeline_045868f4cd78.zip",
+          "bytes": 259428,
+          "sha256": "6c1cac774bb9923ac4695a53a591874660e30fff7ae1dcc22b17d28c96e92de2"
+        }
+      ],
+      "selectboxes": [
+        {
+          "label": "Gespeichertes Nachfrageprofil",
+          "value": "D0"
+        },
+        {
+          "label": "Gespeichertes Szenario",
+          "value": "reference"
+        },
+        {
+          "label": "Basis / Sensitivitätsparameter",
+          "value": "wind_capex_eur_per_kw"
+        },
+        {
+          "label": "Konkrete Ausführung (Ablage und Solver bleiben getrennt)",
+          "value": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wind_capex_quarter\\reference"
+        },
+        {
+          "label": "Inventarbestand",
+          "value": "configurations"
+        },
+        {
+          "label": "Bis zu welcher Grafik den Rechenweg verfolgen?",
+          "value": "lcoh"
+        },
+        {
+          "label": "Pipeline-Schritt",
+          "value": "context"
+        },
+        {
+          "label": "Konkreten Dateibeleg herunterladen",
+          "value": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wind_capex_quarter\\reference\\run_metadata.json"
+        }
+      ],
+      "baseline": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\baseline\\reference",
+      "lcoh_delta": -0.24992770973872158
+    },
+    {
+      "name": "Historical Gurobi 168h independently selectable",
+      "passed": true,
+      "context": {
+        "study_id": "namibia",
+        "site_id": "namibia",
+        "profile": null,
+        "classification": "historical_unregistered",
+        "case_id": null,
+        "sensitivity_parameter": null,
+        "sensitivity_value": null,
+        "result_directory": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\step9_namibia_red_monthly_168_gurobi",
+        "execution_id": "outputs_h2\\step9_namibia_red_monthly_168_gurobi",
+        "scenario": "red_monthly",
+        "metadata_sha256": "dd13e2a4334d60f00a47e06b1475a6cfc2cc3da67c84c113c4f16f9b31644c45",
+        "schema_version": "1.1",
+        "selection": "Konkrete native Ablage; keine Vermischung identischer Ausführungen"
+      },
+      "context_hash": "6abeae67714be85e63e70d50492566e9712b934aa6ff9e4defccdf84dd37bc47",
+      "mode": "result",
+      "downloads": [
+        {
+          "name": "h2_pipeline_inventar.json",
+          "bytes": 1304212,
+          "sha256": "3258814a006231ecc508c8c2039d253766d7b63456d209bd14b410f48e0c6495"
+        },
+        {
+          "name": "h2_dateien_6abeae67714b.csv",
+          "bytes": 13277,
+          "sha256": "79140ce7f66857e34f4831794929538defcc640c60c5b0aa6ca0691ccdd7dfd3"
+        },
+        {
+          "name": "h2_parameter_6abeae67714b.csv",
+          "bytes": 7189,
+          "sha256": "6d17c730f95f8c74982a4e94ae932e9f0e2775912900e107a5f9f2e2adda0b52"
+        },
+        {
+          "name": "h2_rechenweg_d4772118ef1d.html",
+          "bytes": 28373,
+          "sha256": "02db0779a01111b88e59bd13dfccd0fe415b523242bb7c208b21ee7856bb816a"
+        },
+        {
+          "name": "h2_rechenweg_d4772118ef1d.png",
+          "bytes": 58346,
+          "sha256": "2a93b225ebe3955e2aa84725de9b3c9c03007946d0955b2d1185916720dd51d6"
+        },
+        {
+          "name": "h2_rechenweg_d4772118ef1d.svg",
+          "bytes": 58366,
+          "sha256": "76a0f2db2fbd22c8097179ef6e005553727da21367506faaf32afd6bf469cc09"
+        },
+        {
+          "name": "h2_rechenweg_d4772118ef1d.csv",
+          "bytes": 2448,
+          "sha256": "a5ff511abf13f1fedea4ed7daca1aad5184d434d488cacbfdb3416a23939e197"
+        },
+        {
+          "name": "h2_rechenweg_d4772118ef1d.json",
+          "bytes": 317684,
+          "sha256": "c23bd49cfc45009961760d87f4871ed58cfa93fdf04e3114d8c5279a5131ba50"
+        },
+        {
+          "name": "run_metadata.json",
+          "bytes": 14251,
+          "sha256": "dd13e2a4334d60f00a47e06b1475a6cfc2cc3da67c84c113c4f16f9b31644c45"
+        },
+        {
+          "name": "h2_pipeline_6abeae67714b.json",
+          "bytes": 1239589,
+          "sha256": "51ebc97e20c09fd08531ae9b6619e93889b4f30b9f4531eda79088efb7f19d27"
+        },
+        {
+          "name": "h2_pipeline_6abeae67714b.zip",
+          "bytes": 256125,
+          "sha256": "8c2ab085d244444f9130e2554087b1e261094a58bb83c4688718ab7f28c268d8"
+        }
+      ],
+      "selectboxes": [
+        {
+          "label": "Gespeichertes Nachfrageprofil",
+          "value": "unbekannt"
+        },
+        {
+          "label": "Gespeichertes Szenario",
+          "value": "red_monthly"
+        },
+        {
+          "label": "Basis / Sensitivitätsparameter",
+          "value": "baseline"
+        },
+        {
+          "label": "Konkrete Ausführung (Ablage und Solver bleiben getrennt)",
+          "value": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\step9_namibia_red_monthly_168_gurobi"
+        },
+        {
+          "label": "Inventarbestand",
+          "value": "configurations"
+        },
+        {
+          "label": "Bis zu welcher Grafik den Rechenweg verfolgen?",
+          "value": "lcoh"
+        },
+        {
+          "label": "Pipeline-Schritt",
+          "value": "context"
+        },
+        {
+          "label": "Konkreten Dateibeleg herunterladen",
+          "value": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\step9_namibia_red_monthly_168_gurobi\\run_metadata.json"
+        }
+      ]
+    },
+    {
+      "name": "Hamburg battery optimalzero path to costs",
+      "passed": true,
+      "context": {
+        "study_id": "eu_2024",
+        "site_id": "hamburg_moorburg",
+        "profile": "D0",
+        "classification": "gui_job",
+        "case_id": "baseline",
+        "sensitivity_parameter": "baseline",
+        "sensitivity_value": null,
+        "result_directory": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\reference",
+        "execution_id": "20261021_150949UTC_d7d524aa896a",
+        "scenario": "reference",
+        "metadata_sha256": "4259f35aacc4ad727b88f7494255fc4889295dcd787718002e7e1e9194b896b2",
+        "schema_version": "1.8",
+        "selection": "Konkrete native Ablage; keine Vermischung identischer Ausführungen"
+      },
+      "context_hash": "194044097fd797d16ec0ef0e6addaa56d3aa338e646cc8eb685ca44c04c16821",
+      "mode": "result",
+      "downloads": [
+        {
+          "name": "h2_pipeline_inventar.json",
+          "bytes": 1304212,
+          "sha256": "3258814a006231ecc508c8c2039d253766d7b63456d209bd14b410f48e0c6495"
+        },
+        {
+          "name": "h2_dateien_194044097fd7.csv",
+          "bytes": 58416,
+          "sha256": "f973ab2618f1b1beadc75423dede482cd01d7ae83efccd1d39efa4f2f66cd55a"
+        },
+        {
+          "name": "h2_parameter_194044097fd7.csv",
+          "bytes": 31636,
+          "sha256": "a47ac6dd174f564af1efc9cf4a9da57deb5503827dc4b8ddc0e8acaa60e22a48"
+        },
+        {
+          "name": "h2_rechenweg_b7bd0be62686.html",
+          "bytes": 132616,
+          "sha256": "a23804d473802809d28326f52d66e4ec3710da6c0aa3b85880e13956292c6791"
+        },
+        {
+          "name": "h2_rechenweg_b7bd0be62686.png",
+          "bytes": 87696,
+          "sha256": "81b0e48848d4abe3d6b9e584b941b1e1eee65c6d821753ce07ab290a96c7fb57"
+        },
+        {
+          "name": "h2_rechenweg_b7bd0be62686.svg",
+          "bytes": 72663,
+          "sha256": "71775f1759f5bdb7b2084a059a6bd44a2092b5d7a13ea53032846893a8034082"
+        },
+        {
+          "name": "h2_rechenweg_b7bd0be62686.csv",
+          "bytes": 4037,
+          "sha256": "ecd8b21a5a27adfa8abfcc4500b004e65ee259f10082fccacfaedec114781ef7"
+        },
+        {
+          "name": "h2_rechenweg_b7bd0be62686.json",
+          "bytes": 945458,
+          "sha256": "1dfe049ab6d2a7f9660cb8be898412523e5ae63e083c49c520f0c7e6071a7cbf"
+        },
+        {
+          "name": "run_metadata.json",
+          "bytes": 43434,
+          "sha256": "4259f35aacc4ad727b88f7494255fc4889295dcd787718002e7e1e9194b896b2"
+        },
+        {
+          "name": "h2_pipeline_194044097fd7.json",
+          "bytes": 2440213,
+          "sha256": "1265aefff0df0d4e6f7509c9b1bfb1d68eab90cdce19c67cdd5d0c837025d593"
+        },
+        {
+          "name": "h2_pipeline_194044097fd7.zip",
+          "bytes": 474887,
+          "sha256": "e3411b91fe8dae524c7dafd8cdc489ff787040f7ae834b0cdb12ebfb6578c875"
+        }
+      ],
+      "selectboxes": [
+        {
+          "label": "Gespeichertes Nachfrageprofil",
+          "value": "D0"
+        },
+        {
+          "label": "Gespeichertes Szenario",
+          "value": "reference"
+        },
+        {
+          "label": "Basis / Sensitivitätsparameter",
+          "value": "baseline"
+        },
+        {
+          "label": "Konkrete Ausführung (Ablage und Solver bleiben getrennt)",
+          "value": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\reference"
+        },
+        {
+          "label": "Inventarbestand",
+          "value": "configurations"
+        },
+        {
+          "label": "Bis zu welcher Grafik den Rechenweg verfolgen?",
+          "value": "costs"
+        },
+        {
+          "label": "Pipeline-Schritt",
+          "value": "context"
+        },
+        {
+          "label": "Konkreten Dateibeleg herunterladen",
+          "value": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\reference\\run_metadata.json"
+        }
+      ]
+    },
+    {
+      "name": "Hamburg battery optimalzero path to capacities",
+      "passed": true,
+      "context": {
+        "study_id": "eu_2024",
+        "site_id": "hamburg_moorburg",
+        "profile": "D0",
+        "classification": "gui_job",
+        "case_id": "baseline",
+        "sensitivity_parameter": "baseline",
+        "sensitivity_value": null,
+        "result_directory": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\reference",
+        "execution_id": "20261021_150949UTC_d7d524aa896a",
+        "scenario": "reference",
+        "metadata_sha256": "4259f35aacc4ad727b88f7494255fc4889295dcd787718002e7e1e9194b896b2",
+        "schema_version": "1.8",
+        "selection": "Konkrete native Ablage; keine Vermischung identischer Ausführungen"
+      },
+      "context_hash": "194044097fd797d16ec0ef0e6addaa56d3aa338e646cc8eb685ca44c04c16821",
+      "mode": "result",
+      "downloads": [
+        {
+          "name": "h2_pipeline_inventar.json",
+          "bytes": 1304212,
+          "sha256": "3258814a006231ecc508c8c2039d253766d7b63456d209bd14b410f48e0c6495"
+        },
+        {
+          "name": "h2_dateien_194044097fd7.csv",
+          "bytes": 57982,
+          "sha256": "8cedf1824c3c3fe511b32b924e92bce1d3065e62759fafce6a82366ea4e7b015"
+        },
+        {
+          "name": "h2_parameter_194044097fd7.csv",
+          "bytes": 31636,
+          "sha256": "a47ac6dd174f564af1efc9cf4a9da57deb5503827dc4b8ddc0e8acaa60e22a48"
+        },
+        {
+          "name": "h2_rechenweg_e96296c672bd.html",
+          "bytes": 132035,
+          "sha256": "c2cc0c353691eda94c0e6f003e13ec9170de24ba9901ff3417a0ee33a9c69f28"
+        },
+        {
+          "name": "h2_rechenweg_e96296c672bd.png",
+          "bytes": 102068,
+          "sha256": "1aa7b4426009d514aad576f0e9847242e4b516418fd9f8dd78325dcf81421019"
+        },
+        {
+          "name": "h2_rechenweg_e96296c672bd.svg",
+          "bytes": 81090,
+          "sha256": "94cfa2602c0cf263ea7ca02044a9bb1f14d30bb3f9f2c4d732ab669be4634c45"
+        },
+        {
+          "name": "h2_rechenweg_e96296c672bd.csv",
+          "bytes": 3740,
+          "sha256": "0fabddc3febf0b16d850dbbdfbab56e5183128520617d875ffef3afc42615cd2"
+        },
+        {
+          "name": "h2_rechenweg_e96296c672bd.json",
+          "bytes": 932332,
+          "sha256": "b8672caf6ea1612626808e94d8511b265866056492a8823b256901a842875296"
+        },
+        {
+          "name": "run_metadata.json",
+          "bytes": 43434,
+          "sha256": "4259f35aacc4ad727b88f7494255fc4889295dcd787718002e7e1e9194b896b2"
+        },
+        {
+          "name": "h2_pipeline_194044097fd7.json",
+          "bytes": 2426597,
+          "sha256": "5dd2b56077cd80fde9d444be1132df680cec491adccbbea11c51b77d6fab7b7e"
+        },
+        {
+          "name": "h2_pipeline_194044097fd7.zip",
+          "bytes": 471871,
+          "sha256": "a361d5a1f0cce7d1f11de06c496a5868ddd0a786d48e3678efab62977bb5bb9c"
+        }
+      ],
+      "selectboxes": [
+        {
+          "label": "Gespeichertes Nachfrageprofil",
+          "value": "D0"
+        },
+        {
+          "label": "Gespeichertes Szenario",
+          "value": "reference"
+        },
+        {
+          "label": "Basis / Sensitivitätsparameter",
+          "value": "baseline"
+        },
+        {
+          "label": "Konkrete Ausführung (Ablage und Solver bleiben getrennt)",
+          "value": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\reference"
+        },
+        {
+          "label": "Inventarbestand",
+          "value": "configurations"
+        },
+        {
+          "label": "Bis zu welcher Grafik den Rechenweg verfolgen?",
+          "value": "capacities"
+        },
+        {
+          "label": "Pipeline-Schritt",
+          "value": "context"
+        },
+        {
+          "label": "Konkreten Dateibeleg herunterladen",
+          "value": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\reference\\run_metadata.json"
+        }
+      ]
+    },
+    {
+      "name": "Hamburg battery optimalzero path to emissions",
+      "passed": true,
+      "context": {
+        "study_id": "eu_2024",
+        "site_id": "hamburg_moorburg",
+        "profile": "D0",
+        "classification": "gui_job",
+        "case_id": "baseline",
+        "sensitivity_parameter": "baseline",
+        "sensitivity_value": null,
+        "result_directory": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\reference",
+        "execution_id": "20261021_150949UTC_d7d524aa896a",
+        "scenario": "reference",
+        "metadata_sha256": "4259f35aacc4ad727b88f7494255fc4889295dcd787718002e7e1e9194b896b2",
+        "schema_version": "1.8",
+        "selection": "Konkrete native Ablage; keine Vermischung identischer Ausführungen"
+      },
+      "context_hash": "194044097fd797d16ec0ef0e6addaa56d3aa338e646cc8eb685ca44c04c16821",
+      "mode": "result",
+      "downloads": [
+        {
+          "name": "h2_pipeline_inventar.json",
+          "bytes": 1304212,
+          "sha256": "3258814a006231ecc508c8c2039d253766d7b63456d209bd14b410f48e0c6495"
+        },
+        {
+          "name": "h2_dateien_194044097fd7.csv",
+          "bytes": 57983,
+          "sha256": "ea1843b9ab28c94ae01f82c9490e2a6a757b9b49ab4794ce493e9f5043bd2768"
+        },
+        {
+          "name": "h2_parameter_194044097fd7.csv",
+          "bytes": 31636,
+          "sha256": "a47ac6dd174f564af1efc9cf4a9da57deb5503827dc4b8ddc0e8acaa60e22a48"
+        },
+        {
+          "name": "h2_rechenweg_d321b0562d58.html",
+          "bytes": 132035,
+          "sha256": "c2cc0c353691eda94c0e6f003e13ec9170de24ba9901ff3417a0ee33a9c69f28"
+        },
+        {
+          "name": "h2_rechenweg_d321b0562d58.png",
+          "bytes": 102973,
+          "sha256": "6d7eeb8c86245b52b1b79be1e0e199ca8d37e9d44f1eafb617f1d04c62863358"
+        },
+        {
+          "name": "h2_rechenweg_d321b0562d58.svg",
+          "bytes": 86920,
+          "sha256": "7107983b89bf1525f9f00f7503e70cb0add62d2016ec41217549cb8b0c4c7ebd"
+        },
+        {
+          "name": "h2_rechenweg_d321b0562d58.csv",
+          "bytes": 3691,
+          "sha256": "486da76152418f24ec5b2e90b6c6d29b03001fe8620113eb43c8903347929182"
+        },
+        {
+          "name": "h2_rechenweg_d321b0562d58.json",
+          "bytes": 929541,
+          "sha256": "04137422692a0c099b5bd542a78c810ea71aeae3b51e24dcf067ac6b35f357f2"
+        },
+        {
+          "name": "run_metadata.json",
+          "bytes": 43434,
+          "sha256": "4259f35aacc4ad727b88f7494255fc4889295dcd787718002e7e1e9194b896b2"
+        },
+        {
+          "name": "h2_pipeline_194044097fd7.json",
+          "bytes": 2423572,
+          "sha256": "963d8411727f2f72bf4a9a7d6cc147788bd32444324d4d2e6f88a3fa36c6336e"
+        },
+        {
+          "name": "h2_pipeline_194044097fd7.zip",
+          "bytes": 471428,
+          "sha256": "c893fa0edd3855f5de0d9be76577111243a80628f7464c893ca6796bb40a974f"
+        }
+      ],
+      "selectboxes": [
+        {
+          "label": "Gespeichertes Nachfrageprofil",
+          "value": "D0"
+        },
+        {
+          "label": "Gespeichertes Szenario",
+          "value": "reference"
+        },
+        {
+          "label": "Basis / Sensitivitätsparameter",
+          "value": "baseline"
+        },
+        {
+          "label": "Konkrete Ausführung (Ablage und Solver bleiben getrennt)",
+          "value": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\reference"
+        },
+        {
+          "label": "Inventarbestand",
+          "value": "configurations"
+        },
+        {
+          "label": "Bis zu welcher Grafik den Rechenweg verfolgen?",
+          "value": "emissions"
+        },
+        {
+          "label": "Pipeline-Schritt",
+          "value": "context"
+        },
+        {
+          "label": "Konkreten Dateibeleg herunterladen",
+          "value": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\reference\\run_metadata.json"
+        }
+      ]
+    },
+    {
+      "name": "Hamburg battery optimalzero path to battery_carbon",
+      "passed": true,
+      "context": {
+        "study_id": "eu_2024",
+        "site_id": "hamburg_moorburg",
+        "profile": "D0",
+        "classification": "gui_job",
+        "case_id": "baseline",
+        "sensitivity_parameter": "baseline",
+        "sensitivity_value": null,
+        "result_directory": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\reference",
+        "execution_id": "20261021_150949UTC_d7d524aa896a",
+        "scenario": "reference",
+        "metadata_sha256": "4259f35aacc4ad727b88f7494255fc4889295dcd787718002e7e1e9194b896b2",
+        "schema_version": "1.8",
+        "selection": "Konkrete native Ablage; keine Vermischung identischer Ausführungen"
+      },
+      "context_hash": "194044097fd797d16ec0ef0e6addaa56d3aa338e646cc8eb685ca44c04c16821",
+      "mode": "result",
+      "downloads": [
+        {
+          "name": "h2_pipeline_inventar.json",
+          "bytes": 1304212,
+          "sha256": "3258814a006231ecc508c8c2039d253766d7b63456d209bd14b410f48e0c6495"
+        },
+        {
+          "name": "h2_dateien_194044097fd7.csv",
+          "bytes": 58550,
+          "sha256": "edbce887bbbb045043e2c21177a12eb7104797b744e34024a3112f42f35934eb"
+        },
+        {
+          "name": "h2_parameter_194044097fd7.csv",
+          "bytes": 31636,
+          "sha256": "a47ac6dd174f564af1efc9cf4a9da57deb5503827dc4b8ddc0e8acaa60e22a48"
+        },
+        {
+          "name": "h2_rechenweg_ea7605377603.html",
+          "bytes": 133707,
+          "sha256": "2a5d98f55aea9f3b3a99323d01a9757516e0edb0dc43d40dd0b8e80f7f1cd362"
+        },
+        {
+          "name": "h2_rechenweg_ea7605377603.png",
+          "bytes": 205868,
+          "sha256": "9a6b9e0e4087a92c36193fd098365e808efafd75bd688ec0b311c86af023497c"
+        },
+        {
+          "name": "h2_rechenweg_ea7605377603.svg",
+          "bytes": 167203,
+          "sha256": "e3880aec2155b8da25ad99d40e156fd62f52a9f2ef337d028e61fa2acd665965"
+        },
+        {
+          "name": "h2_rechenweg_ea7605377603.csv",
+          "bytes": 67058,
+          "sha256": "2c587ff60bcdf7492476271cbdf9114dd1df5b46d0715352e46a62678c952990"
+        },
+        {
+          "name": "h2_rechenweg_ea7605377603.json",
+          "bytes": 952008,
+          "sha256": "8ef723d37e46ab456aee4aa61e152d4ff8f4360b090c8a23a167f6fac9ba4821"
+        },
+        {
+          "name": "run_metadata.json",
+          "bytes": 43434,
+          "sha256": "4259f35aacc4ad727b88f7494255fc4889295dcd787718002e7e1e9194b896b2"
+        },
+        {
+          "name": "h2_pipeline_194044097fd7.json",
+          "bytes": 2447301,
+          "sha256": "1f625af86ef41c0e1a06695f9b00afcc77ca2b7eee7b1dafcc227d6c3be9605f"
+        },
+        {
+          "name": "h2_pipeline_194044097fd7.zip",
+          "bytes": 474321,
+          "sha256": "fd9eb16c746fefbbc81ef8ccc34130a90eb60b883fd58f9f48549976eaaec502"
+        }
+      ],
+      "selectboxes": [
+        {
+          "label": "Gespeichertes Nachfrageprofil",
+          "value": "D0"
+        },
+        {
+          "label": "Gespeichertes Szenario",
+          "value": "reference"
+        },
+        {
+          "label": "Basis / Sensitivitätsparameter",
+          "value": "baseline"
+        },
+        {
+          "label": "Konkrete Ausführung (Ablage und Solver bleiben getrennt)",
+          "value": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\reference"
+        },
+        {
+          "label": "Inventarbestand",
+          "value": "configurations"
+        },
+        {
+          "label": "Bis zu welcher Grafik den Rechenweg verfolgen?",
+          "value": "battery_carbon"
+        },
+        {
+          "label": "Diagrammzeitraum [h]",
+          "value": "48"
+        },
+        {
+          "label": "Zeitachse der Grafik",
+          "value": "UTC"
+        },
+        {
+          "label": "Pipeline-Schritt",
+          "value": "context"
+        },
+        {
+          "label": "Konkreten Dateibeleg herunterladen",
+          "value": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261021_150949UTC_d7d524aa896a\\runs\\000_D0\\runs\\baseline\\reference\\run_metadata.json"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    {
+      "step": "Huelva configured D2",
+      "messages": []
+    },
+    {
+      "step": "Huelva actual saved D0",
+      "messages": []
+    },
+    {
+      "step": "Huelva full path to actual hourly diagram",
+      "messages": []
+    },
+    {
+      "step": "Huelva diagram selection and download reflect hours24:48",
+      "messages": []
+    },
+    {
+      "step": "Huelva load whole dispatch before slice",
+      "messages": []
+    },
+    {
+      "step": "Huelva hourly slice and CSV download",
+      "messages": []
+    },
+    {
+      "step": "Namibia actual wind CAPEX OAT",
+      "messages": [
+        "Keine eindeutig diesem Lauf zugeordnete historische Modellcode-Kopie gefunden; heutiger Code wird nicht als Laufcode eingesetzt.",
+        "Kein explizit an diesen Lauf gebundener ursprünglicher Quellen-Sidecar vorhanden."
+      ]
+    },
+    {
+      "step": "Historical Gurobi 168h selectable",
+      "messages": [
+        "Keine eindeutig diesem Lauf zugeordnete historische Modellcode-Kopie gefunden; heutiger Code wird nicht als Laufcode eingesetzt.",
+        "Kein explizit an diesen Lauf gebundener ursprünglicher Quellen-Sidecar vorhanden."
+      ]
+    },
+    {
+      "step": "Hamburg saved active battery optimalzero",
+      "messages": []
+    },
+    {
+      "step": "Hamburg file path to costs",
+      "messages": []
+    },
+    {
+      "step": "Hamburg file path to capacities",
+      "messages": []
+    },
+    {
+      "step": "Hamburg file path to emissions",
+      "messages": []
+    },
+    {
+      "step": "Hamburg file path to battery_carbon",
+      "messages": []
+    }
+  ],
+  "exceptions": [],
+  "scope": "Unmodified pipeline_view.render in an AppTest-only host; active GUI untouched.",
+  "passed": true,
+  "native_metadata_before": {
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_200910UTC_4d3a15324dc4\\runs\\000_D0\\runs\\baseline\\reference\\run_metadata.json": "e26890a9b0dfa3b6b375ff8c981f7424d5205bd5cabbb8ce63d036ec4d23f079",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wind_capex_quarter\\reference\\run_metadata.json": "fb5d9172a5505b50834e4f11557dd11871a9e2145f7882b87b792d3fa8ce2c77",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\baseline\\reference\\run_metadata.json": "53a079246fcd3f474e7ee2ab031b381c523aa0b63f0dbeff7f26ded96569a55f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\step9_namibia_red_monthly_168_gurobi\\run_metadata.json": "dd13e2a4334d60f00a47e06b1475a6cfc2cc3da67c84c113c4f16f9b31644c45"
+  },
+  "native_metadata_after": {
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261019_200910UTC_4d3a15324dc4\\runs\\000_D0\\runs\\baseline\\reference\\run_metadata.json": "e26890a9b0dfa3b6b375ff8c981f7424d5205bd5cabbb8ce63d036ec4d23f079",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\wind_capex_quarter\\reference\\run_metadata.json": "fb5d9172a5505b50834e4f11557dd11871a9e2145f7882b87b792d3fa8ce2c77",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\namibia_case_study\\sensitivity_step14\\runs\\baseline\\reference\\run_metadata.json": "53a079246fcd3f474e7ee2ab031b381c523aa0b63f0dbeff7f26ded96569a55f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\step9_namibia_red_monthly_168_gurobi\\run_metadata.json": "dd13e2a4334d60f00a47e06b1475a6cfc2cc3da67c84c113c4f16f9b31644c45"
+  },
+  "native_metadata_unchanged": true,
+  "active_gui_untouched": true,
+  "downloads_tested": "Actual Streamlit in-memory download payloads parsed for JSON/ZIP/CSV; browser save-dialog interaction is outside AppTest.",
+  "elapsed_seconds": 126.17100000000005,
+  "pipeline_view_sha256": "8204b014289c737941f2c3408395c56af5896026666d8ecf65a8fcd0da0c1a08"
+}

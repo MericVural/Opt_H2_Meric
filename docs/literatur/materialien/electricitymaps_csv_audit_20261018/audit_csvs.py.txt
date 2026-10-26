@@ -1,0 +1,142 @@
+"""Read-only audit of the supplied Electricity Maps CSVs and model calendar."""
+
+import csv
+import hashlib
+import json
+import sys
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+
+
+HERE = Path(__file__).resolve().parent
+REPO = Path(r"C:\Forschungsarbeit\Opt_H2_Meric-h2")
+SOURCE_DIR = REPO / "docs/Csv_Daten_Elekricitymaps"
+BASIS = REPO / "outputs_h2/eu_case_studies/historical_2024/verification_runs/basis_20261004_121938UTC"
+HEADER = ["Datetime (UTC)", "Country", "Zone name", "Zone id",
+          "Carbon intensity gCO₂eq/kWh (direct)", "Carbon intensity gCO₂eq/kWh (Life cycle)",
+          "Carbon-free energy percentage (CFE%)", "Renewable energy percentage (RE%)",
+          "Data source", "Data estimated", "Data estimation method"]
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def numeric_audit(rows, column):
+    values = []
+    invalid = []
+    negative = []
+    empty = []
+    for line, row in enumerate(rows, 2):
+        raw = row[column]
+        if raw is None or not raw.strip():
+            empty.append(line)
+            continue
+        try:
+            value = Decimal(raw)
+        except InvalidOperation:
+            invalid.append(line)
+            continue
+        if not value.is_finite():
+            invalid.append(line)
+            continue
+        if value < 0:
+            negative.append(line)
+        values.append(value)
+    return {"finite_count": len(values), "empty_lines": empty, "invalid_or_nonfinite_lines": invalid,
+            "negative_lines": negative, "minimum": str(min(values)) if values else None,
+            "maximum": str(max(values)) if values else None}
+
+
+def main():
+    contract_path = BASIS / "run_contract.json"
+    contract = json.loads(contract_path.read_text(encoding="utf-8-sig"))
+    report = {
+        "checked_utc": datetime.now(timezone.utc).isoformat(),
+        "scope": "Actual supplied CSV structure, values, provider flags and exact model-hour coverage. No factor substitution or emissions calculation.",
+        "source_id": "Q032",
+        "model_contract": {"path": str(contract_path), "sha256": sha(contract_path)},
+        "schema": HEADER,
+        "source_time_definition": {"timezone_evidence": "CSV header Datetime (UTC)",
+                                   "timestamp_lexemes_have_offset": False,
+                                   "normalization_for_audit": "Attach explicitly header-declared UTC for comparison; preserve original strings and bytes.",
+                                   "interval_start_evidence": "Q028 official temporal-granularity documentation; API definition, CSV product binding checked separately."},
+        "files": [], "scientific_release": False, "model_or_result_modified": False,
+    }
+    protected = {contract_path: sha(contract_path)}
+    for zone, site, expected_country in [("DE", "hamburg_moorburg", "Germany"), ("ES", "huelva_la_rabida", "Spain")]:
+        path = SOURCE_DIR / f"snapshots_2026-02-10_{zone}-2024-hourly.csv"
+        source_sha = sha(path)
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            reader = csv.DictReader(stream)
+            assert reader.fieldnames == HEADER, path
+            rows = list(reader)
+        assert all(set(row) == set(HEADER) and all(value is not None for value in row.values()) for row in rows)
+        naive_times = [datetime.fromisoformat(row[HEADER[0]]) for row in rows]
+        assert all(value.tzinfo is None for value in naive_times)
+        times = [value.replace(tzinfo=timezone.utc) for value in naive_times]
+        expected_utc = [datetime(2024, 1, 1, tzinfo=timezone.utc) + timedelta(hours=i) for i in range(8784)]
+        assert times == expected_utc, path
+        assert {row['Country'] for row in rows} == {expected_country}
+        assert {row['Zone id'] for row in rows} == {zone}
+        direct = numeric_audit(rows, HEADER[4])
+        lifecycle = numeric_audit(rows, HEADER[5])
+        for metrics in (direct, lifecycle):
+            assert metrics['finite_count'] == 8784
+            assert not any(metrics[key] for key in ['empty_lines', 'invalid_or_nonfinite_lines', 'negative_lines'])
+        input_path = BASIS / f"evidence/inputs/{site}_D0_static_factors.csv"
+        input_sha = sha(input_path)
+        assert input_sha == contract['input_copies_sha256'][input_path.name]
+        protected[input_path] = input_sha
+        with input_path.open(encoding="utf-8-sig", newline="") as stream:
+            model_times = [datetime.fromisoformat(row['timestamp']) for row in csv.DictReader(stream)]
+        assert len(model_times) == 8784 and len(set(model_times)) == 8784
+        assert model_times[0] == datetime(2023, 12, 31, 23, tzinfo=timezone.utc)
+        assert model_times[-1] == datetime(2024, 12, 31, 22, tzinfo=timezone.utc)
+        assert all(b-a == timedelta(hours=1) for a,b in zip(model_times, model_times[1:]))
+        missing = sorted(set(model_times)-set(times))
+        extra = sorted(set(times)-set(model_times))
+        estimated = Counter(row['Data estimated'] for row in rows)
+        methods = Counter(row['Data estimation method'] for row in rows)
+        sources = Counter(row['Data source'] for row in rows)
+        record = {
+            "path": str(path), "sha256": source_sha, "bytes": path.stat().st_size,
+            "snapshot_date_from_filename_only": "2026-02-10", "download_observed_by_agent": False,
+            "encoding": "UTF-8", "delimiter": ",", "data_rows": len(rows),
+            "zone_ids": sorted({row['Zone id'] for row in rows}), "zone_names": sorted({row['Zone name'] for row in rows}),
+            "first_timestamp_raw": rows[0][HEADER[0]], "last_timestamp_raw": rows[-1][HEADER[0]],
+            "first_utc": times[0].isoformat(), "last_utc": times[-1].isoformat(),
+            "duplicates": len(times)-len(set(times)), "complete_utc_2024_hourly": True,
+            "direct_factor": direct, "lifecycle_factor": lifecycle,
+            "source_factor_unit": "g_CO2eq/kWh", "model_factor_unit": "kg_CO2eq/MWh",
+            "unit_conversion_multiplier": "1", "numeric_factor_values_not_changed": True,
+            "quality": {"data_estimated_counts": dict(estimated), "data_estimation_method_counts": dict(methods),
+                        "data_source_counts": dict(sources), "interpretation": "Provider marks rows not estimated. No independent measurement or general scientific validation inferred. CFE/RE columns are energy shares, not quality percentages."},
+            "consumption_or_flow_traced_field_in_csv": False,
+            "model_input": {"path": str(input_path), "sha256": input_sha, "data_rows": len(model_times),
+                            "first_utc": model_times[0].isoformat(), "last_utc": model_times[-1].isoformat()},
+            "model_hour_overlap": len(set(model_times)&set(times)),
+            "missing_model_intervals": [{"start_utc": value.isoformat(), "end_utc": (value+timedelta(hours=1)).isoformat(), "model_csv_line": model_times.index(value)+2} for value in missing],
+            "outside_model_intervals": [{"start_utc": value.isoformat(), "source_csv_line": times.index(value)+2} for value in extra],
+            "calendar_coverage_ready": not missing,
+        }
+        assert len(missing) == len(extra) == 1 and record['model_hour_overlap'] == 8783
+        assert dict(estimated) == {'false': 8784} and dict(methods) == {'': 8784}
+        assert source_sha == sha(path)
+        report['files'].append(record)
+    report['all_originals_and_parent_inputs_unchanged'] = all(sha(path) == expected for path, expected in protected.items()) and all(sha(Path(entry['path'])) == entry['sha256'] for entry in report['files'])
+    assert report['all_originals_and_parent_inputs_unchanged']
+    report['open_items'] = ["Exact first model-hour factor from DE and ES 2023 files, ideally same snapshot", "Explicit applicable dataset description for consumption/flow tracing", "Geographical aggregation and historical factor-version applicability", "Method and gas-boundary acceptance before scientific release"]
+    report['script_sha256'] = sha(Path(__file__))
+    target = HERE / "csv_audit.json"
+    with target.open("x", encoding="utf-8") as output:
+        json.dump(report, output, ensure_ascii=False, indent=2)
+        output.write("\n")
+    print(json.dumps({"report": str(target), "files": [{"zone": item['zone_ids'][0], "rows": item['data_rows'], "missing_intervals": item['missing_model_intervals'], "quality": item['quality']['data_estimated_counts']} for item in report['files']], "source_files_unchanged": report['all_originals_and_parent_inputs_unchanged']}, ensure_ascii=True))
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    main()

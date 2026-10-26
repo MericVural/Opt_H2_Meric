@@ -20,6 +20,7 @@ from math import isfinite
 from pathlib import Path
 from typing import Final, Iterator
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+from h2_battery import BatteryConfig
 
 
 REPOSITORY_ROOT: Final[Path] = Path(__file__).resolve().parent
@@ -525,6 +526,7 @@ class ModelConfig:
     paths: PathConfig = field(default_factory=PathConfig)
     study: StudyConfig = field(default_factory=StudyConfig)
     technologies: TechnologyConfig = field(default_factory=default_technology_config)
+    battery: BatteryConfig | None = None
 
     def validate(self) -> None:
         if not isinstance(self.scenario, Scenario):
@@ -532,6 +534,8 @@ class ModelConfig:
         self.paths.validate()
         self.study.validate()
         self.technologies.validate()
+        if self.battery is not None:
+            self.battery.validate()
         if (
             self.study.delivery_pressure_bar.value
             != self.technologies.h2_storage.nominal_pressure_bar.value
@@ -616,7 +620,12 @@ def with_uniform_real_wacc(
         compressor=replace(technology.compressor, real_wacc_fraction=parameter),
         h2_storage=replace(technology.h2_storage, real_wacc_fraction=parameter),
     )
-    updated = replace(config, technologies=updated_technology)
+    battery = config.battery
+    if battery is not None:
+        battery = replace(battery, real_wacc_fraction=value,
+            provenance={**battery.provenance, "wacc_override": {
+                "value": value, "source": source.strip(), "reference_year": reference_year, "note": note}})
+    updated = replace(config, technologies=updated_technology, battery=battery)
     updated.validate()
     return updated
 

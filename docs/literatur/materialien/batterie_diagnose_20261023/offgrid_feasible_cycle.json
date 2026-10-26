@@ -1,0 +1,16 @@
+{
+  "scenario": "off_grid",
+  "normalized_energy_mwh": 1.0,
+  "power_mw": 0.9067651991614257,
+  "charge_mwh": 3.390194303974581,
+  "discharge_mwh": 0.4431128706000001,
+  "cycle_hours": [
+    1,
+    2
+  ],
+  "max_all_original_constraint_violation": 8.444089871773031e-10,
+  "integer_error": 0.0,
+  "additional_wind_capacity_mw": 976.006679849704,
+  "objective_increase_eur_per_year": 103982368.06136136,
+  "interpretation": "Mathematical feasibility witness: renewable-charged positive battery, scaled wind capacity, no grid import, all original constraints checked; not an optimal or proposed design."
+}

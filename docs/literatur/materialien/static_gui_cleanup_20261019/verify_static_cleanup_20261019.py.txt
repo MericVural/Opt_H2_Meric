@@ -1,0 +1,43 @@
+from pathlib import Path
+import hashlib
+import json
+import sys
+
+repo = Path(r'C:\Forschungsarbeit\Opt_H2_Meric-h2')
+sys.path.insert(0, str(repo))
+from gui import jobs, result_loader
+from gui.case_study_registry import load_registry
+from gui.restore_shared_data import restore
+from h2_dynamic_emissions import METHOD, load_registered_hourly_factors
+
+evidence = repo / 'docs/literatur/materialien/static_gui_cleanup_20261019'
+receipt = json.loads((evidence / 'deletion_receipt.json').read_text(encoding='utf-8-sig'))
+assert receipt['state'] == 'deleted_and_preserved_results_verified'
+deleted_ids = {item['job_id'] for item in receipt['targets']}
+assert all(not Path(item['path']).exists() for item in receipt['targets'])
+remaining = jobs.list_jobs(repo / 'outputs_h2/gui_runs')
+assert {item['job_id'] for item in remaining} == {item['job_id'] for item in receipt['preserved']}
+assert not (deleted_ids & {item['job_id'] for item in remaining})
+registry = load_registry(repo)
+views = []
+for site_id in ('hamburg_moorburg', 'huelva_la_rabida'):
+    factors, binding = load_registered_hourly_factors(site_id)
+    assert len(factors) == 8784 and binding['method'] == METHOD
+    site = registry.get_site('eu_2024', site_id)
+    for sensitivity in (False, True):
+        tables = result_loader._gui_job_tables(registry, site, sensitivity=sensitivity)
+        discovered_ids = {str(value) for table in tables for value in table['gui_job_id']}
+        assert not (deleted_ids & discovered_ids)
+        assert discovered_ids <= {item['job_id'] for item in receipt['preserved']}
+        views.append({'site_id': site_id, 'sensitivity': sensitivity,
+                      'gui_job_ids': sorted(discovered_ids), 'rows': sum(len(table) for table in tables)})
+snapshot = restore(repo, check_only=True)
+result = {'client_date': '2026-10-19', 'status': 'passed', 'deleted_static_jobs': len(deleted_ids),
+          'deleted_native_results': sum(item['summary_count'] for item in receipt['targets']),
+          'remaining_jobs': [{'job_id': item['job_id'], 'state': item['state']} for item in remaining],
+          'active_gui_discovery': views, 'registered_dynamic_factors_per_site': 8784,
+          'snapshot_check': snapshot, 'optimizer_calls': 0}
+for relative in ('gui/jobs.py', 'gui/result_loader.py', 'gui/case_studies.json', 'gui/research_workspace.py'):
+    result.setdefault('unchanged_gui_code_sha256', {})[relative] = hashlib.sha256((repo / relative).read_bytes()).hexdigest()
+(evidence / 'verification.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+print(json.dumps(result, indent=2))

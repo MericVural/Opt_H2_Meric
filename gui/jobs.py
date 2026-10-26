@@ -37,9 +37,36 @@ def _safe_label(text):
     return re.sub(r"[^a-zA-Z0-9_-]", "_", str(text))[:80]
 
 
+def _freeze_dynamic_sources(checks, repo, code, sources):
+    """Freeze the verified source closure without rewriting provenance bytes."""
+    bindings = {}
+    for check in checks:
+        for name, expected in check.get("dynamic_source_files", {}).items():
+            original = Path(name).resolve()
+            if not original.is_relative_to(repo):
+                raise ValueError("Dynamische Quelldatei liegt außerhalb des Modellrepositorys.")
+            if str(original) in bindings and bindings[str(original)]["sha256"] != expected:
+                raise ValueError("Dynamische Quellenbindung änderte sich zwischen den Profilen.")
+            relative = original.relative_to(repo)
+            target = code / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if not target.exists():
+                shutil.copy2(original, target)
+                sources.append({"original": str(original), "copy": str(target), "sha256": expected})
+            if sha256(original) != expected or sha256(target) != expected:
+                raise ValueError("Dynamische Quelldatei änderte sich beim Einfrieren.")
+            bindings[str(original)] = {"path": relative.as_posix(), "sha256": expected}
+    if bindings:
+        manifest = code / "frozen_dynamic_sources.json"
+        atomic_json(manifest, {"schema_version": "frozen-dynamic-sources-1", "files": bindings})
+        sources.append({"original": str(manifest), "copy": str(manifest),
+                        "sha256": sha256(manifest), "generated": True})
+
+
 def prepare_job(plan: dict, jobs_root, python_executable=None) -> Path:
     """Freeze a reviewed plan and inputs. This starts no optimizer or worker."""
-    preflight_plan(plan)
+    checked = preflight_plan(plan)
+    checks = checked["children"] if plan.get("kind") == "combined" else [checked]
     children = _children(plan)
     executable = str(Path(python_executable or plan["model_python"]).resolve())
     if not Path(executable).is_file():
@@ -53,13 +80,14 @@ def prepare_job(plan: dict, jobs_root, python_executable=None) -> Path:
     code = evidence / "code"
     code.mkdir(parents=True)
     sources = []
-    repo = Path(plan["repo_root"])
+    repo = Path(plan["repo_root"]).resolve()
     for path in sorted(repo.glob("*.py")):
         target = code / path.name
         shutil.copy2(path, target)
         if sha256(target) != children[0]["code_sha256"][path.name]:
             raise ValueError("Modellcode änderte sich beim Einfrieren.")
         sources.append({"original": str(path), "copy": str(target), "sha256": sha256(target)})
+    _freeze_dynamic_sources(checks, repo, code, sources)
     gui_copy = evidence / "gui"
     gui_copy.mkdir()
     for name in ("jobs.py", "gui_utils.py", "model_adapter.py"):
@@ -265,7 +293,16 @@ def run_job(job_dir) -> dict:
                         "profile_id": plan["profile_id"], "last_completed": str(current[-1]) if current else None},
                         completed_cases=completed_before + len(current), elapsed_seconds=time.monotonic() - started)
                     status["progress"] = status["completed_cases"] / status["total_cases"]
-                    atomic_json(job / "status.json", status)
+                    try:
+                        atomic_json(job / "status.json", status)
+                    except PermissionError as exc:
+                        # Progress reporting must not abandon a running solver
+                        # or skip its eventual exit check and result validation.
+                        if "status_write_warning" not in status:
+                            print("Fortschrittsanzeige vorübergehend nicht speicherbar: " + str(exc), flush=True)
+                        status["status_write_warning"] = str(exc)
+                    else:
+                        status.pop("status_write_warning", None)
                     time.sleep(.5)
                 if process.returncode:
                     raise RuntimeError(f"Nativer Runner beendet mit Code {process.returncode}; Solverfehler, Infeasibilität oder Eingabefehler im Protokoll prüfen.")

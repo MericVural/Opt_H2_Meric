@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "releases": {
+    "electricitymaps-direct-consumption-2024-de-snapshot-20260210-v1": {
+      "receipt": "docs/literatur/materialien/electricitymaps_assessment_20261018/release_DE.json",
+      "sha256": "f0759c9da29926c5a719372571df2e5dcf85af0768f4fe85d159dd39c79140d9"
+    },
+    "electricitymaps-direct-consumption-2024-es-snapshot-20260210-v1": {
+      "receipt": "docs/literatur/materialien/electricitymaps_assessment_20261018/release_ES.json",
+      "sha256": "e0448fa242b139b368df79b72c3c0d249f1eeff16aeabb6ad6cacf177fdeeb0a"
+    },
+    "electricitymaps-direct-consumption-2024-de-snapshot-20260210-v2": {
+      "receipt": "docs/literatur/materialien/dynamic_model_integration_20261018/release_DE_v2.json",
+      "sha256": "8bcfbf3d1775730c225cdab0922955832e9f30d6cce48a390ba1d0da24530f1b"
+    },
+    "electricitymaps-direct-consumption-2024-es-snapshot-20260210-v2": {
+      "receipt": "docs/literatur/materialien/dynamic_model_integration_20261018/release_ES_v2.json",
+      "sha256": "ac300c85347c0e0f00780f380c9c1f35bcf01c4c512826c2e1b18cf36a0f4987"
+    },
+    "electricitymaps-direct-consumption-2023-de-snapshot-20260210-v1": {
+      "receipt": "outputs_h2/eu_case_studies/historical_2023/local_sources_20261025/hamburg_moorburg_factor_receipt.json",
+      "sha256": "69e056b5a31b6e9c6d5c6066f95362a0d5283b541397b964b7b91e2a6d1e2cd1"
+    },
+    "electricitymaps-direct-consumption-2023-es-snapshot-20260210-v1": {
+      "receipt": "outputs_h2/eu_case_studies/historical_2023/local_sources_20261025/huelva_la_rabida_factor_receipt.json",
+      "sha256": "416cc16bc5a1dd91df0efb08a633b40c0b27a15b6af2d4e1d7e07c73ea7540ab"
+    }
+  }
+}

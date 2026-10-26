@@ -32,3 +32,9 @@ unlinked.log
 output/
 .venv/
 *.log
+
+# Local generated archives contain copies of provider-restricted hourly factors.
+/Pipeline_Dateien/
+/docs/Pipeline/
+# Electricity Maps originals remain local; see the data access notice.
+/docs/2023 Wetter_Netz_Emmissionen/Dynamische Emmisionen/**/*.csv

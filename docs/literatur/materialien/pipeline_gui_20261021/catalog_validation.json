@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "type": "static_software_schema_and_source_reference_check_not_scientific_validation",
+  "nodes": 25,
+  "edges": 44,
+  "code_references_ast_and_current_hash_checked": 90,
+  "regex_patterns_compiled": 177,
+  "formula_records_checked": 35,
+  "source_ids": "all candidate IDs exist in inspected docs/Quellen.md; actual run use remains conditional",
+  "historical_code_binding": "not inferred from current references",
+  "catalog_path": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\pipeline_work\\scientific_nodes\\catalog.json",
+  "staged_path": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\pipeline_work\\staged\\gui\\pipeline_catalog.json",
+  "catalog_sha256": "e66743a934d3e0479b75a87e96e6e6a0bedd8048f923462ee7e69b119a769720",
+  "scientific_annual_or_sensitivity_runs_started": 0,
+  "active_repository_files_written": [],
+  "documentation_conflicts": [
+    {
+      "historical": "input_data/h2_battery_cost_basis.json: consumed_by_current_model=false, finance=null, eu_battery_enabled=false",
+      "later": "input_data/h2_eu_case_studies_battery_dynamic.json and extension plan B7: executable provisional battery package and approved H2 site WACC",
+      "display_rule": "Parameter record is historical provenance; selected actual battery contract proves execution parameters. Do not rewrite either."
+    },
+    {
+      "historical": "MODELL_UND_METHODIK.md earlier component/cost tables: EU battery not active / no separate replacement cost calculation",
+      "later": "Final battery sections, h2_battery.py and selected actual run contract: optional MILP, replacements/residual rule for battery only",
+      "display_rule": "Do not apply earlier general no-replacement wording to active battery cost functions."
+    },
+    {
+      "historical": "docs/Quellen.md retrospective source inventory explicitly incomplete",
+      "later": "Namibia case study identifies PVGIS/GPP/ECB sources but no unambiguous matching Q IDs currently found",
+      "display_rule": "Show original source contract and missing registry mapping; do not substitute Q005/Q061 as data source."
+    }
+  ],
+  "integration_note": "key_patterns use case-insensitive regex search over flattened paths; plain substring matching is insufficient for patterns containing .*"
+}

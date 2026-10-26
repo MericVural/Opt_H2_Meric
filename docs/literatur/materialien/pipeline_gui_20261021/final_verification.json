@@ -1,0 +1,48 @@
+{
+  "all_checks_passed": true,
+  "protected_files_checked": 500,
+  "protected_file_mismatches": [],
+  "installed_files_checked": 38,
+  "installed_file_mismatches": [],
+  "actual_inventory_counts": {
+    "configurations": 7,
+    "executions": 113,
+    "selectable_executions": 87,
+    "jobs": 5,
+    "assessments": 7,
+    "by_classification": {
+      "gui_job": 20,
+      "software_fixture": 26,
+      "registered": 51,
+      "historical_unregistered": 16
+    },
+    "by_solver": {
+      "scipy_highs": 107,
+      "scipy_highs_milp": 4,
+      "None": 1,
+      "gurobi": 1
+    },
+    "by_battery_state": {
+      "not_recorded_in_historical_schema": 102,
+      "enabled_optimal_zero": 4,
+      "disabled": 7
+    },
+    "by_profile": {
+      "D0": 83,
+      "D1": 7,
+      "None": 23
+    },
+    "issues": 26
+  },
+  "job_count_unchanged": true,
+  "scientific_solver_runs_started": 0,
+  "scope": "Integrity of authorized display changes, no empirical or full model validation",
+  "pipeline_code_hashes": {
+    "gui/pipeline_catalog.json": "e66743a934d3e0479b75a87e96e6e6a0bedd8048f923462ee7e69b119a769720",
+    "gui/pipeline_inventory.py": "178e16f948bcf6857ab0eeca035c731026ddcd4f435bf758dcd3dfdd08230bc2",
+    "gui/pipeline_provenance.py": "0d774b7b8c90ed33e749c8a3d847aeb3b88e58ce7a0116f1b8693171a4662e56",
+    "gui/pipeline_model.py": "562e6a33793ce5de43e23eff784a58ef127c4a860c4599d093d03b447a234dd2",
+    "gui/pipeline_view.py": "1ba721f3b6c5d0fabc647817458ccfe2b6f6bd794d3927ec57697ef13939a3dc",
+    "gui/research_workspace.py": "1f4edc8c815d594b6dfcf151dcbedd6fefb1929ace28ed6a004d8ecb84ab1e80"
+  }
+}

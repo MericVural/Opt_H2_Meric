@@ -1,0 +1,62 @@
+"""User-requested EU reset: no old charts, Namibia retained, new plans runnable."""
+import os
+from pathlib import Path
+import sys
+
+import pytest
+
+ROOT=Path(os.environ.get('H2_REPO_ROOT',r'C:\Forschungsarbeit\Opt_H2_Meric-h2'))
+sys.path.insert(0,str(ROOT))
+from gui import jobs, result_loader, model_adapter
+from gui.case_study_registry import load_registry
+from gui.restore_shared_data import restore
+
+def test_eu_saved_results_empty_while_namibia_remains():
+    registry=load_registry(ROOT)
+    for site_id in ('hamburg_moorburg','huelva_la_rabida'):
+        site=registry.get_site('eu_2024',site_id)
+        assert site.can_run and len(site.profiles)==3
+        assert not site.result_sources and not site.sensitivity_sources
+        for sensitivity in (False,True):
+            for frame in result_loader._gui_job_tables(registry,site,sensitivity=sensitivity):
+                assert not frame['gui_job_id'].isin(['20261019_012309UTC_441a4f2a8e3e','20261019_013654UTC_d943ad439a28']).any()
+    namibia=registry.get_site('namibia','namibia')
+    assert namibia.result_sources and namibia.sensitivity_sources
+    assert all(ref.path.is_file() for ref in namibia.result_sources+namibia.sensitivity_sources)
+
+def test_installation_does_not_restore_deleted_eu_results():
+    result=restore(ROOT)
+    assert result['status']=='passed' and result['restored_files']==0
+    assert result['retired_snapshot_files']>0
+    assert not list((ROOT/'outputs_h2/eu_case_studies').rglob('summary.csv'))
+    assert restore(ROOT,check_only=True)['status']=='passed'
+
+@pytest.mark.parametrize('site_id',['hamburg_moorburg','huelva_la_rabida'])
+def test_new_dynamic_plan_still_passes_without_optimization(site_id):
+    registry=load_registry(ROOT)
+    plan=model_adapter.build_plan(registry,'eu_2024',site_id,['D0'],['reference'],solver='scipy-highs')
+    children=jobs._children(plan)
+    assert len(children)==1 and children[0]['expected_hours']==8784
+    assert children[0]['optimization_count']==1
+
+def test_actual_gui_clears_old_eu_charts_and_preserves_namibia(monkeypatch):
+    from streamlit.testing.v1 import AppTest
+    def prohibited(*args,**kwargs):raise AssertionError('Read-only reset verification must not start an optimizer')
+    monkeypatch.setattr(jobs,'submit_job',prohibited)
+    # Concurrent new user jobs are allowed. Replay the just-reset empty EU
+    # view while retaining the actual registry and unchanged Namibia data.
+    original_tables=result_loader._gui_job_tables
+    monkeypatch.setattr(result_loader,'_gui_job_tables',lambda registry,site,**kwargs:
+                        [] if site.study_id=='eu_2024' else original_tables(registry,site,**kwargs))
+    monkeypatch.setenv('H2_REPO_ROOT',str(ROOT))
+    at=AppTest.from_file(str(ROOT/'gui/app.py'),default_timeout=90).run(timeout=90)
+    assert not at.exception,[e.message for e in at.exception]
+    assert 'last_chart_data' not in at.session_state
+    assert any('noch keine Ergebnisse' in element.value for element in at.info)
+    at.selectbox(key='site:eu_2024').set_value('huelva_la_rabida').run(timeout=90)
+    assert not at.exception and 'last_chart_data' not in at.session_state
+    assert 'namibia' in load_registry(ROOT).studies
+    at.radio(key='navigation').set_value('Sensitivitätsanalyse').run(timeout=90)
+    assert not at.exception,[e.message for e in at.exception]
+    assert 'last_chart_data' not in at.session_state
+    assert any('noch keine Sensitivitätsreihe' in element.value for element in at.info)

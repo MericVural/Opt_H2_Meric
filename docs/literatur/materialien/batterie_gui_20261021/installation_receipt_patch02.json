@@ -1,0 +1,15 @@
+{
+  "root": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2",
+  "files": [
+    {
+      "path": "gui/plotting.py",
+      "before": "21fd5b5487599933e212cd72908c4e18dc89e6d77e05bb579d805a50062190a7",
+      "after": "cdc9d823b9fbc6752d9c4ccf7fc456e44f4b2df413913c9aebe400d40f9e80d2"
+    },
+    {
+      "path": "gui/research_workspace.py",
+      "before": "56cb13b70565872fd8131a20608f0608cd5a153950962f35a73e8ceb5a1a486b",
+      "after": "c0120eb09ab2135872ca8e202a97b470bc4634515f2d769dfd8135467d74c244"
+    }
+  ]
+}

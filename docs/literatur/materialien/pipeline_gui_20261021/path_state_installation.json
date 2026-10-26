@@ -1,0 +1,25 @@
+{
+  "installed": [
+    {
+      "path": "gui/pipeline_model.py",
+      "source": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\pipeline_work\\staged\\gui\\pipeline_model.py",
+      "sha256": "562e6a33793ce5de43e23eff784a58ef127c4a860c4599d093d03b447a234dd2",
+      "previous_sha256": "95463a60e6f0a2ad141af5796e9e812450bbe061298155f10d328c7d3d8e4279"
+    },
+    {
+      "path": "gui/pipeline_view.py",
+      "source": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\pipeline_work\\staged\\gui\\pipeline_view.py",
+      "sha256": "1ba721f3b6c5d0fabc647817458ccfe2b6f6bd794d3927ec57697ef13939a3dc",
+      "previous_sha256": "7c304c7fb653a39dc907465c9a5b23decfd6cffa5b0880599afd16c013ec78f8"
+    },
+    {
+      "path": "tests/test_pipeline_model.py",
+      "source": "C:\\Users\\meric\\OneDrive - Students RWTH Aachen University\\Dokumente\\ChatGPT\\Forschungsarbeit\\pipeline_work\\staged\\tests\\test_pipeline_model.py",
+      "sha256": "ab16452ee59776cd14d445f1f0bdf3162bbf317f314d341585f4cbe9c8013fc3",
+      "previous_sha256": "ee82a2edc022f4ced7c9a727735f18fd6c1ee789ec39ab039b33bb92517f1dba"
+    }
+  ],
+  "protected_files_checked": 500,
+  "protected_mismatches": [],
+  "solver_calls": 0
+}

@@ -1,0 +1,161 @@
+"""Read-only exact-Decimal comparison of two supplied DE_LU XLSX exports."""
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+from decimal import Decimal, InvalidOperation, ROUND_HALF_EVEN
+import hashlib
+import json
+from pathlib import Path
+import posixpath
+import re
+import xml.etree.ElementTree as ET
+import zipfile
+
+ROOT = Path(r"C:\Forschungsarbeit\Opt_H2_Meric-h2\docs\csv_werte_GGC")
+FILES = [ROOT / name for name in (
+    "DE_LU_GhgEmissionIntensity_Hour_10_17_2026 8_31_54 PM.xlsx",
+    "DE_LU_GhgEmissionIntensity_Hour_10_17_2026 8_46_19 PM.xlsx",
+)]
+NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+ROW = "{" + NS["m"] + "}row"
+
+
+def sha(path):
+    with path.open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
+
+
+def rows(book, member, strings):
+    with book.open(member) as handle:
+        for _, element in ET.iterparse(handle, events=("end",)):
+            if element.tag != ROW:
+                continue
+            result = {}
+            for cell in element.findall("m:c", NS):
+                kind = cell.get("t", "n")
+                raw = cell.findtext("m:v", None, NS)
+                if kind == "inlineStr":
+                    raw = "".join(t.text or "" for t in cell.findall("m:is//m:t", NS))
+                elif kind == "s" and raw is not None:
+                    raw = strings[int(raw)]
+                result[re.sub(r"\d", "", cell.get("r"))] = (raw, kind, cell.find("m:f", NS) is not None)
+            yield int(element.get("r")), result
+            element.clear()
+
+
+def description(path):
+    with zipfile.ZipFile(path) as book:
+        strings = []
+        if "xl/sharedStrings.xml" in book.namelist():
+            root = ET.fromstring(book.read("xl/sharedStrings.xml"))
+            strings = ["".join(t.text or "" for t in row.findall(".//m:t", NS)) for row in root]
+        wb = ET.fromstring(book.read("xl/workbook.xml"))
+        props = wb.find("m:workbookPr", NS)
+        epoch_setting = None if props is None else props.get("date1904")
+        rels = {r.get("Id"): r.get("Target") for r in ET.fromstring(book.read("xl/_rels/workbook.xml.rels"))}
+        sheets = {}
+        for sheet in wb.findall("m:sheets/m:sheet", NS):
+            target = rels[sheet.get("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id")]
+            sheets[sheet.get("name")] = target.lstrip("/") if target.startswith("/") else posixpath.normpath(posixpath.join("xl", target))
+        metadata = {row["A"][0]: row["B"][0] for _, row in list(rows(book, sheets["Metadata"], strings))[1:]}
+        dictionary = [row for _, row in list(rows(book, sheets["Dictionary"], strings))[1:]]
+        components = [row["A"][0] for row in dictionary if row.get("D", (None,))[0] == "number"
+                      and row["A"][0] != "total_ghg_emission_intensity"]
+    return {"path": str(path), "sha256": sha(path), "bytes": path.stat().st_size,
+            "metadata": metadata, "date1904_attribute": epoch_setting}, sheets, strings, components
+
+
+def numeric(cell):
+    if cell is None or cell[0] in (None, ""):
+        return None, "missing"
+    if cell[1] != "n" or cell[2]:
+        return None, "unexpected_type_or_formula"
+    try:
+        value = Decimal(cell[0])
+    except InvalidOperation:
+        return None, "invalid_numeric"
+    return (value, None) if value.is_finite() else (None, "nonfinite")
+
+
+def audit(path, descriptor, sheets, strings, component_fields):
+    assert descriptor["metadata"]["timestamp_timezone"] == "UTC"
+    assert descriptor["metadata"]["bidding_zone"] == "DE_LU"
+    epoch = datetime(1904, 1, 1, tzinfo=timezone.utc) if descriptor["date1904_attribute"] in ("1", "true") else datetime(1899, 12, 30, tzinfo=timezone.utc)
+    groups = Counter()
+    records = {}
+    holes = []
+    duplicates = 0
+    residual_max = Decimal(0)
+    with zipfile.ZipFile(path) as book:
+        iterator = rows(book, sheets["Data"], strings)
+        _, header_cells = next(iterator)
+        header = {column: cell[0] for column, cell in header_cells.items()}
+        for number, raw in iterator:
+            cells = {field: raw.get(column) for column, field in header.items()}
+            serial, error = numeric(cells["timestamp_utc"])
+            assert not error
+            seconds = serial * Decimal(86400)
+            rendered_seconds = seconds.to_integral_value(rounding=ROUND_HALF_EVEN)
+            residual_max = max(residual_max, abs(seconds - rendered_seconds))
+            label = (epoch + timedelta(seconds=int(rendered_seconds))).isoformat().replace("+00:00", "Z")
+            zone, mix, scope = [cells[field][0] for field in ("bidding_zone_code", "electricity_flow", "emission_type")]
+            group = (zone, mix, scope)
+            groups[group] += 1
+            key = (label, *group)
+            duplicates += key in records
+            total, total_error = numeric(cells.get("total_ghg_emission_intensity"))
+            components = {}
+            component_errors = {}
+            for field in component_fields:
+                value, error = numeric(cells.get(field))
+                components[field] = None if value is None else str(value)
+                if error:
+                    component_errors[field] = error
+            record = {"label_utc": label, "source_row": number, "total": total,
+                      "total_problem": total_error, "components": components,
+                      "component_problems": component_errors}
+            records[key] = record
+            if total_error or component_errors:
+                holes.append({"label_utc": label, "source_row": number, "zone": zone, "mix": mix, "scope": scope,
+                              "total_problem": total_error, "component_problems": component_errors})
+    descriptor.update(group_counts=[{"zone": k[0], "mix": k[1], "scope": k[2], "rows": count} for k, count in sorted(groups.items())],
+        duplicate_composite_keys=duplicates, all_raw_value_holes=holes,
+        max_excel_serial_residual_from_second_seconds=str(residual_max),
+        time_decoding="UTC timestamp labels at dictionary-declared second precision; no interval positioning assumed")
+    sought = "2023-12-31T23:00:00Z"
+    descriptor["requested_boundary_rows"] = []
+    for scope in ("Operational", "Lifecycle"):
+        record = records.get((sought, "DE_LU", "Consumption", scope))
+        descriptor["requested_boundary_rows"].append({"scope": scope, "present": record is not None,
+            **({**record, "total": None if record["total"] is None else str(record["total"])} if record else {})})
+    return records
+
+
+def main():
+    descriptions = [description(path) for path in FILES]
+    print(json.dumps({"stage": "metadata", "files": [row[0] for row in descriptions]}, ensure_ascii=False), flush=True)
+    datasets = [audit(path, *description_parts) for path, description_parts in zip(FILES, descriptions)]
+    old = {key[0]: record for key, record in datasets[0].items() if key[1:] == ("DE_LU", "Consumption", "Operational")}
+    new = {key[0]: record for key, record in datasets[1].items() if key[1:] == ("DE_LU", "Consumption", "Operational")}
+    overlap = sorted(old.keys() & new.keys())
+    changed = []
+    both_missing = 0
+    for label in overlap:
+        left, right = old[label]["total"], new[label]["total"]
+        both_missing += left is None and right is None
+        if left != right:
+            changed.append({"label_utc": label, "old_total": None if left is None else str(left),
+                            "new_total": None if right is None else str(right)})
+    for path, item in zip(FILES, descriptions):
+        item[0]["original_unchanged"] = sha(path) == item[0]["sha256"]
+    report = {"auditor_sha256": sha(Path(__file__)), "scientific_release": False,
+        "interval_start_assumed": False, "files": [item[0] for item in descriptions],
+        "consumption_operational_overlap": {"labels": len(overlap), "equal_including_none": len(overlap)-len(changed),
+            "both_none": both_missing, "changed": changed, "changed_count": len(changed),
+            "old_only_labels": sorted(old.keys() - new.keys()), "new_only_labels": sorted(new.keys() - old.keys())}}
+    output = Path(__file__).with_name("de_export_comparison.json")
+    output.write_text(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
+    print(json.dumps(report, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

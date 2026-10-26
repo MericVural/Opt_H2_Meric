@@ -313,6 +313,7 @@ def run_h2_sensitivity(
         baseline_snapshot = {"schema_version": "1.0", "model_parameters": {
             name: {"value": parameter.value, "unit": parameter.unit, "reference_year": parameter.reference_year}
             for name, parameter in iter_scalar_parameters(config)},
+            "battery": config.battery.metadata() if config.battery else None,
             "model_calendar": {"temporal_correlation_timezone": config.study.temporal_correlation_timezone},
             "eu_design_sha256": selected_eu_site.metadata["design_sha256"] if selected_eu_site is not None else None}
         if reused:
@@ -658,7 +659,8 @@ def _load_reusable_baselines(
         actual_parameters = {name: (item.get("value"), item.get("unit"), item.get("reference_year"))
                              for name, item in parameters.items()}
         recorded_input = metadata.get("input", {})
-        if (actual_parameters != expected_parameters or recorded_input.get("sha256") != source_hash
+        if (metadata.get("battery") != (config.battery.metadata() if config.battery else None)
+                or actual_parameters != expected_parameters or recorded_input.get("sha256") != source_hash
                 or recorded_input.get("emission_factor_sources", {}) != original_input.attrs.get("emission_factor_sources", {})
                 or recorded_input.get("emission_factor_mode") != original_input.attrs["emission_factor_mode"]
                 or recorded_input.get("emissions_reporting") != original_input.attrs["emissions_reporting"]
@@ -680,6 +682,11 @@ def _load_reusable_baselines(
         capacities = {name: float(summary[name]) for name in (
             "pv_capacity_mw", "wind_capacity_mw", "electrolyzer_capacity_mw", "compressor_capacity_mw", "h2_storage_capacity_kg")}
         costs = {name: float(summary[name]) for name in COST_COLUMNS}
+        if config.battery:
+            from h2_battery_validation import BATTERY_COST_COLUMNS
+            capacities.update({name:float(summary[name]) for name in
+                               ("battery_energy_capacity_mwh","battery_power_capacity_mw")})
+            costs.update({name:float(summary[name]) for name in BATTERY_COST_COLUMNS})
         kwargs = {"capacities": capacities, "annual_costs": costs, "hourly_operation": hourly}
         for item in fields(HydrogenOptimizationResult):
             if item.name in kwargs:

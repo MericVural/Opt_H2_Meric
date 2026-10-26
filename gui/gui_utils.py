@@ -8,6 +8,8 @@ import math
 import os
 from pathlib import Path
 import re
+import tempfile
+import time
 
 
 def sha256(path: str | Path) -> str:
@@ -17,9 +19,29 @@ def sha256(path: str | Path) -> str:
 def atomic_json(path: str | Path, value: dict) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(path.name + ".tmp")
-    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-    os.replace(temporary, path)
+    content = json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    # Windows readers/scanners can briefly deny replacement of the destination.
+    # Keep the previous complete JSON visible and retry the atomic replacement.
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                     prefix="." + path.name + ".", suffix=".tmp",
+                                     delete=False) as handle:
+        temporary = Path(handle.name)
+        handle.write(content)
+    try:
+        for attempt in range(10):
+            try:
+                os.replace(temporary, path)
+                return
+            except OSError as exc:
+                if getattr(exc, "winerror", None) not in (5, 32, 33) or attempt == 9:
+                    raise
+                time.sleep(min(.05 * 2 ** attempt, .4))
+    finally:
+        # A cleanup failure must not hide the original publication error.
+        try:
+            temporary.unlink(missing_ok=True)
+        except OSError:
+            pass
 
 
 def numeric_value(text) -> float:

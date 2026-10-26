@@ -2,16 +2,19 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import json
 from pathlib import Path
 from typing import Any
 import numpy as np
 import pandas as pd
 
-from .case_study_registry import Registry, SiteConfiguration, ResultReference, contained_path, file_sha256, read_json, extract_year_roles
+from .case_study_registry import Registry, SiteConfiguration, ResultReference, contained_path, file_sha256, read_json, extract_year_roles, load_registry
 from .result_duplicates import collapse_duplicate_results, collapse_duplicate_sensitivity_collections
 from .analysis_contracts import native_contract_fields
 
 NATIVE_TO_ID = {"reference": "S0", "red_monthly": "S1", "red_hourly": "S2", "off_grid": "S3"}
+DIRECT_METHOD = "electricitymaps_provider_direct_grid_contribution"
+_OPERATIONAL_FIELDS = ("annual_grid_emissions_kg_co2e", "operational_emission_intensity_kg_co2e_per_kg_h2")
 
 
 @dataclass
@@ -21,6 +24,7 @@ class ResultBundle:
     hourly: dict[str, pd.DataFrame] = field(default_factory=dict)
     validation: dict[str, Any] = field(default_factory=dict)
     provenance: dict[str, Any] = field(default_factory=dict)
+    native_summary: pd.DataFrame | None = None
 
     def derived_operational_metrics(self) -> pd.DataFrame:
         return derived_operational_metrics(self)
@@ -42,6 +46,180 @@ def _scenario_ids(frame):
         else:
             frame["scenario_id"] = [f"Fall {i+1}" for i in range(len(frame))]
     return frame
+
+
+def operational_policy(site: SiteConfiguration) -> dict[str, Any]:
+    """Only the explicit current EU registry policy enables revaluation.
+
+    A historical directory read on its own remains a native archive view.
+    No inference from a site's name, CSV suffix or a factor's variation occurs.
+    """
+    policy = site.metadata.get("operational_emissions", {})
+    if (site.study_id in ("eu_2023", "eu_2024") and not site.historical and
+            isinstance(policy, dict) and policy.get("method") == DIRECT_METHOD):
+        return dict(policy)
+    return {}
+
+
+def emission_context(row) -> dict[str, Any] | None:
+    """Explicit context for the same selected case's hourly/detail view."""
+    if row.get("operational_emissions_method") != DIRECT_METHOD or row.get("study_id") not in ("eu_2023", "eu_2024"):
+        return None
+    return {"method": DIRECT_METHOD, "study_id": row.get("study_id"), "site_id": str(row.get("site_id")),
+            "release_id": row.get("operational_emissions_release_id")}
+
+
+def _registered_direct_factors(site_id, model_year=2024):
+    # This module owns the registered source gate, file hashes and source-zone
+    # semantics. Importing it is deliberately lazy and never imports a solver.
+    from h2_dynamic_emissions import load_registered_hourly_factors
+    return (load_registered_hourly_factors(site_id, 2023) if model_year == 2023
+            else load_registered_hourly_factors(site_id))
+
+
+def _site_direct_factors(site):
+    year = site.metadata.get("design", {}).get("time", {}).get("historical_year", 2024)
+    factors, binding = (_registered_direct_factors(site.site_id, 2023) if year == 2023
+                        else _registered_direct_factors(site.site_id))
+    expected = operational_policy(site).get("release_ids", {}).get(site.site_id)
+    if expected and binding.get("release_id") != expected:
+        raise ValueError("Registry and selected year use different emission releases.")
+    return factors, binding
+
+
+def _native_direct_assessment(root, row, site_id, factors, binding, *, include_hourly=False):
+    """A separately identified reading of immutable native dispatch exports.
+
+    The historical validator remains evidence for its original result; these
+    new products get their own source/calendar/denominator/Decimal checks.
+    """
+    from reassess_h2_grid_emissions import calculate_grid_emissions, csv_file, time_index
+    if binding.get("model_year") not in (2023, 2024) or not binding.get("release_id") or not binding.get("assessment_scope"):
+        raise ValueError("Der registrierte Direct-Vertrag benennt Jahr, Release oder Bilanzgrenze nicht vollständig.")
+    if binding.get("source_zone") != {"hamburg_moorburg": "DE", "huelva_la_rabida": "ES"}.get(site_id):
+        raise ValueError("Die registrierte Direct-Quellzone passt nicht zum ausgewählten Standort.")
+    directory = _output_path(root, str(row["__result_directory"]), must_exist=True)
+    paths = {name: _output_path(root, directory / name, must_exist=True)
+             for name in ("summary.csv", "run_metadata.json", "hourly_operation.csv")}
+    before = {name: file_sha256(path) for name, path in paths.items()}
+    original_summary = csv_file(paths["summary.csv"], ("scenario", "input_sha256", "solver_status",
+        "annualization_factor", "annual_h2_delivered_kg"))
+    if len(original_summary) != 1:
+        raise ValueError("Die dynamische Bewertung benötigt genau eine unveränderte native Summary je Fall.")
+    native = original_summary[0]
+    if float(native["annualization_factor"]) != 1.0:
+        raise ValueError("Die aktive vollständige EU-Jahresbewertung benötigt den unveränderten Jahresfaktor 1.")
+    metadata = read_json(paths["run_metadata.json"])
+    native_input = metadata.get("input", {})
+    actual_site = native_input.get("eu_site_configuration", {}).get("site_id")
+    if actual_site != site_id:
+        raise ValueError("Die gespeicherten Standortmetadaten passen nicht zur aktiven Direct-Zone.")
+    if (native["solver_status"] != "optimal" or metadata.get("scenario") != native["scenario"] or
+            native_input.get("sha256") != native["input_sha256"] or
+            str(row.get("scenario_id")) != NATIVE_TO_ID.get(native["scenario"], native["scenario"])):
+        raise ValueError("Native Summary, Metadaten und ausgewähltes Szenario sind nicht konsistent.")
+    for name in ("annualization_factor", "annual_h2_delivered_kg"):
+        if name in metadata.get("result", {}) and float(metadata["result"][name]) != float(native[name]):
+            raise ValueError("Die native Summary und die Ergebnis-Metadaten widersprechen sich: " + name)
+    if pd.notna(row.get("input_sha256")) and row["input_sha256"] != native["input_sha256"]:
+        raise ValueError("Die ausgewählte Ergebnistabelle gehört zu einem anderen nativen Input.")
+    if pd.notna(row.get("annual_h2_delivered_kg")) and float(row["annual_h2_delivered_kg"]) != float(native["annual_h2_delivered_kg"]):
+        raise ValueError("Die ausgewählte Ergebnistabelle besitzt einen abweichenden H₂-Nenner.")
+    hourly = csv_file(paths["hourly_operation.csv"], ("timestamp", "grid_import_mwh", "h2_demand_kg"))
+    stamps = time_index(hourly)
+    start = pd.Timestamp(binding["interval_start_utc"])
+    end = pd.Timestamp(binding["interval_end_utc_exclusive"])
+    if (start.tz is None or end.tz is None or len(stamps) != len(factors) or
+            pd.Timestamp(stamps[0]) != start or pd.Timestamp(stamps[-1]) + pd.Timedelta(hours=1) != end):
+        raise ValueError("Der gespeicherte UTC-Jahreskalender passt nicht zum registrierten Direct-Vertrag.")
+    calculated = calculate_grid_emissions(hourly, factors,
+        annualization_factor=native["annualization_factor"],
+        annual_h2_delivered_kg=native["annual_h2_delivered_kg"])
+    if any(file_sha256(path) != before[name] for name, path in paths.items()):
+        raise ValueError("Native Ergebnisdateien wurden während der dynamischen Bewertung geändert.")
+    receipt = {"schema_version": "gui-operational-assessment-1", "method": DIRECT_METHOD,
+        "release_id": binding["release_id"], "provider": binding.get("provider"),
+        "source_zone": binding.get("source_zone"), "model_calendar_zone": binding.get("model_calendar_zone"),
+        "assessment_scope": binding["assessment_scope"], "limitations": binding.get("limitations", []),
+        "factor_binding": binding, "source_result_directory": str(directory),
+        "native_files_sha256": {str(paths[name]): digest for name, digest in before.items()},
+        "native_summary": original_summary, "hours": len(hourly),
+        "arithmetic_checks": calculated["checks"],
+        "native_dispatch_costs_and_regulatory_results_unchanged": True,
+        "validation_scope": "Separate registered-source, exact UTC calendar, same H2 denominator and Decimal arithmetic checks; historical solver/validator evidence still refers to the original native export."}
+    fields = {
+        "annual_grid_emissions_kg_co2e": calculated["summary"]["annual_grid_emissions_kg_co2e"],
+        "operational_emission_intensity_kg_co2e_per_kg_h2": calculated["summary"]["grid_emission_intensity_kg_co2e_per_kg_h2"],
+        "operational_emissions_method": DIRECT_METHOD,
+        "operational_emissions_assessment_status": "evaluated_from_saved_dispatch",
+        "operational_emissions_release_id": binding["release_id"],
+        "operational_emissions_provider": binding.get("provider", "Electricity Maps"),
+        "operational_emissions_source_zone": binding.get("source_zone"),
+        "operational_emissions_assessment_scope": binding["assessment_scope"],
+        "operational_emissions_limitations_json": json.dumps(binding.get("limitations", []), ensure_ascii=False),
+        "__operational_native_summary_json": json.dumps(original_summary, ensure_ascii=False),
+        "__operational_assessment_receipt_json": json.dumps(receipt, ensure_ascii=False),
+    }
+    updated_hourly = None
+    if include_hourly:
+        # Use exactly the existing native reader for dispatch/regulatory
+        # columns. Only the two operational columns below are replaced.
+        updated_hourly = pd.read_csv(paths["hourly_operation.csv"])
+        for name in ("grid_emission_factor_kg_co2e_per_mwh", "operational_grid_emissions_kg_co2e"):
+            if name in updated_hourly:
+                updated_hourly["native_" + name] = updated_hourly[name]
+        updated_hourly["grid_emission_factor_kg_co2e_per_mwh"] = [r["factor_kg_co2e_per_mwh"] for r in calculated["hourly"]]
+        updated_hourly["operational_grid_emissions_kg_co2e"] = [r["grid_emissions_kg_co2e"] for r in calculated["hourly"]]
+        for name in calculated["hourly"][0]:
+            if name.startswith("factor_source_") or name == "quality_status":
+                updated_hourly[name] = [r[name] for r in calculated["hourly"]]
+        updated_hourly["operational_emissions_method"] = DIRECT_METHOD
+        updated_hourly["operational_emissions_release_id"] = binding["release_id"]
+        if metadata.get('battery_carbon_account'):
+            from h2_battery_carbon import add_carbon_account
+            for name in list(updated_hourly):
+                if name.startswith('battery_co2_'):
+                    updated_hourly['native_'+name] = updated_hourly[name]
+            dt = metadata['calendar_scope']['annualization']['time_step_hours']
+            updated_hourly = add_carbon_account(updated_hourly, metadata['battery'], dt)
+        updated_hourly["timestamp"] = pd.to_datetime(updated_hourly.timestamp, utc=True, errors="raise")
+        if any(file_sha256(path) != before[name] for name, path in paths.items()):
+            raise ValueError("Native Ergebnisdateien wurden während des Ladens der Direct-Stundenansicht geändert.")
+    return fields, receipt, updated_hourly
+
+
+def _active_operational_assessment(frame, root, site):
+    if frame.empty or not operational_policy(site):
+        return frame
+    assessed = frame.reset_index(drop=True).copy()
+    for name in _OPERATIONAL_FIELDS:
+        assessed["__native_" + name] = assessed[name] if name in assessed else np.nan
+        assessed[name] = np.nan
+    assessed["operational_emissions_method"] = DIRECT_METHOD
+    assessed["operational_emissions_assessment_status"] = "blocked"
+    assessments = {}
+    try:
+        factors, binding = _site_direct_factors(site)
+        for index, row in assessed.iterrows():
+            try:
+                key = tuple(str(row.get(name)) for name in ("__result_directory", "scenario_id", "input_sha256", "annual_h2_delivered_kg"))
+                if key not in assessments:
+                    assessments[key] = _native_direct_assessment(root, row, site.site_id, factors, binding)[0]
+                for name, value in assessments[key].items():
+                    if name not in assessed:
+                        assessed[name] = None
+                    assessed.at[index, name] = value
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                assessed.at[index, "operational_emissions_assessment_reason"] = str(exc)
+        # Re-check the cached source gate after all native dispatch files were
+        # read. A changed original factor file cannot retain active results.
+        _site_direct_factors(site)
+    except (ImportError, OSError, ValueError, KeyError, TypeError) as exc:
+        for name in _OPERATIONAL_FIELDS:
+            assessed[name] = np.nan
+        assessed["operational_emissions_assessment_status"] = "blocked"
+        assessed["operational_emissions_assessment_reason"] = str(exc)
+    return assessed
 
 
 def _result_paths(frame, csv_path, root):
@@ -259,8 +437,9 @@ def load_registered_results(registry: Registry, study_id: str, site_id: str, pro
         if profile not in site.profiles:
             raise ValueError(f"Unbekanntes Nachfrageprofil: {profile}")
         results = results.loc[results.demand_profile == profile].copy()
-    return collapse_duplicate_results(results, registry.repo_root,
+    native = collapse_duplicate_results(results, registry.repo_root,
         validation_lookup=lambda path: validation_for_result(path, registry.repo_root))
+    return _active_operational_assessment(native, registry.repo_root, site)
 
 
 def load_sensitivity_comparisons(registry: Registry, study_id: str, site_id: str) -> pd.DataFrame:
@@ -270,8 +449,9 @@ def load_sensitivity_comparisons(registry: Registry, study_id: str, site_id: str
     frames = [f for f in frames if not f.empty]
     if not frames:
         return pd.DataFrame()
-    return collapse_duplicate_sensitivity_collections(pd.concat(frames, ignore_index=True), registry.repo_root,
+    native = collapse_duplicate_sensitivity_collections(pd.concat(frames, ignore_index=True), registry.repo_root,
         validation_lookup=lambda path: validation_for_result(path, registry.repo_root))
+    return _active_operational_assessment(native, registry.repo_root, site)
 
 
 def load_job_results(job_dir: str | Path, repo_root: str | Path) -> pd.DataFrame:
@@ -341,8 +521,19 @@ def load_job_results(job_dir: str | Path, repo_root: str | Path) -> pd.DataFrame
             frames.append(table.reset_index(drop=True))
     if not frames:
         return pd.DataFrame()
-    return collapse_duplicate_results(pd.concat(frames, ignore_index=True), root,
+    native = collapse_duplicate_results(pd.concat(frames, ignore_index=True), root,
         validation_lookup=lambda path: validation_for_result(path, root))
+    # A selected active GUI job is also a registry-scoped view. Standalone
+    # native directory reads below still require explicit assessment context.
+    registry_path = root / "gui/case_studies.json"
+    if not registry_path.is_file():
+        return native
+    registry = load_registry(root, registry_path)
+    parts = []
+    for (study_id, site_id), group in native.groupby(["study_id", "site_id"], sort=False, dropna=False):
+        site = registry.get_site(str(study_id), str(site_id))
+        parts.append(_active_operational_assessment(group, root, site))
+    return pd.concat(parts, ignore_index=True) if parts else native
 
 
 def validation_for_result(path: str | Path, repo_root: str | Path) -> dict[str, Any]:
@@ -394,7 +585,8 @@ def _input_hash_check(root, metadata):
         return {"path": declared_path, "expected_sha256": expected, "status": "unavailable", "reason": str(exc)}
 
 
-def load_result_directory(path: str | Path, repo_root: str | Path, include_hourly: bool = False) -> ResultBundle:
+def load_result_directory(path: str | Path, repo_root: str | Path, include_hourly: bool = False,
+                          *, emission_context: dict[str, Any] | None = None) -> ResultBundle:
     directory = _output_path(repo_root, path, must_exist=True)
     if directory.is_file():
         directory = directory.parent
@@ -440,7 +632,46 @@ def load_result_directory(path: str | Path, repo_root: str | Path, include_hourl
     validation = validation_for_result(directory, repo_root)
     provenance = {"source_directory": str(directory), "files_sha256": files,
         "input_hash_checks": hashes, "hashes_checked_without_solver": True}
-    return ResultBundle(summary, metadata, hourly, validation, provenance)
+    bundle = ResultBundle(summary, metadata, hourly, validation, provenance)
+    if emission_context is not None:
+        _assess_result_bundle(bundle, repo_root, emission_context, include_hourly=include_hourly)
+    return bundle
+
+
+def _assess_result_bundle(bundle, root, context, *, include_hourly):
+    """An explicit detail view of an already policy-selected active case."""
+    if context.get("method") != DIRECT_METHOD or context.get("study_id") not in ("eu_2023", "eu_2024"):
+        raise ValueError("Die explizite dynamische Ergebnisansicht benötigt die aktive EU-Direct-Methode.")
+    registry_path = Path(root) / "gui/case_studies.json"
+    registry = load_registry(root, registry_path)
+    site = registry.get_site(context["study_id"], context["site_id"])
+    if not operational_policy(site):
+        raise ValueError("Diese Registry gibt keine aktive Direct-Bewertung für die Ergebnisansicht vor.")
+    factors, binding = _site_direct_factors(site)
+    if context.get("release_id") and context["release_id"] != binding["release_id"]:
+        raise ValueError("Tabellenansicht und Detailansicht verwenden unterschiedliche Direct-Releases; Auswahl neu laden.")
+    bundle.native_summary = bundle.summary.copy(deep=True)
+    summaries = bundle.summary.copy(deep=True)
+    receipts = []
+    for index, row in summaries.iterrows():
+        fields, receipt, assessed_hourly = _native_direct_assessment(root, row, site.site_id, factors, binding,
+            include_hourly=include_hourly)
+        for name in _OPERATIONAL_FIELDS:
+            summaries.at[index, "__native_" + name] = row.get(name)
+        for name, value in fields.items():
+            if name not in summaries:
+                summaries[name] = None
+            summaries.at[index, name] = value
+        summaries.at[index, "study_id"] = site.study_id
+        summaries.at[index, "site_id"] = site.site_id
+        if include_hourly:
+            bundle.hourly[str(row["scenario_id"])] = assessed_hourly
+        receipts.append(receipt)
+    _site_direct_factors(site)
+    bundle.summary = summaries
+    bundle.provenance["operational_assessment"] = receipts
+    bundle.provenance["native_summary_preserved"] = True
+    bundle.provenance["native_metadata_unchanged"] = True
 
 
 def derived_operational_metrics(bundle: ResultBundle) -> pd.DataFrame:
@@ -471,6 +702,14 @@ def derived_operational_metrics(bundle: ResultBundle) -> pd.DataFrame:
         total = values.get("annual_total_process_electricity_mwh", 0)
         if total > 0 and "annual_direct_renewable_use_mwh" in values:
             values["physical_direct_renewable_share"] = values["annual_direct_renewable_use_mwh"]/total
+        if "battery_charge_mwh" in h:
+            for flow in ("charge","discharge","loss"):
+                values["annual_battery_"+flow+"_mwh"]=float(h["battery_"+flow+"_mwh"].sum())*factor
+            bus_demand=total+values["annual_battery_charge_mwh"]
+            values["annual_local_renewable_bus_supply_mwh"]=values.pop("annual_direct_renewable_use_mwh",float("nan"))
+            values["physical_direct_renewable_share"]=float("nan")
+            values["physical_bus_renewable_share"]=(values["annual_local_renewable_bus_supply_mwh"]/bus_demand
+                                                    if bus_demand>0 else float("nan"))
         if "h2_storage_level_kg" in h:
             values["maximum_storage_inventory_kg"] = float(h.h2_storage_level_kg.max())
         if {"h2_after_compression_kg", "h2_demand_kg"}.issubset(h):
@@ -503,12 +742,14 @@ def describe_case_sources(registry: Registry, study_id: str, site_id: str, profi
         "weather": weather, "site_record": site.metadata.get("site_record", {}),
         "electricity_price": price,
         "emission_factors": factors or {"legacy_shared_factor": sources.get("grid_emission_factor", {})},
+        "active_operational_assessment": operational_policy(site),
         "technical_costs": technical, "wacc": wacc or design.get("financing", {}),
         "demand": meta.get("demand_profile") or sources.get("h2_demand") or design.get("hydrogen_demand", {}),
         "input": {"path": str(ref.path), "sha256": file_sha256(ref.path) if ref.path.is_file() else None,
             "metadata_path": str(ref.metadata_path), "metadata_sha256": file_sha256(ref.metadata_path) if ref.metadata_path.is_file() else None},
         "compatibility": site.metadata.get("compatibility", {}),
-        "dataflow": {"weather_preparation": "acquire_eu_historical_sources.py → prepare_eu_historical_data.py → prepare_eu_static_inputs.py" if site.runner_kind == "eu" else "prepare_single_site_h2_input.py → calculate_renewable_yield.py",
+        "dataflow": {"weather_preparation": ("eu_local_2023.py → prepare_eu_local_2023.py → lokale Quellenverträge (kein Download)" if site.study_id == "eu_2023" else ("acquire_eu_historical_sources.py → prepare_eu_historical_data.py → prepare_eu_static_inputs.py (wiederverwendete Wetter-/Preisvorstufe) → prepare_eu_dynamic_inputs.py; getrennte Faktoren: prepare_electricitymaps_emission_factors.py → kuratierte Release-Registry → h2_dynamic_emissions.py"
+            if operational_policy(site) else "acquire_eu_historical_sources.py → prepare_eu_historical_data.py → prepare_eu_static_inputs.py") if site.runner_kind == "eu" else "prepare_single_site_h2_input.py → calculate_renewable_yield.py"),
             "native_runner": "run_single_site_h2.py / run_h2_scenarios.py / run_h2_sensitivity.py",
             "independent_validator": "validate_h2_results.py", "plotters": "plot_h2_results.py / plot_h2_sensitivity.py"}}
 
@@ -533,6 +774,9 @@ def comparison_context(registry: Registry, cases: pd.DataFrame) -> tuple[pd.Data
             "demand_profile": row.get("demand_profile"), "annual_h2_delivered_kg": row.get("annual_h2_delivered_kg"),
             "functional_unit_kg_h2": unit, "delivery_pressure_bar": pressure,
             "solver_name": row.get("solver_name", case_metadata.get("result", {}).get("solver_name")),
+            "operational_emissions_method": row.get("operational_emissions_method", case_metadata.get("input", {}).get("emission_factor_sources", {}).get("operational", {}).get("method")),
+            "operational_emissions_release_id": row.get("operational_emissions_release_id"),
+            "operational_emissions_assessment_scope": row.get("operational_emissions_assessment_scope"),
             "source_collection": row.get("source_label", row.get("__collection")),
             "result_directory": result_directory,
             "case_metadata_path": str(metadata_path) if metadata_path else None,
@@ -554,4 +798,4 @@ def comparison_context(registry: Registry, cases: pd.DataFrame) -> tuple[pd.Data
     return context, warnings
 
 
-__all__ = ["ResultBundle", "load_result_directory", "load_registered_results", "load_sensitivity_comparisons", "derived_operational_metrics", "describe_case_sources", "validation_for_result", "comparison_context"]
+__all__ = ["ResultBundle", "load_result_directory", "load_registered_results", "load_sensitivity_comparisons", "derived_operational_metrics", "describe_case_sources", "validation_for_result", "comparison_context", "operational_policy", "emission_context"]

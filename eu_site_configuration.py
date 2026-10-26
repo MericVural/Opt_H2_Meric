@@ -21,7 +21,7 @@ from zoneinfo import ZoneInfo
 from config_h2 import ModelConfig, ScalarParameter, SiteConfig, default_model_config
 
 EU_SITE_IDS: Final[tuple[str, ...]] = ("hamburg_moorburg", "huelva_la_rabida")
-DEFAULT_EU_DESIGN_PATH: Final[Path] = Path(__file__).resolve().parent / "input_data" / "h2_eu_case_studies.json"
+DEFAULT_EU_DESIGN_PATH: Final[Path] = Path(__file__).resolve().parent / "input_data" / "h2_eu_case_studies_2023_dynamic.json"
 _COMPONENTS: Final[tuple[str, ...]] = ("pv", "wind_onshore", "electrolyzer", "compressor", "h2_storage")
 _APPROVED: Final[dict[str, tuple[str,str,float,float]]] = {
     "hamburg_moorburg": ("DE", "Europe/Berlin", .013, .013),
@@ -112,8 +112,8 @@ def load_eu_site_configuration(
     }.items():
         _require(financing,key,expected,"financing")
     year=time.get("historical_year")
-    if type(year) is not int or year not in (2024,2025):
-        raise ValueError("time.historical_year must be an approved 2024 or archived 2025 calendar year.")
+    if type(year) is not int or year not in (2023,2024,2025):
+        raise ValueError("time.historical_year must be an explicit 2023, 2024 or 2025 calendar year.")
     annual_hours=24*(366 if calendar.isleap(year) else 365)
     start=datetime(year,1,1,tzinfo=ZoneInfo(zone)).astimezone(timezone.utc).isoformat().replace("+00:00","Z")
     end=datetime(year+1,1,1,tzinfo=ZoneInfo(zone)).astimezone(timezone.utc).isoformat().replace("+00:00","Z")
@@ -188,6 +188,27 @@ def load_eu_site_configuration(
                   temporal_correlation_timezone=zone,
                   h2_demand_kg_per_day=demand_parameter)
     config=replace(base,technologies=updated_technology,study=study)
+    battery_spec = row.get('battery')
+    if battery_spec is None and base.battery is not None:
+        raise ValueError('Batteriekosten benötigen einen expliziten freigegebenen EU-Standortvertrag.')
+    if battery_spec is not None:
+        from h2_battery import BatteryConfig
+        if not isinstance(battery_spec,dict):
+            raise ValueError('Battery configuration must be an explicit source-bound object.')
+        provenance = battery_spec.get('provenance', {})
+        harmonized = (isinstance(provenance, dict) and provenance.get('status') == 'released_for_h2'
+            and provenance.get('price_year') == 2023 and provenance.get('finance_basis') == 'real')
+        provisional = (isinstance(provenance, dict)
+            and provenance.get('status') == 'user_approved_provisional_mixed_price_basis'
+            and provenance.get('price_year') == 2025 and provenance.get('finance_basis') == 'real'
+            and provenance.get('price_conversion_applied') is False
+            and provenance.get('wacc_basis') == 'user_approved_h2_site_rate'
+            and battery_spec.get('real_wacc_fraction') == h2_rate
+            and battery_spec.get('energy_capex_eur_per_mwh') == 560000
+            and battery_spec.get('power_capex_eur_per_mw') == 100000)
+        if not (harmonized or provisional):
+            raise ValueError('Batteriekosten und Finanzierung benötigen einen expliziten freigegebenen Preisbasisvertrag.')
+        config = replace(config,battery=BatteryConfig(**battery_spec))
     config.validate()
     metadata={
         "schema_version":"1.1","site_id":site_id,"country_code":country,"calendar_timezone":zone,
@@ -204,6 +225,7 @@ def load_eu_site_configuration(
                 "cost_price_year":2023,"rates_invariant_across_scenarios":True,
                 "tax_scope":financing.get("tax_scope"),"interpretation":financing.get("interpretation"),
                 "sources":{"WACC":sources['WACC'],"hydrogen_risk_premium":sources['hydrogen_risk_premium']}},
+        "battery": config.battery.metadata() if config.battery else None,
         "weather_sources":{"weather_api":sources['weather_api'],"weather_underlying":sources['weather_underlying']},
         "hourly_input_verified_by_this_function":False,
     }

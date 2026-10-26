@@ -1,0 +1,128 @@
+{
+  "scope": "Read-only scientific display review of staged gui/pipeline_model.py, gui/pipeline_view.py and scientific catalogue",
+  "date": "2026-10-21",
+  "files_authored_in_this_review": [
+    "pipeline_work/staged/tests/test_pipeline_model.py",
+    "pipeline_work/scientific_nodes/model_review_report.json"
+  ],
+  "model_or_view_edited_by_this_agent": false,
+  "scientific_solver_runs_started": 0,
+  "new_scientific_assumptions": [],
+  "external_sources_newly_used": [],
+  "final_test": {
+    "interpreter": "C:/Forschungsarbeit/Opt_H2_Meric-h2/.venv-gui/Scripts/python.exe",
+    "python_flags": ["-B"],
+    "working_directory": "pipeline_work/staged",
+    "pythonpath": "pipeline_work/staged",
+    "arguments": ["-m", "pytest", "tests/test_pipeline_model.py", "-q", "-p", "no:cacheprovider", "--basetemp=../pm_tmp_3", "--junitxml=../scientific_nodes/model_review_final40_junit.xml"],
+    "passed": 40,
+    "failed": 0,
+    "errors": 0,
+    "duration_seconds": 36.15,
+    "proof": "pipeline_work/scientific_nodes/model_review_final40_junit.xml"
+  },
+  "actual_project_acceptance": [
+    "12 configured cases: Hamburg and Huelva × D0/D1/D2 × battery enabled/disabled; exact selected CSV statistics and full current battery design binding",
+    "Configured Namibia: TMY 2007–2016, technical index 2025, real regional WACC 0.11; missing market-price and financing years remain unknown",
+    "Saved Namibia S0: exact archived run_metadata and native LCOH, historical 0.11 WACC and separate year roles",
+    "Four saved Hamburg D0 scenarios in job 20261021_150949UTC_d7d524aa896a: exact 8784-row exports, MILP solver and zero gap, battery enabled at optimal zero, cost sums and operational hour-product reconstruction",
+    "Actual Huelva battery contract parameters retain distinct energy CAPEX EUR/MWh, power CAPEX EUR/MW, dimensionless efficiency/SOC, annual OPEX 1/a, standby loss 1/h and lifetimes a"
+  ],
+  "software_fixtures_explicitly_not_scientific_results": [
+    "Two different artificial serialization directories retain their own parameters, years, costs and context hashes; no current defaults or other execution values appear",
+    "Changed UTC time axis is rejected",
+    "Missing operational factor does not generate a false zero-emission series",
+    "Native/input disagreements are rejected separately for operational factor, regulatory factor, price and demand",
+    "Missing battery flows cannot be called an optimal zero or dimensioned result",
+    "Regex field routing and stock-versus-flow/dimensionless units",
+    "No battery heritage account claimed when explicitly disabled",
+    "Battery CO2 statuses distinguish unknown historical logging, explicit disabled, missing account, regulatory-only not assessed, configured only and actual saved account",
+    "Unknown historical heritage logging differs from an explicitly disabled battery contract"
+  ],
+  "execution_guard": "Every test prohibits importing optimization/runners/validator modules and gurobipy/scipy.optimize, and raises if subprocess.Popen or subprocess.run is called.",
+  "review_findings": [
+    {
+      "id": "R1",
+      "error": "Zero battery capacities with absent annual flow evidence were described as activated and dimensioned.",
+      "concrete_solution": "Return an incomplete evidence status when required battery flow fields are missing; reserve optimal zero for bound zero capacities plus zero flows plus optimal solver status.",
+      "status": "fixed_by_root_and_final_regression_passed"
+    },
+    {
+      "id": "R2",
+      "error": "S1/S2 without an explicit battery contract gave a generic executed status for the additional battery heritage account.",
+      "concrete_solution": "Mark the additional battery account disabled/not applicable when battery is explicitly None; keep scenario temporal correlation separate.",
+      "status": "fixed_by_root_and_final_regression_passed"
+    },
+    {
+      "id": "R3",
+      "error": "Field routing originally used substring matching despite regex catalogue patterns.",
+      "concrete_solution": "Use case-insensitive regex search over flattened field paths.",
+      "status": "fixed_by_root_and_final_regression_passed"
+    },
+    {
+      "id": "R4",
+      "error": "Annualization factor was labelled inverse year, and battery stock fields were labelled per-interval energy.",
+      "concrete_solution": "Annualization ratio is dimensionless; storage inventories are MWh stocks. Grid emission factor units must be recognized before generic MWh suffixes.",
+      "status": "fixed_by_root_and_final_regression_passed"
+    },
+    {
+      "id": "R5",
+      "error": "Hourly trace could mix raw input values with different native factor/price/demand values.",
+      "concrete_solution": "Compare paired native and input fields with an explicit numerical tolerance and expose/reject disagreements before showing a trace.",
+      "status": "fixed_by_root_and_final_regression_passed"
+    },
+    {
+      "id": "R6",
+      "error": "A globally verified code snapshot could suppress the formula warning while an individual node used current unbound reference code.",
+      "concrete_solution": "Use node-specific formula_binding and warn whenever a required code reference is not run-bound or differs from the inspected catalogue reference.",
+      "status": "static_review_finding_only; GUI_behavior_not_tested_by_this_agent"
+    },
+    {
+      "id": "R7",
+      "error": "Node source details initially showed all context sources and ignored candidate-specific catalogue locators.",
+      "concrete_solution": "Clearly label context-wide sources; expose node candidate source IDs and exact locators separately without claiming their actual use unless selected evidence binds them.",
+      "status": "static_review_finding_only; GUI_behavior_not_tested_by_this_agent"
+    },
+    {
+      "id": "R8",
+      "error": "EE trace group referred to nonexistent pv_surplus_mwh/wind_surplus_mwh and omitted native renewable_surplus_mwh.",
+      "concrete_solution": "Use native renewable_surplus_mwh and keep generation, availability, curtailment and allocated surplus distinct.",
+      "status": "reported_to_root; not_covered_by_model_tests"
+    },
+    {
+      "id": "R9",
+      "error": "Battery CO2 node status is derived only from battery sizing, even if operational factors or the CO2 account export are absent.",
+      "concrete_solution": "Handle battery_carbon separately: no battery means not applicable; regulatory_only or missing factors means not assessed; absent saved account means not protocoled/missing evidence; configuration means planned only.",
+      "status": "fixed_by_root_and_final40_regression_passed"
+    },
+    {
+      "id": "R10",
+      "error": "A missing historical battery key can be treated the same as explicit battery=None in the qualification status.",
+      "concrete_solution": "Distinguish unprotocled historical battery/account state from an explicit disabled contract.",
+      "status": "fixed_by_root_and_final40_regression_passed"
+    }
+  ],
+  "earlier_test_attempts": [
+    {
+      "proof": "pipeline_work/scientific_nodes/model_review_final_junit.xml",
+      "outcome": "36 passed in 48.40s",
+      "explanation": "Successful complete model suite before adding three status regressions and the actual battery-unit regression. Superseded for the common final count by the complete 40-test run."
+    },
+    {
+      "proof": "pipeline_work/scientific_nodes/model_review_junit.xml",
+      "outcome": "21 passed, 7 failed, 3 errors",
+      "explanation": "Real acceptance paths already passed. Two code status issues were found. Five unit tests initially compared labels too strictly and were changed to accept scientifically equivalent explicit labels. Three tmp_path setup errors came from the inaccessible default pytest temp directory; corrected by an explicit writable workspace basetemp."
+    },
+    {
+      "proof": "pipeline_work/scientific_nodes/model_review_fixtures_junit.xml",
+      "outcome": "4 passed, 2 failed, 25 deselected",
+      "explanation": "All three temporary-file guards worked after the basetemp correction; remaining status findings were then fixed by root."
+    }
+  ],
+  "remaining_scope_limits": [
+    "Tests are display/software checks, not empirical scientific validation or a fresh independent validator run.",
+    "This agent did not browser-test the updated graph/detail rendering.",
+    "All external scientific source statements are limited to the previously read project documents and contracts; no new online source review was performed.",
+    "The catalogue remains current native-reference knowledge; selected historical use requires its own saved code and source evidence."
+  ]
+}

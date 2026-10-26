@@ -47,9 +47,26 @@ def data_stamp(root):
     No hourly frames are retained by the cache; original files remain authoritative.
     """
     digest = hashlib.sha256()
-    for path in (Path(root)/'gui/case_studies.json',):
+    for path in (Path(root)/'gui/case_studies.json', Path(root)/'h2_dynamic_emissions.py',
+                 Path(root)/'reassess_h2_grid_emissions.py',
+                 Path(root)/'prepare_electricitymaps_emission_factors.py',
+                 Path(root)/'dynamic_emission_factors.py', Path(root)/'docs/Quellen.md',
+                 Path(root)/'gui/pipeline_catalog.json', Path(root)/'gui/pipeline_model.py',
+                 Path(root)/'gui/pipeline_provenance.py', Path(root)/'gui/pipeline_inventory.py',
+                 Path(root)/'gui/pipeline_file_flow.py', Path(root)/'gui/pipeline_execution_flow.py',
+                 Path(root)/'gui/pipeline_diagram_flow.py', Path(root)/'gui/pipeline_file_view.py',
+                 Path(root)/'gui/pipeline_origins.py', Path(root)/'gui/pipeline_display_data.py',
+                 Path(root)/'gui/pipeline_readable_files.py', Path(root)/'gui/pipeline_file_inspector.py',
+                 Path(root)/'gui/pipeline_file_inventory.py',
+                 Path(root)/'gui/pipeline_walkthrough.py', Path(root)/'gui/pipeline_walkthrough_view.py',
+                 Path(root)/'gui/pipeline_readable_links.py',
+                 Path(root)/'Pipeline_Dateien/Acht_Schritte/LESBARE_ROHDATEN.csv'):
         if path.is_file(): digest.update(path.read_bytes())
-    for directory in ('outputs_h2', 'input_data', 'gui/registry'):
+    for path in sorted(Path(root).glob('*.py')):
+        digest.update(path.read_bytes())
+    for directory in ('outputs_h2', 'input_data', 'gui/registry', 'docs/Csv_Daten_Elekricitymaps',
+                      'docs/literatur/materialien/electricitymaps_assessment_20261018',
+                      'docs/literatur/materialien/dynamic_model_integration_20261018'):
         for path in sorted((Path(root)/directory).rglob('*')):
             if path.suffix.lower() not in ('.csv', '.json', '.py'): continue
             if any(p in path.parts for p in ('gui_validation', 'gui_runtime')): continue
@@ -59,7 +76,7 @@ def data_stamp(root):
     return digest.hexdigest()
 
 
-@st.cache_data(show_spinner=False, ttl=60, max_entries=24)
+@st.cache_data(show_spinner=False, max_entries=24)
 def read_cases(root, study, site, kind, stamp, _registry):
     fn = result_loader.load_sensitivity_comparisons if kind == 'sensitivity' else result_loader.load_registered_results
     return fn(_registry, study, site)
@@ -74,6 +91,12 @@ def note(text, label='MODELLBEFUND'):
     st.markdown(f'<div class="h2-observation"><b>{html.escape(label)}</b>{html.escape(text)}</div>', unsafe_allow_html=True)
 
 
+def open_pipeline_result(path):
+    """Widget callback: establish the exact case before the next script render."""
+    st.session_state['research_pipeline_open'] = True
+    st.session_state['pipeline_requested_result'] = str(path)
+
+
 def choose(label, values, key, labels=None):
     values = list(values)
     if not values: return None
@@ -83,7 +106,7 @@ def choose(label, values, key, labels=None):
 
 def result_details(ui, frame, site, key):
     with st.expander('Daten, Quellen & Modellprüfung'):
-        st.caption('Alle nativen Ergebnisgrößen bleiben erhalten. Solveroptimalität und unabhängige Prüfung sind getrennte Nachweise.')
+        st.caption('Native Kosten-, Betriebs- und regulatorische Ergebnisse bleiben erhalten. Eine aktive Direct-Neubewertung besitzt einen eigenen Quell-, Zeit- und Rechennachweis; der ursprüngliche Validatorbericht gilt für die gespeicherte native Lösung.')
         st.dataframe(frame.drop(columns=['__result_copies'], errors='ignore'), hide_index=True, width='stretch')
         st.download_button('Ausgewählte Ergebnisfälle (CSV)', frame.to_csv(index=False).encode('utf-8-sig'),
                            'ausgewaehlte_ergebnisse.csv', 'text/csv', key=key+':table_download')
@@ -91,11 +114,18 @@ def result_details(ui, frame, site, key):
         row = ui.pick_result(frame, key+':evidence', 'Fall für Quellen, Prüfnachweis und native Dateien')
         if row is not None:
             path = ui.result_path(row)
-            bundle = result_loader.load_result_directory(path, ui.REPO, include_hourly=False)
+            st.button('Rechenweg dieser Ausführung öffnen', key=key+':open_pipeline',
+                      on_click=open_pipeline_result, args=(path,))
+            bundle = result_loader.load_result_directory(path, ui.REPO, include_hourly=False,
+                emission_context=result_loader.emission_context(row))
+            if bundle.provenance.get('operational_assessment'):
+                st.download_button('Direct-Bewertung mit Original-Summary und Quellenbindung (JSON)',
+                    json.dumps(bundle.provenance['operational_assessment'], ensure_ascii=False, indent=2).encode('utf-8'),
+                    'direct_bewertung.json', 'application/json', key=key+':direct_receipt')
             ui.show_validation(bundle)
-            st.download_button('Native Ergebnisdateien (ZIP)', ui.zip_result(path), path.name+'.zip',
+            st.download_button('Ursprüngliche native Ergebnisdateien (ZIP)', ui.zip_result(path), path.name+'.zip',
                                'application/zip', key=key+':zip')
-            st.download_button('Metadaten (JSON)', (path/'run_metadata.json').read_bytes(),
+            st.download_button('Ursprüngliche native Metadaten (JSON)', (path/'run_metadata.json').read_bytes(),
                                'run_metadata.json', 'application/json', key=key+':metadata')
 
 
@@ -116,12 +146,22 @@ def cohort(ui, frame, scenarios, key):
     if not options:
         options = [group for _, group in frame.groupby('source_label', dropna=False, sort=False)] if 'source_label' in frame else [frame]
     defaults = set(contracts.controlled_scenario_defaults(frame))
-    options.sort(key=lambda f: (-sum(ui.saved_case_id(row) in defaults for _, row in f.iterrows()), -f.scenario_id.nunique()))
+    # Cover the requested scenarios before preferring the historical S0/S1/S2 trio.
+    # Each option still consists exclusively of one native comparison context.
+    options.sort(key=lambda f: (-f.scenario_id.nunique(), -sum(ui.saved_case_id(row) in defaults for _, row in f.iterrows())))
     ids = [hashlib.sha256('|'.join(ui.saved_case_id(row) for _, row in f.iterrows()).encode()).hexdigest()[:16] for f in options]
     mapping = dict(zip(ids, options))
-    labels = {cid: f"{str(f.iloc[0].get('source_label','Gespeicherte Reihe'))} · {f.scenario_id.nunique()} Szenarien · {f.iloc[0].get('solver_name','Solver unbelegt')}" for cid, f in mapping.items()}
+    selection_key = key+':cohort'
+    scope_key = key+':cohort_scope'
+    scope = (tuple(sorted(set(scenarios))), tuple(sorted(frame.profile.unique())) if 'profile' in frame else ())
+    if st.session_state.get(scope_key) != scope:
+        previous = mapping.get(st.session_state.get(selection_key))
+        if previous is not None and previous.scenario_id.nunique() < options[0].scenario_id.nunique():
+            st.session_state.pop(selection_key, None)
+        st.session_state[scope_key] = scope
+    labels = {cid: f"{str(f.iloc[0].get('source_label','Gespeicherte Reihe'))} · {f.scenario_id.nunique()}/{len(set(scenarios))} gewählte Szenarien · {f.iloc[0].get('solver_name','Solver unbelegt')}" for cid, f in mapping.items()}
     with st.expander('Ergebnisstand & ausgeführter Solver'):
-        selected = choose('Gespeicherter Vergleichsstand', ids, key+':cohort', labels)
+        selected = choose('Gespeicherter Vergleichsstand', ids, selection_key, labels)
         st.caption('Eine gemeinsame Daten- und Konfigurationsgrundlage bleibt zusammen. Abweichende Ausführungen stehen separat zur Auswahl.')
     chosen = mapping[selected]
     if chosen.scenario_id.duplicated().any():
@@ -132,7 +172,7 @@ def cohort(ui, frame, scenarios, key):
             if row is not None: rows.append(row)
         chosen = pd.DataFrame(rows)
     missing = set(scenarios)-set(chosen.scenario_id)
-    if missing: st.info('In diesem Ergebnisstand fehlen: '+', '.join(sorted(missing))+'. Angezeigt werden nur vorhandene Fälle.')
+    if missing: st.warning(f"{chosen.scenario_id.nunique()} von {len(set(scenarios))} gewählten Szenarien verfügbar. In diesem Ergebnisstand fehlen: "+', '.join(sorted(missing))+'. Unter „Ergebnisstand & ausgeführter Solver“ können Sie eine andere gespeicherte Reihe wählen. Ergebnisse verschiedener Datengrundlagen werden nicht zusammengefügt.')
     return chosen.sort_values('scenario_id').copy()
 
 
@@ -174,11 +214,12 @@ def case_operation(ui, frame, site, key):
     if row is None: return
     if row.get('site_id') != site.site_id:
         site = ui.load_registry(ui.REPO).get_site(str(row.get('study_id', site.study_id)), str(row.site_id))
-    mode = st.radio('Betriebsansicht', ['Solar, Wind & Netz am Tag', 'H₂-Produktion & Speicher', 'Jahreskennzahlen'], horizontal=True, key=key+':operation_view')
+    mode = st.radio('Betriebsansicht', ['Solar, Wind & Netz am Tag', 'H₂-Produktion & Speicher', 'Batterie & CO₂-Konto', 'Jahreskennzahlen'], horizontal=True, key=key+':operation_view')
     if mode == 'Solar, Wind & Netz am Tag':
         ui.render_daily_electricity(frame, site, key+':daily', selected_row=row)
         return
-    bundle = result_loader.load_result_directory(ui.result_path(row), ui.REPO, include_hourly=True)
+    bundle = result_loader.load_result_directory(ui.result_path(row), ui.REPO, include_hourly=True,
+        emission_context=result_loader.emission_context(row))
     timezone = site.metadata.get('input_metadata', {}).get('calendar_timezone', 'UTC')
     if mode == 'Jahreskennzahlen':
         data = plotting.derived_operational_metrics(bundle)
@@ -187,12 +228,38 @@ def case_operation(ui, frame, site, key):
         year = int(site.year_roles.get('study_operation_year') or site.year_roles.get('profile_index_year'))
         c1, c2 = st.columns(2)
         beginning = c1.text_input('Beginn in Ortszeit', f'{year}-02-10 00:00', key=key+':start')
-        hours = c2.number_input('Stunden anzeigen', 1, int(row.get('number_of_hours', 8784)), 168, key=key+':hours')
+        count = int(row.get('number_of_hours', 8784))
+        hours = c2.number_input('Stunden anzeigen', 1, count, min(168, count), key=key+':hours')
         data = plotting.hourly_frame(bundle, start=beginning, hours=int(hours), timezone=timezone)
         data['source_result_directory'] = str(ui.result_path(row))
         data['case_label'] = ui.saved_case_label(row)
         st.caption(str(data.selection_description.iloc[0]))
-        ui.remember_figure(plotting.hourly_figure(data, timezone=timezone), data, 'H₂-Produktion und Speicher · Stundenbetrieb')
+        if mode == 'Batterie & CO₂-Konto':
+            if 'battery_co2_known_stock_kg_co2e' not in data:
+                st.info('Dieser gespeicherte Fall enthält kein stündliches Batterie-CO₂-Konto. Für neue EU-Fälle die Batterie bei der Berechnung einschalten.')
+                return
+            from .battery_plotting import battery_carbon_figure
+            ui.remember_figure(battery_carbon_figure(data, timezone=timezone,
+                title='Batterie & CO₂-Konto · '+ui.saved_case_label(row)), data, 'Batterie & CO₂-Konto')
+            st.caption('Netzladungen behalten den Emissionsfaktor der Ladestunde. Das Konto verteilt bereits erfasste Netzstromemissionen. Unbekannte Anteile des Anfangsbestands bleiben offen; das EE-Konto ist eine separate zeitliche Zuordnung.')
+            columns = ['timestamp', 'battery_charge_mwh', 'battery_grid_charge_mwh',
+                'grid_emission_factor_kg_co2e_per_mwh', 'battery_discharge_mwh', 'battery_energy_mwh',
+                'battery_co2_charge_kg_co2e', 'battery_co2_discharge_known_kg_co2e',
+                'battery_co2_loss_known_kg_co2e', 'battery_co2_known_stock_kg_co2e',
+                'battery_unknown_origin_energy_mwh', 'battery_co2_stock_kg_co2e',
+                'battery_co2_intensity_kg_co2e_per_mwh', 'battery_qualified_energy_mwh']
+            labels = ['Stundenbeginn (UTC)', 'Ladung [MWh]', 'Netzanteil Ladung [MWh]',
+                'Netzfaktor Ladestunde [kg CO₂e/MWh]', 'Entladung [MWh]', 'Batterieinhalt [MWh]',
+                'CO₂-Zugang [kg CO₂e]', 'CO₂-Abgang Entladung, bekannt [kg CO₂e]',
+                'CO₂-Verlustzuordnung, bekannt [kg CO₂e]', 'CO₂-Bestand, bekannt [kg CO₂e]',
+                'Unbekannte Herkunft [MWh]', 'Vollständiger CO₂-Bestand [kg CO₂e]',
+                'Vollständige Intensität [kg CO₂e/MWh]', 'EE-Zeitkorrelationskonto [MWh]']
+            st.dataframe(data[columns].rename(columns=dict(zip(columns, labels))), hide_index=True, width='stretch')
+            st.caption('Leere vollständige CO₂-Werte bedeuten unbekannte Anfangsemissionen, nicht null. Bestände beziehen sich auf das Stundenende.')
+            st.download_button('Batterie-Stundenkonto als CSV', data.to_csv(index=False).encode('utf-8-sig'),
+                'batterie_stundenkonto.csv', 'text/csv', key=key+':battery_csv')
+        else:
+            ui.remember_figure(plotting.hourly_figure(data, timezone=timezone), data, 'H₂-Produktion und Speicher · Stundenbetrieb')
 
 
 def result_workspace(ui, frame, site, key, goal='rules'):
@@ -200,8 +267,16 @@ def result_workspace(ui, frame, site, key, goal='rules'):
     if frame.empty:
         st.info('Für diese Auswahl sind noch keine Ergebnisse gespeichert. Unter „Neu berechnen“ können Sie die Untersuchung anlegen.'); return
     st.subheader('Ergebnis Ihrer Untersuchung')
+    if 'battery_cost_basis_status' in frame and frame.battery_cost_basis_status.eq('user_approved_provisional_mixed_price_basis').any():
+        st.warning('Vorläufige Kostenbasis: Batterie EUR 2025, übriges Modell EUR 2023. LCOH und Gesamtkosten sind noch nicht auf einen gemeinsamen Preisstand harmonisiert.')
     bound = sum(contracts._bound_validated(row) for _, row in frame.iterrows())
-    st.caption(f'{len(frame)} gespeicherte Fälle · unabhängiger Prüfnachweis mit passendem Dateibezug für {bound}/{len(frame)} Fälle')
+    st.caption(f'{len(frame)} gespeicherte Fälle · unabhängiger Prüfnachweis der ursprünglichen nativen Lösung mit passendem Dateibezug für {bound}/{len(frame)} Fälle')
+    if 'operational_emissions_method' in frame and frame.operational_emissions_method.eq(result_loader.DIRECT_METHOD).any():
+        active = frame.operational_emissions_method.eq(result_loader.DIRECT_METHOD)
+        evaluated = active & frame.get('operational_emissions_assessment_status', pd.Series('', index=frame.index)).eq('evaluated_from_saved_dispatch')
+        st.caption('Aktive betriebliche Bewertung: Electricity Maps Direct, stündlicher verbrauchsbezogener Netzstrombeitrag einschließlich Stromaustausch. Gespeicherter Netzbezug, Kosten und regulatorische Bilanz bleiben unverändert. Keine vollständige H₂-LCA.')
+        if (active & ~evaluated).any():
+            st.warning(f'Die dynamische betriebliche Bewertung ist für {int((active & ~evaluated).sum())} Fall/Fälle gesperrt. Die Emissionskennzahlen bleiben dort leer; Grund und ursprüngliche Werte stehen in den Details.')
     if goal == 'dispatch':
         case_operation(ui, frame, site, key)
         result_details(ui, frame, site, key)
@@ -226,7 +301,10 @@ def result_workspace(ui, frame, site, key, goal='rules'):
         focus = st.radio('Bilanz betrachten', ['Emissionsintensitäten', 'Netzbezug', 'Absolute Jahresemissionen'], horizontal=True, key=key+':emissions')
         if focus == 'Emissionsintensitäten':
             figure = plotting.emissions_figure(frame, title='Physische Strombilanz und regulatorische Zuordnung')
-            st.caption('Betrieblich: statischer Länderfaktor auf den physischen Netzbezug. Regulatorisch: gesonderte elektrische Teilbilanz. Die gestrichelte Produktreferenz gehört ausschließlich zur regulatorischen Intensität; keine vollständige RFNBO-Zertifizierung.')
+            if 'operational_emissions_method' in frame and frame.operational_emissions_method.eq(result_loader.DIRECT_METHOD).any():
+                st.caption('Betrieblich: Electricity Maps Direct auf den unveränderten stündlichen physischen Netzbezug; die Methode und der Release stehen je Fall im CSV-Export. Historische Fälle behalten ihren ausgewiesenen Quellbezug. Regulatorisch: gesonderte elektrische Teilbilanz. Die gestrichelte Produktreferenz gehört ausschließlich zur regulatorischen Intensität; keine vollständige RFNBO-Zertifizierung.')
+            else:
+                st.caption('Betrieblich: statischer Länderfaktor auf den physischen Netzbezug. Regulatorisch: gesonderte elektrische Teilbilanz. Die gestrichelte Produktreferenz gehört ausschließlich zur regulatorischen Intensität; keine vollständige RFNBO-Zertifizierung.')
         else:
             metric = 'annual_grid_import_mwh' if focus == 'Netzbezug' else choose('Emissionsbilanz',
                 ['annual_grid_emissions_kg_co2e', 'annual_regulatory_emissions_kg_co2e'], key+':absolute',
@@ -255,10 +333,16 @@ def solver_results(ui, frame, site, key):
 def source_context(ui, site):
     roles = site.year_roles
     if site.historical:
-        st.caption('Namibia · historischer Referenzfall mit TMY-Wetter und dokumentierten Proxies. Ein Vergleich mit EU 2024 ist deskriptiv.')
+        st.caption('Historischer Referenzfall · ursprüngliche Daten- und Jahresbasis. Ein Vergleich mit der aktuellen EU-Studie ist deskriptiv.')
     else:
+        emissions = ('stündliche Electricity Maps Direct-Bewertung' if result_loader.operational_policy(site)
+                     else 'statische Länderreferenz')
         st.markdown('<div class="h2-context">'+html.escape(
-            f"Historischer Betrieb {roles.get('study_operation_year')} · Kostenbasis EUR {roles.get('cost_price_year')} · WACC-Quelle {roles.get('wacc_source_year')} · betriebliche Emissionen: statische Länderreferenz")+'</div>', unsafe_allow_html=True)
+            f"Historischer Betrieb {roles.get('study_operation_year')} · Kostenbasis EUR {roles.get('cost_price_year')} · WACC-Quelle {roles.get('wacc_source_year')} · betriebliche Emissionen: {emissions}")+'</div>', unsafe_allow_html=True)
+
+    quality = site.metadata.get('input_metadata', {}).get('emission_factor_sources', {}).get('operational', {}).get('quality_counts', {})
+    if quality.get('SourceEstimated', 0):
+        st.caption(f"Emissionsquelle: {quality['SourceEstimated']} von {sum(quality.values())} Stunden vom Anbieter geschätzt; unverändert freigegeben, Originalstatus in Quellenvertrag und Stundenexport erhalten.")
 
 
 def scope_note(goal, site, profiles, scenarios):
@@ -313,6 +397,9 @@ def select_family(ui, sens, key, parameter=None):
 
 
 def influence_metric(ui, frame, parameter, key):
+    note = plotting._cost_basis_note(frame)
+    if note:
+        st.caption(note.strip())
     view = st.radio('Wirkung auf', ['Kosten', 'Auslegung', 'Betrieb', 'Emissionen'], horizontal=True, key=key+':view')
     groups = {
         'Kosten': ['objective_eur_per_year','lcoh_eur_per_kg_h2'] if parameter == 'h2_demand_multiplier' else ['lcoh_eur_per_kg_h2','objective_eur_per_year'],
@@ -439,6 +526,12 @@ def calculation(ui, registry, sites, key, goal, profiles, scenarios):
         category='h2_delivery_profile' in selected
         valid=valid and variants is not None and bool(variants or category)
         if category and len(set(profiles+profile_levels))<2: valid=False
+    battery_enabled = False
+    if sites and all(site.runner_kind == 'eu' for site in sites):
+        battery_enabled = st.checkbox('Batterie in Auslegung und Betrieb optimieren', value=True, key=key+':battery')
+        if battery_enabled:
+            st.caption('Laden aus PV, Wind und Netz; Kapazität, Leistung und Stundenbetrieb werden gemeinsam kostenoptimal bestimmt. Eine optimale Batteriekapazität von null ist möglich.')
+            st.caption('Vorläufig: 560 EUR/kWh + 100 EUR/kW (Batteriepreisstand 2025), übrige Modellkosten EUR 2023. Noch keine vereinheitlichte Geldbasis. Batterie-WACC: Hamburg 3,30 %, Huelva 5,35 % real pro Jahr; genehmigte Übernahme der H₂-Finanzierung.')
     with st.expander('Weitere Einstellungen · Solver, Parameter und Quellen'):
         if sites and goal in ('plant','rules','solver'):
             additional_profiles=st.multiselect('Zusätzliche Lieferprofile als getrennte Fallgruppe',
@@ -474,10 +567,10 @@ def calculation(ui, registry, sites, key, goal, profiles, scenarios):
                     plans.append(sensitivity_design.build_oat_profile_plan(ui.REPO,site,profiles,
                         native_scenarios,solver,variants=variants or [],
                         profile_levels=profiles if goal=='profile' else extra_profiles,
-                        compare_solvers=both))
+                        compare_solvers=both, battery_enabled=battery_enabled))
                 else:
                     plans.append(ui.build_analysis_plan(site,profiles,native_scenarios,
-                        solver,[],compare_solvers=both))
+                        solver,[],compare_solvers=both,battery_enabled=battery_enabled))
             plan=model_adapter.combine_plans(flatten_plans(plans))
             if plan['optimization_count']!=count: raise ValueError('Laufanzahl stimmt nicht mit der sichtbaren Untersuchung überein.')
             plan['analysis_intent']={'type':goal,'label':GOALS[goal][0],'optimization_count':count}
@@ -498,7 +591,7 @@ def comparison_page(ui,registry,key):
     if style=='Eigene Fallgegenüberstellung':
         st.caption('Erweiterte Auswahl für historische, studienübergreifende und frei zusammengestellte Vergleiche. Unterschiede in den Grundlagen werden ausgewiesen.')
         ui.comparison_view(registry); return
-    study=registry.studies.get('eu_2024')
+    study=next((s for s in registry.studies.values() if s.role=='current' and any(site.runner_kind=='eu' for site in s.sites.values())),None)
     if study is None: st.info('Die EU-Studie ist nicht registriert.'); return
     c1,c2=st.columns(2)
     with c1: profile=choose('Gleiches Lieferprofil',['D0','D1','D2'],key+':profile',ui.PROFILE_LABELS)
@@ -533,7 +626,7 @@ def render(ui):
     st.sidebar.write('Wie verändern Stromregeln, Standortbedingungen und Nachfrage die kostenoptimale H₂-Produktion?')
     if st.sidebar.button('Ergebnisstand aktualisieren',key='research_refresh'):
         read_cases.clear();st.rerun()
-    manual=ui.REPO/'GUI_BEDIENUNGSANLEITUNG.md'
+    manual=ui.REPO/'docs/gui/GUI_BEDIENUNGSANLEITUNG.md'
     if manual.is_file(): st.sidebar.download_button('Bedienungsanleitung',manual.read_bytes(),manual.name,'text/markdown',key='research_manual')
     old_pdf=ui.REPO/'GUI_BEDIENUNGSANLEITUNG.pdf'
     if old_pdf.is_file():
@@ -567,6 +660,14 @@ def render(ui):
     if not study.sites: st.info('Für diese dokumentierte Studie ist noch kein Standort registriert.');return
     with c2: site_id=choose('Standort',study.sites,'site:'+study_id,{k:v.label for k,v in study.sites.items()})
     site=registry.get_site(study_id,site_id);key='research:'+study_id+':'+site_id+':'+page
+    if page in ('Analyse', 'Quellen') and st.toggle('Interaktive wissenschaftliche Pipeline', key='research_pipeline_open'):
+        from gui import pipeline_view
+        try:
+            pipeline_view.render(ui, registry, site, key)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            st.warning('Pipeline für diese Auswahl unvollständig: '+str(exc))
+            st.caption('Fehlende Werte oder Belege werden nicht durch heutige Standardwerte ersetzt.')
+        return
     source_context(ui,site)
     if page in ('Analyse','Sensitivitätsanalyse'):
         ui.clear_chart_export();st.session_state['chart_scope']={'page':page,'study_id':study_id,'site_id':site_id}

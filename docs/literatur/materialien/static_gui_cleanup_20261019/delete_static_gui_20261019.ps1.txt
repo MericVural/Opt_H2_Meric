@@ -1,0 +1,96 @@
+param([ValidateSet('Audit', 'Apply')][string]$Mode = 'Audit')
+$ErrorActionPreference = 'Stop'
+$repoPath = (Get-Item -LiteralPath 'C:\Forschungsarbeit\Opt_H2_Meric-h2').FullName.TrimEnd('\')
+$jobsRoot = (Get-Item -LiteralPath (Join-Path $repoPath 'outputs_h2\gui_runs')).FullName.TrimEnd('\')
+$evidenceRoot = Join-Path $repoPath 'docs\literatur\materialien\static_gui_cleanup_20261019'
+$staticMethod = 'static_annual_national_net_generation_proxy'
+$dynamicMethod = 'electricitymaps_provider_direct_grid_contribution'
+$targets = @()
+$kept = @()
+$processes = @(Get-CimInstance Win32_Process)
+foreach ($directory in Get-ChildItem -LiteralPath $jobsRoot -Directory) {
+    $absolute = $directory.FullName
+    if ($directory.Parent.FullName -ne $jobsRoot -or $directory.Name -notmatch '^\d{8}_\d{6}UTC_[a-f0-9]{12}$') {
+        throw "Unerwarteter GUI-Auftragspfad: $absolute"
+    }
+    $planPath = Join-Path $absolute 'plan.json'
+    $plan = Get-Content -LiteralPath $planPath -Raw | ConvertFrom-Json -AsHashtable
+    $planHash = (Get-FileHash -LiteralPath $planPath -Algorithm SHA256).Hash.ToLowerInvariant()
+    $expectedPlanHash = (Get-Content -LiteralPath (Join-Path $absolute 'plan.sha256') -Raw).Trim()
+    if ($planHash -ne $expectedPlanHash) { throw "GUI-Plan wurde verändert: $absolute" }
+    $statusPath = Join-Path $absolute 'status.json'
+    $status = Get-Content -LiteralPath $statusPath -Raw | ConvertFrom-Json -AsHashtable
+    $contracts = @()
+    foreach ($execution in $plan.execution_plans) {
+        $metadataPath = [IO.Path]::GetFullPath($execution.source_metadata.path)
+        if (-not $metadataPath.StartsWith($absolute + '\', [StringComparison]::OrdinalIgnoreCase)) {
+            throw "Quellenvertrag liegt nicht im Auftrag: $metadataPath"
+        }
+        $metadataHash = (Get-FileHash -LiteralPath $metadataPath -Algorithm SHA256).Hash.ToLowerInvariant()
+        if ($metadataHash -ne $execution.source_metadata.sha256) { throw 'Quellenvertrag-Prüfsumme stimmt nicht.' }
+        $metadata = Get-Content -LiteralPath $metadataPath -Raw | ConvertFrom-Json -AsHashtable
+        $contracts += @{ site_id = $execution.site_id; profile_id = $execution.profile_id
+            method = $metadata.emission_factor_sources.operational.method
+            release_id = $metadata.emission_factor_sources.operational.release_id
+            metadata_sha256 = $metadataHash }
+    }
+    $summaryFiles = @(Get-ChildItem -LiteralPath $absolute -Filter 'summary.csv' -File -Recurse)
+    $record = @{ job_id = $directory.Name; path = $absolute; stored_state = $status.state
+        completed_cases = $status.completed_cases; summary_count = $summaryFiles.Count
+        plan_sha256 = $planHash; contracts = $contracts }
+    if ($contracts.Count -gt 0 -and @($contracts | Where-Object { $_.method -ne $staticMethod }).Count -eq 0) {
+        $active = @($processes | Where-Object { $_.CommandLine -and $_.CommandLine.Contains($absolute, [StringComparison]::OrdinalIgnoreCase) })
+        if ($active.Count -ne 0) { throw "Auftrag hat noch aktive Prozesse: $absolute" }
+        if (($directory.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw 'Verknüpfter Auftragsordner ist unzulässig.' }
+        $entries = @(Get-ChildItem -LiteralPath $absolute -Recurse -Force)
+        if (@($entries | Where-Object { ($_.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0 }).Count -ne 0) {
+            throw 'Auftragsordner enthält eine Verknüpfung.'
+        }
+        $files = @($entries | Where-Object { -not $_.PSIsContainer })
+        $record.file_count = $files.Count
+        $record.total_bytes = ($files | Measure-Object -Property Length -Sum).Sum
+        $record.files = @($files | ForEach-Object { @{ path = $_.FullName.Substring($absolute.Length + 1)
+            size_bytes = $_.Length; sha256 = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() } })
+        $targets += $record
+    } else {
+        $record.files = @($summaryFiles | ForEach-Object { @{ path = $_.FullName
+            sha256 = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() } })
+        $kept += $record
+    }
+}
+if ($targets.Count -ne 16) { throw "Inventar weicht von der geprüften Löschliste ab: $($targets.Count) statt 16." }
+if (@($kept | Where-Object { @($_.contracts | Where-Object { $_.method -ne $dynamicMethod }).Count -gt 0 }).Count -ne 0) {
+    throw 'Unerwarteter zusätzlicher Emissionsvertrag in den übrigen Aufträgen.'
+}
+$receipt = @{ client_date = '2026-10-19'; scope = 'Only user GUI jobs with explicit static operational contracts; registered research references retained for dynamic reassessment'
+    repository = $repoPath; jobs_root = $jobsRoot; targets = $targets; preserved = $kept; mode = $Mode
+    state = 'audited'; new_optimizer_calls = 0 }
+if ($Mode -eq 'Apply') {
+    if (Test-Path -LiteralPath $evidenceRoot) { throw 'Bestehenden Löschbeleg nicht überschreiben.' }
+    New-Item -ItemType Directory -Path $evidenceRoot | Out-Null
+    $receiptPath = Join-Path $evidenceRoot 'deletion_receipt.json'
+    $receipt | ConvertTo-Json -Depth 14 | Set-Content -LiteralPath $receiptPath -Encoding utf8
+    foreach ($target in $targets) {
+        $absolute = [IO.Path]::GetFullPath($target.path)
+        if ([IO.Path]::GetDirectoryName($absolute) -ne $jobsRoot -or -not $absolute.StartsWith($jobsRoot + '\', [StringComparison]::OrdinalIgnoreCase)) {
+            throw "Löschziel verlässt den erlaubten Auftragsordner: $absolute"
+        }
+        Remove-Item -LiteralPath $absolute -Recurse -Force
+        if (Test-Path -LiteralPath $absolute) { throw 'Auftragsordner wurde nicht vollständig gelöscht.' }
+    }
+    foreach ($record in $kept) {
+        foreach ($file in $record.files) {
+            if ((Get-FileHash -LiteralPath $file.path -Algorithm SHA256).Hash.ToLowerInvariant() -ne $file.sha256) {
+                throw 'Erhaltenes dynamisches Ergebnis änderte sich.'
+            }
+        }
+    }
+    $receipt.state = 'deleted_and_preserved_results_verified'
+    $receipt.remaining_job_ids = @(Get-ChildItem -LiteralPath $jobsRoot -Directory | Select-Object -ExpandProperty Name)
+    $receipt | ConvertTo-Json -Depth 14 | Set-Content -LiteralPath $receiptPath -Encoding utf8
+}
+@{ mode = $Mode; static_jobs = $targets.Count; native_results = ($targets | Measure-Object -Property summary_count -Sum).Sum
+    total_files = ($targets | Measure-Object -Property file_count -Sum).Sum
+    total_bytes = ($targets | Measure-Object -Property total_bytes -Sum).Sum
+    preserved_jobs = @($kept | ForEach-Object { @{ job_id = $_.job_id; state = $_.stored_state; results = $_.summary_count } }) } |
+    ConvertTo-Json -Depth 5
