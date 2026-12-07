@@ -21,7 +21,7 @@ from zoneinfo import ZoneInfo
 from config_h2 import ModelConfig, ScalarParameter, SiteConfig, default_model_config
 
 EU_SITE_IDS: Final[tuple[str, ...]] = ("hamburg_moorburg", "huelva_la_rabida")
-DEFAULT_EU_DESIGN_PATH: Final[Path] = Path(__file__).resolve().parent / "input_data" / "h2_eu_case_studies_2023_dynamic.json"
+DEFAULT_EU_DESIGN_PATH: Final[Path] = Path(__file__).resolve().parent / "input_data" / "h2_eu_case_studies_2023_land_dynamic.json"
 _COMPONENTS: Final[tuple[str, ...]] = ("pv", "wind_onshore", "electrolyzer", "compressor", "h2_storage")
 _APPROVED: Final[dict[str, tuple[str,str,float,float]]] = {
     "hamburg_moorburg": ("DE", "Europe/Berlin", .013, .013),
@@ -62,6 +62,8 @@ def load_eu_site_configuration(
     *,
     base_config: ModelConfig | None = None,
     design_path: str | Path | None = None,
+    manual_limits: dict | None = None,
+    manual_limits_path: str | Path | None = None,
 ) -> EuSiteConfiguration:
     """Apply the approved site WACC and historical-year metadata to a copy.
 
@@ -209,6 +211,29 @@ def load_eu_site_configuration(
         if not (harmonized or provisional):
             raise ValueError('Batteriekosten und Finanzierung benötigen einen expliziten freigegebenen Preisbasisvertrag.')
         config = replace(config,battery=BatteryConfig(**battery_spec))
+    from h2_land_use import load_eu_land_use, load_manual_eu_limits, land_use_identity
+    manual_source = None
+    if manual_limits_path is not None:
+        manual_path = Path(manual_limits_path).resolve()
+        manual_raw = manual_path.read_bytes()
+        file_spec = json.loads(manual_raw)
+        if manual_limits is not None and manual_limits != file_spec:
+            raise ValueError("Manual limit file contradicts the requested comparison.")
+        manual_limits = file_spec
+        manual_source = {"path": str(manual_path), "sha256": sha256(manual_raw).hexdigest()}
+    design_manual = design.get("common_plant_limits")
+    if design_manual is not None:
+        if manual_limits is not None and manual_limits != design_manual:
+            raise ValueError("Manual comparison contradicts common_plant_limits in the source design.")
+        manual_limits = design_manual
+    if manual_limits is None and row.get("land_use") is None and (base.land_use.pv.enabled or base.land_use.wind.enabled):
+        raise ValueError("EU land budgets require an explicit site design; base overrides are not inferred.")
+    land_use = load_eu_land_use(design, site_id=site_id)
+    if manual_limits is not None:
+        land_use = load_manual_eu_limits(design, site_id, manual_limits)
+    if land_use_identity({"land_use": base.land_use.metadata()}) and base.land_use != land_use:
+        raise ValueError("Active base land budgets contradict the selected EU site design.")
+    config = replace(config, land_use=land_use)
     config.validate()
     metadata={
         "schema_version":"1.1","site_id":site_id,"country_code":country,"calendar_timezone":zone,
@@ -226,9 +251,16 @@ def load_eu_site_configuration(
                 "tax_scope":financing.get("tax_scope"),"interpretation":financing.get("interpretation"),
                 "sources":{"WACC":sources['WACC'],"hydrogen_risk_premium":sources['hydrogen_risk_premium']}},
         "battery": config.battery.metadata() if config.battery else None,
+        "land_use": config.land_use.metadata(),
         "weather_sources":{"weather_api":sources['weather_api'],"weather_underlying":sources['weather_underlying']},
         "hourly_input_verified_by_this_function":False,
     }
+    if "common_land_use" in design:
+        metadata["common_land_use"] = design["common_land_use"]
+    if manual_limits is not None:
+        metadata["manual_limits"] = manual_limits
+        if manual_source is not None:
+            metadata["manual_limits_source"] = manual_source
     return EuSiteConfiguration(config,site,site_id,zone,metadata)
 
 

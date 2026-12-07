@@ -18,7 +18,7 @@ import pytest
 
 from config_h2 import Scenario, iter_scalar_parameters
 from eu_demand_profiles import demand_profile
-from eu_site_configuration import DEFAULT_EU_DESIGN_PATH, EU_SITE_IDS, load_eu_site_configuration
+from eu_site_configuration import EU_SITE_IDS, load_eu_site_configuration
 from h2_input_data import validate_hourly_input
 from h2_sensitivity_overrides import apply_sensitivity_override
 import run_h2_sensitivity as sensitivity
@@ -26,6 +26,8 @@ import run_single_site_h2 as single
 from validate_h2_results import validate_h2_results
 
 BASE_ANNUAL_KG = 3_650_000.0
+# This suite explicitly tests leap-year 2024, independently of the active GUI year.
+TEST_2024_DESIGN = Path(__file__).resolve().parents[1] / "input_data/h2_eu_case_studies_dynamic.json"
 FACTORS = (0.5, 0.75, 1.0, 1.25, 1.5)
 TOTALS = (1_825_000.0, 2_737_500.0, 3_650_000.0, 4_562_500.0, 5_475_000.0)
 SCENARIOS = (Scenario.REFERENCE, Scenario.RED_MONTHLY, Scenario.RED_HOURLY)
@@ -103,7 +105,7 @@ def write_cases(path: Path, *, factors=(.5, .75, 1.25, 1.5)) -> None:
 @pytest.mark.parametrize("profile", PROFILES)
 @pytest.mark.parametrize("factor,total", tuple(zip(FACTORS, TOTALS)))
 def test_full_2024_volume_profile_mask_and_exogenous_columns(site_id, profile, factor, total):
-    selected = load_eu_site_configuration(site_id)
+    selected = load_eu_site_configuration(site_id, design_path=TEST_2024_DESIGN)
     frame, profile_receipt = full_frame(selected, profile)
     frame.attrs.update(emission_factor_mode="explicit_separate_factors",
         emission_factor_sources={role: {"source_description": "Synthetic", "reference_year": 2024,
@@ -134,7 +136,7 @@ def test_full_2024_volume_profile_mask_and_exogenous_columns(site_id, profile, f
 
 @pytest.mark.parametrize("value", [0., -1., np.nan, np.inf, -np.inf, True, False, "1.25", None])
 def test_demand_multiplier_rejects_invalid_values(value):
-    selected = load_eu_site_configuration(EU_SITE_IDS[0])
+    selected = load_eu_site_configuration(EU_SITE_IDS[0], design_path=TEST_2024_DESIGN)
     with pytest.raises((ValueError, TypeError)):
         apply_sensitivity_override(selected.config, override(value))
 
@@ -146,7 +148,7 @@ def demand_results(tmp_path_factory, request):
     source_dir = root / "source"
     source_dir.mkdir()
     design = source_dir / "immutable_design.json"
-    design.write_bytes(DEFAULT_EU_DESIGN_PATH.read_bytes())
+    design.write_bytes(TEST_2024_DESIGN.read_bytes())
     selected = load_eu_site_configuration(site_id, design_path=design)
     full, profile_receipt = full_frame(selected, profile)
     local = pd.to_datetime(full.timestamp).dt.tz_convert(selected.calendar_timezone)

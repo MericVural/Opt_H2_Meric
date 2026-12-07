@@ -1,5 +1,6 @@
 """Artificial short cases test bookkeeping and wiring, not empirical prices."""
 from dataclasses import asdict, replace
+from io import StringIO
 import json
 from pathlib import Path
 from types import SimpleNamespace
@@ -64,6 +65,26 @@ def test_unknown_opening_emissions_never_become_zero_credit():
     assert result.battery_co2_intensity_kg_co2e_per_mwh.isna().all()
     checks = check_battery_carbon_export(result, metadata(b))
     assert all(c[3] for c in checks), checks
+
+
+def test_regulatory_export_preserves_battery_stock_at_completeness_threshold():
+    from config_h2 import Scenario
+    from opt_hydrogen_functions import _add_regulatory_emission_columns
+
+    dispatch = known_dispatch()
+    dispatch['battery_energy_mwh'] = 4e-9
+    dispatch['battery_charge_mwh'] = 0.0
+    dispatch['battery_discharge_mwh'] = 0.0
+    dispatch['regulatory_grid_emission_factor_kg_co2e_per_mwh'] = 200.0
+    dispatch['rf_nbo_electricity_mwh'] = dispatch.grid_import_mwh + dispatch.pv_self_consumption_mwh
+    account = add_carbon_account(dispatch, spec())
+    exported = _add_regulatory_emission_columns(account, Scenario.REFERENCE)
+    saved = pd.read_csv(StringIO(exported.to_csv(index=False)))
+
+    assert saved.battery_unknown_origin_energy_mwh.tolist() == [4e-9] * len(saved)
+    assert not saved.battery_co2_stock_complete.any()
+    assert saved.battery_co2_stock_kg_co2e.isna().all()
+    assert all(c[3] for c in check_battery_carbon_export(saved, metadata(spec())))
 
 
 @pytest.mark.parametrize('column', ['battery_co2_charge_kg_co2e', 'battery_co2_discharge_known_kg_co2e',

@@ -735,3 +735,12 @@ Dynamische Betriebsfaktoren und Batterie sind noch nicht freigegebene bzw. noch 
 ## Fortschreibung: fallgebundene wissenschaftliche Pipeline, 21.10.2026
 
 Der in Abschnitt 19 und Erweiterungsplan C1–C3/C2a geplante Rechenweg ist in der bestehenden GUI angebunden: 25 interaktive Knoten, getrennter Konfigurations-/Ergebnisweg, vollständiges lesendes Projektinventar, exakte Ausführungsbindung, Code-/Quellen-/Integritäts-/Prüfgrenzen und Kontextdownloads. Frühere Planungsabschnitte behalten ihren historischen Stand. Hieraus folgt keine pauschale Freigabe aller früheren U3/U4-Punkte; insbesondere wurde kein neuer Prozessmonitor implementiert. Umfang und tatsächlich ausgeführte Prüfungen: [GUI_PIPELINE_ABNAHME.md](GUI_PIPELINE_ABNAHME.md).
+
+
+## Erweiterung des bestehenden Rechenformulars: Phase A (15.11.2026)
+
+Der ausdrücklich beauftragte gemeinsame Vergleich ist im bestehenden Formular ergänzt: `plant_limits_ui.py` erfasst getrennte PV-/Windgrenzen und feste PEM-Leistung ohne Zahlenvorgaben. `research_workspace.calculation` überträgt einen gemeinsamen Vertrag und dieselbe Jahresnachfrage an die gewählten Standorte. Die vorhandenen Adapter, eingefrorenen Jobs, nativen Runner, Ergebnisansichten und OAT-Verträge werden weiterverwendet. Es gibt keine zweite Optimierung oder separate Kostenlogik. Der neue Modus ist optional; alle bisherigen Analyseziele und Szenarien bleiben erhalten.
+
+Die Anleitung enthält den Bedienweg und die verbleibenden Grenzen. Quellenkandidaten werden nicht automatisch aktiviert. Abnahme: [EU-Fallstudie](../fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md), Abschnitt „Manuelle Anlagengrenzen und feste PEM-Leistung“.
+
+**Einordnung für die Fallstudie am 01.12.2026.** Der vorhandene manuelle Modus dokumentiert den [Hamburger A+-Versuch](../fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md#a-plus-hamburg) als standardisiertes Szenario. Die offenen Standortbudgets für [Block B](../fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md#block-b-hamburg) bleiben als Forschungsfrage in der Fallstudie geführt.

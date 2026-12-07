@@ -128,3 +128,15 @@ neuen Jahresfälle gerechnet. Nachweis:
 ## Historische GUI-Abnahmen
 
 Der frühere zusammenfassende Bericht ist unverändert als [historischer GUI-Sammelbericht](../../outputs_h2/gui_validation/u2_20261012/pre_u2/GUI_ABNAHME.md) archiviert. Er dokumentiert die damaligen Prüfstände und Bedienrevisionen; die aktuelle Bedienung und offene U3/U4-Arbeit stehen in dieser Abnahme und im Neuaufbauplan. Die frühere Root-Datei wurde bei der Dokumentationsbereinigung vom 17.10.2026 entfernt.
+
+
+## Ergänzung 02.11.2026: freie Jahresmenge
+
+Der normale Berechnungsbereich besitzt jetzt das Feld **Gewünschte
+H₂-Jahresliefermenge [kg/Jahr]**. Es nutzt die bestehende Nachfrageskalierung und
+führt die Wahl bis zu nativen Ergebnissen und unabhängiger Prüfung.
+Die vorherigen Abnahmen bleiben zeitlich gebundene Nachweise; die neue Prüfung
+steht einschließlich tatsächlicher Testbefehle und Grenzen in
+[GUI_JAHRESMENGE_ABNAHME.md](GUI_JAHRESMENGE_ABNAHME.md).
+Die allgemeine U3-Wiederaufnahme nach abgebrochenen Prozessen wird dadurch nicht
+als umgesetzt erklärt. Gespeicherte und eingefrorene Pläne bewahren die Menge.

@@ -230,6 +230,12 @@ def build_execution_flow(pipeline: dict, root: str | Path) -> list[dict]:
     runner_scripts = [code(runner, "run_h2_sensitivity" if runner == "run_h2_sensitivity.py" else "run_h2_scenarios",
                            "Fälle/Szenarien koordinieren und den nativen Einzelrunner aufrufen")] if runner else []
     runner_calculations = []
+    quantity = metadata.get("annual_demand_selection") or selected.get("annual_demand_selection")
+    if quantity:
+        runner_calculations.append("Jahresmengenauswahl vor Optimierung: " + json.dumps(quantity, ensure_ascii=False))
+        runner_calculations.append("Nachfragefaktor = gewählte Jahresmenge / geprüfte Original-Jahressumme. Der Faktor skaliert jede Nachfrage-Stunde genau einmal; zusätzliche OAT-Faktoren gelten relativ zu dieser Basis.")
+        runner_scripts.append(code("h2_sensitivity_overrides.py", "annual_demand_selection / apply_hourly_demand_multiplier",
+                                   "Originalprofil prüfen und vorhandene Nachfrageskalierung für die Basiswahl anwenden"))
     if argv:
         runner_calculations.append("Tatsächlich gespeicherter argv (kein neu ausgeführter Befehl): " + json.dumps(argv, ensure_ascii=False))
         if provenance.get("native_command_matches_plan") is False:

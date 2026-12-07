@@ -26,6 +26,7 @@ import pandas as pd
 import scipy
 
 from config_h2 import DEFAULT_CONFIG, ModelConfig, Scenario, iter_scalar_parameters
+from h2_land_use import land_use_results, plant_limit_results
 from eu_site_configuration import EU_SITE_IDS, load_eu_site_configuration
 from h2_input_data import (
     LEGACY_EMISSION_MODE,
@@ -37,6 +38,7 @@ from h2_input_data import (
 )
 from opt_hydrogen_functions import (
     HydrogenOptimizationError,
+    HydrogenModelInfeasibleError,
     HydrogenOptimizationResult,
     optimize_hydrogen_system,
 )
@@ -90,7 +92,10 @@ def run_single_site_h2(
     emissions_reporting: str = COMPLETE_EMISSIONS_REPORTING,
     eu_site: str | None = None,
     eu_design_path: str | Path | None = None,
+    manual_limits_path: str | Path | None = None,
     sensitivity_override: dict | None = None,
+    annual_delivery_selection: dict | None = None,
+    progress_callback=None,
 ) -> RunArtifacts:
     """Führe einen Modelllauf aus und schreibe seine vier Ergebnisdateien."""
 
@@ -99,11 +104,23 @@ def run_single_site_h2(
     selected_scenario = _coerce_scenario(scenario)
     selected_eu_site = None
     if eu_site is not None:
-        selected_eu_site = load_eu_site_configuration(eu_site, base_config=config, design_path=eu_design_path)
+        selected_eu_site = load_eu_site_configuration(eu_site, base_config=config, design_path=eu_design_path, manual_limits_path=manual_limits_path)
         config = selected_eu_site.config
-    elif eu_design_path is not None:
+    elif eu_design_path is not None or manual_limits_path is not None:
         raise H2RunError("eu_design_path benötigt eine explizite eu_site-Auswahl.")
     baseline_config = config
+    if annual_delivery_selection is not None:
+        from h2_sensitivity_overrides import apply_sensitivity_override, demand_selection_override
+        config, _ = apply_sensitivity_override(config, demand_selection_override(annual_delivery_selection))
+        if selected_eu_site is not None:
+            from copy import deepcopy
+            site_metadata = deepcopy(selected_eu_site.metadata)
+            annualization = site_metadata["annualization"]
+            original_target = annualization["annual_h2_delivery_kg"]
+            annualization.update(reference_annual_h2_delivery_kg=original_target,
+                annual_h2_delivery_kg=original_target * annual_delivery_selection["multiplier"])
+            site_metadata["annual_demand_selection"] = annual_delivery_selection
+            selected_eu_site = replace(selected_eu_site, config=config, metadata=site_metadata)
     override_record = None
     if sensitivity_override is not None:
         from h2_sensitivity_overrides import apply_sensitivity_override
@@ -145,6 +162,10 @@ def run_single_site_h2(
         _load_emission_factor_metadata(
             raw_input, Path(emission_factor_metadata_path), input_sha256
         )
+    if raw_input.attrs.get("annual_demand_selection") != annual_delivery_selection:
+        raise H2RunError("Explizite Jahresmengenauswahl und Quellenvertrag stimmen nicht überein.")
+    if annual_delivery_selection is not None and not raw_input.attrs.get("sensitivity_provenance"):
+        raise H2RunError("Die Jahresmengenauswahl benötigt den Hash-gebundenen Originalprofilnachweis.")
     if selected_eu_site is not None:
         _require_eu_input_context_matches(raw_input, selected_eu_site.metadata)
         raw_input.attrs["eu_site_configuration"] = selected_eu_site.metadata
@@ -164,20 +185,70 @@ def run_single_site_h2(
 
     run_config = replace(config, scenario=selected_scenario)
     run_config.validate()
-    result = optimize_hydrogen_system(
-        validated_input,
-        config=run_config,
-        solver_output=solver_output,
-        solver_backend=solver_backend,
-        require_separate_emission_factors=require_separate_emission_factors,
-        emissions_reporting=emissions_reporting,
-    )
+    target = Path(output_directory).expanduser().resolve()
+    if not overwrite and any((target / name).exists() for name in ("solver_solution.json", "solver_status.json")):
+        raise FileExistsError("Gesicherte Solverlösung existiert bereits; neuen Ergebnisordner oder ausdrücklich --overwrite verwenden.")
+    output_paths = _prepare_output_paths(target, source_path=source_path, overwrite=overwrite)
 
-    output_paths = _prepare_output_paths(
-        Path(output_directory).expanduser(),
-        source_path=source_path,
-        overwrite=overwrite,
-    )
+    def preserve_solver_result(payload):
+        # Record the mathematical result before any downstream result checks.
+        evidence = {key: value for key, value in payload.items() if key != "raw_solution"}
+        evidence.update(schema_version="solver-solution-1", scenario=selected_scenario.value,
+                        input_path=str(source_path), input_sha256=input_sha256,
+                        validation_status="not_run", export_status="not_started")
+        if progress_callback is not None:
+            progress_callback(phase="postprocessing", **{
+                key: value for key, value in evidence.items()
+                if key in ("solver_status", "solver_runtime_seconds", "objective_eur_per_year",
+                           "objective_bound_eur_per_year", "optimality_gap_fraction")})
+        try:
+            solution_path = target / "solver_solution.json"
+            _write_json_atomic({**evidence, "raw_solution": payload["raw_solution"],
+                "model_parameters": {name: {"value": item.value, "unit": item.unit}
+                                     for name, item in iter_scalar_parameters(run_config)},
+                "battery": run_config.battery.metadata() if run_config.battery else None,
+                "land_use": run_config.land_use.metadata()}, solution_path)
+            _write_json_atomic({**evidence, "solution_file": solution_path.name,
+                                "solution_sha256": _sha256(solution_path)}, target / "solver_status.json")
+        except OSError as exc:
+            print(f"H2_SOLVER_CHECKPOINT_WRITE_ERROR {type(exc).__name__}: {exc}", flush=True)
+
+    if progress_callback is not None:
+        progress_callback(phase="solving", solver_status="running")
+    try:
+        result = optimize_hydrogen_system(
+            validated_input, config=run_config, solver_output=solver_output,
+            solver_backend=solver_backend,
+            require_separate_emission_factors=require_separate_emission_factors,
+            emissions_reporting=emissions_reporting,
+            solver_result_callback=preserve_solver_result,
+        )
+    except HydrogenModelInfeasibleError:
+        # An infeasible solve has no objective, capacities or scientific results.
+        # Preserve every existing output; only a new empty run directory gets a receipt.
+        target = Path(output_directory).expanduser().resolve()
+        if not target.exists() or (target.is_dir() and not any(target.iterdir())):
+            target.mkdir(parents=True, exist_ok=True)
+            _write_csv_atomic(validated_input, target / VALIDATED_INPUT_FILENAME)
+            _write_json_atomic({"schema_version": "infeasible-land-use-1",
+                "solver_status": "infeasible", "scenario": selected_scenario.value,
+                "requested_solver": solver_backend, "input_sha256": input_sha256,
+                "land_use": run_config.land_use.metadata(),
+                "eu_site_configuration": validated_input.attrs.get("eu_site_configuration"),
+                "model_parameters": {name: {"value": item.value, "unit": item.unit,
+                    "source": item.source, "reference_year": item.reference_year}
+                    for name, item in iter_scalar_parameters(run_config)},
+                "battery": run_config.battery.metadata() if run_config.battery else None,
+                "cause": "not_attributed; fixed PEM, direct capacity and land limits, renewable availability, grid permission and demand must be assessed jointly",
+            }, target / "infeasibility.json")
+        raise
+
+    if progress_callback is not None:
+        progress_callback(phase="exporting", solver_status=result.solver_status, export_status="writing",
+                          solver_runtime_seconds=result.runtime_seconds,
+                          objective_eur_per_year=result.objective_eur_per_year,
+                          optimality_gap_fraction=result.optimality_gap_fraction)
+
     summary = _build_summary(
         result=result,
         config=run_config,
@@ -231,8 +302,10 @@ def _load_emission_factor_metadata(
         raise H2RunError("Emissionsfaktor-Metadaten benötigen schema_version 1.0.")
     if metadata.get("input_sha256") != input_sha256:
         raise H2RunError("Der Hash der Emissionsfaktor-Metadaten passt nicht zur Eingabe.")
-    if metadata.get("emission_factor_mode") not in (SEPARATE_EMISSION_MODE, REGULATORY_ONLY_EMISSION_MODE):
+    if metadata.get("emission_factor_mode") not in (SEPARATE_EMISSION_MODE, REGULATORY_ONLY_EMISSION_MODE, LEGACY_EMISSION_MODE):
         raise H2RunError("Emissionsfaktor-Metadaten müssen getrennte Faktoren oder regulatory_only deklarieren.")
+    if metadata.get("emission_factor_mode") == LEGACY_EMISSION_MODE and metadata.get("emission_factor_sources") != {}:
+        raise H2RunError("Ein Legacy-Quellenvertrag darf keine getrennten Faktoren erfinden.")
     data.attrs["emission_factor_mode"] = metadata["emission_factor_mode"]
     data.attrs["emission_factor_sources"] = metadata.get("emission_factor_sources")
     sources = metadata.get("emission_factor_sources")
@@ -263,6 +336,10 @@ def _load_emission_factor_metadata(
     data.attrs["emission_factor_metadata"] = {
         "source_path": str(source), "sha256": _sha256(source)
     }
+    if "annual_demand_selection" in metadata:
+        if not isinstance(metadata["annual_demand_selection"], dict):
+            raise H2RunError("Jahresmengenauswahl benötigt einen gültigen Vertrag.")
+        data.attrs["annual_demand_selection"] = metadata["annual_demand_selection"]
     if "parent_input" in metadata or "case_transformation" in metadata:
         if not isinstance(metadata.get("parent_input"), dict) or not isinstance(metadata.get("case_transformation"), dict):
             raise H2RunError("Abgeleiteter Quellenvertrag benötigt parent_input und case_transformation.")
@@ -435,6 +512,21 @@ def _build_summary(
     if "battery_charge_mwh" in result.hourly_operation:
         for flow in ("charge","discharge","loss"):
             summary["annual_battery_"+flow+"_mwh"]=float(result.hourly_operation["battery_"+flow+"_mwh"].sum())*result.annualization_factor
+    selection = validated_input.attrs.get("annual_demand_selection")
+    override = validated_input.attrs.get("sensitivity_override", {})
+    oat_factor = override["value"] if override.get("parameter") == "h2_demand_multiplier" else 1.0
+    requested = float(validated_input.h2_demand.sum()) * config.study.time_step_hours.value * result.annualization_factor
+    summary.update(annual_h2_requested_kg=requested,
+        selected_annual_h2_delivery_kg=selection["requested_annual_kg"] if selection else requested / oat_factor,
+        effective_h2_demand_multiplier=(selection["multiplier"] if selection else 1.0) * oat_factor,
+        base_h2_demand_multiplier=selection["multiplier"] if selection else 1.0,
+        oat_h2_demand_multiplier=oat_factor)
+    summary.update(annual_grid_import_mwh=float(result.hourly_operation.grid_import_mwh.sum()) * result.annualization_factor,
+                   annual_h2_produced_t=result.annual_h2_produced_kg / 1000,
+                   annual_h2_delivered_t=result.annual_h2_delivered_kg / 1000)
+    summary.update(land_use_results(config.land_use, result.capacities))
+    summary.update(plant_limit_results(config.land_use, result.capacities, result.hourly_operation,
+                                      result.annualization_factor, result.annual_hours))
     summary.update(result.capacities)
     summary.update(result.annual_costs)
     return pd.DataFrame([summary])
@@ -464,6 +556,8 @@ def _build_metadata(
         **({"sensitivity_override": validated_input.attrs["sensitivity_override"]}
            if "sensitivity_override" in validated_input.attrs else {}),
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
+        **({"annual_demand_selection": validated_input.attrs["annual_demand_selection"]}
+           if "annual_demand_selection" in validated_input.attrs else {}),
         "scenario": config.scenario.value,
         "input": {
             "source_path": str(source_path),
@@ -515,6 +609,10 @@ def _build_metadata(
             "note": "S1 korreliert die gesamte Elektrolyse- und Kompressorstrommenge je konfiguriertem Kalender-Monat; S2 prüft jede physische UTC-Stunde separat.",
         },
         "battery": config.battery.metadata() if config.battery is not None else None,
+        "land_use": config.land_use.metadata(),
+        "land_use_results": land_use_results(config.land_use, result.capacities),
+        "plant_limit_results": plant_limit_results(config.land_use, result.capacities, result.hourly_operation,
+                                                  result.annualization_factor, result.annual_hours),
         "battery_carbon_account": result.hourly_operation.attrs.get("battery_carbon_account"),
         "software": {
             "python": sys.version.split()[0],
@@ -708,6 +806,7 @@ def build_argument_parser() -> argparse.ArgumentParser:
         help="complete benötigt den betrieblichen Faktor; regulatory-only berechnet ausschließlich die regulatorische THG-Bilanz ohne operative Ersatzwerte.",
     )
     parser.add_argument("--eu-site", choices=EU_SITE_IDS, help="Aktiviert die dokumentierten historischen EU-Standort- und Technologie-WACC-Werte.")
+    parser.add_argument("--manual-limits", type=Path, help="Gemeinsame manuelle Phase-A-Vorgaben als JSON; nur mit EU-Standort.")
     parser.add_argument("--eu-design", type=Path, help="Optionaler expliziter EU-Entwurfs-JSON-Pfad für --eu-site.")
     parser.add_argument(
         "--require-separate-emission-factors",
@@ -750,7 +849,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             require_separate_emission_factors=args.require_separate_emission_factors,
             emissions_reporting=args.emissions_reporting.replace("-", "_"),
             eu_site=args.eu_site,
-            eu_design_path=args.eu_design,
+            eu_design_path=args.eu_design, manual_limits_path=args.manual_limits,
         )
     except (
         FileNotFoundError,
@@ -758,6 +857,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         H2RunError,
         HourlyInputError,
         HydrogenOptimizationError,
+    HydrogenModelInfeasibleError,
         NotImplementedError,
         OSError,
         TypeError,

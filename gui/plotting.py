@@ -17,9 +17,29 @@ from plot_h2_results import COST_COMPONENTS, cost_components_for, SCENARIO_COLOR
 from .result_loader import ResultBundle, derived_operational_metrics
 
 METRICS = {
+    "fixed_pem_capacity_mw": "Fest installierte PEM-Vorgabe [MW]",
+    "pem_capacity_mode": "PEM-Auslegungsmodus",
+    "electrolyzer_full_load_hours": "PEM-Volllaststunden [h/a]",
+    "electrolyzer_utilization_percent": "PEM-Auslastung [%]",
+    **{f"{tech}_{key}": f"{label}: {description}" for tech,label in (("pv","PV"),("wind","Wind"))
+       for key,description in (("specific_area_ha_per_mw","spezifische Fläche [ha/MW]"),
+          ("effective_capacity_limit_mw","effektive Leistungsobergrenze [MW]"),
+          ("capacity_limit_utilization_percent","Auslastung der direkten Leistungsgrenze [%]"),
+          ("effective_limit_utilization_percent","Auslastung der effektiven Leistungsgrenze [%]"))},
+    **{f"max_{tech}_{key}": f"{label}: {description}" for tech,label in (("pv","PV"),("wind","Wind"))
+       for key,description in (("area_ha","Flächenvorgabe [ha]"),("capacity_mw","direkte Leistungsobergrenze [MW]"))},
+    **{f"{technology}_{metric}": f"{label}: {description}" for technology,label in (("pv","PV"),("wind","Windpark"))
+       for metric,description in (("available_area_ha","verfügbares Budget [ha]"),
+          ("used_area_ha","beanspruchte Fläche [ha]"),("remaining_area_ha","Restfläche [ha]"),
+          ("area_utilization_percent","Flächenauslastung [%]"))},
+    "max_pv_capacity_mw": "PV: direkte Leistungsobergrenze [MWp DC]",
+    "pv_effective_capacity_limit_mw": "PV: effektive Leistungsobergrenze [MWp DC]",
+    "pv_specific_area_ha_per_mw": "PV: spezifische Fläche [ha/MWp DC]",
+    "annual_h2_produced_t": "Produzierte H₂-Jahresmenge [t/a]",
+    "annual_h2_delivered_t": "Gelieferte H₂-Jahresmenge [t/a]",
     "lcoh_eur_per_kg_h2": "LCOH [EUR/kg gelieferter H₂]",
     "objective_eur_per_year": "Jahreskosten [EUR/a]",
-    "pv_capacity_mw": "PV-Leistung [MW]", "wind_capacity_mw": "Windleistung [MW]",
+    "pv_capacity_mw": "PV-Leistung [MWp DC]", "wind_capacity_mw": "Windleistung [MW]",
     "electrolyzer_capacity_mw": "PEM-Leistung [MW]", "compressor_capacity_mw": "Kompressorleistung [MW]",
     "h2_storage_capacity_kg": "H₂-Speicher [kg]", "annual_grid_import_mwh": "Netzbezug [MWh/a]",
     "annual_h2_delivered_kg": "Gelieferte H₂-Jahresmenge [kg/a]",
@@ -366,6 +386,48 @@ def capacity_figure(frame, *, title="Optimale Anlagenkapazitäten"):
     fig.suptitle(title, fontsize=15, fontweight="bold")
     _note(fig, "Kontinuierliche optimale Modellkapazitäten. Gleichwertige Lösungen können abweichende Kapazitäten/Dispatchwerte besitzen.")
     fig.tight_layout(rect=(0,.12,1,.94))
+    return fig
+
+
+def land_use_figure(frame, *, title="PV- und Windflächen im Vergleich"):
+    """Show separate budgets without interpreting missing/disabled area as zero."""
+    data = _frame(frame)
+    if len(data) > MAX_COMPARISON_CASES:
+        raise ValueError("Für den Flächenvergleich höchstens 12 Fälle auswählen.")
+    _apply_plot_style()
+    fig, axes = plt.subplots(1, 2, figsize=(14, 6.5))
+    x = np.arange(len(data))
+    for ax, name, label, color in zip(axes, ("pv", "wind"), ("PV", "Windpark"), ("#ca8a04", "#0891b2")):
+        for i, (_, row) in enumerate(data.iterrows()):
+            enabled = str(row.get(f"{name}_land_enabled", "")).lower() == "true"
+            available = pd.to_numeric(row.get(f"{name}_available_area_ha"), errors="coerce")
+            used = pd.to_numeric(row.get(f"{name}_used_area_ha"), errors="coerce")
+            if enabled and pd.notna(available) and pd.notna(used):
+                ax.bar(i, available, width=.7, color="#e2e8f0", edgecolor="#64748b")
+                ax.bar(i, used, width=.46, color=color)
+                utilization = pd.to_numeric(row.get(f"{name}_area_utilization_percent"), errors="coerce")
+                note = f"{utilization:.1f} %" if pd.notna(utilization) else "0-ha-Budget"
+                if str(row.get(f"{name}_area_binding", "")).lower() == "true":
+                    note += " · bindend"
+                ax.annotate(note, (i, max(available, used)), xytext=(0, 8), textcoords="offset points",
+                            ha="center", fontsize=8)
+            else:
+                ax.text(i, .05, "deaktiviert /\nnicht dokumentiert", transform=ax.get_xaxis_transform(),
+                        ha="center", fontsize=8, color="#64748b")
+        ax.set_title(label)
+        ax.set_ylabel("Gesamtanlagenfläche [ha]" if name == "pv" else "Gesamtparkfläche [ha]")
+        _set_categories(ax, x, _labels(data))
+        ax.set_xlim(-.6, max(len(data)-.4, .6))
+        ax.set_ylim(0, max(ax.get_ylim()[1]*1.25, 1))
+    fig.legend(handles=[Patch(facecolor="#e2e8f0", edgecolor="#64748b", label="Verfügbares Budget"),
+                        Patch(facecolor="#475569", label="Beanspruchte Fläche")], loc="upper center", ncols=2,
+               bbox_to_anchor=(.5,.93), frameon=False)
+    fig.suptitle(title, fontweight="bold")
+    synthetic = "KÜNSTLICHE TESTDATEN – keine Standortergebnisse. " if (
+        "land_use_status" in data and data.land_use_status.eq("synthetic_test").any()) else ""
+    _note(fig, synthetic + "PV: MWp DC; Wind: MW Nennleistung. Bindend = ausgeschöpft innerhalb numerischer Toleranz; "
+          "kein Nachweis eines Kosteneffekts. Überlagerte Nutzungen nicht addieren.")
+    fig.tight_layout(rect=(0,.17,1,.87))
     return fig
 
 

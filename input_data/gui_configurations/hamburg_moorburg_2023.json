@@ -8,8 +8,8 @@
       "site_id": "hamburg_moorburg",
       "country_code": "DE",
       "calendar_timezone": "Europe/Berlin",
-      "design_path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_eu_case_studies_2023_dynamic.json",
-      "design_sha256": "83e6b157374eda90fb6571b66401eec4aae2c28acceee4a9662e135ce013a574",
+      "design_path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_eu_case_studies_2023_land_dynamic.json",
+      "design_sha256": "a7488bdecdb8cfb00b4b0ed7d0b677d7b0c93a7cb7e329391adc8f069ee0943b",
       "historical_year": 2023,
       "source_weather_year": 2023,
       "source_market_year": 2023,
@@ -81,11 +81,47 @@
         }
       },
       "battery": null,
+      "land_use": {
+        "schema_version": "land-use-1",
+        "site_id": "hamburg_moorburg",
+        "pv": {
+          "enabled": false,
+          "available_area_ha": null,
+          "specific_area_ha_per_mw": null,
+          "capacity_basis": null,
+          "area_basis": null,
+          "provenance": {}
+        },
+        "wind": {
+          "enabled": false,
+          "available_area_ha": null,
+          "specific_area_ha_per_mw": null,
+          "capacity_basis": null,
+          "area_basis": null,
+          "provenance": {}
+        },
+        "overlap_policy": "unresolved",
+        "overlap_evidence": null,
+        "overlap_approval_reference": null
+      },
       "weather_sources": {
         "weather_api": "https://open-meteo.com/en/docs/historical-weather-api",
         "weather_underlying": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-timeseries?tab=download"
       },
-      "hourly_input_verified_by_this_function": false
+      "hourly_input_verified_by_this_function": false,
+      "common_land_use": {
+        "schema_version": "common-land-use-1",
+        "enabled": false,
+        "common_pv_area_ha": null,
+        "common_wind_area_ha": null,
+        "common_pv_specific_area_ha_per_mwp_dc": null,
+        "common_wind_specific_area_ha_per_mw": null,
+        "comparison_kind": null,
+        "geographic_scope": "industrial_sites_only",
+        "geographic_rule": null,
+        "availability_reference_year": null,
+        "approval_reference": null
+      }
     }
   },
   "model_parameters": {
@@ -390,5 +426,28 @@
       "reference_year": null,
       "note": "Gerundete Dichte zur Umrechnung des Wasserbedarfs."
     }
+  },
+  "land_use": {
+    "schema_version": "land-use-1",
+    "site_id": "hamburg_moorburg",
+    "pv": {
+      "enabled": false,
+      "available_area_ha": null,
+      "specific_area_ha_per_mw": null,
+      "capacity_basis": null,
+      "area_basis": null,
+      "provenance": {}
+    },
+    "wind": {
+      "enabled": false,
+      "available_area_ha": null,
+      "specific_area_ha_per_mw": null,
+      "capacity_basis": null,
+      "area_basis": null,
+      "provenance": {}
+    },
+    "overlap_policy": "unresolved",
+    "overlap_evidence": null,
+    "overlap_approval_reference": null
   }
 }

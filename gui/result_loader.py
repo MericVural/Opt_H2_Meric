@@ -11,6 +11,8 @@ import pandas as pd
 from .case_study_registry import Registry, SiteConfiguration, ResultReference, contained_path, file_sha256, read_json, extract_year_roles, load_registry
 from .result_duplicates import collapse_duplicate_results, collapse_duplicate_sensitivity_collections
 from .analysis_contracts import native_contract_fields
+from .result_visibility import visible_results
+from . import jobs
 
 NATIVE_TO_ID = {"reference": "S0", "red_monthly": "S1", "red_hourly": "S2", "off_grid": "S3"}
 DIRECT_METHOD = "electricitymaps_provider_direct_grid_contribution"
@@ -93,7 +95,7 @@ def _native_direct_assessment(root, row, site_id, factors, binding, *, include_h
     The historical validator remains evidence for its original result; these
     new products get their own source/calendar/denominator/Decimal checks.
     """
-    from reassess_h2_grid_emissions import calculate_grid_emissions, csv_file, time_index
+    from reassess_h2_grid_emissions import calculate_grid_emissions, csv_file, time_index, H2_TOL
     if binding.get("model_year") not in (2023, 2024) or not binding.get("release_id") or not binding.get("assessment_scope"):
         raise ValueError("Der registrierte Direct-Vertrag benennt Jahr, Release oder Bilanzgrenze nicht vollständig.")
     if binding.get("source_zone") != {"hamburg_moorburg": "DE", "huelva_la_rabida": "ES"}.get(site_id):
@@ -123,8 +125,13 @@ def _native_direct_assessment(root, row, site_id, factors, binding, *, include_h
             raise ValueError("Die native Summary und die Ergebnis-Metadaten widersprechen sich: " + name)
     if pd.notna(row.get("input_sha256")) and row["input_sha256"] != native["input_sha256"]:
         raise ValueError("Die ausgewählte Ergebnistabelle gehört zu einem anderen nativen Input.")
-    if pd.notna(row.get("annual_h2_delivered_kg")) and float(row["annual_h2_delivered_kg"]) != float(native["annual_h2_delivered_kg"]):
-        raise ValueError("Die ausgewählte Ergebnistabelle besitzt einen abweichenden H₂-Nenner.")
+    if pd.notna(row.get("annual_h2_delivered_kg")):
+        selected_delivery = float(row["annual_h2_delivered_kg"])
+        # Pandas CSV round-trips can differ by one binary float step. Reuse the
+        # existing absolute H2 check; never add a quantity-dependent relative
+        # allowance. The calculation below still uses the original CSV value.
+        if not np.isfinite(selected_delivery) or abs(selected_delivery - float(native["annual_h2_delivered_kg"])) > H2_TOL:
+            raise ValueError("Die ausgewählte Ergebnistabelle besitzt einen abweichenden H₂-Nenner.")
     hourly = csv_file(paths["hourly_operation.csv"], ("timestamp", "grid_import_mwh", "h2_demand_kg"))
     stamps = time_index(hourly)
     start = pd.Timestamp(binding["interval_start_utc"])
@@ -349,7 +356,7 @@ def _gui_job_tables(registry: Registry, site: SiteConfiguration, *, sensitivity:
             if not expected_path.is_file() or file_sha256(plan_path) != expected_path.read_text(encoding="ascii").strip():
                 continue
             record = read_json(plan_path)
-            status = read_json(job / "status.json") if (job / "status.json").is_file() else {}
+            status = jobs.read_status(job) if (job / "status.json").is_file() else {}
             state = status.get("state", "unknown")
             for execution in record.get("execution_plans", []):
                 if execution.get("study_id") != site.study_id or execution.get("site_id") != site.site_id:
@@ -384,7 +391,9 @@ def _gui_job_tables(registry: Registry, site: SiteConfiguration, *, sensitivity:
                 elif (not sensitivity or new_oat) and out.is_dir():
                     # Failed/in-progress jobs can still have saved optimal
                     # native cases. These remain visibly partial/unaccepted.
-                    for summary in (out / "runs/baseline").glob("*/summary.csv"):
+                    for summary in jobs.verified_partial_summaries(execution):
+                        if summary.parent.parent.name != "baseline":
+                            continue
                         table = _result_paths(_scenario_ids(pd.read_csv(summary)),summary,root)
                         table["case_id"] = "baseline"
                         tables.append((table,summary))
@@ -406,6 +415,8 @@ def _gui_job_tables(registry: Registry, site: SiteConfiguration, *, sensitivity:
                     table["__source_csv"], table["__source_csv_sha256"] = str(source_csv),file_sha256(source_csv)
                     table["gui_job_state"], table["gui_validation_status"] = state,status.get("validation_status","not_run")
                     table["gui_job_id"] = job.name
+                    if run_name := record.get("requested_plan", {}).get("run_name"):
+                        table["gui_run_name"] = run_name
                     table["gui_job_plan_sha256"] = file_sha256(plan_path)
                     if sensitivity and new_oat:
                         # One explicitly composed GUI experiment is one saved
@@ -437,6 +448,7 @@ def load_registered_results(registry: Registry, study_id: str, site_id: str, pro
         if profile not in site.profiles:
             raise ValueError(f"Unbekanntes Nachfrageprofil: {profile}")
         results = results.loc[results.demand_profile == profile].copy()
+    results = visible_results(results, registry.repo_root)
     native = collapse_duplicate_results(results, registry.repo_root,
         validation_lookup=lambda path: validation_for_result(path, registry.repo_root))
     return _active_operational_assessment(native, registry.repo_root, site)
@@ -449,7 +461,8 @@ def load_sensitivity_comparisons(registry: Registry, study_id: str, site_id: str
     frames = [f for f in frames if not f.empty]
     if not frames:
         return pd.DataFrame()
-    native = collapse_duplicate_sensitivity_collections(pd.concat(frames, ignore_index=True), registry.repo_root,
+    results = visible_results(pd.concat(frames, ignore_index=True), registry.repo_root)
+    native = collapse_duplicate_sensitivity_collections(results, registry.repo_root,
         validation_lookup=lambda path: validation_for_result(path, registry.repo_root))
     return _active_operational_assessment(native, registry.repo_root, site)
 
@@ -471,7 +484,7 @@ def load_job_results(job_dir: str | Path, repo_root: str | Path) -> pd.DataFrame
     if not expected_path.is_file() or file_sha256(plan_path) != expected_path.read_text(encoding="ascii").strip():
         raise ValueError("Der gespeicherte GUI-Auftrag ist nicht an seinen Plan-Hash gebunden.")
     record = read_json(plan_path)
-    status = read_json(job / "status.json") if (job / "status.json").is_file() else {}
+    status = jobs.read_status(job) if (job / "status.json").is_file() else {}
     state = status.get("state", "unknown")
     label = f"GUI {job.name} · {state}"
     if state != "completed" or status.get("validation_status") != "passed":
@@ -490,7 +503,7 @@ def load_job_results(job_dir: str | Path, repo_root: str | Path) -> pd.DataFrame
         if not tables and out.is_dir():
             # A failed worker can already have native optimal exports without
             # its aggregate comparison. Expose those exact files honestly.
-            for summary_path in sorted((out / "runs").rglob("summary.csv")):
+            for summary_path in jobs.verified_partial_summaries(execution):
                 table = _result_paths(_scenario_ids(pd.read_csv(summary_path)), summary_path, root)
                 table["case_id"] = summary_path.parent.parent.name
                 tables.append((table, summary_path))
@@ -512,6 +525,8 @@ def load_job_results(job_dir: str | Path, repo_root: str | Path) -> pd.DataFrame
             table["__collection"], table["source_label"] = label, label
             table["__source_csv"], table["__source_csv_sha256"] = str(source_csv), file_sha256(source_csv)
             table["gui_job_id"], table["gui_job_state"] = job.name, state
+            if run_name := record.get("requested_plan", {}).get("run_name"):
+                table["gui_run_name"] = run_name
             table["gui_validation_status"] = status.get("validation_status", "not_run")
             table["gui_job_plan_sha256"] = file_sha256(plan_path)
             if "sensitivity_parameter" not in table and "parameter" in table:
@@ -521,7 +536,10 @@ def load_job_results(job_dir: str | Path, repo_root: str | Path) -> pd.DataFrame
             frames.append(table.reset_index(drop=True))
     if not frames:
         return pd.DataFrame()
-    native = collapse_duplicate_results(pd.concat(frames, ignore_index=True), root,
+    results = visible_results(pd.concat(frames, ignore_index=True), root)
+    if results.empty:
+        return results
+    native = collapse_duplicate_results(results, root,
         validation_lookup=lambda path: validation_for_result(path, root))
     # A selected active GUI job is also a registry-scoped view. Standalone
     # native directory reads below still require explicit assessment context.
@@ -652,6 +670,11 @@ def _assess_result_bundle(bundle, root, context, *, include_hourly):
         raise ValueError("Tabellenansicht und Detailansicht verwenden unterschiedliche Direct-Releases; Auswahl neu laden.")
     bundle.native_summary = bundle.summary.copy(deep=True)
     summaries = bundle.summary.copy(deep=True)
+    # CSV inference can make native integer-valued metrics int64. The direct
+    # assessment can produce fractional values; keep the native copy intact.
+    for name in _OPERATIONAL_FIELDS:
+        if name in summaries:
+            summaries[name] = summaries[name].astype(float)
     receipts = []
     for index, row in summaries.iterrows():
         fields, receipt, assessed_hourly = _native_direct_assessment(root, row, site.site_id, factors, binding,
@@ -790,6 +813,11 @@ def comparison_context(registry: Registry, cases: pd.DataFrame) -> tuple[pd.Data
     if len(context) > 1:
         if context.solver_name.dropna().nunique() > 1:
             warnings.append("Verschiedene Solver sind getrennte Ergebnisfälle. Gleiche Zielfunktionswerte können bei mehreren Optima unterschiedliche Kapazitäten und Stundenlösungen besitzen.")
+        limit_keys = ("fixed_pem_capacity_mw", "max_pv_area_ha", "max_wind_area_ha",
+                      "max_pv_capacity_mw", "max_wind_capacity_mw",
+                      "pv_specific_area_ha_per_mw", "wind_specific_area_ha_per_mw")
+        if any(key in cases and cases[key].fillna("unspecified").astype(str).nunique() > 1 for key in limit_keys):
+            warnings.append("Diese Fälle haben unterschiedliche Anlagen-/Flächenvorgaben oder feste PEM-Leistungen; kein Standortvergleich mit identischen Grenzen.")
         keys = ("study_operation_year", "weather_year", "market_price_year", "cost_price_year", "wacc_source_year", "annual_h2_delivered_kg", "delivery_pressure_bar")
         if any(context[key].astype(str).nunique(dropna=False) > 1 for key in keys):
             warnings.append("Diese Fälle besitzen unterschiedliche Untersuchungsjahre oder wirtschaftliche Bezugsbasen. Der Vergleich ist daher nur eingeschränkt interpretierbar.")

@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Final, Iterator
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from h2_battery import BatteryConfig
+from h2_land_use import LandUseConfig
 
 
 REPOSITORY_ROOT: Final[Path] = Path(__file__).resolve().parent
@@ -527,6 +528,7 @@ class ModelConfig:
     study: StudyConfig = field(default_factory=StudyConfig)
     technologies: TechnologyConfig = field(default_factory=default_technology_config)
     battery: BatteryConfig | None = None
+    land_use: LandUseConfig = field(default_factory=LandUseConfig)
 
     def validate(self) -> None:
         if not isinstance(self.scenario, Scenario):
@@ -534,6 +536,7 @@ class ModelConfig:
         self.paths.validate()
         self.study.validate()
         self.technologies.validate()
+        self.land_use.validate()
         if self.battery is not None:
             self.battery.validate()
         if (

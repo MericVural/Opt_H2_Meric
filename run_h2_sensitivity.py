@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sys
+import time
 from dataclasses import dataclass, fields
 from datetime import datetime, timezone
 from pathlib import Path
@@ -33,10 +34,13 @@ from config_h2 import (
     iter_scalar_parameters,
 )
 from h2_input_data import COMPLETE_EMISSIONS_REPORTING, HourlyInputError, validate_hourly_input
-from opt_hydrogen_functions import HydrogenOptimizationError, HydrogenOptimizationResult
+from opt_hydrogen_functions import HydrogenOptimizationError, HydrogenOptimizationResult, HydrogenModelInfeasibleError
+from h2_run_progress import CaseProgress
 from run_single_site_h2 import H2RunError, OUTPUT_FILENAMES, RunArtifacts, run_single_site_h2, _load_emission_factor_metadata, _require_eu_input_context_matches
 from eu_site_configuration import EU_SITE_IDS, load_eu_site_configuration
-from h2_sensitivity_overrides import NEW_SENSITIVITY_PARAMETERS, WACC_COMPONENTS, apply_sensitivity_override, scaled_demand_profile
+from h2_sensitivity_overrides import (NEW_SENSITIVITY_PARAMETERS, WACC_COMPONENTS,
+    apply_sensitivity_override, scaled_demand_profile, annual_demand_selection,
+    demand_selection_override, apply_hourly_demand_multiplier)
 
 
 DEFAULT_CASE_TABLE: Final[Path] = (
@@ -239,24 +243,29 @@ def run_h2_sensitivity(
     emissions_reporting: str = COMPLETE_EMISSIONS_REPORTING,
     eu_site: str | None = None,
     eu_design_path: str | Path | None = None,
+    manual_limits_path: str | Path | None = None,
     reuse_baseline_directory: str | Path | None = None,
+    annual_h2_delivery_kg: float | None = None,
+    continue_on_infeasible: bool = False,
 ) -> SensitivityArtifacts:
     """Rechne alle Tabellenfälle mit je genau einer Parameteränderung."""
 
     for name, value in (("overwrite", overwrite), ("solver_output", solver_output), ("require_separate_emission_factors", require_separate_emission_factors)):
         if not isinstance(value, bool):
             raise TypeError(f"{name} muss ein boolescher Wert sein.")
+    if not isinstance(continue_on_infeasible, bool):
+        raise TypeError("continue_on_infeasible muss ein boolescher Wert sein.")
     selected_scenarios = _coerce_scenarios(scenarios)
     cases = load_sensitivity_cases(cases_path)
-    if any(case.parameter == "h2_demand_multiplier" for case in cases) and emission_factor_metadata_path is None:
+    if any(case.parameter == "h2_demand_multiplier" for case in cases) and emission_factor_metadata_path is None and annual_h2_delivery_kg is None:
         raise H2RunError("Nachfragesensitivitäten benötigen einen SHA-gebundenen Originalquellenvertrag.")
     selected_eu_site = None
     if eu_site is not None:
-        selected_eu_site = load_eu_site_configuration(eu_site, base_config=config, design_path=eu_design_path)
+        selected_eu_site = load_eu_site_configuration(eu_site, base_config=config, design_path=eu_design_path, manual_limits_path=manual_limits_path)
         config = selected_eu_site.config
         if emission_factor_metadata_path is None:
             raise H2RunError("EU-Sensitivitäten benötigen den originalen SHA-gebundenen Quellenvertrag.")
-    elif eu_design_path is not None:
+    elif eu_design_path is not None or manual_limits_path is not None:
         raise H2RunError("eu_design_path benötigt eine explizite eu_site-Auswahl.")
 
     source_path = Path(input_path).expanduser().resolve()
@@ -284,6 +293,16 @@ def run_h2_sensitivity(
         raise H2RunError(f"Eingabedatei konnte nicht gelesen werden: {source_path}") from exc
 
     config.validate()
+    reference_config = config
+    selection = None
+    base_input = original_input
+    if annual_h2_delivery_kg is not None:
+        if original_input.attrs.get("sensitivity_provenance"):
+            raise H2RunError("Die Jahresmengenauswahl benötigt das Originalprofil, keine bereits skalierte Fall-CSV.")
+        if reuse_baseline_directory is not None:
+            raise H2RunError("Eine explizite Jahresmengenauswahl benötigt neu optimierte Basisfälle; keine Wiederverwendung alter Lösungen.")
+        selection = annual_demand_selection(original_input, config, annual_h2_delivery_kg)
+        config, base_input = apply_hourly_demand_multiplier(config, original_input, demand_selection_override(selection))
     source_metadata_sha256 = (original_input.attrs.get("emission_factor_metadata") or {}).get("sha256")
     output_root = Path(output_directory).expanduser().resolve()
     _preflight_outputs(
@@ -291,10 +310,19 @@ def run_h2_sensitivity(
         cases=cases,
         scenarios=selected_scenarios,
         overwrite=overwrite,
-        has_source_contract=emission_factor_metadata_path is not None,
+        has_source_contract=emission_factor_metadata_path is not None or selection is not None,
     )
     output_root.mkdir(parents=True, exist_ok=True)
     (output_root / CASE_INPUT_DIRECTORY).mkdir(parents=True, exist_ok=True)
+    if selection is not None and emission_factor_metadata_path is None:
+        # Retain the legacy shared factor explicitly, without inventing separate
+        # emissions sources. The original CSV remains the immutable parent.
+        emission_factor_metadata_path = output_root / CASE_INPUT_DIRECTORY / "original_legacy.source.json"
+        _write_json_atomic({"schema_version": "1.0", "input_sha256": source_input_sha256,
+            "emission_factor_mode": original_input.attrs["emission_factor_mode"],
+            "emission_factor_sources": {}, "description": "Hashbindung des unveränderten Legacy-Originalinputs; keine neue Emissionsquelle."},
+            emission_factor_metadata_path)
+        source_metadata_sha256 = _sha256(emission_factor_metadata_path)
     reused = {}
     reuse_provenance = None
     if reuse_baseline_directory is not None:
@@ -303,18 +331,28 @@ def run_h2_sensitivity(
             Path(emission_factor_metadata_path) if emission_factor_metadata_path is not None else None,
             selected_eu_site.metadata if selected_eu_site is not None else None, output_root / "baseline_revalidation")
 
-    base_values = _base_parameter_values(config, original_input)
+    base_values = _base_parameter_values(config, base_input)
     runs: dict[tuple[str, str], RunArtifacts] = {}
     summary_rows: list[pd.DataFrame] = []
+    outcomes = []
+    outcome_path = output_root / "case_outcomes.json"
+    progress = CaseProgress(output_root / "case_progress.json", cases, selected_scenarios, _write_json_atomic)
+
+    def save_outcomes(complete=False):
+        if continue_on_infeasible:
+            _write_json_atomic({"schema_version": "case-outcomes-1", "complete": complete,
+                "requested_count": len(cases) * len(selected_scenarios), "outcomes": outcomes}, outcome_path)
+
     case_contracts = {}
     baseline_configuration_receipt = None
     if emission_factor_metadata_path is not None:
         baseline_path = output_root / CASE_INPUT_DIRECTORY / "baseline_configuration.json"
         baseline_snapshot = {"schema_version": "1.0", "model_parameters": {
             name: {"value": parameter.value, "unit": parameter.unit, "reference_year": parameter.reference_year}
-            for name, parameter in iter_scalar_parameters(config)},
-            "battery": config.battery.metadata() if config.battery else None,
-            "model_calendar": {"temporal_correlation_timezone": config.study.temporal_correlation_timezone},
+            for name, parameter in iter_scalar_parameters(reference_config)},
+            "battery": reference_config.battery.metadata() if reference_config.battery else None,
+            "land_use": reference_config.land_use.metadata(),
+            "model_calendar": {"temporal_correlation_timezone": reference_config.study.temporal_correlation_timezone},
             "eu_design_sha256": selected_eu_site.metadata["design_sha256"] if selected_eu_site is not None else None}
         if reused:
             baseline_metadata = next(iter(reused.values())).metadata_path
@@ -322,7 +360,7 @@ def run_h2_sensitivity(
         _write_json_atomic(baseline_snapshot, baseline_path)
         baseline_configuration_receipt = {"path": str(baseline_path), "sha256": _sha256(baseline_path)}
     # Validate every intervention before launching the first optimization.
-    prepared_cases = {case.case_id: _apply_case(case, config, original_input) for case in cases}
+    prepared_cases = {case.case_id: _apply_case(case, config, base_input) for case in cases}
     for case_order, case in enumerate(cases):
         if (_sha256(source_path) != source_input_sha256 or (emission_factor_metadata_path is not None
                 and _sha256(Path(emission_factor_metadata_path)) != source_metadata_sha256)):
@@ -344,6 +382,10 @@ def run_h2_sensitivity(
                 "metadata_sha256": source_metadata_sha256},
                 case_transformation={"case_id": case.case_id, **record},
                 baseline_configuration=baseline_configuration_receipt)
+            if selection is not None:
+                derived["annual_demand_selection"] = selection
+                if "demand_profile" in derived:
+                    derived["demand_profile"] = scaled_demand_profile(derived["demand_profile"], selection["multiplier"])
             if case.parameter == "h2_demand_multiplier" and "demand_profile" in derived:
                 derived["demand_profile"] = scaled_demand_profile(derived["demand_profile"], case.value)
             _write_json_atomic(derived, case_metadata_path)
@@ -352,62 +394,110 @@ def run_h2_sensitivity(
                 "case_transformation": derived["case_transformation"]}
         for scenario_order, selected_scenario in enumerate(selected_scenarios):
             reused_baseline = case.parameter == BASELINE_PARAMETER and selected_scenario.value in reused
-            artifacts = reused[selected_scenario.value] if reused_baseline else run_single_site_h2(
-                case_input_path,
-                output_root / RUN_DIRECTORY / case.case_id / selected_scenario.value,
-                scenario=selected_scenario,
-                config=config if case_metadata_path is not None or case.parameter in NEW_SENSITIVITY_PARAMETERS else case_config,
-                overwrite=overwrite,
-                solver_output=solver_output,
-                solver_backend=solver_backend,
-                emission_factor_metadata_path=case_metadata_path,
-                require_separate_emission_factors=require_separate_emission_factors,
-                emissions_reporting=emissions_reporting,
-                eu_site=eu_site, eu_design_path=eu_design_path,
-                sensitivity_override=override if case_metadata_path is not None or case.parameter in NEW_SENSITIVITY_PARAMETERS else None,
-            )
-            summary = pd.read_csv(artifacts.summary_path)
-            if len(summary) != 1:
-                raise H2RunError(
-                    f"{artifacts.summary_path} enthält nicht genau eine Ergebniszeile."
+            run_directory = output_root / RUN_DIRECTORY / case.case_id / selected_scenario.value
+            receipt_path = run_directory / "infeasibility.json"
+            receipt_existed = receipt_path.exists()
+            outcome = {"case_id": case.case_id, "case_label": case.label,
+                "scenario": selected_scenario.value,
+                "result_directory": str(Path(RUN_DIRECTORY) / case.case_id / selected_scenario.value),
+                "input_sha256": _sha256(case_input_path)}
+            progress.start(outcome)
+            try:
+                try:
+                    artifacts = reused[selected_scenario.value] if reused_baseline else run_single_site_h2(
+                        case_input_path,
+                        output_root / RUN_DIRECTORY / case.case_id / selected_scenario.value,
+                        scenario=selected_scenario,
+                        config=reference_config if case_metadata_path is not None or case.parameter in NEW_SENSITIVITY_PARAMETERS else case_config,
+                        overwrite=overwrite,
+                        solver_output=solver_output,
+                        solver_backend=solver_backend,
+                        emission_factor_metadata_path=case_metadata_path,
+                        require_separate_emission_factors=require_separate_emission_factors,
+                        emissions_reporting=emissions_reporting,
+                        eu_site=eu_site, eu_design_path=eu_design_path, manual_limits_path=manual_limits_path,
+                        sensitivity_override=override if case_metadata_path is not None or case.parameter in NEW_SENSITIVITY_PARAMETERS else None,
+                        annual_delivery_selection=selection,
+                        progress_callback=progress.update,
+                    )
+                except HydrogenModelInfeasibleError:
+                    if not continue_on_infeasible:
+                        raise
+                    if receipt_existed or not receipt_path.is_file():
+                        raise H2RunError("Kein neuer Infeasibilitätsnachweis für diesen Fall vorhanden.")
+                    receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+                    if (receipt.get("solver_status") != "infeasible"
+                            or receipt.get("scenario") != selected_scenario.value
+                            or receipt.get("input_sha256") != outcome["input_sha256"]):
+                        raise H2RunError("Infeasibilitätsnachweis gehört nicht zum angeforderten Fall.")
+                    outcome.update(solver_status="infeasible", receipt_sha256=_sha256(receipt_path),
+                        validated_input_sha256=_sha256(run_directory / "validated_input.csv"))
+                    outcomes.append(outcome)
+                    save_outcomes()
+                    progress.finish(phase="completed", solver_status="infeasible", export_status="not_applicable")
+                    print(f"Fall {case.case_id} / {selected_scenario.value}: nicht lösbar; weitere Fälle werden bearbeitet.", flush=True)
+                    continue
+                summary = pd.read_csv(artifacts.summary_path)
+                if len(summary) != 1:
+                    raise H2RunError(
+                        f"{artifacts.summary_path} enthält nicht genau eine Ergebniszeile."
+                    )
+                if reused_baseline:
+                    outcome.update(result_directory=str(artifacts.output_directory),
+                        input_sha256=str(summary.iloc[0]['input_sha256']), reused_baseline=True)
+                summary.insert(0, "case_order", case_order)
+                summary.insert(1, "case_id", case.case_id)
+                summary.insert(2, "case_label", case.label)
+                summary.insert(3, "sensitivity_parameter", case.parameter)
+                summary.insert(4, "sensitivity_level", case.level)
+                summary.insert(5, "sensitivity_value", case.value)
+                summary.insert(6, "sensitivity_unit", case.unit)
+                summary.insert(7, "sensitivity_source", case.source)
+                summary.insert(8, "sensitivity_note", case.note)
+                baseline_value = base_values.get(case.parameter)
+                summary.insert(9, "baseline_parameter_value", baseline_value)
+                if case.value is None or baseline_value is None or baseline_value == 0:
+                    parameter_change = np.nan
+                else:
+                    parameter_change = 100.0 * (case.value - baseline_value) / baseline_value
+                summary.insert(10, "parameter_change_percent", parameter_change)
+                summary.insert(
+                    11,
+                    "result_directory",
+                    str(artifacts.output_directory) if reused_baseline else str(
+                        Path(RUN_DIRECTORY)
+                        / case.case_id
+                        / selected_scenario.value
+                    ),
                 )
-            summary.insert(0, "case_order", case_order)
-            summary.insert(1, "case_id", case.case_id)
-            summary.insert(2, "case_label", case.label)
-            summary.insert(3, "sensitivity_parameter", case.parameter)
-            summary.insert(4, "sensitivity_level", case.level)
-            summary.insert(5, "sensitivity_value", case.value)
-            summary.insert(6, "sensitivity_unit", case.unit)
-            summary.insert(7, "sensitivity_source", case.source)
-            summary.insert(8, "sensitivity_note", case.note)
-            baseline_value = base_values.get(case.parameter)
-            summary.insert(9, "baseline_parameter_value", baseline_value)
-            if case.value is None or baseline_value is None or baseline_value == 0:
-                parameter_change = np.nan
-            else:
-                parameter_change = 100.0 * (case.value - baseline_value) / baseline_value
-            summary.insert(10, "parameter_change_percent", parameter_change)
-            summary.insert(
-                11,
-                "result_directory",
-                str(artifacts.output_directory) if reused_baseline else str(
-                    Path(RUN_DIRECTORY)
-                    / case.case_id
-                    / selected_scenario.value
-                ),
-            )
-            summary["annual_grid_import_mwh"] = (
-                float(artifacts.result.hourly_operation["grid_import_mwh"].sum())
-                * artifacts.result.annualization_factor
-            )
-            summary["scenario_order"] = scenario_order
-            if emission_factor_metadata_path is not None or reuse_provenance is not None or case.parameter in NEW_SENSITIVITY_PARAMETERS:
-                summary["run_origin"] = "reused_validated_baseline" if reused_baseline else "new_optimization"
-                summary["parameter_operation"] = record["operation"]
-            summary_rows.append(summary)
-            runs[(case.case_id, selected_scenario.value)] = artifacts
+                summary["annual_grid_import_mwh"] = (
+                    float(artifacts.result.hourly_operation["grid_import_mwh"].sum())
+                    * artifacts.result.annualization_factor
+                )
+                summary["scenario_order"] = scenario_order
+                if emission_factor_metadata_path is not None or reuse_provenance is not None or case.parameter in NEW_SENSITIVITY_PARAMETERS:
+                    summary["run_origin"] = "reused_validated_baseline" if reused_baseline else "new_optimization"
+                    summary["parameter_operation"] = record["operation"]
+                summary_rows.append(summary)
+                runs[(case.case_id, selected_scenario.value)] = artifacts
+                outcome.update(solver_status="optimal", summary_sha256=_sha256(artifacts.summary_path))
+                outcomes.append(outcome)
+                save_outcomes()
+                progress.finish(phase="completed", solver_status="optimal", export_status="complete")
+            except Exception as exc:
+                progress.fail(exc)
+                raise
 
-    comparison = _add_baseline_deltas(pd.concat(summary_rows, ignore_index=True))
+    infeasible = [item for item in outcomes if item["solver_status"] == "infeasible"]
+    if summary_rows:
+        comparison = _add_baseline_deltas(pd.concat(summary_rows, ignore_index=True),
+            infeasible_baseline_scenarios={item["scenario"] for item in infeasible
+                if item["case_id"] == cases[0].case_id})
+    else:
+        comparison = pd.DataFrame(columns=["case_id", "scenario", "solver_status", "result_directory",
+            "sensitivity_parameter", "lcoh_eur_per_kg_h2", "lcoh_change_percent_vs_baseline",
+            "wind_capacity_mw", "h2_storage_capacity_kg"])
+    save_outcomes(complete=True)
     comparison_path = output_root / COMPARISON_FILENAME
     metadata_path = output_root / METADATA_FILENAME
     _write_csv_atomic(comparison, comparison_path)
@@ -426,8 +516,12 @@ def run_h2_sensitivity(
             },
             "scenarios": [scenario.value for scenario in selected_scenarios],
             "requested_solver_backend": solver_backend,
+            **({"annual_demand_selection": selection} if selection is not None else {}),
             "number_of_cases": len(cases),
-            "number_of_optimization_runs": len(runs) - len(reused),
+            "number_of_optimization_runs": len(runs) - len(reused) + len(infeasible),
+            **({"number_of_optimal_runs": len(runs), "number_of_infeasible_runs": len(infeasible),
+                "case_outcomes": {"path": str(outcome_path), "sha256": _sha256(outcome_path)}}
+                if continue_on_infeasible else {}),
             **({"number_of_reused_baseline_runs": len(reused), "baseline_reuse": reuse_provenance}
                if reuse_provenance is not None else {}),
             **({"eu_site_configuration": selected_eu_site.metadata} if selected_eu_site is not None else {}),
@@ -493,15 +587,8 @@ def _apply_case(
         case_input["electricity_price"] += case.value
         return base_config, validate_hourly_input(case_input, emissions_reporting=base_input.attrs.get("emissions_reporting", COMPLETE_EMISSIONS_REPORTING))
     if case.parameter == "h2_demand_multiplier":
-        case_config = apply_sensitivity_override(base_config, {
-            "parameter": case.parameter, "value": case.value, "source": case.source, "note": case.note})[0]
-        case_input["h2_demand"] *= case.value
-        context = dict(case_input.attrs.get("declared_input_context", {}))
-        if "demand_profile" in context:
-            context["demand_profile"] = scaled_demand_profile(context["demand_profile"], case.value)
-            case_input.attrs["declared_input_context"] = context
-        return case_config, validate_hourly_input(case_input,
-            emissions_reporting=base_input.attrs.get("emissions_reporting", COMPLETE_EMISSIONS_REPORTING))
+        return apply_hourly_demand_multiplier(base_config, base_input, {
+            "parameter": case.parameter, "value": case.value, "source": case.source, "note": case.note})
     if case.parameter in NEW_SENSITIVITY_PARAMETERS:
         return apply_sensitivity_override(base_config, {
             "parameter": case.parameter, "value": case.value, "source": case.source, "note": case.note})[0], case_input
@@ -555,12 +642,13 @@ def _base_parameter_values(
     }
 
 
-def _add_baseline_deltas(comparison: pd.DataFrame) -> pd.DataFrame:
+def _add_baseline_deltas(comparison: pd.DataFrame, *, infeasible_baseline_scenarios=()) -> pd.DataFrame:
     baseline = comparison.loc[
         comparison["sensitivity_parameter"] == BASELINE_PARAMETER
     ]
     expected_scenarios = set(comparison["scenario"])
-    if set(baseline["scenario"]) != expected_scenarios or baseline["scenario"].duplicated().any():
+    missing = expected_scenarios - set(baseline["scenario"])
+    if missing - set(infeasible_baseline_scenarios) or baseline["scenario"].duplicated().any():
         raise H2RunError("Für jedes Szenario wird genau ein Basislauf benötigt.")
     baseline_by_scenario = baseline.set_index("scenario")
     for metric in DELTA_METRICS:
@@ -598,7 +686,8 @@ def _preflight_outputs(
 ) -> None:
     if output_root.exists() and not output_root.is_dir():
         raise H2RunError(f"Ausgabepfad ist kein Verzeichnis: {output_root}")
-    expected = [output_root / COMPARISON_FILENAME, output_root / METADATA_FILENAME]
+    expected = [output_root / COMPARISON_FILENAME, output_root / METADATA_FILENAME,
+                output_root / "case_outcomes.json", output_root / "case_progress.json"]
     expected.extend(
         output_root / CASE_INPUT_DIRECTORY / f"{case.case_id}.csv" for case in cases
     )
@@ -655,6 +744,9 @@ def _load_reusable_baselines(
         hourly_path = directory / "hourly_operation.csv"
         validated_path = directory / "validated_input.csv"
         metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        from h2_land_use import land_use_identity
+        if land_use_identity(metadata) != land_use_identity({"land_use": config.land_use.metadata()}):
+            raise H2RunError("Reused baseline land budgets differ from this study.")
         parameters = metadata.get("model_parameters", {})
         actual_parameters = {name: (item.get("value"), item.get("unit"), item.get("reference_year"))
                              for name, item in parameters.items()}
@@ -735,7 +827,15 @@ def _write_json_atomic(data: dict[str, object], destination: Path) -> None:
             json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
             encoding="utf-8",
         )
-        os.replace(temporary, destination)
+        # Windows readers can briefly block replacement of the case status file.
+        for attempt in range(10):
+            try:
+                os.replace(temporary, destination)
+                break
+            except OSError as exc:
+                if getattr(exc, "winerror", None) not in (5, 32, 33) or attempt == 9:
+                    raise
+                time.sleep(min(.05 * 2 ** attempt, .4))
     finally:
         if temporary.exists():
             temporary.unlink()
@@ -756,6 +856,8 @@ def build_argument_parser() -> argparse.ArgumentParser:
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("--input", required=True, type=Path, help="Validierte Stunden-CSV.")
+    parser.add_argument("--annual-h2-delivery-kg", type=float,
+                        help="Frei gewählte positive H2-Jahresliefermenge; Varianten relativ zu dieser neuen Basis.")
     parser.add_argument(
         "--cases",
         type=Path,
@@ -764,6 +866,7 @@ def build_argument_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--output-dir", required=True, type=Path, help="Ergebnisordner.")
     parser.add_argument("--eu-site", choices=EU_SITE_IDS, help="Expliziter EU-Standort mit historischem Ortskalender.")
+    parser.add_argument("--manual-limits", type=Path, help="Gemeinsame manuelle Phase-A-Vorgaben als JSON; nur mit EU-Standort.")
     parser.add_argument("--eu-design", type=Path, help="SHA-gebundene EU-Basisdesign-Datei.")
     parser.add_argument("--emission-factor-metadata", type=Path, help="Originaler SHA256-Quellenvertrag der Eingabe.")
     parser.add_argument("--require-separate-emission-factors", action="store_true")
@@ -791,6 +894,8 @@ def build_argument_parser() -> argparse.ArgumentParser:
         "--base-wacc-source",
         help="Quellenbeschreibung für --base-uniform-real-wacc.",
     )
+    parser.add_argument("--continue-on-infeasible", action="store_true",
+        help="Nicht lösbare Fälle gesondert dokumentieren und die übrigen Fälle weiterrechnen.")
     parser.add_argument("--overwrite", action="store_true", help="Berechnet Ergebnisse neu.")
     parser.add_argument(
         "--solver-output", action="store_true", help="Zeigt das Solverprotokoll."
@@ -835,13 +940,15 @@ def main(argv: Sequence[str] | None = None) -> int:
             scenarios=scenarios,
             config=run_config,
             overwrite=args.overwrite,
+            continue_on_infeasible=args.continue_on_infeasible,
             solver_output=args.solver_output,
             solver_backend=args.solver,
-            eu_site=args.eu_site, eu_design_path=args.eu_design,
+            eu_site=args.eu_site, eu_design_path=args.eu_design, manual_limits_path=args.manual_limits,
             emission_factor_metadata_path=args.emission_factor_metadata,
             require_separate_emission_factors=args.require_separate_emission_factors,
             emissions_reporting=args.emissions_reporting.replace("-", "_"),
             reuse_baseline_directory=args.reuse_baseline_dir,
+            annual_h2_delivery_kg=args.annual_h2_delivery_kg,
         )
     except (
         FileNotFoundError,
@@ -866,7 +973,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         "wind_capacity_mw",
         "h2_storage_capacity_kg",
     ]
-    print("Sensitivitätsanalyse erfolgreich abgeschlossen.")
+    metadata = json.loads(artifacts.metadata_path.read_text(encoding="utf-8"))
+    print(f"Fallbearbeitung abgeschlossen: {len(comparison)} optimal, "
+          f"{metadata.get('number_of_infeasible_runs', 0)} nicht lösbar.")
     print(comparison[columns].to_string(index=False))
     print(f"Vergleichstabelle: {artifacts.comparison_path}")
     print(f"Metadaten: {artifacts.metadata_path}")

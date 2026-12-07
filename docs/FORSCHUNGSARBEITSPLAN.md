@@ -1,5 +1,15 @@
 # Forschungsarbeitsplan
 
+**Technischer Stand 15.11.2026 — manuelle Anlagengrenzen:** Die GUI bietet jetzt gemeinsame PV-/Windflächen, unabhängig aktivierbare Leistungsobergrenzen und eine exakt feste PEM-Leistung für Hamburg und Huelva. Keine Zahlen sind voreingestellt oder aktiviert. Gurobi/HiGHS, Nachfragevarianten, Batterie, Exporte und unabhängige Prüfung sind angebunden. Abnahme und Grenzen stehen im neuen Abschnitt am Dokumentende; ältere Testzählungen gelten für ihre damalige Fassung.
+
+**Arbeitsstand am 14.11.2026:** Die optionale technische Phase A ist umgesetzt und mit 417 bestandenen Tests geprüft. Der bisherige Modell-/GUI-Code ist separat unter `C:\Forschungsarbeit\H2_Altmodell_20261112` gesichert und über `H2-Altmodell starten.cmd` auf Port 8511 aufrufbar. Die Entwicklung bleibt im ursprünglichen Modellverzeichnis auf Port 8510; Altmodell-Eingaben und neue Altmodell-Ergebnisse liegen in eigenen Ordnern.
+
+**Arbeitsschritt am 01.12.2026 · Block B Hamburg.** Die räumliche Grenze ist das Industrieareal des ehemaligen Kraftwerks Moorburg. Die Vergleichsfrage lautet, wie sich belegte lokale PV- und Windflächen auf die Anlage aus Block A auswirken. Vorgesehen sind 20 MW feste PEM-Leistung, 1.000.000 kg H₂/Jahr mit Profil D0 und vier Fälle (S0–S3). Für PV fehlen ein datierter Nettoflächenplan neben den bestehenden und geplanten Nutzungen sowie die Nutzungsrechte. Für Wind fehlen anrechenbare Standorte mit räumlicher Abgrenzung der Parkfläche. Erst auf dieser Grundlage lassen sich Flächenbudgets zur Freigabe vorlegen. „Block B“ bezeichnet hier den lokalen Flächenvergleich. Die frühere Bezeichnung „Phase B“ im technischen Plan bezog sich auf eine vollständig fixierte Anlage. [Vergleichsgrößen und offene Nachweise](fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md#block-b-hamburg)
+
+**Gespeicherter Großanlagenvergleich A+ Hamburg.** Mit 100 MW fester PEM-Leistung, 10.000.000 kg H₂/Jahr und den manuell gesetzten Ausbaugrenzen ergibt sich ein optimales S0 und je ein belegtes `infeasible` für S1, S2 und S3. Der Versuch ist als standardisiertes Szenario dokumentiert. Der aktuelle Arbeitsschritt wertet den vorhandenen Lauf aus. [Fallbezogene Auswertung](fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md#a-plus-hamburg)
+
+**Dokumentierter Ergebnisstand am 07.11.2026.** Modelljahr 2023, frei vorgebbare H₂-Jahresnachfrage und getrennte Optimierung je Standort. Die damals dokumentierten Hamburger und Huelvaer D0-Aufträge verwenden je 100.000.000 kg/Jahr. Die Prüfnachweise sind bei den Standortergebnissen verlinkt. [EU-Fallstudie](fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md#d0-november-2026) · [Ergebnisauswahl](gui/GUI_BEDIENUNGSANLEITUNG.md#lesbare-ergebnisauswahl-03112026)
+
 **2023-Umstellung vom 25.10.2026:** Die aktuelle EU-Studie verwendet jetzt die vom Nutzer bereitgestellten lokalen Wetter-, Preis- und Electricity-Maps-Dateien für 2023. Sechs D0/D1/D2-Eingaben mit je 8.760 Stunden sind aktiv; 2024 bleibt historisch und Namibia erhalten. Die 24 deutschen Provider-Schätzstunden wurden ausdrücklich unverändert freigegeben und bleiben gekennzeichnet. Technikpreise: EUR2023; WACC: weiterhin belegter 2021-Proxy; optionale Batterie: weiterhin vorläufig EUR2025. Die beigefügte Quellenübersicht und lokalen Belege tragen keine vollständige WACC-/Batterieharmonisierung auf 2023. **243 Tests bestanden**, GUI-Standard und Schätzstatus geprüft; keine neuen 2023-Jahresoptimierungen. [Umstellung, Quellen und Grenzen](DYNAMISCHE_EMISSIONEN.md#modelljahr-2023).
 
 
@@ -159,7 +169,7 @@ internationaler H2-Handel, globale simultane Standortoptimierung, detaillierte
 
 Degradation/Stackersatz, vollständige LCA und vollständiges Vertrags-/Zertifikatemodell.
 
-Batterie, weitere Wetterjahre oder zusätzliche Standorte sind optionale Erweiterungen.
+Die Batterie lässt sich in den EU-Läufen als zusätzliche Komponente konfigurieren. Weitere Wetterjahre oder zusätzliche Standorte sind mögliche Erweiterungen.
 
 
 
@@ -231,7 +241,7 @@ Historische Eingaben ohne regulatorische Zusatzspalte nutzen ausdrücklich
 
 | Namibia | Historischer Entwicklungs-/Validierungsfall | S0/S1/S2 und Sensitivitäten gerechnet, abgenommen und interpretiert | [Namibia](fallstudien/FALLSTUDIE_NAMIBIA.md) |
 
-| Hamburg–Moorburg / Huelva–La Rábida | Aktuelle vergleichende Untersuchung | Schritte 19–25 und gemeinsamer Namibia-Vergleich archiviert; Nachfragemengenanalyse mit 90 Jahresfällen abgeschlossen (Abschnitt 9); aktuelle fünfteilige GUI-Bedienrevision dokumentiert (Abschnitt 10); Manuskriptarbeit zurückgestellt | [Hamburg und Andalusien](fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md) |
+| Hamburg–Moorburg / Huelva–La Rábida | Aktuelle vergleichende Untersuchung | EU 2023 mit 8.760 Stunden, frei vorgebbarer Jahresmenge und gespeicherten D0-Jahresläufen für beide Standorte. Schritte 19–25 und die frühere Mengenanalyse gehören zur 2024-Historie. | [Hamburg und Andalusien](fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md) |
 
 
 
@@ -1517,3 +1527,80 @@ Laden aus Netz/PV/Wind, Auslegung und Entladung gehen in denselben Kostenoptimie
 ## Interaktive wissenschaftliche Pipeline, 21.10.2026
 
 Der gesonderte Darstellungsauftrag ist technisch in der vorhandenen GUI umgesetzt. Registry, tatsächliche Konfigurationen und gespeicherte Ausführungen wurden inventarisiert; die Pipeline unterscheidet konfigurierte Möglichkeit, tatsächliche Optimierung und zusätzliche Bewertung. Neue wissenschaftliche Annahmen oder Jahres-/Sensitivitätsrechnungen wurden hierfür nicht eingeführt. Modellkern, Originalinputs und historische Ergebnisse bleiben unverändert. Abdeckung, reale Abnahme und verbleibende Nachweislücken: [GUI_PIPELINE_ABNAHME.md](gui/GUI_PIPELINE_ABNAHME.md). Batterie-Wirtschaftlichkeit wurde in diesem Arbeitsblock nicht weiterentwickelt.
+
+
+## Freie Jahresliefermenge vor normaler Optimierung (02.11.2026)
+
+Auf ausdrücklichen Nutzerauftrag ist die H₂-Jahresliefermenge jetzt eine frei
+wählbare GUI-Basisangabe. Eine separate Sensitivitätsanalyse ist dafür nicht
+erforderlich. Die Vorlage nennt 2024; der aktuelle Repositorystand bleibt EU
+2023. Beide Kalender werden geprüft, Namibia bleibt erhalten. Originalinputs,
+historische Ergebnisse, Modellgleichungen und wissenschaftliche Parameter
+werden nicht umgestellt. Die vorhandene Nachfrageskalierung wird wiederverwendet.
+
+Die Basismenge wird durch Vorprüfung, eingefrorenen Auftrag, nativen Runner,
+Fallquellenvertrag, unabhängigen Validator und Ergebnisansicht geführt.
+Nachfragesensitivitäten gelten relativ zu dieser gewählten Basis. Jahresmenge,
+erfüllte Lieferung, Faktoren und Kapazitäten bleiben im Export nachvollziehbar.
+Die Abnahme verwendet vollständige Kalender nur für Eingabeprüfungen und kleine
+synthetische Solverfälle für Bilanz-/Provenienzprüfungen. Sie erzeugt keine neuen
+wissenschaftlichen Jahresergebnisse. Bedienung, konkrete Tests und verbleibende
+U3-Grenzen stehen in [GUI_JAHRESMENGE_ABNAHME.md](gui/GUI_JAHRESMENGE_ABNAHME.md).
+
+
+## Phase A — getrennte PV-/Windflächenbudgets, 13.11.2026
+
+Der Nutzer beauftragte die optionale technische Erweiterung, Quellenrecherche und künstliche Softwaretests. Die neuen Budgets bleiben für Hamburg–Moorburg und Huelva–La Rábida deaktiviert. Reale Werte, neue wissenschaftliche Jahresoptimierungen und Phase B (feste Kapazitäten) sind nicht freigegeben.
+
+**Forschungsfrage nach späterer Freigabe:** Wie verändern separat begrenzte PV-/Windflächen bei variierter H₂-Nachfrage den kostenoptimalen Anlagenmix, Flächenauslastung, Netzbezug und LCOH unter S0–S3? Bezugsfall: aktive EU-2023-Daten, gleiches Lieferprofil und unveränderte Kosten/Finanzierung/Physik. Flächen- und Nachfragedimension ausdrücklich trennen; künstliche Tests dienen allein der Implementierungsprüfung. Ein konkreter wissenschaftlicher Versuchsplan mit Fallzahl und freigegebenen Zahlen folgt erst nach der Entscheidungsvorlage.
+
+Die frühere Beschreibung eines homogenen linearen Nachfrage-Modells gilt ohne bindende absolute Grenzen. Die neue optionale Flächengrenze kann diese Homogenität aufheben. Es werden weder steigende LCOH noch Unlösbarkeit zugesichert; der bisher unbeschränkte Netzbezug bleibt in S0–S2 erhalten, zusätzlich gelten in S1/S2 die bisherigen EE-Mengenbedingungen.
+
+Quellenstand und Entscheidungen: [EU-Fallstudie, Phase A](fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md). Die vier tatsächlich verfügbaren Standortbudgets sind nicht belegt. Historische Brutto-/Rückbaupotenziale und US-Flächenkennwerte werden nicht als genehmigte Inputs übernommen. Zuerst Gebiet/Flurstücke und Verfügbarkeitsjahr festlegen, Nettoflächen/Nutzungsrechte und Überschneidungen nachweisen, passende ha/MWp-DC- bzw. ha/MW-Kennwerte auswählen und anschließend ausdrücklich freigeben.
+
+**Dokumentationsabgleich:** Ältere Abschnitte mit „keine Flächengrenzen“ oder pauschaler Mengenhomogenität sind durch die optionale Erweiterung zu präzisieren; die älteren GUI-Abschnitte mit aktivem EU2024 beschreiben einen historischen Stand. Aktuell lädt die Registry EU2023 und sperrt neue EU2024-Läufe. Ein veralteter Adaptertest erwartete noch ausführbares EU2024/8.784 h; er prüft jetzt die aktive EU2023/8.760 h sowie die Sperre für EU2024. Historische Inputs/Ergebnisse wurden nicht umgeschrieben. Die vorhandenen Kostenspalten und alle Emissionsmethoden bleiben unverändert.
+
+
+**Quellenbindung korrigiert, 14.11.2026:** Die ursprünglichen Designs `h2_eu_case_studies_2023_dynamic.json` und `h2_eu_case_studies_2023_battery_dynamic.json` bleiben byteidentisch zum Vorzustand. Insbesondere ist das erste Design Bestandteil der SHA-gebundenen Aufbereitung der vorhandenen 2023-Inputs. Phase A verwendet deshalb neue Versionen `h2_eu_case_studies_2023_land_dynamic.json` und `h2_eu_case_studies_2023_land_battery_dynamic.json` (jeweils in `input_data/`). CLI-Standard, aktive EU2023-Registry und Batterieauswahl wählen diese Versionen; ihre Metadaten nennen Originalpfad und Originalhash. Eingabe-CSV, Aufbereitungsbericht und Quellenvalidator werden nicht geändert. Alle bisherigen Zahlen bleiben identisch; ergänzt sind ausschließlich deaktivierte Flächenverträge und Versionsherkunft.
+
+
+**Abschlussprüfung 14.11.2026:** 417 Tests im installierten Modell bestanden (0 Fehler/0 übersprungen); isolierte Streamlit-Flächenansicht zusätzlich bestanden. Nur künstliche Solverfälle und reale Quellenvorprüfungen, keine wissenschaftliche Jahresoptimierung. Dateiliste und Grenzen stehen in der EU-Fallstudie, Abschnitt „Technischer Abschluss Phase A“; technische Belege unter `docs/literatur/materialien/phase_a_20261114/`.
+
+**Altmodell weiterhin separat aufrufbar:** `C:\Forschungsarbeit\Opt_H2_Meric-h2\H2-Altmodell starten.cmd` startet die geprüfte Kopie `C:\Forschungsarbeit\H2_Altmodell_20261112` auf `http://127.0.0.1:8511/`. Der bisherige Startweg auf Port 8510 bleibt für die Entwicklung. Die Kopie enthält den gesicherten Modell-/GUI-Code vor Phase A, eigene Eingaben und eigene Ergebnisordner; zukünftige Phase-A-Änderungen werden dort nicht eingespielt. Vollständige Hash-/Herkunftsliste: `_version_control/snapshot_manifest.json` in der Kopie. Die GUI-Umgebung ist kopiert, nutzt aber weiterhin die bestehende gemeinsame Conda-Umgebung `h2-model`.
+
+
+## Phase A: Kontrollierter Vergleich innerhalb der Industrieareale (14.11.2026)
+
+Die geänderte Forschungsfrage lautet: Wie unterscheiden sich die kostenoptimalen Auslegungen bei **identischen getrennten PV-/Windflächen und identischen spezifischen Flächenbedarfen**, während die vorhandenen Wetter-/Preisdaten und Standort-WACC erhalten bleiben? Die Nutzerentscheidung beschränkt die Untersuchung auf die Industrieareale Moorburg und La Rábida. Regionale Potenziale sind ausgeschlossen.
+
+Die gemeinsame Konfigurationsschnittstelle ist deaktiviert vorbereitet und mit 43 Konfigurationsprüfungen ohne Optimierung geprüft. Alle vier Zahlen sind offen; kein Verfügbarkeitsjahr und kein konkreter Flächenwert sind freigegeben. Wissenschaftliche/technische CAPEX, OPEX, Modellgleichungen und Altmodell bleiben unverändert.
+
+**Nächste Entscheidung:** Die [konkrete Recherche- und Annahmenvorlage](fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md#phase-a-gemeinsame-industrieareal-budgets--entscheidungsvorlage-14112026) unterscheidet Literaturkoeffizienten, eine nur hypothetische 18-ha-PV-Variante mit bewusst ausgeschlossenem Wind sowie den noch offenen Nachweis tatsächlicher lokaler Verfügbarkeit. Ein positives realisierbares PV-/Wind-Flächenpaar ist derzeit nicht belegt. Für einen Vergleich mit positivem Windausbau müssen konkrete Standort-/Planungs-/Nutzungsnachweise beschafft werden; fehlende Daten bleiben `null` und werden nicht zu null Hektar umgedeutet. Noch keine Optimierungen, keine festgelegte Fallzahl und keine Ergebnisbehauptungen.
+
+
+## Phase A: Manuelle Anlagengrenzen und feste PEM-Leistung (15.11.2026)
+
+**Autorisierter Umfang:** Gemeinsame manuelle PV-/Windflächen und spezifische Flächenbedarfe, unabhängige direkte EE-Leistungsobergrenzen und exakt feste PEM-Leistung. Bestehende Kosten-/Finanzierungs-/Technikparameter, Quellenzeitreihen, Batterie und S0–S3 bleiben erhalten. Der bisherige Auslegungsmodus und das gesonderte Altmodell bleiben verfügbar.
+
+**Geplante Forschungsfrage nach Zahlen- und Rechenfreigabe:** Wie verändern gleiche technische und räumliche Vorgaben sowie eine feste PEM-Leistung den Anlagenmix, die Auslastung, den Netzbezug und die Kosten bei unterschiedlicher H₂-Nachfrage in Hamburg und Huelva? Standortwetter, Strompreise und bestehende WACC bleiben Standortunterschiede; kein isolierter Wettereffekt. Je Nachfragesensitivität bleiben Grenzen, PEM-Kapazität, spezifische Kosten/Finanzierung und historische Eingänge konstant; PV/Wind innerhalb der Grenzen, Kompressor, H₂-Speicher und Betrieb werden neu optimiert.
+
+**Noch offen:** konkrete numerische Vorgaben, Begründung/Fundstellen der spezifischen Flächenfaktoren, getrennte oder ausdrücklich angenommene gemeinsame Flächennutzung, gewählte Nachfragebasis/-stufen, Profile/Szenarien/Batterie und wissenschaftliche Rechenfreigabe. Kein positiver oder nullwertiger lokaler Flächenbestand wird aus fehlenden Nachweisen abgeleitet. Standardisierte Szenarien und nachgewiesene Flächenverfügbarkeit bleiben getrennt. Die GUI-Zahlenfelder sind leer; die vorhandenen aktiven Design-Dateien wurden nicht verändert.
+
+**Abnahme:** gezielte Softwaretests einschließlich 24-Stunden-Fällen beider Solver, unabhängiger Exportprüfung, GUI-Eingaben und Rückwärtskompatibilität. Tatsächliche Testzahlen, Befehle und Dateihashes stehen im neuen Abschnitt der EU-Fallstudie und unter `docs/literatur/materialien/phase_a_20261114/manual_limits/`. Keine wissenschaftliche Jahresoptimierung.
+
+## GUI-Auftragsfortsetzung und Ergebnislisten (15.11.2026)
+
+Der Nutzer beauftragte, unlösbare S1-/S2-Fälle verständlich zu melden und anschließend die übrigen angeforderten Fälle weiter zu bearbeiten. Zusätzlich sollen berechnete Fälle aus den Dropdowns entfernt werden können, während sonstige Einstellungen erhalten bleiben. Umsetzung: fallgebundene Unlösbarkeitsnachweise, getrennte Bearbeitungs-/Erfolgszähler, ehrlicher Teilprüfstatus, dauerhaft geöffnete Ergebnisansicht sowie persistente Ausblendung mit Rückgängig-Funktion. Native Ergebnisdateien bleiben archiviert; der historische abgebrochene Auftrag wird nicht neu gerechnet oder nachträglich als vollständig gekennzeichnet.
+
+Akzeptanzprüfung: kurze synthetische Fälle mit HiGHS und Gurobi, Fortsetzung nach unlösbaren Fällen einschließlich weiterer Standorte, vollständig unlösbare Reihe, lösbare Variante trotz unlösbarer Basis, strikte Abgrenzung technischer Fehler, Hashschutz, gespeicherte S0-Navigation und Entfernen/Wiederherstellen der Dropdown-Auswahl bei gleichbleibenden Eingaben. Nachweise und tatsächliche Testzahlen stehen unter `docs/literatur/materialien/phase_a_20261114/gui_case_outcomes/verification.json`.
+
+Dieser Schritt erteilt keine Rechen- oder Parameterfreigabe. Kosten, Finanzierungswerte, Physik, Eingangszeitreihen, freigegebene Grenzen und Altmodell bleiben erhalten. Keine wissenschaftliche Jahresoptimierung; die offenen Standortnachweise und numerischen Forschungsentscheidungen bleiben offen.
+
+## Softwarediagnose der Dezember-Aufträge (06.12.2026)
+
+Auftrag: einmalige Bestandsaufnahme von vier laufenden und einer nach Windows-Neustart verwaisten Ausführung, belegte Status-/Protokoll-/Ladefehler korrigieren und mit gespeicherten Daten sowie kurzen synthetischen Fällen absichern. Keine neue Modellannahme oder wissenschaftliche Jahresrechnung. Die konkret gespeicherten Eingaben, Hashes und Aussagegrenzen stehen in der [EU-Fallstudie](fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md#auftragsdiagnose-20261206). Künftige Fälle erhalten Start-/Endereignisse und getrennte Solver-/Exportstatus; historische Dateien werden nicht umgeschrieben. Vorbereitete S2-/S3-Einzelwiederholungen reproduzieren die bisherigen Inputs vor dem Solver byteidentisch und bleiben ausdrücklich nicht gestartet. Änderungen, Abnahme und Aktivierungsgrenze: [GUI-Technik](gui/GUI_README.md#fallstatus-20261206).
+
+
+## Ausdrücklich freigegebener Huelva-A-Neustart (06.12.2026)
+
+Nach gesondertem Auftrag wurde der noch aktive Hamburger H₂-Auftrag gestoppt und ausschließlich Huelva A mit 1.500.000 kg/Jahr, unveränderten gespeicherten A-Vorgaben und Gurobi neu gestartet. Der frühere Huelva-Ergebnisstand ist aus der GUI-Auswahl entfernt, seine Originaldateien bleiben erhalten. Neuer Auftrag `20261206_164109UTC_cb20b91d477b`, S0–S3 nacheinander. Dies ist eine ausdrückliche Freigabe dieser konkreten Jahresrechnung, keine Freigabe weiterer Standorte, Nachfragewerte oder Parameteränderungen. Die zuvor vorbereitete Wiederholung aller fünf Dezember-Aufträge wurde nicht ausgeführt. Inputidentität, technische Abnahme und zeitlich begrenzter Startbefund stehen in der [EU-Fallstudie](fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md#huelva-neustart-20261206).

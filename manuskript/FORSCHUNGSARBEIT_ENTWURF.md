@@ -4,10 +4,12 @@
 
 **Stand: 4. Oktober 2026 · Schritt-25-Entwurf mit nachträglicher gemeinsamer Sensitivitätserweiterung.**
 
-Der Entwurf behandelt ausschließlich die aktuelle EU-Untersuchung. Die historische
+Die folgenden Ergebnisabschnitte behandeln die historische EU-Untersuchung für 2024. Die
 Namibia-Fallstudie bleibt Entwicklungs- und Validierungsreferenz. Er ist eine
 fachliche Schreibgrundlage; eine fachliche Prüfung und die Anpassung an
 die formalen Vorgaben der Hochschule stehen vor einer Einreichung noch aus.
+
+**Fortschreibung zur Standortuntersuchung (01.12.2026).** Ein gesonderter Hamburger Großanlagenfall verwendet Wetter und Preise von 2023, 100 MW feste PEM-Leistung und eine Lieferung von 10 Mio. kg H₂/Jahr. Unter den gewählten Ausbaugrenzen war S0 optimal. Für S1 und S2 reicht die anrechenbare Jahresstrommenge nicht aus. Auch S3 ohne Netzimport ist unlösbar. Im geplanten Block B mit 20 MW und 1 Mio. kg H₂/Jahr fehlen weiterhin lokale Flächenbudgets. Die Betreiberangabe von 1,60 ha bezieht sich auf das Baufeld des realen Hubs. Die Ergebnisreihen der nachfolgenden historischen Untersuchung haben eine eigene Datenbasis. [A+-Lauf mit Rechennachweis](../docs/fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md#a-plus-hamburg) · [Standortbefund und Quellen](../docs/fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md#block-b-hamburg)
 
 ## Kurzfassung
 

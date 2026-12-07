@@ -71,10 +71,28 @@ def select_battery_design(repo_root, site, enabled):
     if site.runner_kind != "eu":
         raise ValueError("Das Batteriepaket ist für die EU-Standorte festgelegt.")
     year = site.metadata.get("design", {}).get("time", {}).get("historical_year")
-    name = "h2_eu_case_studies_2023_battery_dynamic.json" if year == 2023 else "h2_eu_case_studies_battery_dynamic.json"
+    name = "h2_eu_case_studies_2023_land_battery_dynamic.json" if year == 2023 else "h2_eu_case_studies_battery_dynamic.json"
     path = Path(repo_root) / "input_data" / name
     if not path.is_file():
         raise ValueError("Das dokumentierte Batterieparameterpaket fehlt.")
+    base_design = json.loads(Path(site.design_path).read_text(encoding="utf-8-sig"))
+    battery_design = json.loads(path.read_text(encoding="utf-8-sig"))
+    common_active = any(design.get("common_land_use", {}).get("enabled")
+                        for design in (base_design, battery_design))
+    if common_active and base_design.get("common_land_use") != battery_design.get("common_land_use"):
+        raise ValueError("Batterie- und Basisdesign müssen denselben gemeinsamen Flächenvertrag enthalten.")
+    if base_design.get("common_plant_limits") != battery_design.get("common_plant_limits"):
+        raise ValueError("Batterie- und Basisdesign benötigen dieselben gemeinsamen Anlagengrenzen.")
+    base_sites, battery_sites = base_design["sites"], battery_design["sites"]
+    from h2_land_use import land_use_identity
+    for base_row in base_sites:
+        counterparts = [row for row in battery_sites if row["site_id"] == base_row["site_id"]]
+        if len(counterparts) != 1:
+            raise ValueError("Batterie- und Basisdesign benötigen dieselben Standorte.")
+        base_land, battery_land = base_row.get("land_use"), counterparts[0].get("land_use")
+        active = any(land_use_identity({"land_use": spec}) is not None for spec in (base_land, battery_land))
+        if (active or common_active) and base_land != battery_land:
+            raise ValueError("Batterie- und Basisdesign müssen dieselben freigegebenen Flächenbudgets und Leistungsgrenzen enthalten.")
     return path
 
 
@@ -82,7 +100,7 @@ def build_single_plan(repo_root, input_csv, scenarios=("reference", "red_monthly
                       solver="scipy-highs", *, site_id=None, design_json=None,
                       source_metadata=None, uniform_wacc_percent=None, uniform_wacc_source=None,
                       profile_id="D0", study_id="", model_python=None, can_run=True, source_note="",
-                      runner_kind=None) -> dict:
+                      runner_kind=None, annual_h2_delivery_kg=None, manual_limits=None) -> dict:
     if not can_run:
         raise ValueError("Dieser historische Fall ist nicht für neue Modellläufe freigegeben.")
     if solver not in ("scipy-highs", "gurobi", "auto"):
@@ -97,6 +115,10 @@ def build_single_plan(repo_root, input_csv, scenarios=("reference", "red_monthly
     if uniform is not None and not (uniform_wacc_source or "").strip():
         raise ValueError("Einheitlicher WACC benötigt die dokumentierte Quellenbeschreibung.")
     repo = Path(repo_root).resolve()
+    if annual_h2_delivery_kg is not None:
+        annual_h2_delivery_kg = numeric_value(annual_h2_delivery_kg)
+        if annual_h2_delivery_kg <= 0:
+            raise ValueError("Die H₂-Jahresliefermenge muss größer als null sein.")
     if not (repo / "run_h2_sensitivity.py").is_file():
         raise ValueError("Bestehender H2-Sensitivitätsrunner fehlt.")
     plan = {"schema_version": "1.0", "kind": "single", "repo_root": str(repo),
@@ -106,6 +128,8 @@ def build_single_plan(repo_root, input_csv, scenarios=("reference", "red_monthly
         "input": _source(input_csv, required=True), "source_metadata": _source(source_metadata),
         "design": _source(design_json), "uniform_wacc_fraction": uniform,
         "uniform_wacc_source": uniform_wacc_source, "source_note": str(source_note), "variants": [],
+        "annual_h2_delivery_kg": annual_h2_delivery_kg,
+        "manual_limits": json.loads(json.dumps(manual_limits, allow_nan=False)),
         "optimization_count": len(scenario_ids), "code_sha256": {
             path.name: sha256(path) for path in sorted(repo.glob("*.py"))}}
     metadata = json.loads(Path(source_metadata).read_text(encoding="utf-8-sig")) if source_metadata else {}
@@ -117,6 +141,10 @@ def build_single_plan(repo_root, input_csv, scenarios=("reference", "red_monthly
         raise ValueError("EU-Läufe benötigen Standortdesign und SHA-gebundenen Inputquellenvertrag.")
     receipt = preflight_plan(plan)
     plan["input_context"] = receipt["input_context"]
+    if manual_limits is not None:
+        plan["effective_land_use"] = receipt["land_use"]
+    if receipt.get("annual_demand_selection") is not None:
+        plan["annual_demand_selection"] = receipt["annual_demand_selection"]
     plan["expected_hours"] = receipt["expected_hours"]
     plan["parameter_units"] = receipt["parameter_units"]
     plan["total_runs"] = plan["optimization_count"]
@@ -154,12 +182,36 @@ def build_sensitivity_plan(repo_root, input_csv, scenarios=("reference", "red_mo
     return plan
 
 
+def _validate_shared_comparison(children):
+    manual = [row for row in children if row.get("manual_limits") is not None]
+    if not manual:
+        return
+    if len(manual) != len(children):
+        raise ValueError("Ein gemeinsamer Auftrag darf freie und manuell begrenzte Auslegung nicht mischen.")
+    reference = manual[0]
+    for row in manual:
+        if (row["manual_limits"] != reference["manual_limits"]
+                or row.get("annual_h2_delivery_kg") != reference.get("annual_h2_delivery_kg")
+                or row.get("annual_h2_delivery_kg") is None):
+            raise ValueError("Gemeinsame Grenzen, PEM-Leistung, Jahresmenge und Sensitivitätsstufen müssen identisch sein.")
+    signatures = {}
+    for row in manual:
+        signatures.setdefault(row["site_id"], set()).add((row["profile_id"], row["solver"], tuple(row["scenarios"]),
+            json.dumps(row.get("variants", []), sort_keys=True)))
+    if len({frozenset(value) for value in signatures.values()}) > 1:
+        raise ValueError("Beide Standorte benötigen dieselben Profile, Szenarien und Solverauswahl.")
+
+
 def combine_plans(plans: Iterable[dict]) -> dict:
     children = list(plans)
     if not children:
         raise ValueError("Keine Läufe ausgewählt.")
+    _validate_shared_comparison(children)
     identities = {(item["study_id"], item["site_id"], item["profile_id"], item["solver"],
                    item["kind"], tuple(item["scenarios"]),
+                   item.get("annual_h2_delivery_kg"), (item.get("input") or {}).get("sha256"),
+                   (item.get("design") or {}).get("sha256"),
+                   json.dumps(item.get("manual_limits"), sort_keys=True),
                    json.dumps(item.get("variants", []), sort_keys=True)) for item in children}
     if len(identities) != len(children):
         raise ValueError("Doppelte Studie-/Standort-/Nachfrageprofil-/Solverkonfigurationen.")
@@ -172,7 +224,7 @@ def combine_plans(plans: Iterable[dict]) -> dict:
 
 
 def build_plan(registry, study_id, site_id, profiles, scenarios, solver="scipy-highs",
-               sensitivityspecs=None, model_python=None) -> dict:
+               sensitivityspecs=None, model_python=None, annual_h2_delivery_kg=None) -> dict:
     site = registry.get_site(study_id, site_id)
     if not site.can_run:
         raise ValueError(site.run_limitation or "Historische Fallstudie nicht erneut ausführbar.")
@@ -183,6 +235,7 @@ def build_plan(registry, study_id, site_id, profiles, scenarios, solver="scipy-h
         reference = site.profiles[profile]
         uniform = site.uniform_wacc or {}
         options = {"site_id": site.site_id, "design_json": site.design_path,
+            "annual_h2_delivery_kg": annual_h2_delivery_kg,
             "source_metadata": reference.metadata_path, "profile_id": profile, "study_id": study_id,
             "model_python": model_python, "can_run": site.can_run, "runner_kind": site.runner_kind,
             "uniform_wacc_percent": uniform.get("value") * 100 if uniform else None,
@@ -206,8 +259,9 @@ def case_table_rows(plan: dict) -> list[dict]:
 
 def preflight_plan(plan: dict) -> dict:
     if plan.get("kind") == "combined":
+        _validate_shared_comparison(plan["plans"])
         return {"ok": True, "children": [preflight_plan(item) for item in plan["plans"]]}
-    for key in ("input", "source_metadata", "design"):
+    for key in ("input", "source_metadata", "design", "manual_limits_file"):
         receipt = plan.get(key)
         if receipt and sha256(receipt["path"]) != receipt["sha256"]:
             raise ValueError("Quelle wurde seit Auswahl verändert: " + key)
@@ -215,6 +269,10 @@ def preflight_plan(plan: dict) -> dict:
     if current != plan["code_sha256"]:
         raise ValueError("Modellcode wurde seit Konfiguration verändert; Plan neu erstellen.")
     receipt = _core_request(plan["repo_root"], plan["model_python"], "preflight", plan)
+    if plan.get("manual_limits_file") and json.loads(Path(plan["manual_limits_file"]["path"]).read_text(encoding="utf-8")) != plan.get("manual_limits"):
+        raise ValueError("Gesicherte und geplante Anlagengrenzen widersprechen sich.")
+    if plan.get("effective_land_use") is not None and plan["effective_land_use"] != receipt["land_use"]:
+        raise ValueError("Effektive Anlagengrenzen änderten sich nach der Vorprüfung.")
     if plan["solver"] == "gurobi":
         probe = probe_solvers(plan["repo_root"], plan["model_python"], annual_hours=receipt["expected_hours"])
         if not probe["solvers"]["gurobi"]["available"]:
@@ -250,16 +308,19 @@ def _native_action(action: str, repo_root: str, payload: dict) -> dict:
     import pandas as pd
     from config_h2 import DEFAULT_CONFIG, Scenario, with_uniform_real_wacc
     from h2_input_data import validate_hourly_input
-    from h2_sensitivity_overrides import apply_sensitivity_override
+    from h2_sensitivity_overrides import (annual_demand_selection, demand_selection_override,
+                                          apply_hourly_demand_multiplier)
     from eu_site_configuration import load_eu_site_configuration
     from run_single_site_h2 import _load_emission_factor_metadata, _require_eu_input_context_matches
     for scenario in payload["scenarios"]:
         Scenario(scenario)
+    if payload.get("manual_limits") is not None and not payload.get("native_eu_site"):
+        raise ValueError("Gemeinsame manuelle Grenzen sind für Hamburg und Huelva vorgesehen.")
     config = DEFAULT_CONFIG
     frame = pd.read_csv(payload["input"]["path"], dtype=str, keep_default_na=False)
     selected = None
     if payload.get("native_eu_site"):
-        selected = load_eu_site_configuration(payload["native_eu_site"], design_path=payload["design"]["path"])
+        selected = load_eu_site_configuration(payload["native_eu_site"], design_path=payload["design"]["path"], manual_limits=payload.get("manual_limits"))
         config = selected.config
     if payload.get("uniform_wacc_fraction") is not None:
         config = with_uniform_real_wacc(config, payload["uniform_wacc_fraction"], source=payload["uniform_wacc_source"])
@@ -269,10 +330,20 @@ def _native_action(action: str, repo_root: str, payload: dict) -> dict:
         _require_eu_input_context_matches(frame, selected.metadata)
         frame.attrs["eu_site_configuration"] = selected.metadata
     validated = validate_hourly_input(frame, require_separate_emission_factors=bool(selected))
+    reference = annual_demand_selection(validated, config, config.study.h2_demand_kg_per_year)["reference_annual_kg"]
+    selection = None
+    if payload.get("annual_h2_delivery_kg") is not None:
+        if validated.attrs.get("sensitivity_provenance"):
+            raise ValueError("Eine neue Jahresmenge benötigt das Originalprofil, keine bereits skalierte Fall-CSV.")
+        selection = annual_demand_selection(validated, config, payload["annual_h2_delivery_kg"])
+        config, validated = apply_hourly_demand_multiplier(config, validated, demand_selection_override(selection))
+    if "annual_demand_selection" in payload and payload["annual_demand_selection"] != selection:
+        raise ValueError("Gespeicherte Jahresmengenauswahl und Originalprofil stimmen nicht überein.")
     for row in payload.get("variants", []):
         if row["parameter"] not in sensitivity.SUPPORTED_PARAMETERS or row["parameter"] == "baseline":
             raise ValueError("Sensitivitätsparameter ist nicht im vorhandenen Runner implementiert.")
-        apply_sensitivity_override(config, {key: row[key] for key in ("parameter", "value", "source", "note")})
+        sensitivity._apply_case(sensitivity.SensitivityCase("preflight", row["parameter"], "test", "Vorprüfung",
+            row["value"], "-", row["source"], row["note"]), config, validated)
     if payload.get("variants"):
         import tempfile
         payload = {**payload, "parameter_units": sensitivity.PARAMETER_UNITS}
@@ -281,10 +352,13 @@ def _native_action(action: str, repo_root: str, payload: dict) -> dict:
             pd.DataFrame(case_table_rows(payload)).to_csv(table, index=False)
             sensitivity.load_sensitivity_cases(table)
     context = dict(validated.attrs.get("declared_input_context", {}))
-    context.update(annual_h2_requested_kg=float(pd.to_numeric(validated["h2_demand"]).sum()),
+    context.update(annual_h2_requested_kg=selection["requested_annual_kg"] if selection else reference,
+        reference_annual_h2_kg=reference, base_h2_demand_multiplier=selection["multiplier"] if selection else 1.0,
         annual_active_delivery_hours=int((pd.to_numeric(validated["h2_demand"]) > 0).sum()),
         temporal_correlation_timezone=config.study.temporal_correlation_timezone)
     return {"ok": True, "input_context": context, "expected_hours": len(validated),
+            "land_use": config.land_use.metadata(),
+            "annual_demand_selection": selection,
             "parameter_units": sensitivity.PARAMETER_UNITS,
             "dynamic_source_files": {**frame.attrs.get("dynamic_emission_binding", {}).get("bound_files", {}), **frame.attrs.get("local_input_binding", {})}}
 

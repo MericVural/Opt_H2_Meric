@@ -49,16 +49,18 @@ def test_requirement04_and05_solver_and_scenarios_forwarded(tiny_input):
 
 def test_requirement06_demand_profile_selected_from_registry():
     reg=load_registry(ROOT)
-    plan=adapter.build_plan(reg,'eu_2024','hamburg_moorburg',['D1','D2'],['reference'],'scipy-highs',model_python=PYTHON)
+    plan=adapter.build_plan(reg,'eu_2023','hamburg_moorburg',['D1','D2'],['reference'],'scipy-highs',model_python=PYTHON)
     assert [p['profile_id'] for p in plan['plans']]==['D1','D2']
     assert all(p['native_eu_site']=='hamburg_moorburg' for p in plan['plans'])
     assert 'D1' in plan['plans'][0]['input']['path'] and 'D2' in plan['plans'][1]['input']['path']
     assert plan['optimization_count']==2
     for item in plan['plans']:
-        assert item['expected_hours']==8784
+        assert item['expected_hours']==8760
         assert item['input_context']['annual_h2_requested_kg']==pytest.approx(3650000)
     with pytest.raises(ValueError,match='Nachfrageprofil'):
         adapter.build_plan(reg,'namibia','namibia',['D2'],['reference'],'scipy-highs',model_python=PYTHON)
+    with pytest.raises(ValueError,match='Historischer 2024'):
+        adapter.build_plan(reg,'eu_2024','hamburg_moorburg',['D1'],['reference'],'scipy-highs',model_python=PYTHON)
 
 @pytest.mark.parametrize('value', ['3.30','3,30','3,30 %',3.3])
 def test_requirement07_wacc_percent_to_fraction(value):
@@ -178,7 +180,8 @@ def test_frozen_input_corruption_becomes_failed_job_not_success(tiny_input,tmp_p
     assert status['state']=='failed'
     assert status['completed_cases']==0
     assert 'Gefrorene Eingabe' in status['error']
-    assert status['validation_status']=='failed'
+    assert status['validation_status']=='not_run'
+    assert status['failure_stage']=='preflight'
     assert not list((job/'runs').glob('**/summary.csv'))
 
 def test_tampered_plan_receipt_persists_failed_status_before_solver(tiny_input,tmp_path,monkeypatch):
@@ -189,7 +192,8 @@ def test_tampered_plan_receipt_persists_failed_status_before_solver(tiny_input,t
     def prohibited(*args,**kwargs):raise AssertionError('Corrupt plan must not start a solver')
     monkeypatch.setattr(subprocess,'Popen',prohibited)
     status=run_job(job)
-    assert status['state']=='failed' and status['validation_status']=='failed'
+    assert status['state']=='failed' and status['validation_status']=='not_run'
+    assert status['failure_stage']=='preflight'
     assert status['completed_cases']==0 and 'GUI-Plan' in status['error']
     persisted=json.loads((job/'status.json').read_text(encoding='utf-8'))
     assert persisted['state']=='failed'
@@ -232,5 +236,6 @@ def test_frozen_GUI_worker_corruption_rejected_before_solver(tiny_input,tmp_path
     monkeypatch.setattr(subprocess,'Popen',prohibited)
     status=run_job(job)
     assert status['state']=='failed' and status['completed_cases']==0
-    assert status['validation_status']=='failed'
+    assert status['validation_status']=='not_run'
+    assert status['failure_stage']=='preflight'
     assert 'Gefrorene Eingabe' in status['error']

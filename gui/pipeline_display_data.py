@@ -33,6 +33,7 @@ _EVIDENCE_BINDINGS = {
 _PARAMETER_NAMES = {
     'h2_eu_case_studies.json','h2_eu_case_studies_dynamic.json',
     'h2_eu_case_studies_2023_dynamic.json','h2_eu_case_studies_2023_battery_dynamic.json',
+    'h2_eu_case_studies_2023_land_dynamic.json','h2_eu_case_studies_2023_land_battery_dynamic.json',
     'h2_eu_case_studies_battery_dynamic.json','h2_battery_cost_basis.json',
     'h2_country_factors.json','h2_eu_static_factors.json',
     'gpp_2025_country_pages_numeric.json','technology_costs.xlsx',

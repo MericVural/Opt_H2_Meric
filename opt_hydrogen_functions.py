@@ -54,9 +54,16 @@ RED_TEMPORAL_SCENARIOS: Final[frozenset[Scenario]] = frozenset(
 class HydrogenOptimizationError(RuntimeError):
     """Basisklasse für verständliche Fehler des H2-Optimierungskerns."""
 
+    def __init__(self, message, *, solver_status=None):
+        super().__init__(message)
+        self.solver_status = solver_status
+
 
 class HydrogenModelInfeasibleError(HydrogenOptimizationError):
     """Das H2-Modell kann die Nachfrage unter den Vorgaben nicht decken."""
+
+    def __init__(self, message):
+        super().__init__(message, solver_status="infeasible")
 
 
 @dataclass(frozen=True, slots=True)
@@ -141,6 +148,7 @@ def optimize_hydrogen_system(
     solver_backend: str = "auto",
     require_separate_emission_factors: bool = False,
     emissions_reporting: str = COMPLETE_EMISSIONS_REPORTING,
+    solver_result_callback=None,
 ) -> HydrogenOptimizationResult:
     """Dimensioniere und betreibe das H2-System kostenminimal.
 
@@ -186,6 +194,7 @@ def optimize_hydrogen_system(
             config=config,
             grid_import_allowed=grid_import_allowed,
             solver_output=solver_output,
+            solver_result_callback=solver_result_callback,
         )
 
     technology = config.technologies
@@ -205,9 +214,20 @@ def optimize_hydrogen_system(
 
     pv_capacity_mw = model.addVar(lb=0.0, name="pv_capacity_mw")
     wind_capacity_mw = model.addVar(lb=0.0, name="wind_capacity_mw")
+    for name, variable in (("pv", pv_capacity_mw), ("wind", wind_capacity_mw)):
+        budget = getattr(config.land_use, name)
+        maximum = getattr(config.land_use, f"max_{name}_capacity_mw")
+        if maximum is not None:
+            model.addConstr(variable <= maximum, name=f"{name}_capacity_limit_mw")
+        if budget.enabled:
+            model.addConstr(variable * budget.specific_area_ha_per_mw <= budget.available_area_ha,
+                            name=f"{name}_land_area_ha")
     electrolyzer_capacity_mw = model.addVar(
         lb=0.0, name="electrolyzer_capacity_mw"
     )
+    if config.land_use.fixed_pem_capacity_mw is not None:
+        model.addConstr(electrolyzer_capacity_mw == config.land_use.fixed_pem_capacity_mw,
+                        name="fixed_pem_capacity_mw")
     compressor_capacity_mw = model.addVar(
         lb=0.0, name="compressor_capacity_mw"
     )
@@ -376,6 +396,7 @@ def optimize_hydrogen_system(
                 config=config,
                 grid_import_allowed=grid_import_allowed,
                 solver_output=solver_output,
+                solver_result_callback=solver_result_callback,
             )
         raise HydrogenOptimizationError(f"Gurobi konnte das Modell nicht lösen: {exc}") from exc
 
@@ -385,16 +406,29 @@ def optimize_hydrogen_system(
     if model.Status == GRB.INFEASIBLE:
         raise HydrogenModelInfeasibleError(
             "Das H2-Modell ist nicht lösbar. Prüfe erneuerbare Verfügbarkeit, "
-            "Netzfreigabe und H2-Nachfrage."
+            "Netzfreigabe, aktive Flächenbudgets und H2-Nachfrage. Eine einzelne Ursache ist damit nicht nachgewiesen."
         )
     if model.Status == GRB.UNBOUNDED:
-        raise HydrogenOptimizationError("Das H2-Modell ist unbeschränkt.")
+        raise HydrogenOptimizationError("Das H2-Modell ist unbeschränkt.", solver_status="unbounded")
     if model.Status != GRB.OPTIMAL:
         raise HydrogenOptimizationError(
-            f"Gurobi beendete den Modelllauf mit Status {model.Status}."
+            f"Gurobi beendete den Modelllauf mit Status {model.Status}.",
+            solver_status={GRB.TIME_LIMIT: "time_limit", GRB.INTERRUPTED: "interrupted",
+                           GRB.SUBOPTIMAL: "suboptimal", GRB.INF_OR_UNBD: "infeasible_or_unbounded"}
+                          .get(model.Status, "solver_error"),
         )
 
     optimality_gap_fraction = float(model.MIPGap) if bool(model.IsMIP) else 0.0
+    if solver_result_callback is not None:
+        solver_result_callback({
+            "solver_status": "optimal", "solver_name": "gurobi",
+            "solver_runtime_seconds": float(model.Runtime),
+            "objective_eur_per_year": float(model.ObjVal),
+            "objective_bound_eur_per_year": float(model.ObjBound),
+            "optimality_gap_fraction": optimality_gap_fraction,
+            "raw_solution": {"variable_names": [v.VarName for v in model.getVars()],
+                             "values": [float(v.X) for v in model.getVars()]},
+        })
 
     annual_h2_delivered_kg = float(h2_demand.sum() * annualization_factor)
     annual_h2_produced_kg = float(
@@ -578,6 +612,7 @@ def _optimize_hydrogen_system_scipy(
     config: ModelConfig,
     grid_import_allowed: bool,
     solver_output: bool,
+    solver_result_callback=None,
 ) -> HydrogenOptimizationResult:
     """Löse dasselbe kontinuierliche LP mit SciPy/HiGHS.
 
@@ -701,6 +736,17 @@ def _optimize_hydrogen_system_scipy(
             equality_columns.append(column)
             equality_values.append(value)
         equality_rhs.append(rhs)
+
+    for name, column in (("pv", pv_capacity_index), ("wind", wind_capacity_index)):
+        budget = getattr(config.land_use, name)
+        maximum = getattr(config.land_use, f"max_{name}_capacity_mw")
+        if maximum is not None:
+            add_inequality(((column, 1.0),), maximum)
+        if budget.enabled:
+            add_inequality(((column, budget.specific_area_ha_per_mw),), budget.available_area_ha)
+
+    if config.land_use.fixed_pem_capacity_mw is not None:
+        add_equality(((electrolyzer_capacity_index, 1.0),), config.land_use.fixed_pem_capacity_mw)
 
     battery = None
     battery_bounds = {}
@@ -888,13 +934,26 @@ def _optimize_hydrogen_system_scipy(
     runtime_seconds = perf_counter() - start_time
     if solution.status == 2:
         raise HydrogenModelInfeasibleError(
-            "Das H2-Modell ist nicht lösbar. Prüfe erneuerbare Verfügbarkeit, Netzfreigabe und H2-Nachfrage."
+            "Das H2-Modell ist nicht lösbar. Prüfe erneuerbare Verfügbarkeit, Netzfreigabe, aktive Flächenbudgets und H2-Nachfrage. Eine einzelne Ursache ist damit nicht nachgewiesen."
         )
     if not solution.success or solution.x is None:
         raise HydrogenOptimizationError(
-            f"SciPy/HiGHS beendete den Modelllauf mit Status {solution.status}: {solution.message}"
+            f"SciPy/HiGHS beendete den Modelllauf mit Status {solution.status}: {solution.message}",
+            solver_status=("time_limit" if solution.status == 1 and "time limit" in str(solution.message).lower()
+                           else "limit_reached" if solution.status == 1
+                           else "unbounded" if solution.status == 3 else "solver_error"),
         )
 
+    if solver_result_callback is not None:
+        solver_result_callback({
+            "solver_status": "optimal", "solver_name": "scipy_highs_milp" if battery else "scipy_highs",
+            "solver_runtime_seconds": float(runtime_seconds),
+            "objective_eur_per_year": float(solution.fun),
+            "objective_bound_eur_per_year": float(solution.mip_dual_bound) if battery else float(solution.fun),
+            "optimality_gap_fraction": float(solution.mip_gap) if battery else 0.0,
+            "raw_solution": {"values": solution.x.tolist(), "status": int(solution.status),
+                             "message": str(solution.message), "variable_order": "archived_scipy_model_vector"},
+        })
     values = solution.x
     capacities = {
         "pv_capacity_mw": _clean_number(values[pv_capacity_index]),
@@ -1388,8 +1447,15 @@ def _add_regulatory_emission_columns(
     result["regulatory_emissions_kg_co2e"] = (
         regulatory_non_renewable * regulatory_factor
     )
-    numeric_columns = result.select_dtypes(include=[np.number]).columns
-    result[numeric_columns] = result[numeric_columns].map(_clean_number)
+    emission_columns = [
+        "regulatory_non_renewable_electricity_mwh",
+        "regulatory_renewable_electricity_mwh",
+        "regulatory_emissions_kg_co2e",
+    ]
+    if "operational_grid_emissions_kg_co2e" in result:
+        emission_columns.append("operational_grid_emissions_kg_co2e")
+    # Keep the battery inventory and its completeness flags on the same precision.
+    result[emission_columns] = result[emission_columns].map(_clean_number)
     return result
 
 

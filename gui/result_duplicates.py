@@ -341,12 +341,16 @@ def _physical_groups(rows: list[dict[str, Any]], evidence: _Evidence, *, variant
     return list(grouped.values())
 
 
-def _group_key(rows: list[dict[str, Any]], evidence: _Evidence) -> tuple[str, str]:
+def _group_key(rows: list[dict[str, Any]], evidence: _Evidence) -> tuple[str, ...]:
+    # A named experiment stays selectable by submission, including exact repeats.
+    named_jobs = sorted({row["gui_job_id"] for row in rows if row.get("gui_run_name") and row.get("gui_job_id")})
     signatures = {evidence.fingerprint(row, evidence.result_path(row)) for row in rows}
     if len(signatures) == 1 and None not in signatures:
-        return "semantic", next(iter(signatures))
+        return "semantic", next(iter(signatures)), *named_jobs
     path = evidence.result_path(rows[0])
-    return ("physical", _digest((str(path), _physical_identity(rows[0])))) if path is not None else ("missing", _digest(rows[0]))
+    if path is not None:
+        return "physical", _digest((str(path), _physical_identity(rows[0]))), *named_jobs
+    return "missing", _digest(rows[0]), *named_jobs
 
 
 def _source_identity(row: dict[str, Any], evidence: _Evidence) -> tuple:
@@ -361,6 +365,10 @@ def _source_identity(row: dict[str, Any], evidence: _Evidence) -> tuple:
 def _make_row(rows: list[dict[str, Any]], analysis_id: str, evidence: _Evidence) -> dict[str, Any]:
     representative = max(rows, key=evidence.rank)
     output = dict(representative)
+    if not output.get("gui_run_name"):
+        named = next((row for row in rows if row.get("gui_run_name")), None)
+        if named is not None:
+            output["gui_run_name"], output["gui_job_id"] = named["gui_run_name"], named["gui_job_id"]
     copies = sorted((evidence.provenance(row) for row in rows), key=_canonical)
     output.update(
         __analysis_id=analysis_id,

@@ -39,13 +39,19 @@ def test_condensed_actual_case_receives_solver_fields_preserving_values(registry
 
 
 def test_all_registered_tables_receive_exact_native_solver_identity(registry):
+    checked_rows = 0
     for study, site in [("eu_2024", "hamburg_moorburg"), ("eu_2024", "huelva_la_rabida"), ("namibia", "namibia")]:
         for table in [load_registered_results(registry, study, site), load_sensitivity_comparisons(registry, study, site)]:
+            # Retired/empty collections legitimately contain no result fields.
+            if table.empty:
+                continue
             assert table.solver_name.notna().all()
             for _, row in table.iterrows():
                 source = pd.read_csv(Path(row["__result_directory"]) / "summary.csv").iloc[0]
                 assert row.solver_name == source.solver_name
                 assert row.lcoh_eur_per_kg_h2 == source.lcoh_eur_per_kg_h2
+                checked_rows += 1
+    assert checked_rows > 0
 
 
 def test_missing_json_solver_fallback_and_no_invented_temporal_flag(tmp_path):

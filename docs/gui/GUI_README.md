@@ -1,5 +1,19 @@
 # Lokale H₂-Forschungswerkstatt
 
+**4. Dezember 2026** · Unter **Neu berechnen** können Sie vor dem Start einen
+eigenen Laufnamen eingeben. In der Ergebnisauswahl steht er vor der
+H₂-Jahresmenge, dem Lieferprofil, den Szenarien, dem Solver und dem
+Berechnungsdatum (UTC). Bei unbenannten Läufen steht die Jahresmenge zuerst.
+[Bedienung](GUI_BEDIENUNGSANLEITUNG.md#lesbare-ergebnisauswahl-03112026).
+
+**Neu, 02.11.2026:** Unter **Analyse → Neu berechnen** kann die
+**Gewünschte H₂-Jahresliefermenge [kg/Jahr]** vor einer normalen Rechnung frei
+eingetragen werden. Vorgabe ist die geprüfte Originalmenge des Standort-/Profilfalls.
+Eine Sensitivitätsanalyse ist dafür nicht erforderlich. Die Startübersicht zeigt
+Menge und Faktor; Ergebnisse zeigen Lieferauftrag, erfüllte Menge und optimierte
+Anlage. [Bedienung](GUI_BEDIENUNGSANLEITUNG.md#freie-jahresmenge-vor-dem-start-02112026)
+und [technische Abnahme](GUI_JAHRESMENGE_ABNAHME.md).
+
 **2023-Umstellung vom 25.10.2026:** Die aktuelle EU-Studie verwendet jetzt die vom Nutzer bereitgestellten lokalen Wetter-, Preis- und Electricity-Maps-Dateien für 2023. Sechs D0/D1/D2-Eingaben mit je 8.760 Stunden sind aktiv; 2024 bleibt historisch und Namibia erhalten. Die 24 deutschen Provider-Schätzstunden wurden ausdrücklich unverändert freigegeben und bleiben gekennzeichnet. Technikpreise: EUR2023; WACC: weiterhin belegter 2021-Proxy; optionale Batterie: weiterhin vorläufig EUR2025. Die beigefügte Quellenübersicht und lokalen Belege tragen keine vollständige WACC-/Batterieharmonisierung auf 2023. **243 Tests bestanden**, GUI-Standard und Schätzstatus geprüft; keine neuen 2023-Jahresoptimierungen. [Umstellung, Quellen und Grenzen](../DYNAMISCHE_EMISSIONEN.md#modelljahr-2023).
 
 
@@ -13,7 +27,7 @@
 
 
 
-Die umfassende interaktive Quellen-/Rechenpipeline ist dadurch noch nicht umgesetzt. Der bisherige U2-Bedienablauf bleibt der Einstieg.
+Die interaktive Quellen- und Rechenpipeline ist unter **Analyse** und **Quellen** über den Schalter **Interaktive wissenschaftliche Pipeline** erreichbar. [Funktionsumfang und Prüfstand](GUI_PIPELINE_ABNAHME.md)
 
 
 
@@ -355,3 +369,95 @@ Lesbare physische CSV-Ansichten vorhandener Anbieter-Rohdaten können nun direkt
 
 Die vorhandene physische Dateisammlung hat zusätzlich eine achtteilige Navigation: [Dateien öffnen](../../Pipeline_Dateien/START_HIER.html), [fehlende Originale](../../Pipeline_Dateien/Acht_Schritte/FEHLENDE_ORIGINALE.md). Die bisherigen zwölf Dateiablagen sind erhalten; keine Originaldatei wurde verschoben. Fachliche Aussagen und Entscheidungen zu Emissionen bleiben ausschließlich in DYNAMISCHE_EMISSIONEN.md; dieser Abschnitt beschreibt nur die Leserführung. Keine neuen externen Quellen, wissenschaftlichen Annahmen, Parameter oder Modellrechnungen.
 
+
+
+## Ergebnisansicht Flächen — Phase A, 13.11.2026
+
+Unter **Analyse → gespeichertes Ergebnis → Flächen** und im vorhandenen **Vergleich → EU-Standorte bei gleicher Aufgabe → Flächen** stehen PV und Windpark in getrennten Diagrammen. Budget und genutzte Fläche werden in ha gezeigt, einschließlich Auslastung und Bindungskennzeichen. Die Tabelle enthält Leistung, Restfläche und Status. CSV-/Diagrammexport verwendet die ausgewählten gespeicherten Fälle. Künstliche Prüfwerte sind als solche gekennzeichnet; deaktivierte oder nicht dokumentierte Flächen werden nicht als null dargestellt.
+
+Die Auswahl oder das Öffnen der Grafik startet keine Optimierung. Historische Läufe werden nicht mit heutigen Flächenannahmen nachträglich bewertet. Die aktive Konfiguration bleibt EU2023; ältere Beschreibungen von EU2024 sind historische Entwicklungsstände. Die beiden aktuellen Designs enthalten deaktivierte Standortbudgets und leere Werte. Eine Aktivierung erfordert eine ausdrücklich genehmigte Standortkonfiguration mit vollständigem Quellen-/Freigabevertrag; es gibt keinen voreingestellten Flächenwert. Die Erweiterung vom 14.11.2026 ergänzt ausdrücklich manuelle, als standardisierte Szenarioannahmen gekennzeichnete GUI-Eingaben; sie ersetzt keinen lokalen Verfügbarkeitsnachweis.
+
+Aktive Budgets gehören zur Vergleichsidentität und werden mit dem Auftrag eingefroren. Meldet der Solver Unlösbarkeit, zeigt der Auftrag einen Fehler mit einem gesonderten Infeasibilitätsnachweis; dieser weist keine isolierte Ursache nach. Kostenparameter, Batterie und die bisherigen Grafik-/Exportpfade bleiben erhalten. Ein bereits laufender Server lädt wegen `fileWatcherType=none` neue Pythonmodule erst nach einem gezielten Neustart. Es wurde im Rahmen dieser Erweiterung kein laufender GUI-Server beendet oder wissenschaftlicher Auftrag gestartet.
+
+
+**Quellenbindung korrigiert, 14.11.2026:** Die ursprünglichen Designs `h2_eu_case_studies_2023_dynamic.json` und `h2_eu_case_studies_2023_battery_dynamic.json` bleiben byteidentisch zum Vorzustand. Insbesondere ist das erste Design Bestandteil der SHA-gebundenen Aufbereitung der vorhandenen 2023-Inputs. Phase A verwendet deshalb neue Versionen `h2_eu_case_studies_2023_land_dynamic.json` und `h2_eu_case_studies_2023_land_battery_dynamic.json` (jeweils in `input_data/`). CLI-Standard, aktive EU2023-Registry und Batterieauswahl wählen diese Versionen; ihre Metadaten nennen Originalpfad und Originalhash. Eingabe-CSV, Aufbereitungsbericht und Quellenvalidator werden nicht geändert. Alle bisherigen Zahlen bleiben identisch; ergänzt sind ausschließlich deaktivierte Flächenverträge und Versionsherkunft.
+
+
+**Abschlussprüfung 14.11.2026:** 417 Tests im installierten Modell bestanden (0 Fehler/0 übersprungen); isolierte Streamlit-Flächenansicht zusätzlich bestanden. Nur künstliche Solverfälle und reale Quellenvorprüfungen, keine wissenschaftliche Jahresoptimierung. Dateiliste und Grenzen stehen in der EU-Fallstudie, Abschnitt „Technischer Abschluss Phase A“; technische Belege unter `docs/literatur/materialien/phase_a_20261114/`.
+
+**Altmodell weiterhin separat aufrufbar:** `C:\Forschungsarbeit\Opt_H2_Meric-h2\H2-Altmodell starten.cmd` startet die geprüfte Kopie `C:\Forschungsarbeit\H2_Altmodell_20261112` auf `http://127.0.0.1:8511/`. Der bisherige Startweg auf Port 8510 bleibt für die Entwicklung. Die Kopie enthält den gesicherten Modell-/GUI-Code vor Phase A, eigene Eingaben und eigene Ergebnisordner; zukünftige Phase-A-Änderungen werden dort nicht eingespielt. Vollständige Hash-/Herkunftsliste: `_version_control/snapshot_manifest.json` in der Kopie. Die GUI-Umgebung ist kopiert, nutzt aber weiterhin die bestehende gemeinsame Conda-Umgebung `h2-model`.
+
+
+## Gemeinsame Anlagengrenzen und feste PEM-Leistung — 15.11.2026
+
+1. Unter **Analyse** oder **Sensitivitätsanalyse → Neu berechnen** die gewünschten EU-Standorte auswählen. Für den direkten Vergleich Hamburg und Huelva gemeinsam markieren; Lieferprofile und Stromregeln gelten gemeinsam.
+2. Im Bereich **Anlagen- und Flächenbegrenzungen** den Modus **Gemeinsame Grenzen mit fester PEM-Leistung** wählen. Der bisherige kostenoptimale Modus bleibt verfügbar.
+3. Für PV und Wind die Flächen- und Leistungsgrenze jeweils separat einschalten und selbst Werte eingeben. Flächen erfordern einen positiven spezifischen Flächenbedarf. Alle neuen Zahlenfelder starten leer; null MW/ha sperrt den entsprechenden Ausbau tatsächlich.
+4. Die **fest installierte PEM-Leistung [MW]** eingeben. Sie bleibt über alle Nachfragevarianten identisch und trägt vollständig ihre jährliche CAPEX-Annuität und fixen OPEX. Der stündliche Betrieb bleibt variabel.
+5. Das Vergleichsszenario benennen/begründen. Bei zwei aktiven Flächenbudgets ausdrücklich getrennte Flächen oder eine begründete gemeinsame Nutzung wählen. Manuelle Szenarioflächen sind keine lokal nachgewiesenen Flächen.
+6. Eine **gemeinsame H₂-Jahresliefermenge** eintragen. Bei der Mengenanalyse beziehen sich die ausgewählten Prozentstufen auf diese Basis. Die GUI zeigt alle Vorgaben, effektive EE-Leistungsobergrenzen und Fallzahl vor dem Start. Ungültige oder widersprüchliche Eingaben sperren den Start.
+7. Erst **Untersuchung jetzt berechnen** startet einen wissenschaftlichen Auftrag. Die Softwareabnahme selbst hat keine wissenschaftlichen Jahresoptimierungen ausgeführt und keine konkreten Vorgaben aktiviert.
+
+Der gespeicherte Hamburger A+-Auftrag illustriert den Status `completed_with_infeasible`. Alle vier Stromregeln wurden bearbeitet. Nur S0 besitzt eine Ergebnistabelle, die drei anderen Fälle jeweils einen nativen Nachweis der Unlösbarkeit. Ein manuell beschrifteter Auftrag liefert keine örtliche Flächenfreigabe für Block B. [Lauf und Prüfstatus](../fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md#a-plus-hamburg) · [Hamburger Flächennachweise](../fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md#block-b-hamburg)
+
+Unter gespeicherten Ergebnissen zeigt **Anlagengrenzen** die Vorgaben, tatsächlich installierten Leistungen, Flächen-/Leistungsauslastung, PEM-Volllaststunden, H₂-Lieferung, Netzbezug, Kosten und Solverstatus. Die Nachfragesensitivität enthält ebenfalls diese Tabelle; CSV und native Metadaten sichern die fallbezogenen Werte. Vergleiche weisen unterschiedliche Grenzen aus. Alte Ergebnisse werden nicht mit heutigen Vorgaben ergänzt. Unterschiedliche EE-Auslegungen bei verschiedenen Nachfragen sind erlaubt; ihre Grenzen und die feste PEM-Leistung bleiben gleich.
+
+Der native Auftrag sichert `manual_limits.json`, Design, Originalinputs und Modellcode mit Hashes. Ein nachweislich nicht erfüllbarer Fall erzeugt einen Infeasibilitätsnachweis ohne LCOH. Seit 15.11.2026 setzen neue GUI-Aufträge die übrigen Fälle fort; echte technische Fehler bleiben Abbrüche. Ältere bereits abgebrochene Aufträge werden nicht nachträglich vervollständigt. Bereits aktive freigegebene Designgrenzen dürfen nicht durch widersprechende GUI-Werte überschrieben werden. Quellen-/Freigabemetadaten bleiben im Originaldesign erhalten.
+
+Netzbezug ist in S0–S2 weiterhin nicht durch eine Anschlussleistung begrenzt; die Regeln von S1/S2 bleiben aktiv, S3 sperrt Netzimport. EE-Flächenbudgets bilden keinen vollständigen Flächenplan für die übrigen Komponenten. Es wurden keine Kosten, WACC oder Datenquellen geändert. Das separat aufrufbare Altmodell bleibt erhalten.
+
+## Fallweise Fortsetzung und gespeicherte Auswahl (15.11.2026)
+
+Autorisierte GUI-Korrektur: Der native Sensitivitätsrunner kann mit `--continue-on-infeasible` nach `HydrogenModelInfeasibleError` fortsetzen. Neue GUI-Aufträge verwenden dieses Flag; ohne Flag bleibt das bisherige CLI-Abbruchverhalten erhalten. `case_outcomes.json` bindet jede bearbeitete Kombination aus Fall/Szenario an Eingabehash, Originalablage und Summary- bzw. Infeasibilitätsnachweis. Ungültige oder veränderte Nachweise werden nicht akzeptiert. Eine vollständig unlösbare Reihe besitzt eine leere Vergleichstabelle mit Spaltennamen, keine fingierten Ergebnisse. Wiederverwendete Basisfälle verweisen auf ihre tatsächlichen Originaldateien.
+
+`gui/jobs.py` unterscheidet erfolgreiche und nachweislich unlösbare Fälle und setzt weitere Szenarien/Varianten/Standorte fort. Endstatus `completed_with_infeasible`, Zähler `processed_cases`, `completed_cases` und `infeasible_cases`; unabhängige Prüfung bleibt gegebenenfalls `partial_infeasible_cases` bzw. bei ausschließlich unlösbaren Fällen `not_run_no_feasible_cases`. Nur der durch fehlende/nachweislich unlösbare Szenarien erklärte Vergleichscheck `core_scenarios_present` darf teilweise bleiben; übrige Prüffehler bleiben Fehler. Der unabhängige Validator und Modellgleichungen sind unverändert.
+
+`gui/app.py` zeigt verständliche S1-/S2-Meldungen und pollt nur laufende Aufträge. `gui/research_workspace.py` bindet geöffnete Ergebnisse dauerhaft an den ausgewählten Auftrag; ein Ansichtswechsel verliert diese Bindung nicht. Alte Auftragsdateien werden nur gelesen und nicht nachträglich erfolgreich gestempelt.
+
+Die neue `gui/result_visibility.py` speichert ausschließlich Auswahlpräferenzen in `outputs_h2/gui_preferences/hidden_results.sqlite`. Die Ergebnisloader filtern ausgeblendete Originalablagen vor der Duplikat- und Reihenzusammenfassung. Die Auswahl umfasst die tatsächlich angezeigten identischen Kopien, nicht zukünftige neue Berechnungen. Die GUI invalidiert nur ihren Ergebnislesecache; Session-Einstellungen, Registry, Eingaben und native Dateien werden nicht zurückgesetzt oder gelöscht. Die letzte Aktion kann in derselben Sitzung rückgängig gemacht werden. Historische Auftragsprotokolle und die wissenschaftliche Pipeline bleiben als Archivnachweis zugänglich.
+
+Gezielte Prüfungen: `tests/test_case_outcomes.py`, `tests/test_job_result_navigation.py`, `tests/test_result_visibility.py` und betroffene bestehende Status-/Lade-/Kohorten-/Runner-Tests. Tatsächliche Ergebnisse, Grenzen und Dateihashes: `docs/literatur/materialien/phase_a_20261114/gui_case_outcomes/verification.json`. Keine wissenschaftliche Jahresoptimierung; Altmodell unverändert.
+
+<a id="fallstatus-20261206"></a>
+
+## Fallprotokolle und lesende Prozessabstimmung (06.12.2026)
+
+Belegte Fehler: `last_completed` folgte der Dateisystemreihenfolge und zeigte bei fünf Aufträgen S0 statt des zuletzt bestätigten S1. Historisches `running` wurde ohne Prozessidentität übernommen. Der GUI-Aufruf aktivierte kein Solverprotokoll. Die Ergebnis-Suche konnte eine Summary anbieten, bevor die übrigen Exportdateien vollständig vorlagen. Außerdem wurde ein Fehler vor der Ergebnisvalidierung pauschal als fehlgeschlagene Ergebnisvalidierung gespeichert.
+
+`h2_run_progress.py` und die vorhandenen Runner protokollieren je Fall Start, Ende und Eingabehash sowie getrennte Phasen für Eingabeprüfung, Solve und Export. Gurobi-Zeitlimit, Unterbrechung und sonstige Solverfehler bleiben von `infeasible` getrennt; ein Exportfehler nach erfolgreichem Solve behält `solver_status=optimal`. Die vorhandenen Solvergleichungen und Parameter werden nicht geändert. Ein Schreibfehler der reinen Fortschrittsdatei wird protokolliert und darf ein berechnetes Ergebnis nicht verwerfen. Die existierende Fortsetzung nach geprüftem Infeasibilitätsnachweis bleibt erhalten. Der GUI-Worker aktiviert `--solver-output` und ungepufferte Python-Ausgabe; dadurch werden auch zukünftige MIP-Fortschrittswerte im ursprünglichen nativen Log nachvollziehbar.
+
+`gui/job_processes.py` prüft lesend die exakten Worker-/Runner-Befehlszeilen, Auftrags- bzw. Ausgabepfade und bei neuen Aufträgen Prozessstartidentitäten. PID-Wiederverwendung allein gilt nicht als laufender Auftrag. Fehlender Prozess, nicht lesbare Identität und weiterlaufender nativer Prozess ohne Worker sind verschiedene Zustände. `psutil==7.2.2` ist in den GUI-Abhängigkeiten festgehalten; fehlt die Bibliothek, erscheint ein unbekannter Prozessstatus. Die Darstellung verändert keine gespeicherten Auftragsdateien. Native Fallnachweise werden auch nach anderen technischen Abbrüchen lesend berücksichtigt. Alte unprotokollierte Start-/Endzeiten bleiben unbekannt.
+
+`gui/result_loader.py` übernimmt nur vollständige native Teilergebnisse, prüft vorhandene Fallnachweise und zeigt den lesend ermittelten Auftragszustand. `gui/app.py` stellt Bearbeitung, Solverstatus und Exportstatus nebeneinander dar. Die unabhängige Validierung bleibt eine eigene Aussage; noch nicht ausgeführte Validierung wird bei vorgelagerten Fehlern nicht länger als fehlgeschlagen bezeichnet.
+
+Neue eingefrorene Pläne enthalten auch die tatsächlich ausgeführten Runneroptionen. Die Provenienzprüfung vergleicht diese vollständig mit dem nativen Befehlsnachweis. Bei alten Plänen ohne dieses Feld werden die beobachteten Schalter `--continue-on-infeasible` und `--solver-output` getrennt ausgewiesen; sie verändern keine Modellargumente. Eingaben, Solver und Szenarien bleiben strikt verglichen. Damit führen diese reinen Ablauf-/Protokolloptionen nicht länger zu einer falschen Abweichungsmeldung. Kurzzeitige Windows-Lesesperren werden auch beim letzten Einlesen der Fallnachweise nach Prozessende begrenzt wiederholt; ein gesperrter Anzeigezugriff überspringt keine Abschlussvalidierung.
+
+**Abnahme:** siehe die tatsächlich ausgeführten Selektionen, JUnit-Berichte und Dateihashes in [verification.json](../literatur/materialien/gui_status_20261206/verification.json). Die Regressionen umfassen lebende, fehlende, fremde und nicht lesbare Prozessidentitäten, PID-Wiederverwendung, laufende und abgebrochene Aufträge mit gültigen Teilergebnissen, Hashschutz, unvollständige Exporte, Zeitlimit/technische Fehler, Exportfehler nach optimalem Solve, Fallzeitstempel, gesperrte Fortschrittsdatei, kleine Batterie-S2-Rechnung mit Gurobi-Protokoll sowie Fortsetzung nach Unlösbarkeit. Gesicherte Dezember-Daten: zehn geladene S0-/S1-Ergebnisse, vier laufende Aufträge und ein unterbrochener Auftrag in der gespeicherten Prozessaufnahme. Fünf unabhängige Originalprüfungen ergeben jeweils 212/213 Checks; allein das fehlende S2 verhindert die vollständige Vergleichsabnahme.
+
+**Testergebnis:** 118 unterschiedliche Testidentitäten bestehen in den ausgeführten Gruppen. Die erweiterte Regression ergab zunächst 86 bestanden und einen fehlgeschlagenen Befehlsvertragsvergleich; dieser führte zur oben beschriebenen Korrektur. Die abschließende gezielte Gruppe besteht mit 53/53 Tests, einschließlich des korrigierten Falls und sämtlicher neu betroffener Status-/Provenienztests. Diese Gruppen überschneiden sich und werden nicht einfach addiert. Zuvor bestanden 28 gezielte Prüfungen. Frühere Versuche mit zu langen Sandbox-Temporärpfaden bzw. einem Interpreter ohne Streamlit sind keine bestandenen Abnahmen; sie sind im Nachweis getrennt dokumentiert. Die letzten Warnungen betreffen Bibliotheksabkündigungen und DataFrame-Fragmentierung. Der komplette Repository-Testbestand wurde nicht ausgeführt.
+
+Keine wissenschaftliche Jahresoptimierung, kein Tuning von Threads, Zeitlimit oder MIP-Gap und kein Eingriff in produktive Prozesse. Eingefrorene Auftragskopien bleiben unverändert. Ein bereits laufender GUI-Server übernimmt die Korrektur erst bei einem später freigegebenen Neustart. [Auftragsdiagnose und Wiederanlaufvorbereitung](../fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md#auftragsdiagnose-20261206).
+
+
+<a id="solvererfolg-20261206"></a>
+
+## Optimale Solverlösung vor der Ergebnisaufbereitung sichern (06.12.2026)
+
+Der Huelva-HiGHS-Auftrag `20261206_125213UTC_aaa12116da96` meldete für S1 im nativen Solverlog `Optimal`, bevor die anschließende RED-Ergebnisprüfung mit `eligible_renewable_electricity_mwh darf nicht negativ sein.` abbrach. Ein S1-Export entstand nicht. Die bisherige äußere Phasenmeldung `solving_failed` war damit zu pauschal; die konkrete negative Größe wurde nicht gesichert. Eine reine Rundungsursache ist für diesen historischen Lauf nicht nachgewiesen.
+
+Beide Solverpfade rufen nun unmittelbar nach einem bestätigten optimalen Solve eine optionale Ergebnisbenachrichtigung auf. Der native Runner sichert `solver_solution.json` mit unveränderten Rohvariablen, Zielfunktionswert, Schranke, MIP-Lücke, Eingabehash und Konfiguration sowie den SHA-gebundenen Nachweis `solver_status.json`. Erst anschließend folgen Ergebnisaufbereitung und Prüfungen. Die Fallanzeige zeigt `optimal` bereits in dieser Phase; bei einem nachgelagerten Fehler bleibt es `optimal / postprocessing_failed`. Die Rohsicherung ersetzt weder die vier vollständigen Exportdateien noch die unabhängige Validierung. Vorhandene vollständige optimale Teilergebnisse bleiben sofort ladbar. Die Anzeige trennt die Zahl optimal gelöster und vollständig gespeicherter Fälle und nennt die protokollierte Zielfunktion/MIP-Lücke.
+
+Modellgleichungen, Solverparameter, Kosten, WACC, Batterie- und RED-Bedingungen sowie numerische Toleranzen bleiben unverändert. Ein AST-Vergleich des gesamten Optimierermoduls nach Entfernung der reinen Benachrichtigung bestätigt diese Abgrenzung. Negative Werte werden nicht pauschal auf null gesetzt. Fehler beim Schreiben der zusätzlichen Rohsicherung werden protokolliert und verwerfen keinen ansonsten erfolgreichen Export. Bestehende Dateien benötigen weiterhin eine ausdrückliche Überschreiboption.
+
+Abnahme: **69 unterschiedliche Tests bestanden** über die ausgeführten Gruppen. Zunächst 68/69; der einzige Fehler betraf den fehlenden Hinweis auf `--overwrite` im neuen Kollisionshinweis. Nach Anpassung der Meldung bestanden die abschließenden 15/15 betroffenen Tests. Kurze synthetische Gurobi-/HiGHS-Fälle prüfen insbesondere optimalen Solve mit absichtlich fehlschlagender RED-Nachverarbeitung, unveränderte Rohsicherung, erfolgreiche S1-Exports, Schreibsperren, GUI-Anzeige sowie bestehende Modell-/Fallfortsetzungsprüfungen. Keine zusätzliche wissenschaftliche Testoptimierung. Befehle, JUnit-Berichte und Dateihashes: [verification.json](../literatur/materialien/huelva_restart_20261206/verification.json).
+
+Der separat beauftragte reale Huelva-A-Neustart mit Gurobi ist in der [EU-Fallstudie](../fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md#huelva-neustart-20261206) dokumentiert. Die GUI auf Port 8510 wurde zur Aktivierung der Anzeige neu geladen; der Rechenworker lief davon unabhängig weiter.
+
+
+<a id="mipgap-laufender-auftrag-20261207"></a>
+
+## MIP-Grenze eines bereits gestarteten Auftrags (07.12.2026)
+
+Der einmalig am 07.12.2026 um 00:36:32 MEZ geprüfte Huelva-10-Mio.-Auftrag `20261206_204819UTC_7691be722cfe` war mit Worker 24412 und nativem Runner 7076 weiterhin aktiv. Sein hashgeprüfter eingefrorener Optimierer ruft `model.optimize()` ohne während des Solves aufgerufenen Callback auf. Die optionale `solver_result_callback`-Funktion läuft erst nach `GRB.OPTIMAL`; sie ist kein Steuerungs-Callback. Eine Änderung von GUI-/Konfigurationsdateien erreicht den bereits laufenden Solve nicht. Bei `GRB.INTERRUPTED` wirft dieser Stand eine Ausnahme vor der Rohsicherung; ein Abbruch ist daher kein gesicherter Export der vorhandenen Zwischenlösung.
+
+Gurobi beschreibt für MIPGap eine kontrollierte Unterbrechung, Parameteränderung und Fortsetzung im erhaltenen Modell. Dieser Steuerungsweg ist in dem bereits gestarteten Auftrag nicht eingerichtet. Siehe Q101/Q102 im [Quellenregister](../Quellen.md#gurobi-mip-lücke-und-änderung-während-eines-solves-07122026). Die Loganzeige `0.04%` ist gerundet und belegt nicht, dass die tatsächliche Lücke bereits höchstens 0,040 % beträgt; der entsprechende Parameterwert wäre `0.0004`. Diese Prüfung hat keinen Prozess unterbrochen und keine Toleranz verändert. Keine Implementierungsänderung und kein neuer Test-/Solverlauf; reine Quellen-, Code-, Hash- und Prozessprüfung.

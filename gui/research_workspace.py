@@ -10,6 +10,7 @@ import pandas as pd
 import streamlit as st
 
 from gui import analysis_contracts as contracts, result_loader, model_adapter, sensitivity_design, plotting, jobs
+from gui.result_labels import distinct_option_labels, saved_result_label
 from gui.research_logic import (GOALS, SCENARIOS, PARAMETER_GROUPS, fmt, baseline_rows,
     baseline_amount, percent_variants, observed_delta, demand_observation, flatten_plans, same_annual_demand)
 
@@ -68,7 +69,7 @@ def data_stamp(root):
                       'docs/literatur/materialien/electricitymaps_assessment_20261018',
                       'docs/literatur/materialien/dynamic_model_integration_20261018'):
         for path in sorted((Path(root)/directory).rglob('*')):
-            if path.suffix.lower() not in ('.csv', '.json', '.py'): continue
+            if path.suffix.lower() not in ('.csv', '.json', '.py', '.sqlite'): continue
             if any(p in path.parts for p in ('gui_validation', 'gui_runtime')): continue
             if not path.is_file(): continue
             info = path.stat()
@@ -85,6 +86,12 @@ def read_cases(root, study, site, kind, stamp, _registry):
 def cases(ui, registry, site, sensitivity=False):
     return read_cases(str(ui.REPO), site.study_id, site.site_id,
                       'sensitivity' if sensitivity else 'base', st.session_state['_research_stamp'], registry)
+
+
+@st.cache_data(show_spinner=False, max_entries=48)
+def demand_reference(options, stamp):
+    """Native input/calendar/source validation only; never starts a solver."""
+    return model_adapter.build_single_plan(**options)['input_context']
 
 
 def note(text, label='MODELLBEFUND'):
@@ -105,6 +112,22 @@ def choose(label, values, key, labels=None):
 
 
 def result_details(ui, frame, site, key):
+    with st.expander('H₂-Lieferauftrag und optimierte Anlage'):
+        labels = {'scenario_id':'Szenario', 'profile':'Lieferprofil',
+            'selected_annual_h2_delivery_kg':'Gewählte Basismenge [kg/Jahr]',
+            'annual_h2_requested_kg':'Vorgegebene Fallmenge [kg/Jahr]',
+            'annual_h2_delivered_kg':'Erfüllte Jahresliefermenge [kg/Jahr]',
+            'effective_h2_demand_multiplier':'Nachfragefaktor zum Originalprofil',
+            'base_h2_demand_multiplier':'Basisfaktor zum Originalprofil',
+            'oat_h2_demand_multiplier':'Zusätzlicher OAT-Faktor',
+            'electrolyzer_capacity_mw':'PEM [MW]', 'pv_capacity_mw':'PV [MW]',
+            'wind_capacity_mw':'Wind [MW]', 'compressor_capacity_mw':'Kompressor [MW]',
+            'h2_storage_capacity_kg':'H₂-Speicher [kg]',
+            'battery_energy_capacity_mwh':'Batterie [MWh]', 'battery_power_capacity_mw':'Batterie [MW]',
+            'lcoh_eur_per_kg_h2':'LCOH [EUR/kg]', 'objective_eur_per_year':'Jahreskosten [EUR/Jahr]'}
+        st.dataframe(frame[[c for c in labels if c in frame]].rename(columns=labels), hide_index=True, width='stretch')
+        if 'selected_annual_h2_delivery_kg' not in frame or frame.selected_annual_h2_delivery_kg.isna().any():
+            st.caption('Historische Exporte ohne explizite Mengeneingabe enthalten keinen nachträglich erfundenen Lieferauftrag.')
     with st.expander('Daten, Quellen & Modellprüfung'):
         st.caption('Native Kosten-, Betriebs- und regulatorische Ergebnisse bleiben erhalten. Eine aktive Direct-Neubewertung besitzt einen eigenen Quell-, Zeit- und Rechennachweis; der ursprüngliche Validatorbericht gilt für die gespeicherte native Lösung.')
         st.dataframe(frame.drop(columns=['__result_copies'], errors='ignore'), hide_index=True, width='stretch')
@@ -129,15 +152,23 @@ def result_details(ui, frame, site, key):
                                'run_metadata.json', 'application/json', key=key+':metadata')
 
 
+_COHORT_FIELDS = (
+    '__native_input_sha256', '__native_configuration_sha256',
+    '__native_calendar_sha256', '__native_software_sha256', 'solver_name',
+)
+
+
 def cohort(ui, frame, scenarios, key):
     """Offer complete native contexts instead of an arbitrary mixture of rows."""
     if frame.empty: return frame
     frame = frame[frame.scenario_id.isin(scenarios)].copy()
     if frame.empty: return frame
-    group_fields = [c for c in ('__native_input_sha256', '__native_configuration_sha256',
-        '__native_calendar_sha256', '__native_software_sha256', 'solver_name') if c in frame]
+    group_fields = [c for c in _COHORT_FIELDS if c in frame]
     options = []
     if len(group_fields) == 5:
+        if 'gui_run_name' in frame and 'gui_job_id' in frame:
+            named = frame['gui_run_name'].fillna('').ne('')
+            group_fields.append(frame['gui_job_id'].where(named, ''))
         for _, group in frame.groupby(group_fields, dropna=False, sort=False):
             if group.scenario_id.duplicated().any():
                 for _, subgroup in group.groupby('source_label', dropna=False, sort=False):
@@ -159,9 +190,11 @@ def cohort(ui, frame, scenarios, key):
         if previous is not None and previous.scenario_id.nunique() < options[0].scenario_id.nunique():
             st.session_state.pop(selection_key, None)
         st.session_state[scope_key] = scope
-    labels = {cid: f"{str(f.iloc[0].get('source_label','Gespeicherte Reihe'))} · {f.scenario_id.nunique()}/{len(set(scenarios))} gewählte Szenarien · {f.iloc[0].get('solver_name','Solver unbelegt')}" for cid, f in mapping.items()}
+    labels = {cid: saved_result_label(f, selected_scenarios=scenarios) for cid, f in mapping.items()}
     with st.expander('Ergebnisstand & ausgeführter Solver'):
-        selected = choose('Gespeicherter Vergleichsstand', ids, selection_key, labels)
+        selected = choose('Gespeicherter Vergleichsstand', ids, selection_key, distinct_option_labels(labels))
+        if '__result_directory' in mapping[selected]:
+            ui.remove_saved_results_button(mapping[selected], key, 'Vergleichsstand aus Liste löschen')
         st.caption('Eine gemeinsame Daten- und Konfigurationsgrundlage bleibt zusammen. Abweichende Ausführungen stehen separat zur Auswahl.')
     chosen = mapping[selected]
     if chosen.scenario_id.duplicated().any():
@@ -235,8 +268,12 @@ def case_operation(ui, frame, site, key):
         data['case_label'] = ui.saved_case_label(row)
         st.caption(str(data.selection_description.iloc[0]))
         if mode == 'Batterie & CO₂-Konto':
+            if 'battery_charge_mwh' not in data:
+                st.info('Für diesen Fall liegen keine gespeicherten Batteriestundenwerte vor.')
+                return
             if 'battery_co2_known_stock_kg_co2e' not in data:
-                st.info('Dieser gespeicherte Fall enthält kein stündliches Batterie-CO₂-Konto. Für neue EU-Fälle die Batterie bei der Berechnung einschalten.')
+                ui.remember_figure(plotting.hourly_figure(data, timezone=timezone), data, 'Batterie-Stundenbetrieb')
+                st.info('Die Batterieflüsse stammen aus dem Stundenexport. Für das CO₂-Konto liegen keine gespeicherten Werte vor.')
                 return
             from .battery_plotting import battery_carbon_figure
             ui.remember_figure(battery_carbon_figure(data, timezone=timezone,
@@ -283,7 +320,7 @@ def result_workspace(ui, frame, site, key, goal='rules'):
         return
     metric_cards(frame)
     describe_comparison(frame, goal)
-    views = ['Kosten', 'Auslegung', 'Netz & Emissionen', 'Betrieb']
+    views = ['Kosten', 'Auslegung', 'Flächen', 'Anlagengrenzen', 'Netz & Emissionen', 'Betrieb']
     view = st.radio('Was möchten Sie aus dem Ergebnis lernen?', views, horizontal=True, key=key+':view')
     if len(frame) > 12:
         st.info('Bitte den Ausschnitt auf höchstens 12 Fälle begrenzen. Die vollständige Tabelle bleibt verfügbar.')
@@ -297,6 +334,18 @@ def result_workspace(ui, frame, site, key, goal='rules'):
     elif view == 'Auslegung':
         ui.remember_figure(plotting.capacity_figure(frame, title='Wie verändert sich die optimale Anlage?'), frame, 'Optimale Auslegung · '+site.label)
         st.caption('Leistung in MW und Speicher in t stehen auf getrennten Achsen. Abweichende Kapazitäten können bei gleichen Kosten alternative Optima sein.')
+    elif view == 'Anlagengrenzen':
+        from .plant_limits_ui import result_table
+        st.dataframe(result_table(frame).rename(columns=plotting.METRICS), hide_index=True, width='stretch')
+        st.caption('Gespeicherte Vorgaben und tatsächlich installierte Leistungen. Leere Grenzen sind keine Nullgrenzen. Manuelle Szenarioflächen belegen keine lokale Verfügbarkeit.')
+    elif view == 'Flächen':
+        ui.remember_figure(plotting.land_use_figure(frame), frame, 'PV- und Windflächen')
+        fields = ['site_label', 'scenario_id', 'land_use_status'] + [f'{tech}_{metric}'
+            for tech in ('pv','wind') for metric in ('capacity_mw','land_enabled','available_area_ha',
+                'used_area_ha','remaining_area_ha','area_utilization_percent','area_binding')]
+        st.dataframe(frame[[field for field in fields if field in frame]].rename(columns=plotting.METRICS),
+                     hide_index=True, width='stretch')
+        st.caption('Deaktivierte oder fehlende Flächen sind keine Nullflächen. Die Flächengrenzen und Quellen werden aus dem gespeicherten Lauf gelesen; historische Fälle werden nicht nachträglich ergänzt.')
     elif view == 'Netz & Emissionen':
         focus = st.radio('Bilanz betrachten', ['Emissionsintensitäten', 'Netzbezug', 'Absolute Jahresemissionen'], horizontal=True, key=key+':emissions')
         if focus == 'Emissionsintensitäten':
@@ -378,7 +427,18 @@ def analysis_page(ui, registry, site, key):
         if goal == 'solver':
             frame = frame[frame.scenario_id.isin(scenarios)] if not frame.empty else frame
             solver_results(ui, frame, site, key+':solver'); return
-        frame = cohort(ui, frame, scenarios, key+':saved')
+        saved = frame
+        frame = cohort(ui, saved, scenarios, key+':saved')
+        if goal == 'rules' and 'S3' not in scenarios and not frame.empty:
+            selected = frame.iloc[0]
+            match_fields = (*_COHORT_FIELDS, 'gui_job_id')
+            if all(field in saved and pd.notna(selected.get(field)) for field in match_fields):
+                off_grid = saved.loc[saved.scenario_id.eq('S3')]
+                for field in match_fields:
+                    off_grid = off_grid.loc[off_grid[field].eq(selected[field])]
+                if len(off_grid) == 1 and st.checkbox('S3 dieses Auftrags anzeigen',
+                        key=f"{key}:saved_s3:{selected['gui_job_id']}:{selected['solver_name']}"):
+                    frame = pd.concat([frame, off_grid], ignore_index=True).sort_values('scenario_id', kind='stable')
     result_workspace(ui, frame, site, key+':result', goal)
 
 
@@ -389,9 +449,10 @@ def select_family(ui, sens, key, parameter=None):
     for name, frame in sens.groupby(field, sort=False):
         if parameter is None or parameter in set(frame.sensitivity_parameter): families[str(name)] = frame
     if not families: return sens.iloc[0:0]
-    labels = {name: ui.sensitivity_collection_label(frame) for name, frame in families.items()}
+    labels = distinct_option_labels({name: ui.sensitivity_collection_label(frame) for name, frame in families.items()})
     with st.expander('Gespeicherte Versuchsreihe & Herkunft'):
         chosen = choose('Versuchsreihe', families, key+':family', labels)
+        ui.remove_saved_results_button(families[chosen], key, 'Versuchsreihe aus Liste löschen')
         st.caption('Jede Kurve verwendet ausschließlich ihre belegte eigene Basis. Andere Versuchsreihen werden nicht angefügt.')
     return families[chosen].copy()
 
@@ -404,7 +465,7 @@ def influence_metric(ui, frame, parameter, key):
     groups = {
         'Kosten': ['objective_eur_per_year','lcoh_eur_per_kg_h2'] if parameter == 'h2_demand_multiplier' else ['lcoh_eur_per_kg_h2','objective_eur_per_year'],
         'Auslegung': ['electrolyzer_capacity_mw','h2_storage_capacity_kg','pv_capacity_mw','wind_capacity_mw','compressor_capacity_mw'],
-        'Betrieb': ['annual_grid_import_mwh','annual_h2_delivered_kg','annual_h2_produced_kg'],
+        'Betrieb': ['annual_grid_import_mwh','annual_h2_delivered_kg','annual_h2_produced_kg','electrolyzer_full_load_hours','electrolyzer_utilization_percent'],
         'Emissionen': ['operational_emission_intensity_kg_co2e_per_kg_h2','regulatory_emission_intensity_kg_co2e_per_kg_h2',
                       'annual_grid_emissions_kg_co2e','annual_regulatory_emissions_kg_co2e']}
     return choose('Ergebnisgröße', [m for m in groups[view] if m in plotting.available_metrics(frame)], key+':metric:'+view,
@@ -465,7 +526,12 @@ def sensitivity_page(ui, registry, site, key):
     if parameter == 'h2_demand_multiplier':
         observation = demand_observation(prepared)
         if observation: note(observation)
-        st.caption('Jede Menge erhält eine neu optimierte Anlage. Das lineare Modell enthält keine Größendegression; dies ist kein Engpasstest einer festen Bestandsanlage.')
+        if 'pem_capacity_mode' in prepared and prepared.pem_capacity_mode.eq('fixed').all():
+            st.caption('Die PEM-Leistung bleibt fest installiert. PV/Wind, Kompressor, Speicher und Betrieb werden je Nachfrage innerhalb der gespeicherten Grenzen optimiert. Vollständige jährliche PEM-Fixkosten bleiben enthalten.')
+        else:
+            st.caption('Jede Menge erhält eine neu optimierte Anlage. Das lineare Modell enthält keine Größendegression; dies ist kein Engpasstest einer festen Bestandsanlage.')
+        from .plant_limits_ui import result_table
+        st.dataframe(result_table(prepared).rename(columns=plotting.METRICS), hide_index=True, width='stretch')
     else:
         changes = []
         for group_values, group in prepared.groupby(prepared.attrs['group_columns'], dropna=False):
@@ -510,13 +576,6 @@ def calculation(ui, registry, sites, key, goal, profiles, scenarios):
             if not variants: valid=False; st.info('Mindestens eine Nachfragestufe zusätzlich zur 100-%-Basis wählen.')
         except ValueError as exc: st.error(str(exc)); valid=False
         st.caption('100 % ist immer genau einmal als Bezugsfall enthalten. Alle Stunden desselben Lieferprofils werden proportional skaliert.')
-        if sites and profiles:
-            rows=[]
-            for site in sites:
-                amount=baseline_amount(site, profiles[0])
-                for factor in [1,*[v['value'] for v in variants]]:
-                    rows.append({'Standort':site.label, 'Nachfrage [%]':factor*100, 'Lieferung [kg/a]':amount*factor})
-            with st.expander('Mengen in kg pro Jahr'): st.dataframe(pd.DataFrame(rows),hide_index=True,width='stretch')
     elif goal == 'drivers':
         if not sites: st.info('Mindestens einen Standort wählen.'); return
         st.caption('Alle bisherigen Parameter, Wertebereiche und relativen Eingaben sind hier erreichbar. Bei mehreren Standorten gelten eingegebene absolute Werte für jeden Standort; für standortrelative Studien getrennte Aufträge verwenden.')
@@ -526,6 +585,11 @@ def calculation(ui, registry, sites, key, goal, profiles, scenarios):
         category='h2_delivery_profile' in selected
         valid=valid and variants is not None and bool(variants or category)
         if category and len(set(profiles+profile_levels))<2: valid=False
+    manual_limits, manual_mode = None, False
+    if sites and all(site.runner_kind == 'eu' for site in sites):
+        from .plant_limits_ui import controls
+        manual_limits, limits_valid, manual_mode = controls()
+        valid = valid and limits_valid
     battery_enabled = False
     if sites and all(site.runner_kind == 'eu' for site in sites):
         battery_enabled = st.checkbox('Batterie in Auslegung und Betrieb optimieren', value=True, key=key+':battery')
@@ -549,16 +613,78 @@ def calculation(ui, registry, sites, key, goal, profiles, scenarios):
             st.dataframe(ui.year_table(site),hide_index=True,width='stretch')
         if st.button('Solver-Verfügbarkeit prüfen', key=key+':probe'): st.json(model_adapter.probe_solvers(ui.REPO))
     extra_profiles=profile_levels if goal=='drivers' and category else []
+    annual_targets, quantity_rows = {}, []
+    common_target = None
+    if manual_mode:
+        try:
+            common_target = ui.gui_utils.numeric_value(st.text_input(
+                'Gemeinsame H₂-Jahresliefermenge für beide Standorte [kg/Jahr]', key='phase_a:annual_h2_delivery_kg'))
+            if common_target <= 0:
+                raise ValueError('Die gemeinsame H₂-Jahresmenge muss positiv sein.')
+        except ValueError as exc:
+            st.error(str(exc)); valid=False
+        if limits_valid:
+            from eu_site_configuration import load_eu_site_configuration
+            for selected_site in sites:
+                try:
+                    design = model_adapter.select_battery_design(ui.REPO, selected_site, battery_enabled)
+                    load_eu_site_configuration(selected_site.site_id, design_path=design, manual_limits=manual_limits)
+                except (ValueError, OSError) as exc:
+                    st.error(str(exc)); valid=False
+    for site in sites:
+        chosen_profiles = list(dict.fromkeys([*profiles, *extra_profiles]))
+        if not chosen_profiles:
+            continue
+        try:
+            references = {profile: demand_reference(ui.base_kwargs(site, profile, ['reference'], 'scipy-highs'),
+                st.session_state.get('_research_stamp', '')) for profile in chosen_profiles}
+            reference = references[chosen_profiles[0]]['reference_annual_h2_kg']
+            st.write(site.label)
+            if manual_mode:
+                if common_target is None:
+                    continue
+                target = common_target
+            else:
+                target_key = key+':annual_h2:'+site.study_id+':'+site.site_id+':'+chosen_profiles[0]
+                entered = st.text_input('Gewünschte H₂-Jahresliefermenge [kg/Jahr]', value=f'{reference:.15g}',
+                    key=target_key, help='Positive Zahl mit Dezimalpunkt oder Dezimalkomma, ohne Tausendertrennzeichen. Gilt für jedes gewählte Profil dieses Standorts.')
+                target = ui.gui_utils.numeric_value(entered)
+            if target <= 0:
+                raise ValueError('Die H₂-Jahresliefermenge muss größer als null sein.')
+            annual_targets[site.site_id] = target
+            for profile, context in references.items():
+                base = context['reference_annual_h2_kg']
+                quantity_rows.append({'Standort':site.label, 'Lieferprofil':profile,
+                    'Originalprofil [kg/Jahr]':base, 'Gewünschte Basismenge [kg/Jahr]':target,
+                    'Nachfragefaktor zum Original':target/base})
+        except (ValueError, OSError) as exc:
+            st.error(str(exc)); valid=False
+    if quantity_rows:
+        st.caption('Die Jahresmenge ist eine feste Lieferpflicht. Alle Stunden werden proportional skaliert; Lieferfenster bleiben erhalten. Sensitivitätsfaktoren beziehen sich auf diese gewählte Basis.')
+        if goal == 'quantity':
+            with st.expander('Mengen in kg pro Jahr'):
+                st.dataframe(pd.DataFrame([{'Standort':site.label, 'Nachfrage [% der gewählten Basis]':factor*100,
+                    'Lieferung [kg/Jahr]':annual_targets[site.site_id]*factor}
+                    for site in sites if site.site_id in annual_targets for factor in [1,*[v['value'] for v in variants]]]),
+                    hide_index=True,width='stretch')
     count=(len(profiles)*(1+len(variants or []))+len(set(extra_profiles)-set(profiles)))*len(scenarios)*len(sites)*(2 if both else 1)
     with st.container(border=True):
         st.subheader('Ihre Untersuchung vor dem Start')
+        run_name = st.text_input('Laufname (optional)', key=key+':run_name',
+            placeholder='z. B. Block A+ – Hamburg',
+            help='Dieser Name erscheint bei allen Ergebnissen dieses Auftrags in der Auswahlliste.').strip()
         st.write(f"**{count} Modellfälle** · {len(sites)} Standort(e) · {len(profiles)} Basisprofil(e) · {len(scenarios)} Stromregel(n)")
         st.caption('Lieferprofile: '+', '.join(dict.fromkeys([*profiles,*extra_profiles]))+' · Stromregeln: '+', '.join(scenarios))
+        if quantity_rows:
+            st.dataframe(pd.DataFrame(quantity_rows), hide_index=True, width='stretch')
         if variants:
             st.caption('Je Basisprofil: ein unveränderter Fall plus '+str(len(variants))+' einzelne Parameteränderungen. Zusätzliche Lieferprofile erhalten nur Basisfälle.')
         else:
             st.caption('Je Standort, Lieferprofil, Stromregel und Solver wird genau ein Basisfall berechnet. Dafür ist kein numerischer Sensitivitätsparameter erforderlich.')
-        st.caption('Es werden Anlagen neu ausgelegt. Vorhandene Ergebnisdateien werden nicht überschrieben.')
+        if manual_mode:
+            st.caption('PV und Wind bleiben innerhalb derselben Grenzen optimierbar. Die installierte PEM-Leistung bleibt in jeder Nachfragestufe exakt gleich; ihre vollständigen jährlichen Fixkosten bleiben enthalten.')
+        else:
+            st.caption('Es werden Anlagen neu ausgelegt. Vorhandene Ergebnisdateien werden nicht überschrieben.')
         if st.button('Untersuchung jetzt berechnen', type='primary', key=key+':submit', disabled=not valid or not all(s.can_run for s in sites)):
             plans=[]
             for site in sites:
@@ -567,23 +693,53 @@ def calculation(ui, registry, sites, key, goal, profiles, scenarios):
                     plans.append(sensitivity_design.build_oat_profile_plan(ui.REPO,site,profiles,
                         native_scenarios,solver,variants=variants or [],
                         profile_levels=profiles if goal=='profile' else extra_profiles,
-                        compare_solvers=both, battery_enabled=battery_enabled))
+                        compare_solvers=both, battery_enabled=battery_enabled,
+                        annual_h2_delivery_kg=annual_targets[site.site_id], manual_limits=manual_limits))
                 else:
                     plans.append(ui.build_analysis_plan(site,profiles,native_scenarios,
-                        solver,[],compare_solvers=both,battery_enabled=battery_enabled))
+                        solver,[],compare_solvers=both,battery_enabled=battery_enabled,
+                        annual_h2_delivery_kg=annual_targets[site.site_id], manual_limits=manual_limits))
             plan=model_adapter.combine_plans(flatten_plans(plans))
             if plan['optimization_count']!=count: raise ValueError('Laufanzahl stimmt nicht mit der sichtbaren Untersuchung überein.')
             plan['analysis_intent']={'type':goal,'label':GOALS[goal][0],'optimization_count':count}
+            if run_name:
+                plan['run_name'] = run_name
             path=jobs.submit_job(plan,ui.REPO/'outputs_h2/gui_runs',ui.sys.executable)
             st.session_state[key+':job']=str(path)
             st.success('Untersuchung gestartet. Der Auftrag erscheint unten.')
     if st.session_state.get(key+':job'):
-        ui.progress_panel(st.session_state[key+':job'])
-        if st.button('Ergebnisse dieses Auftrags laden', key=key+':job_results'):
-            frame=result_loader.load_job_results(st.session_state[key+':job'],ui.REPO)
-            if len(sites)>1: st.dataframe(frame.drop(columns=['__result_copies'],errors='ignore'),hide_index=True,width='stretch'); st.caption('Die einzelnen Standorte sind nach dem Lauf unter Ergebnisse auswerten verfügbar.')
-            elif variants: ui.render_sensitivity_frame(frame,key+':live',sites[0])
-            else: result_workspace(ui,frame,sites[0],key+':live',goal)
+        calculation_results(ui, registry, key, goal)
+
+
+def calculation_results(ui, registry, key, goal):
+    """The opened job survives widget reruns and is never replaced by form values."""
+    job = st.session_state[key+':job']
+    if st.button('Ergebnisse dieses Auftrags laden', key=key+':job_results'):
+        st.session_state[key+':loaded_job'] = job
+    opened = st.session_state.get(key+':loaded_job') == job
+    ui.progress_panel(job, compact=opened)
+    if not opened:
+        return
+    try:
+        frame = result_loader.load_job_results(job, ui.REPO)
+        if frame.empty:
+            st.info('Für diesen Auftrag sind keine optimal gelösten Ergebnisfälle in der Auswahl verfügbar. Fälle können unlösbar, noch nicht berechnet oder aus der Liste gelöscht sein; die Fallmeldungen oben bleiben maßgeblich.')
+            return
+        if goal == 'rules':
+            frame = frame.sort_values('scenario_id', kind='stable')
+        identities = frame[['study_id', 'site_id']].drop_duplicates()
+        if len(identities) > 1:
+            st.dataframe(frame.drop(columns=['__result_copies'], errors='ignore'), hide_index=True, width='stretch')
+            st.caption('Die einzelnen Standorte sind unter Ergebnisse auswerten verfügbar.')
+            return
+        saved = identities.iloc[0]
+        site = registry.get_site(str(saved.study_id), str(saved.site_id))
+        if 'sensitivity_parameter' in frame and frame.sensitivity_parameter.ne('baseline').any():
+            ui.render_sensitivity_frame(frame, key+':live', site)
+        else:
+            result_workspace(ui, frame, site, key+':live', goal)
+    except (OSError, ValueError, KeyError) as exc:
+        st.error('Die gespeicherten Ergebnisse konnten nicht geladen werden: ' + str(exc))
 
 
 def comparison_page(ui,registry,key):
@@ -636,11 +792,20 @@ def render(ui):
             previous=jobs.list_jobs(ui.REPO/'outputs_h2/gui_runs')
             choices={j['job_path']:j for j in previous}
             if choices:
-                labels={p:f"{Path(p).name} · {v.get('completed_runs',0)}/{v.get('total_runs',0)} Fälle · gemeldet: {v.get('status','unbekannt')}" for p,v in choices.items()}
+                labels = {}
+                for path, state in choices.items():
+                    processed = state.get('processed_cases', state.get('completed_runs', 0))
+                    parts = [state.get('run_name'), Path(path).name,
+                             f"{processed}/{state.get('total_runs',0)} Fälle bearbeitet",
+                             f"gemeldet: {state.get('status','unbekannt')}"]
+                    labels[path] = ' · '.join(filter(None, parts))
                 selected=choose('Gespeicherter Auftrag',choices,'research_job_selection',labels)
                 state=choices[selected]
                 if state.get('status') in ('running','queued'):
                     st.caption('Gespeicherte Statusmeldung; Prozessaktivität ist hier nicht geprüft. Ein alter laufend-Status beweist keine aktive Berechnung.')
+                if state.get('case_outcomes_recovered'):
+                    st.caption(f"{state['completed_runs']} optimal · {state['infeasible_cases']} nicht lösbar. "
+                               'Fallzahlen aus gespeicherten nativen Nachweisen.')
                 st.json(state,expanded=False)
                 if state.get('log_tail'):st.code(state['log_tail'],language=None)
             else:st.caption('Keine lokalen GUI-Aufträge vorhanden.')
@@ -649,6 +814,7 @@ def render(ui):
     titles={'Analyse':'Stromregeln verstehen. Anlagen vergleichen.','Sensitivitätsanalyse':'Was treibt die Wasserstoffkosten?',
             'Vergleich':'Gleiche Aufgabe. Andere Bedingungen.','Quellen':'Auf welcher Grundlage rechnen wir?', 'Export':'Ergebnisse nachvollziehbar weitergeben.'}
     st.title(titles[page])
+    ui.saved_result_removal_notice()
     st.caption('Kostenminimale H₂-Produktion unter modellierten RED-III-Stromversorgungskriterien')
     if page=='Vergleich':
         ui.clear_chart_export();st.session_state.pop('comparison_export',None);st.session_state.pop('comparison_export_context',None)

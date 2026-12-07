@@ -1,0 +1,41 @@
+{
+  "schema_version": "phase-a-documentation-followup-1",
+  "created_utc": "2026-11-14T11:17:41.951473+00:00",
+  "scope": "Entry text alignment only; original technical test receipt retained as historical evidence",
+  "documents": [
+    {
+      "path": "README.md",
+      "before_sha256": "dc982653a293a1bfb6a75d9201fdf6fdc20602ca481f73a1f98a05a726745ac0",
+      "after_sha256": "cebbfa34bb63c9e04e61255bcde959d2552cee88d04f9a7679f915f4a34cb8c4"
+    },
+    {
+      "path": "docs/README.md",
+      "before_sha256": "a195c29c9b11ffbf7a60d6df9e03935f72450140f88324a2552573a609a6ff28",
+      "after_sha256": "c1efa376579127612db484d9d8e366485d943e263e8714f291af811f2042bce2"
+    },
+    {
+      "path": "docs/FORSCHUNGSARBEITSPLAN.md",
+      "before_sha256": "bf3649ab6e2903167341c07a88b9799ff16321ee2f70e65f1f6340d438948e66",
+      "after_sha256": "f94431194efe13546d65fd64c029bc61bab42f14badf04135dd66b4329724759"
+    }
+  ],
+  "verified_preexisting_test_result": {
+    "tests": 417,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "tests_rerun": false,
+  "tested_non_markdown_files_still_match": 27,
+  "legacy_documents_checked_unchanged": [
+    "README.md",
+    "docs/README.md",
+    "docs/FORSCHUNGSARBEITSPLAN.md",
+    "docs/MODELL_UND_METHODIK.md",
+    "docs/Quellen.md",
+    "docs/fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md",
+    "docs/gui/GUI_README.md",
+    "docs/gui/GUI_BEDIENUNGSANLEITUNG.md"
+  ],
+  "historical_phase_a_receipt_sha256": "ba047d2dabbe419d30acdb626af87e8d7ea8a260eedded8ba99c1297b9b24042"
+}

@@ -139,6 +139,15 @@ def test_saved_battery_gui_flows_and_ratios(tmp_path):
     for mode in ('Stündlicher Tagesverlauf','Kumulative Tagesenergie'):
         fig=daily_electricity_figure(selected,mode=mode)
         assert any('Batterieinhalt' in ax.get_ylabel() for ax in fig.axes)
+        flows = next(ax for ax in fig.axes if ax.get_title() == 'Batterie laden und entladen')
+        lines = {line.get_label(): line.get_ydata() for line in flows.lines}
+        for label, hourly in (
+            ('Batterieladung (Abfluss)', -selected.battery_charge_mwh.to_numpy()),
+            ('Batterieentladung', selected.battery_discharge_mwh.to_numpy()),
+        ):
+            assert np.any(hourly != 0)
+            expected = np.r_[0., hourly.cumsum()] if mode.startswith('Kumulative') else np.r_[hourly, hourly[-1]]
+            np.testing.assert_allclose(lines[label], expected)
         fig.savefig(tmp_path/('cumulative.png' if mode.startswith('Kumulative') else 'daily.png'),dpi=100)
         plt.close(fig)
     fig=hourly_figure(bundle,hours=24)

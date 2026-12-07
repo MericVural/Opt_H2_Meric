@@ -37,6 +37,31 @@ def app(records):
     return at
 
 
+def test_named_submissions_remain_separate_and_selectable():
+    records = []
+    for job, scenarios, name in [('first', ['S0'], 'Block A'), ('repeat', ['S0'], 'Block A'),
+                                 ('hourly', ['S2'], 'Stündlich'), ('old', ['S3'], None)]:
+        for row in rows(job, scenarios):
+            row.update(__native_input_sha256='same', gui_job_id=job, source_label='GUI '+job)
+            if name:
+                row['gui_run_name'] = name
+            records.append(row)
+    at = app(records)
+    selector = at.selectbox(key='test:cohort')
+    assert len(selector.options) == len(set(selector.options)) == 4
+    assert sum(label.startswith('Block A · H₂-') for label in selector.options) == 2
+    assert any(label.startswith('Stündlich · H₂-') for label in selector.options)
+    assert any(label.startswith('H₂-') for label in selector.options)
+    assert any(label.endswith('Ausführung 2/2') for label in selector.options)
+    selected_jobs = set()
+    for label in list(selector.options):
+        at.selectbox(key='test:cohort').select(label).run()
+        assert not at.exception
+        selected, = at.session_state['chosen']
+        selected_jobs.add(selected['gui_job_id'])
+    assert selected_jobs == {'first', 'repeat', 'hourly', 'old'}
+
+
 def test_foreign_s3_is_not_appended_to_a_three_scenario_context():
     at=app(rows('trio',['S0','S1','S2'])+rows('foreign',['S3']))
     assert {r['scenario_id'] for r in at.session_state['chosen']}=={'S0','S1','S2'}
@@ -48,7 +73,7 @@ def test_explicit_partial_result_selection_survives_an_unchanged_scope():
     at=app(rows('trio',['S0','S1','S2'])+rows('complete',['S0','S1','S2','S3']))
     assert len(at.session_state['chosen'])==4
     selector=at.selectbox(key='test:cohort')
-    selector.select(next(label for label in selector.options if label.startswith('trio')))
+    selector.select(next(label for label in selector.options if '3/4 Szenarien' in label))
     at.run(); at.run()
     assert not at.exception
     assert len(at.session_state['chosen'])==3

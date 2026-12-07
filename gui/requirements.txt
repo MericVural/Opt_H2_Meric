@@ -1,2 +1,3 @@
 # Install in a separate GUI environment. Native scientific packages stay unchanged.
 streamlit==1.65.0
+psutil==7.2.2

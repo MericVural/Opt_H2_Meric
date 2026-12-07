@@ -5,6 +5,7 @@ Legacy absolute parameters retain their original meaning.
 """
 from dataclasses import replace
 from math import isfinite
+from numbers import Real
 from collections.abc import Mapping
 import hashlib
 import json
@@ -116,6 +117,68 @@ def apply_sensitivity_override(config: ModelConfig, override: Mapping) -> tuple[
                      "operation": operation, "changed_scalar_parameters": changed}
 
 
+def validate_annual_delivery_kg(value) -> float:
+    """Validate an explicit target; None means omission only at the caller."""
+    if isinstance(value, bool) or not isinstance(value, Real) or not np.isfinite(value) or value <= 0:
+        raise ValueError("Die H₂-Jahresliefermenge muss eine positive, endliche Zahl sein.")
+    return float(value)
+
+
+def annual_demand_selection(data: pd.DataFrame, config: ModelConfig, target) -> dict:
+    """Derive the factor from validated hours, using the existing annualization.
+
+    Full calendar/legacy years have factor 1. Short software-test periods retain
+    the model's declared annualization; they are not empirical annual profiles.
+    Quantity tolerance: rtol=1e-12, atol=1e-6 kg.
+    """
+    target = validate_annual_delivery_kg(target)
+    from h2_input_data import validate_hourly_input
+    checked = validate_hourly_input(data, emissions_reporting=data.attrs.get("emissions_reporting", "complete"))
+    step = float(config.study.time_step_hours.value)
+    annual_hours = float(config.study.annual_hours.value)
+    modeled_hours = len(checked) * step
+    if step != 1 or not 0 < modeled_hours <= annual_hours:
+        raise ValueError("Die Mengenauswahl benötigt den geprüften stündlichen Modellkalender.")
+    period_kg = float(checked.h2_demand.sum()) * step
+    reference = validate_annual_delivery_kg(period_kg * annual_hours / modeled_hours)
+    factor = validate_annual_delivery_kg(target / reference)
+    profile = checked.attrs.get("declared_input_context", {}).get("demand_profile", {})
+    if modeled_hours == annual_hours and "annual_kg" in profile and not np.isclose(
+            reference, profile["annual_kg"], rtol=1e-12, atol=1e-6):
+        raise ValueError("Die Stunden-Jahressumme widerspricht dem Originalprofilvertrag.")
+    return {"schema_version": "1.0", "requested_annual_kg": target,
+            "reference_annual_kg": reference, "reference_period_kg": period_kg,
+            "multiplier": factor, "time_step_hours": step, "modeled_hours": modeled_hours,
+            "annual_hours": annual_hours, "annualization_factor": annual_hours / modeled_hours,
+            "operation": "multiply_hourly_h2_demand_preserve_profile",
+            "source": "Explizite Wahl der H2-Jahresliefermenge durch den Nutzer",
+            "note": "Basiswahl vor Optimierung; OAT-Faktoren beziehen sich auf diese Basis."}
+
+
+def demand_selection_override(selection: dict) -> dict:
+    return {"parameter": "h2_demand_multiplier", "value": selection["multiplier"],
+            "source": selection["source"], "note": selection["note"]}
+
+
+def apply_hourly_demand_multiplier(config: ModelConfig, data: pd.DataFrame, override: dict):
+    """The shared scaling path for annual selection and existing demand OAT."""
+    from h2_input_data import validate_hourly_input
+    updated, record = apply_sensitivity_override(config, override)
+    if record["parameter"] != "h2_demand_multiplier":
+        raise ValueError("Stündliche Nachfrageskalierung benötigt h2_demand_multiplier.")
+    child = data.copy(deep=True)
+    child["h2_demand"] = pd.to_numeric(child["h2_demand"]) * record["value"]
+    context = dict(child.attrs.get("declared_input_context", {}))
+    if "demand_profile" in context:
+        context["demand_profile"] = scaled_demand_profile(context["demand_profile"], record["value"])
+        child.attrs["declared_input_context"] = context
+    child = validate_hourly_input(child, emissions_reporting=data.attrs.get("emissions_reporting", "complete"))
+    if not np.isclose(float(child.h2_demand.sum()), float(pd.to_numeric(data.h2_demand).sum()) * record["value"],
+                      rtol=1e-12, atol=1e-6):
+        raise ValueError("Die skalierte Stundenlieferung stimmt nicht mit der Mengenauswahl überein.")
+    return updated, child
+
+
 def verify_case_provenance(data: pd.DataFrame, override_record: dict | None, *, baseline_config: ModelConfig) -> None:
     """Reject changed parent bytes or changes outside the declared OAT intervention."""
     provenance = data.attrs["sensitivity_provenance"]
@@ -130,6 +193,9 @@ def verify_case_provenance(data: pd.DataFrame, override_record: dict | None, *, 
     if baseline.get("model_parameters") != expected or baseline.get("model_calendar") != {
             "temporal_correlation_timezone": baseline_config.study.temporal_correlation_timezone}:
         raise ValueError("Sensitivity baseline configuration differs from the selected base model.")
+    from h2_land_use import land_use_identity
+    if land_use_identity(baseline) != land_use_identity({"land_use": baseline_config.land_use.metadata()}):
+        raise ValueError("Sensitivity baseline land budgets differ from the selected base model.")
     if baseline.get("battery") != (baseline_config.battery.metadata() if baseline_config.battery else None):
         raise ValueError("Sensitivity baseline battery differs from the selected base model.")
     if baseline.get("eu_design_sha256") != (data.attrs.get("eu_site_configuration") or {}).get("design_sha256"):
@@ -147,6 +213,17 @@ def verify_case_provenance(data: pd.DataFrame, override_record: dict | None, *, 
             or source.get("emission_factor_sources") != data.attrs.get("emission_factor_sources")):
         raise ValueError("Sensitivity factors must retain the original validated source contract.")
     original = pd.read_csv(parent["path"], dtype=str, keep_default_na=False)
+    selection = data.attrs.get("annual_demand_selection")
+    base_factor = 1.0
+    if selection is not None:
+        original.attrs.update(emission_factor_mode=source.get("emission_factor_mode"),
+                              emission_factor_sources=source.get("emission_factor_sources"),
+                              emissions_reporting=data.attrs.get("emissions_reporting",
+                                  "regulatory_only" if source.get("emission_factor_mode") == "regulatory_only" else "complete"))
+        expected_selection = annual_demand_selection(original, baseline_config, selection.get("requested_annual_kg"))
+        if selection != expected_selection:
+            raise ValueError("Die Jahresmengenauswahl widerspricht dem geprüften Originalprofil.")
+        base_factor = selection["multiplier"]
     if original.columns.tolist() != data.columns.tolist() or len(original) != len(data):
         raise ValueError("Sensitivity CSV structure differs from its parent.")
     record = {key: value for key, value in transformation.items() if key != "case_id"}
@@ -165,8 +242,10 @@ def verify_case_provenance(data: pd.DataFrame, override_record: dict | None, *, 
             if column == "electricity_price" and record["parameter"] in ("electricity_price_eur_per_mwh", "electricity_price_offset_eur_per_mwh"):
                 expected = (expected + record["value"] if record["parameter"] == "electricity_price_offset_eur_per_mwh"
                             else pd.Series(record["value"], index=expected.index))
-            elif column == "h2_demand" and record["parameter"] == "h2_demand_multiplier":
-                expected = expected * record["value"]
+            elif column == "h2_demand":
+                expected = expected * base_factor
+                if record["parameter"] == "h2_demand_multiplier":
+                    expected = expected * record["value"]
             identical = np.allclose(pd.to_numeric(actual), expected, rtol=1e-12, atol=1e-12, equal_nan=True)
         else:
             identical = actual.astype(str).equals(expected.astype(str))
@@ -176,6 +255,8 @@ def verify_case_provenance(data: pd.DataFrame, override_record: dict | None, *, 
         "site_id", "country_code", "calendar_timezone", "historical_year", "price_year",
         "annualization_basis", "annual_hours", "expected_hours", "demand_profile",
     ) if key in source}
+    if selection is not None and "demand_profile" in parent_context:
+        parent_context["demand_profile"] = scaled_demand_profile(parent_context["demand_profile"], base_factor)
     if record["parameter"] == "h2_demand_multiplier" and "demand_profile" in parent_context:
         parent_context["demand_profile"] = scaled_demand_profile(parent_context["demand_profile"], record["value"])
     if parent_context != data.attrs.get("declared_input_context", {}):

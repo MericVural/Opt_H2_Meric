@@ -86,6 +86,7 @@ def run_h2_scenarios(
     emissions_reporting: str = COMPLETE_EMISSIONS_REPORTING,
     eu_site: str | None = None,
     eu_design_path: str | Path | None = None,
+    manual_limits_path: str | Path | None = None,
 ) -> ScenarioBatchArtifacts:
     """Rechne alle ausgewählten Szenarien mit exakt derselben Eingabedatei."""
 
@@ -101,9 +102,9 @@ def run_h2_scenarios(
     source_path = Path(input_path).expanduser().resolve()
     selected_eu_site = None
     if eu_site is not None:
-        selected_eu_site = load_eu_site_configuration(eu_site, base_config=config, design_path=eu_design_path)
+        selected_eu_site = load_eu_site_configuration(eu_site, base_config=config, design_path=eu_design_path, manual_limits_path=manual_limits_path)
         config = selected_eu_site.config
-    elif eu_design_path is not None:
+    elif eu_design_path is not None or manual_limits_path is not None:
         raise H2RunError("eu_design_path benötigt eine explizite eu_site-Auswahl.")
     if not source_path.exists():
         raise FileNotFoundError(
@@ -156,7 +157,7 @@ def run_h2_scenarios(
             require_separate_emission_factors=require_separate_emission_factors,
             emissions_reporting=emissions_reporting,
             eu_site=eu_site,
-            eu_design_path=eu_design_path,
+            eu_design_path=eu_design_path, manual_limits_path=manual_limits_path,
         )
         summary = pd.read_csv(artifacts.summary_path)
         if len(summary) != 1:
@@ -429,6 +430,7 @@ def build_argument_parser() -> argparse.ArgumentParser:
         help="Explizite Wahl einer vollständigen oder ausschließlich regulatorischen THG-Auswertung ohne betriebliche Ersatzwerte.",
     )
     parser.add_argument("--eu-site", choices=EU_SITE_IDS, help="Aktiviert den dokumentierten EU-Standort-WACC für alle Szenarien identisch.")
+    parser.add_argument("--manual-limits", type=Path, help="Gemeinsame manuelle Phase-A-Vorgaben als JSON; nur mit EU-Standort.")
     parser.add_argument("--eu-design", type=Path, help="Optionaler expliziter EU-Entwurfs-JSON-Pfad für --eu-site.")
     parser.add_argument(
         "--uniform-real-wacc",
@@ -499,7 +501,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             require_separate_emission_factors=args.require_separate_emission_factors,
             emissions_reporting=args.emissions_reporting.replace("-", "_"),
             eu_site=args.eu_site,
-            eu_design_path=args.eu_design,
+            eu_design_path=args.eu_design, manual_limits_path=args.manual_limits,
         )
     except (
         FileNotFoundError,

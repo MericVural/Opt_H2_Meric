@@ -99,7 +99,7 @@ Nach der Aufbereitung gibt es je Standort und Lieferprofil eine Stunden-CSV unte
 | `grid_emission_factor` | kg CO₂e/MWh | Betriebliche Bewertung des Netzimports nach der Optimierung. |
 | `regulatory_grid_emission_factor` | kg CO₂e/MWh | Separater Faktor für die regulatorische Stromteilbewertung. |
 
-**Die Nachfrage ist im aktuellen Modell weiterhin eine Annahme.** Sie wird durch [eu_demand_profiles.py](../eu_demand_profiles.py) erzeugt, nicht aus gemessenem lokalen H₂-Verbrauch eingelesen. Es sind derzeit 3.650.000 kg H₂ pro Jahr. Diese Erklärung ändert daran nichts.
+**Die Nachfrage ist im aktuellen Modell weiterhin eine Annahme.** Sie wird durch [eu_demand_profiles.py](../eu_demand_profiles.py) erzeugt, nicht aus gemessenem lokalen H₂-Verbrauch eingelesen. Die EU-Originalprofile und die folgende Beispieltabelle beziehen sich auf **3.650.000 kg H₂ pro Jahr**. Seit dem 02.11.2026 kann jede neue Optimierung eine andere Jahresnachfrage vorgeben. Der Runner skaliert dazu die Stundenmengen proportional. [Freie H₂-Jahresmenge](gui/GUI_JAHRESMENGE_ABNAHME.md)
 
 | Profil 2023 | Verbindliches Lieferfenster, jeweilige Ortszeit | Aktive Stunden | Lieferung je aktiver Stunde |
 |---|---|---:|---:|
@@ -161,6 +161,8 @@ Aus dem Ammoniakmodell stammen die angepasste PV-/Windprofilberechnung sowie die
 ### Was ist vorgegeben, und was darf der Solver auswählen?
 
 **Vorgegeben** sind alle Stundenprofile, Technik- und Kostenparameter sowie das ausgewählte Szenario. **Gesucht** sind die installierten Leistungen und Speichergrößen sowie für jede Stunde Erzeugung, Netzimport, Produktion und Speicherbewegungen.
+
+Eine feste PEM-Leistung ändert diese Auswahl. So sind im Hamburger A+-Fall 100 MW installiert, während das Modell den Betrieb stündlich anpasst. Die PV- und Windprofile ergeben an den gewählten Ausbaugrenzen zusammen höchstens 312,02 GWh/Jahr. Für die verlangten 10 Mio. kg H₂ braucht allein die Elektrolyse mindestens 525 GWh/Jahr. Das erklärt, warum S0 mit Netzstrom lösbar ist und die übrigen drei Fälle an der verfügbaren Energiemenge scheitern. Für den geplanten 20-MW-Fall mit lokalen Flächen ist zunächst die nutzbare Fläche je Technologie zu belegen. [Hamburger A+-Rechnung](fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md#a-plus-hamburg) · [Block B](fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md#block-b-hamburg)
 
 Damit konkurrieren beispielsweise eine größere Elektrolyseanlage, mehr erneuerbare Leistung und zusätzliche Speicher gegeneinander. Eine größere Elektrolyseanlage kann mehr H₂ in günstigen Stunden erzeugen, kostet aber mehr Kapital. Ein Speicher kann Lieferung ohne gleichzeitige Produktion erlauben, hat aber ebenfalls Kosten. Welche Kombination günstiger ist, entscheidet die gemeinsame Jahresrechnung.
 
@@ -390,7 +392,7 @@ Bei einer späteren Emissionsneubewertung behält der Loader das ursprüngliche 
 
 Der aktuelle GUI-Knopf verwendet auch in Namibia die bereits gespeicherte Stunden-CSV. Er beschafft kein neues TMY. Ein erneuter Wetterabruf würde nicht automatisch den ursprünglichen Abruf rekonstruieren. Die unklare Preisjahreinordnung des historischen Namibia-Proxys bleibt eine Grenze; [Fallstudiendokument](fallstudien/FALLSTUDIE_NAMIBIA.md). Die heutige Erklärung ersetzt keine vollständige Wiederbeschaffung historischer Rohdaten oder archivierter Softwarestände.
 
-Ältere Absätze der Methodik und README beschreiben noch eine reine LP-Stufe oder eine nicht aktivierte Batterie. Der aktuelle Code und die tatsächlich gespeicherten MILP-Läufe zeigen die spätere Erweiterung. Ebenso ist der Hinweis „keine neuen 2023-Jahresoptimierungen“ im Eintrag vom 25.10. eine Aussage über diesen damaligen Arbeitsstand; am 26.10. sind reale 2023-Einzelergebnisse hinzugekommen. Diese Unterschiede werden nicht rückwirkend umetikettiert.
+Die frühe LP-Stufe und die spätere Batterie-Erweiterung gehören zu unterschiedlichen Entwicklungsständen. Die Methodik beschreibt den LP- und den MILP-Pfad im Abschnitt zum Modellkern. Ebenso ist der Hinweis „keine neuen 2023-Jahresoptimierungen“ im Eintrag vom 25.10. eine Aussage über diesen damaligen Arbeitsstand; am 26.10. sind reale 2023-Einzelergebnisse hinzugekommen. Diese Unterschiede werden nicht rückwirkend umetikettiert.
 
 ## Was wurde für diese Erklärung tatsächlich geprüft?
 

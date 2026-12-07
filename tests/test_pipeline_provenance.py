@@ -163,6 +163,32 @@ def test_shell_command_is_not_equivalent_to_native_argv(synthetic_job):
     assert result(synthetic_job)["code_binding"] == "mismatch"
 
 
+@pytest.mark.parametrize("flags", [["--continue-on-infeasible"],
+                                 ["--continue-on-infeasible", "--solver-output"]])
+def test_legacy_workflow_flags_do_not_change_model_argument_binding(synthetic_job, flags):
+    command = synthetic_job["command"]
+    command["argv"][12:12] = flags
+    write_json(synthetic_job["frozen"] / "native_command.json", command)
+    bound = result(synthetic_job)
+    assert bound["execution_binding"] == "verified"
+    assert bound["legacy_runner_flags"] == flags
+    command["argv"][9] = "CHANGED_SOLVER"
+    write_json(synthetic_job["frozen"] / "native_command.json", command)
+    assert result(synthetic_job)["execution_binding"] == "mismatch"
+
+
+def test_new_plan_binds_workflow_flags_exactly(synthetic_job):
+    flags = ["--continue-on-infeasible", "--solver-output"]
+    synthetic_job["selected"]["runner_flags"] = flags
+    save_plan(synthetic_job)
+    assert result(synthetic_job)["native_command_matches_plan"] is False
+    synthetic_job["command"]["argv"][12:12] = flags
+    write_json(synthetic_job["frozen"] / "native_command.json", synthetic_job["command"])
+    bound = result(synthetic_job)
+    assert bound["native_command_matches_plan"] is True
+    assert bound["execution_binding"] == "verified"
+
+
 def test_changed_native_sidecar_remains_visible_as_mismatch(synthetic_job):
     write_json(synthetic_job["contract"], {"input_sha256": "SYNTHETIC_WRONG_HASH"})
     bound = result(synthetic_job)

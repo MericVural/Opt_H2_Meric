@@ -1,0 +1,335 @@
+{
+  "schema_version": "gui-case-outcomes-verification-1",
+  "created_utc": "2026-11-15T22:27:34.327262+00:00",
+  "scope": "GUI per-case infeasibility continuation, stable saved-result navigation, persistent dropdown removal/undo",
+  "scientific_annual_optimizations_executed": false,
+  "new_scientific_assumptions_or_parameter_values": false,
+  "latest_targeted_tests": {
+    "count": 45,
+    "passed": 45,
+    "failed": 0,
+    "skipped": 0,
+    "aggregation": "Latest result per exact test identity across the listed targeted invocations; not one full-suite run.",
+    "junit": "latest_checks.xml",
+    "sha256": "6805b0a7f67a5df6b12bb011642007d8e5839d4c4ea6c57168cfd1e434614814"
+  },
+  "test_runs": [
+    {
+      "report": "regression_verified.xml",
+      "sha256": "62abb70f4d708d777809a3e53ccd263510385b50dde11c9d0c5fdcdb004f8fd1",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "4",
+          "skipped": "0",
+          "tests": "33",
+          "time": "74.832",
+          "timestamp": "2026-11-15T14:41:17.131546+01:00",
+          "hostname": "MericThinkpad"
+        }
+      ]
+    },
+    {
+      "report": "navigation_inline_verified.xml",
+      "sha256": "655180a5663434064dc4cc115f30f4fad1e6a825cf623d751e1396d2dd0d4bc7",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "19",
+          "time": "88.149",
+          "timestamp": "2026-11-15T23:13:08.648036+01:00",
+          "hostname": "MericThinkpad"
+        }
+      ]
+    },
+    {
+      "report": "visibility_verified.xml",
+      "sha256": "7d0d2384403f4c6a35fb126962e052ef0bd892d35f31e01f99877fbd847b64bb",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "8",
+          "time": "28.451",
+          "timestamp": "2026-11-15T23:16:41.101413+01:00",
+          "hostname": "MericThinkpad"
+        }
+      ]
+    },
+    {
+      "report": "final_integration_verified.xml",
+      "sha256": "3e0f9422ec7748b834d08e848f4c1cd0d173ad489a03cf2c636f4041e2dbf57c",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "1",
+          "skipped": "0",
+          "tests": "21",
+          "time": "124.238",
+          "timestamp": "2026-11-15T23:21:13.639506+01:00",
+          "hostname": "MericThinkpad"
+        }
+      ]
+    },
+    {
+      "report": "reuse_validated.xml",
+      "sha256": "01835d9693b230a620a1a9eda48f9333292c627797d46fc8ffd557da4f86d66a",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "1",
+          "time": "7.655",
+          "timestamp": "2026-11-15T23:24:44.114711+01:00",
+          "hostname": "MericThinkpad"
+        }
+      ]
+    }
+  ],
+  "test_scope_notes": [
+    "Only synthetic short (24-hour) native solves, file fixtures and read-only use of the existing S0 run.",
+    "Both installed Gurobi and HiGHS exercised for scenario continuation.",
+    "Four prior inline-result fixture failures were fixed by adding the required empty metadata field; production emissions policy and validator unchanged.",
+    "The newly added reuse test was corrected to use the existing runner signature and independently validate its synthetic baseline before reuse; validation was not weakened.",
+    "Initial sandbox AppTest hang and long OneDrive temporary path were resolved with approved unsandboxed tests and short temporary directories.",
+    "Known non-failing Matplotlib deprecation warnings and Streamlit DataFrame.attrs serialization warnings remain.",
+    "Files changed after earlier targeted tests were covered by subsequent affected tests; native physics/cost tests were not repeated without a change."
+  ],
+  "changed_files": {
+    "run_h2_sensitivity.py": {
+      "before_sha256": "93b734822921a7075c5693656dcd7bf9853ace063c6269dbc5d73b58d1fc8322",
+      "after_sha256": "598e47c0d095c2f3d42677102f661b2cae9bf2bfd69c217731793900c7a103d8"
+    },
+    "gui/jobs.py": {
+      "before_sha256": "d36c281d5272a8ebea8266dc58416dab3b71b1b8ceffa4a235b573b521c7c71c",
+      "after_sha256": "48e3439dc9774406f88e8b8d340adaeaa3b15f9a847923f12cf925fee13be082"
+    },
+    "gui/app.py": {
+      "before_sha256": "336953cf8b1f57bcea7158a9821d31d7015a532ced87838d8deb17498e60b5f5",
+      "after_sha256": "75402ae1d89191e0fce462d6f1805996026511442cbd3419de5779a808285d06"
+    },
+    "gui/research_workspace.py": {
+      "before_sha256": "af79556f12e14ff5c3a549d674f1aef803a36aa79dc885caa43cb08c9d1a32f8",
+      "after_sha256": "89f15f1d0e391002dc8dfb0dd80cba4ca61ddfe07d98856326b4668771fc81a7"
+    },
+    "docs/gui/GUI_README.md": {
+      "before_sha256": "cf44aaaa96308eeaa8182b1b7ba207b79b94a7f22ab0070d0935483706f3c48f",
+      "after_sha256": "521c442e8c40fcd9de1d0c4a4766e9e4456c7e4bc3dd7ccc1b9553e841ebbeed"
+    },
+    "docs/gui/GUI_BEDIENUNGSANLEITUNG.md": {
+      "before_sha256": "11472975e62e46498234c647fd85ea3df4fd617c8990560c433c43b4c3317d2c",
+      "after_sha256": "9df7d214c9f3ea2fc4da63dfd0c261d358b5b19ee66121db881890075187916a"
+    },
+    "docs/MODELL_UND_METHODIK.md": {
+      "before_sha256": "dfab800a3dbcecd98aa8e5477f47ab55fd32e924be2405e021c79b3a66f1ec0d",
+      "after_sha256": "25f41f2d491e3407085023fbd5fd570ad4cd0dfd2ae2349065661cc18fe357a5"
+    },
+    "docs/FORSCHUNGSARBEITSPLAN.md": {
+      "before_sha256": "1935c619c3e3a163b9a07f81a4bdc55b076d4bd5473af31922937c8d77380b64",
+      "after_sha256": "6863e8510fa1b9a6fa79658c69f01d5982a3f89c370ae0ea5bec93de849cab35"
+    },
+    "docs/README.md": {
+      "before_sha256": "e067d24bc3c447a0a477350ff9dbcb5e1d94ce12bf84872c30f2119953f172cf",
+      "after_sha256": "e43107c21d081ea4b9c731fb6db936fab921e697b3cccb11d9f8207e9d4b87ce"
+    },
+    "docs/Quellen.md": {
+      "before_sha256": "33aa4651d9684156d8dda1b786c6e2df5f7c8d912fd2751aeeeb6a60fd746418",
+      "after_sha256": "9cb71159891d11ae986a084a09b0eaa288b1590eabc438d4e70264de7338dc28"
+    },
+    "gui/checks/inline_results_regression.py": {
+      "before_sha256": "d0bf08e8bb066603a92141b4b76712bca3ebe8042f70aa96b3b6c85c079ad325",
+      "after_sha256": "29deb17bbcad4eb02adfcc0fb2f3c6f997bfd9f7de131a18e4e16abfbcd84670"
+    },
+    "gui/result_loader.py": {
+      "before_sha256": "1413b16e8635ab8298b53110660177fe01fc04176f8f9da9631360a413de37af",
+      "after_sha256": "bdc44c74cae0725783576a2e2e103d4080cd57e1842a5c6439cb579a4684374b"
+    },
+    "gui/result_labels.py": {
+      "before_sha256": "169a42dabc09b7a57f9a7b9d5adc2dbf5026e12b17180b58d1aee306fc8b4e80",
+      "after_sha256": "d246d4fbd9a564edd5456dbee4419ab5f17cb7ab31f8412427e2c8036db363b1"
+    },
+    "gui/result_visibility.py": {
+      "before_sha256": null,
+      "after_sha256": "89119dc51c13f8112c82e7960414daec010db1c4dd4a1747be1bffbc0cebf3c2"
+    },
+    "tests/test_result_visibility.py": {
+      "before_sha256": null,
+      "after_sha256": "feef2938de5a1233979451d9be4c44d2d5e2baea8bf94afcbc7625b7dd14f6ff"
+    },
+    "tests/test_case_outcomes.py": {
+      "before_sha256": null,
+      "after_sha256": "322f79e083c175e6c8a138337a9fc38506dc5cc0239e7f146a6ae906f1124551"
+    },
+    "tests/test_job_result_navigation.py": {
+      "before_sha256": null,
+      "after_sha256": "77afbf8688c4c82c5cab4faafbb7b9d59a229ab5efa70ceb8d0472130843031b"
+    }
+  },
+  "protected_files_checked": 113,
+  "protected_files_unchanged": true,
+  "protected_file_sha256": {
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\config_h2.py": "b17671d2430233073cafb30d29e9e8c6c06028511d1c7c41d05300443ee75072",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\opt_hydrogen_functions.py": "9678b7d3ca6f753f15be208b74cea87dbd8192dc1c99c34588a548b8ce54872d",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\h2_land_use.py": "efeaac03d4c9645d323f3be3316d15a7ec4a4e6cb87b73cc88ea973fe9251750",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\h2_land_use_validation.py": "bdbfb92a1f2fd5abdfe3903a47f9986625b82f497c1c582f4e26477755f92156",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\h2_battery.py": "3650c71e59db3eefd90b8d590f218e5c48bc20bbceadfa365904a3821f1ac273",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\eu_site_configuration.py": "08d9243ffb4d3bd40e4ca6d2dced49dc982a5453f0940bdae8eb06dc84899aff",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\run_single_site_h2.py": "3cc1ba640940eeda11641d84703ace7cc0e1ea3d1bf9da761445b69fd6997290",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\validate_h2_results.py": "71aaa50026821a9765e5e81e27398f39dcf8874e839e9b51d4a8d14342d34877",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\gpp_2025_country_pages_numeric.json": "1c02bc82860027561a1e8d39080e21fbb4e48010a81732835216ca4a4a00baaa",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_battery_cost_basis.json": "b5aa39323de7d511e8c4a80a6add6c4f7b144af34d3ab8625f06f720c62eb408",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_country_factors.json": "667c4c4c05500aa391e2b257c549d5453ae7dd4abbb7de29644995f7fb38f559",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_dynamic_factor_releases.json": "a2b6323cff7d33c2ad630a297002f35724ed39a8f5b883d5bfd3a114d4010814",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_eu_2023_emission_review.json": "61d46a2f6582c5b95db2fc244b143e477c2aa62cabc7f2bfc4be247d80e9d3c0",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_eu_2023_parameter_decision.json": "0b929fa42be7f97238db9e9b589174b2edb8c071b594d93f6f4ba6981c3852db",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_eu_2023_sources.json": "b1a2de0426b4d41dcbf62044a335afe111a6f5ad0689e7b3fe347b75de694319",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_eu_case_studies.json": "8d5b65005b6c23c33d87ddc79512ffbd907cc14489490d397b40429ba06f0827",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_eu_case_studies_2023_battery_dynamic.json": "d05ad1193188e27e66e4b19f4a50d22b1d8e74a21e2e82187fa61dffc150dc17",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_eu_case_studies_2023_dynamic.json": "83e6b157374eda90fb6571b66401eec4aae2c28acceee4a9662e135ce013a574",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_eu_case_studies_2023_land_battery_dynamic.json": "9094869f37d05bfb0f12f628dbf7344877a8aa3b204752ae3f43e31e23e46c8d",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_eu_case_studies_2023_land_dynamic.json": "a7488bdecdb8cfb00b4b0ed7d0b677d7b0c93a7cb7e329391adc8f069ee0943b",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_eu_case_studies_battery_dynamic.json": "73a2fd7c1094ca1c0832be89a76712c2c66f635c75c950aeaffb57459658690e",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_eu_case_studies_dynamic.json": "0e6d512e000caf5e246e205845c1ac03ecccdffb77725bfd9834fc5b20ea6eb4",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\input_data\\h2_eu_static_factors.json": "bf9c459b90977f739537377198f2c3715f6736a13b543a7f5ec73dbfd3460f97",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\native.log": "67e0b8c4ee503a338b0c41913b549a190dcba3c02dbacc3d8266011c93a7a3db",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\plan.json": "6c9672bfb61690cb643c4c5f5c8160bfce1a28bd55ad5c3395ae5b9fa4616542",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\plan.sha256": "d69cf22d02ea738124b6f5b3a9859343e71a4408fd924bdd9d9adda39bdf6c47",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\status.json": "179dc1a5c3f16404273c46893d39ad668a1d288c88e66cea3631b3a7948afe7d",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\worker.json": "6a3d88ca9303a3a8737118a3acf3fb4ee173dbf119442b5de361a2af134969a1",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\worker.log": "d4c9362925e7e1f030f359bf66a0c89219f98b3371ddda811cef9c213a31c6ab",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\acquire_eu_historical_sources.py": "0cd44add076088c09a9332694d799814e64b76d553e4da9a49044c2167e9c2f9",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\audit_eu_factor_coverage.py": "cd245f2fdc557af85d26d1a6057e8599af40745c289dd22a18131c47bc9322d8",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\audit_eu_generation_quality.py": "2c7448abf816b718337b4911a434ab94a9495ff9f1b925762148114de2eb9dc5",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\calculate_renewable_yield.py": "48edaebb1f3165f2f130be037b9ebfd33a18bef8454f217f7af7e29107b9863a",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\config_h2.py": "b17671d2430233073cafb30d29e9e8c6c06028511d1c7c41d05300443ee75072",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\dynamic_emission_factors.py": "f7f287f520481088c0eb80a907ba8e83a07753de4b082811d4dcae89715948e7",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\eu_demand_profiles.py": "be1dce07bd34bfdfd1bbb922a5c9b9cbd295aa9ee946e62d27b89b01183deca7",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\eu_emission_factor_audit.py": "c159c1d8020ff9aaf927b3427083729e59299988f0714b8cfb411a2439ee13bb",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\eu_factor_boundary_resolution.py": "1502714a79bed2fea9b78198a10e28cf0ada5566520acc4a1fe96a572c82bd1c",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\eu_historical_data.py": "fa13e654343bad36ac6756110889d0dc26f01d2dad723b27ed25d08c8c8daa3c",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\eu_local_2023.py": "d224c73e60966f13119bf4e28bcdcda08279af8d6e6555aace9e6cb05b131a29",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\eu_site_configuration.py": "08d9243ffb4d3bd40e4ca6d2dced49dc982a5453f0940bdae8eb06dc84899aff",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\frozen_dynamic_sources.json": "7db61586ac49b98a2cd73a1d13408fb6bdbd3027df783cc8996216201a2d97a7",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\h2_battery.py": "3650c71e59db3eefd90b8d590f218e5c48bc20bbceadfa365904a3821f1ac273",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\h2_battery_carbon.py": "c0a6a9516dd68a9db4a71612eba6d92a7c31909ca6ad36c561b2830a96d4878d",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\h2_battery_validation.py": "717617af647e77c1d538ba8c76cde61053040462ef47c44686f2d5e42d7bbe15",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\h2_dynamic_emissions.py": "776b0034778c8455863daa4fed0562f18ce198d54460d3619a64650950119991",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\h2_input_data.py": "f2d0855f84d91060d3ff17fa1983abca5e36d06a1d3f3f223142b1aca41f26d5",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\h2_land_use.py": "efeaac03d4c9645d323f3be3316d15a7ec4a4e6cb87b73cc88ea973fe9251750",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\h2_land_use_validation.py": "bdbfb92a1f2fd5abdfe3903a47f9986625b82f497c1c582f4e26477755f92156",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\h2_sensitivity_overrides.py": "481c4d861280ce98e5ae50d85d543864f6e01d6a0c97830df69bd9856854707f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\opt_hydrogen_functions.py": "9678b7d3ca6f753f15be208b74cea87dbd8192dc1c99c34588a548b8ce54872d",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\plot_h2_results.py": "bca8eca274e148e13b32dc92b7c589cafb990211583525ac6be4421082a3da69",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\plot_h2_sensitivity.py": "ec9ba6cf7dbdce221a10ca9aa89fdedb706b2e9f157b97e3c0187bf7b0640bf5",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\prepare_electricitymaps_emission_factors.py": "193b5bee41cb5026afd8fee76a48aa683dfd58c98d3698096fc77787acc67ce8",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\prepare_eu_dynamic_inputs.py": "fb495304cd8008ebbb61f3d94130ecb61b9df2405e36581c71aae8fd17ac6cf7",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\prepare_eu_historical_data.py": "b14d23d0d77c2665622a5bcf3a544effe51a79330db93ada5b6a5fc7eb62b809",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\prepare_eu_local_2023.py": "08829029b632e5e1f983882eb840beff13e4804cf7270298a98e5ca3340b37c4",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\prepare_eu_regulatory_inputs.py": "8938db728f519b4cd4bc89dbb990197135dcd3548d35311402f3612d76e17596",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\prepare_eu_static_inputs.py": "16ddf2f79cd630125e77194c82002af4ebd272c7b327b83f05578fc11297c81e",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\prepare_ggc_emission_factors.py": "461d015efbf973321fc6751a64656d0b06023012984c1b01c1d24fd8d07159cc",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\prepare_single_site_h2_input.py": "921b75f56353a1be352e099f899522db1c4284889999813492a97e701613804b",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\reassess_h2_grid_emissions.py": "0939c6483d9d32534855bf20f02ead499c5add6da27da89bf7b27ee698d9c80b",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\red_iii_data.py": "b9040fcdd2610ef4322f3203b699ff277f349ece79e656aaa8688e883b00e1d1",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\ree_historical_data.py": "19cfe9b180e94b05641f8090a1d52a8c895ee39f599d79ef7bdcf78366f754c2",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\run_h2_scenarios.py": "6871018461e0c969871a9cbee366976b88632d32f234d42108b0b6f81b15df47",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\run_h2_sensitivity.py": "93b734822921a7075c5693656dcd7bf9853ace063c6269dbc5d73b58d1fc8322",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\run_single_site_h2.py": "3cc1ba640940eeda11641d84703ace7cc0e1ea3d1bf9da761445b69fd6997290",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\spain_hourly_quality.py": "b223bdeab6b667557cd54e8875220d8e394bf860deb0b1a82cfc11b9a7ef6608",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\validate_h2_results.py": "71aaa50026821a9765e5e81e27398f39dcf8874e839e9b51d4a8d14342d34877",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\docs\\2023 Wetter_Netz_Emmissionen\\Dynamische Emmisionen\\Deutschland\\snapshots_2026-02-10_DE-2022-hourly.csv": "7dd1e60e9ba44fe650b7ca2f77000c1058f26dc11c427a1bc1a5d76c2a301e25",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\docs\\2023 Wetter_Netz_Emmissionen\\Dynamische Emmisionen\\Deutschland\\snapshots_2026-02-10_DE-2023-hourly.csv": "086d430fd0e89756f18399b92e62afc9829697cb85ba36002f3f34c479c19ed7",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\docs\\2023 Wetter_Netz_Emmissionen\\Dynamische Emmisionen\\Spanien\\snapshots_2026-02-10_ES-2022-hourly.csv": "60770d5b22faa70cf97d21d75982be483e8af37f230ea83ca6429b5c87d30158",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\docs\\2023 Wetter_Netz_Emmissionen\\Dynamische Emmisionen\\Spanien\\snapshots_2026-02-10_ES-2023-hourly.csv": "e4b8efd7d120893924b27a1df912e52d7c5d5f390ce318558c00dab80b060a51",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\docs\\2023 Wetter_Netz_Emmissionen\\Strompreise\\Ember_Ispanya\\Spain_gesamter_Zeitraum.csv": "2c9a1384239a223617aa2c37f345894441cd0232ed8145302f82cbc0bbfcb34c",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\docs\\2023 Wetter_Netz_Emmissionen\\Strompreise\\Ember_Ispanya\\Spain_Strompreise_2023_lokales_Kalenderjahr.csv": "07b263584430453dbffe8516d4f8399197bf095d262def6e2938be871f25f214",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\docs\\2023 Wetter_Netz_Emmissionen\\Strompreise\\Smard_DE_LU\\Gro_handelspreise_202301010000_202401010000_Stunde (3).csv": "1ce4fc7302a23cb91d03549af59dc5b7426daf22ce37ea45223788b84eb35fd0",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\docs\\2023 Wetter_Netz_Emmissionen\\Wetterdaten\\ERA5_Hamburg\\open-meteo-53.50N10.00E10m.csv": "d480f2bd55ad1d8ed09e6a15b8436fc79cd0c703017de292e940a473566d0139",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\docs\\2023 Wetter_Netz_Emmissionen\\Wetterdaten\\ERA5_Huelva\\open-meteo-37.25N7.00W17m.csv": "187b07c5a0852f2c94de37f7025fffb47e8c96836083283a0ff294ed54bceacc",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\docs\\literatur\\materialien\\batterie_capex_quellen_20261020\\review.json": "99ce97b44fb50358bb6b3a09ac2724e3a42e32cdda93013204f9d48cba436fc9",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\input_data\\h2_battery_cost_basis.json": "b5aa39323de7d511e8c4a80a6add6c4f7b144af34d3ab8625f06f720c62eb408",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\input_data\\h2_dynamic_factor_releases.json": "a2b6323cff7d33c2ad630a297002f35724ed39a8f5b883d5bfd3a114d4010814",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\input_data\\h2_eu_2023_emission_review.json": "61d46a2f6582c5b95db2fc244b143e477c2aa62cabc7f2bfc4be247d80e9d3c0",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\input_data\\h2_eu_2023_parameter_decision.json": "0b929fa42be7f97238db9e9b589174b2edb8c071b594d93f6f4ba6981c3852db",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\input_data\\h2_eu_2023_sources.json": "b1a2de0426b4d41dcbf62044a335afe111a6f5ad0689e7b3fe347b75de694319",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\input_data\\h2_eu_case_studies_2023_dynamic.json": "83e6b157374eda90fb6571b66401eec4aae2c28acceee4a9662e135ce013a574",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\input_data\\SteffenEtAl2025_WACC_database.csv": "87d960d9a29458a080e12bbe891f64fb1c1d165c563fea0f94e1b8b9e4ec9338",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\outputs_h2\\eu_case_studies\\historical_2023\\local_sources_20261025\\hamburg_moorburg_factors.csv": "b61b8aa3e12ca2a00b5ccc71f37010e637425db6fc1d9fa971b0b1f7a46a230e",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\outputs_h2\\eu_case_studies\\historical_2023\\local_sources_20261025\\hamburg_moorburg_factor_receipt.json": "69e056b5a31b6e9c6d5c6066f95362a0d5283b541397b964b7b91e2a6d1e2cd1",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\outputs_h2\\eu_case_studies\\historical_2023\\local_sources_20261025\\preparation_report.json": "bb8b55f80d5b99ec3be08ff331bbaf7cff6f5d743609680728ebb3b529baa46c",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\code\\outputs_h2\\eu_case_studies\\historical_2024\\step19\\parameter_consistency_review\\PARAMETERKONSISTENZ_2024_BELEGE.json": "bea8571a2b073b68bb1bcb36cecc995f68f2404fbcaf88a672cf075b94ec4364",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\gui\\gui_utils.py": "79eb9373fb6d4e29ee616a78e325748afc6fc521dc240fad4a911dd7431d88d7",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\gui\\jobs.py": "d36c281d5272a8ebea8266dc58416dab3b71b1b8ceffa4a235b573b521c7c71c",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\gui\\model_adapter.py": "60a4b8e078e2ef13b370642c0cea677a09a4b700d656a2abb81f0c1fbf09b992",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\profile_000\\cases.csv": "7a60bc734038b47df96762d6e94d9c178a0b171fbada24b0fb7d80b16fecd851",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\profile_000\\design.json": "9094869f37d05bfb0f12f628dbf7344877a8aa3b204752ae3f43e31e23e46c8d",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\profile_000\\input.csv": "2c7682d926b68cefd1fb4939490ad9c2b1067d19b4aa09194fd3b25408cbfa1d",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\profile_000\\input.metadata.json": "f0ff410bdb7f420e54830ad6aab11b6151c3cc3cda1b7e104972b97b56038aab",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\profile_000\\manual_limits.json": "77b3bbd605f655f6753e4f773e661b7c281bae557ee4a09695041352b0a39620",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\evidence\\profile_000\\native_command.json": "f7f25153da20c5f177a95e2e31c09d962b77f0cfbb818e09ed7d06e5a378fec6",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\runs\\000_D0\\case_inputs\\baseline.csv": "a8149db069dc7cd62127b897e3fecbd4144ad639879e4f645ff0b64012fe17b9",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\runs\\000_D0\\case_inputs\\baseline.metadata.json": "e972c8fcc0419f946ca3858d0daa781b633ae4dfc51ba30c913279ca2404a715",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\runs\\000_D0\\case_inputs\\baseline_configuration.json": "8cef37b832ba39dcfdab83226c9a8546a90836db0fe8a946b859ed476a3cc415",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\runs\\000_D0\\runs\\baseline\\red_monthly\\infeasibility.json": "5b083f6075329a79ea032db6b8c1f715eeb529309d20f5e2cf4b26a70cb52010",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\runs\\000_D0\\runs\\baseline\\red_monthly\\validated_input.csv": "b40d5b58151a221c8558dcd9731d04299397718c250daf3ebe480af787bf57cb",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\runs\\000_D0\\runs\\baseline\\reference\\hourly_operation.csv": "705f6f9bd6e33be4ea97049f8a9dc11f30c122886cf2f4ae1c762bf1262c644a",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\runs\\000_D0\\runs\\baseline\\reference\\run_metadata.json": "ac0d258b1ff55ea6f05ca04b27c714b4a71ab90213cdbc218d69f7490de6738d",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\runs\\000_D0\\runs\\baseline\\reference\\summary.csv": "c874265e4e2ad8d0f537d82cf1741911a5d97ffbf3adf33d204528d38df8e97f",
+    "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515\\runs\\000_D0\\runs\\baseline\\reference\\validated_input.csv": "b40d5b58151a221c8558dcd9731d04299397718c250daf3ebe480af787bf57cb",
+    "C:\\Forschungsarbeit\\H2_Altmodell_20261112\\config_h2.py": "bcc0524bcbe282c8b4a83bb4fddafee0808273409474a0ec9c064b2a787a25fc",
+    "C:\\Forschungsarbeit\\H2_Altmodell_20261112\\opt_hydrogen_functions.py": "52fd75e73ecf2b436cc497b9dd0825078efd7e647e08da4c36efa22fd6761ce5",
+    "C:\\Forschungsarbeit\\H2_Altmodell_20261112\\gui\\app.py": "24983b09a825ced4b619fdae25d45600a86c354181db4b4f8b2090f4ef85e26e",
+    "C:\\Forschungsarbeit\\H2_Altmodell_20261112\\gui\\research_workspace.py": "7034504c5eaa47bb2fd7de49e99668ce1d99d070a1506b47a39b84b32d70d737",
+    "C:\\Forschungsarbeit\\H2_Altmodell_20261112\\_version_control\\snapshot_manifest.json": "f647a943dc5747de6f90863f12fb71dd626dfad09c83557a973d5c5f2e36917e"
+  },
+  "existing_job": {
+    "path": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runs\\20261114_234710UTC_2f41f8497515",
+    "state_unchanged": "failed",
+    "meaning": "S0 stored optimal, S1 infeasible, S2/S3 not retroactively computed; no original file edited."
+  },
+  "dropdown_removal": {
+    "native_files_deleted": false,
+    "real_user_cases_hidden_by_agent": false,
+    "settings_unchanged_in_interaction_tests": true,
+    "persistent_preference_path": "outputs_h2/gui_preferences/hidden_results.sqlite"
+  },
+  "gui": {
+    "health": {
+      "status": 200,
+      "body": "ok"
+    },
+    "runtime": {
+      "server_pid": 11652,
+      "created_utc": "2026-11-15T22:24:10.381556+00:00",
+      "GUI_python": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\.venv-gui\\Scripts\\python.exe",
+      "GUI_app": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\gui\\app.py",
+      "URL": "http://127.0.0.1:8510/",
+      "log": "C:\\Forschungsarbeit\\Opt_H2_Meric-h2\\outputs_h2\\gui_runtime\\server.log",
+      "creation_flags": 150994944
+    },
+    "activation": "No GUI or optimization process was running; existing hidden starter used without opening a new calculation.",
+    "visual_check": {
+      "observed": "Live EU2023 result page opened; saved-comparison dropdown and Vergleichsstand aus Liste loeschen button visible.",
+      "real_user_cases_removed": false,
+      "tested_delete_and_undo_only_in_isolated_synthetic_fixtures": true,
+      "server_listener_pid": 26444,
+      "server_launcher_pid": 11652,
+      "optimization_processes_at_final_check": 0
+    }
+  },
+  "limitations": [
+    "No full scientific annual revalidation or new research results.",
+    "Infeasibility is for the joint configured restrictions; no isolated cause claimed.",
+    "A job containing infeasible cases remains partially validated rather than wholly scientifically accepted.",
+    "Dropdown removal preserves archival execution logs and pipeline evidence; undo of the last removal is session-scoped."
+  ]
+}

@@ -14,8 +14,9 @@ sys.path.insert(0, str(GUI_ROOT))
 MODEL_ROOT = Path(os.environ.get('H2_REPO_ROOT', GUI_ROOT)).resolve()
 if str(MODEL_ROOT) not in sys.path:
     sys.path.append(str(MODEL_ROOT))
-from gui.result_loader import load_job_results
-from gui.result_loader import load_sensitivity_comparisons
+from gui.result_labels import saved_result_label
+from gui.result_visibility import hide_results
+from gui.result_loader import load_job_results, load_registered_results, load_sensitivity_comparisons
 from gui.checks.demand_quantity_regression import write_saved_gui_job
 from types import SimpleNamespace
 
@@ -170,7 +171,7 @@ def profile_oat_job(root, name, profiles=('D0','D1','D2')):
 
 def fixture_registry(root):
     site = SimpleNamespace(study_id='eu_2024',site_id='hamburg_moorburg',label='Hamburg',
-        profiles=dict.fromkeys(['D0','D1','D2']), historical=False, sensitivity_sources=[])
+        profiles=dict.fromkeys(['D0','D1','D2']), historical=False, result_sources=[], sensitivity_sources=[], metadata={})
     return SimpleNamespace(repo_root=root,get_site=lambda study, site_id:site)
 
 
@@ -217,6 +218,32 @@ def test_complete_equal_new_profile_jobs_group_as_whole_with_all_child_sources(t
     assert {original['gui_job_id'] for original in originals} == {'original','repeat'}
     assert len({original['__source_csv'] for original in originals}) == 6
     assert {original['demand_profile'] for original in originals} == {'D0','D1','D2'}
+
+
+def test_named_repeats_keep_their_own_results_after_reload(tmp_path):
+    registry = fixture_registry(tmp_path)
+    run_name = 'A+ · Vergleich / H₂'
+    for job_id in ('first', 'second', 'old'):
+        job = profile_oat_job(tmp_path, job_id, profiles=('D0',))
+        if job_id != 'old':
+            rewrite_plan(job, lambda record: record['requested_plan'].update(run_name=run_name))
+        inline = load_job_results(job, tmp_path)
+        assert len(inline) == 9
+        label = saved_result_label(inline)
+        assert label.startswith('H₂-Lieferung' if job_id == 'old' else run_name + ' · H₂-Lieferung')
+    for loader, cases in ((load_registered_results, 3), (load_sensitivity_comparisons, 9)):
+        table = loader(registry, 'eu_2024', 'hamburg_moorburg')
+        assert table.groupby('gui_job_id').size().to_dict() == {'first': cases, 'second': cases, 'old': cases}
+        assert table['__analysis_id'].is_unique
+        assert table.loc[table.gui_job_id != 'old', 'gui_run_name'].eq(run_name).all()
+        assert table.loc[table.gui_job_id == 'old', 'gui_run_name'].isna().all()
+        for _, row in table.iterrows():
+            copies = json.loads(row['__result_copies'])
+            assert {copy['gui_job_id'] for copy in copies} == {row.gui_job_id}
+    base = load_registered_results(registry, 'eu_2024', 'hamburg_moorburg')
+    hide_results(tmp_path, base[base.gui_job_id == 'first'])
+    visible = load_registered_results(registry, 'eu_2024', 'hamburg_moorburg')
+    assert set(visible.gui_job_id) == {'second', 'old'}
 
 
 def test_partially_overlapping_new_profile_jobs_remain_complete_separate_families(tmp_path):

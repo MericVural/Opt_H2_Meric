@@ -38,10 +38,13 @@ Die sechs Inputs und ihre Metadaten liegen unter `outputs_h2/eu_case_studies/his
 
 **Stand: 19. Oktober 2026.** Einzige Fachdatei für Entscheidungen, Quellenprüfung, Datenaudit und Implementierungsplan dieses Themas. Das zentrale projektweite [Quellenregister](Quellen.md) bleibt verbindlich; technische Originale und Prüfberichte liegen weiterhin in ihren vorhandenen Ablagen.
 
-[Status](#status) · [Bilanz](#bilanz) · [Kalender](#kalender) · [Dateien und Lücke](#daten) · [GGC](#ggc) · [Electricity Maps](#electricitymaps) · [SHRECC-Paper](#shrecc-paper) · [SHRECC-Software](#shrecc-software) · [Implementierung](#implementierung) · [Freigabe](#freigabe) · [Nachweise](#nachweise)
+[Aktive EU-Basis 2023](#modelljahr-2023) · [Prüfstand 2024](#status) · [Bilanz](#bilanz) · [Kalender](#kalender) · [Dateien und Lücke](#daten) · [GGC](#ggc) · [Electricity Maps](#electricitymaps) · [SHRECC-Paper](#shrecc-paper) · [SHRECC-Software](#shrecc-software) · [Implementierung](#implementierung) · [Freigabe](#freigabe) · [Nachweise](#nachweise)
 
 <a id="status"></a>
-## 1. Aktueller Stand
+<a id="1-aktueller-stand"></a>
+## 1. Historischer Prüfstand für das EU-Modelljahr 2024
+
+Die folgenden Zahlen gehören zur 2024-Bewertung. Die aktive EU-Faktorkette und ihre Quellenflags stehen im Abschnitt [Modelljahr 2023](#modelljahr-2023).
 
 | Teil | Belegter Stand |
 |---|---|
@@ -873,6 +876,8 @@ Am ersten Originalschritt ist `E_vor = E_0` (Original-Selbstbezug), `U_vor = E_0
 **Implementierung:** `h2_battery_carbon.py`, Anschluss in `h2_battery.py`, Laufmetadaten in `run_single_site_h2.py`, unabhängige Exportprüfung in `h2_battery_validation.py`, GUI-Konto in `gui/battery_plotting.py` und `gui/research_workspace.py`. Die Gleichungen des originalen Ammoniakmodells bleiben unverändert. Die noch geplante vollständige Pipeline soll jede dieser Zuordnungen, die genaue Quelle, Einheit, Ladestunde, Anfangsunsicherheit und Bilanzgrenze sichtbar machen. Technische Prüfung und endgültiger Ausführungsstand werden im zugehörigen JSON-Nachweis festgehalten; kein empirischer Validitätsnachweis durch Softwaretests.
 
 
+**Korrektur der Exportgenauigkeit.** Die Rundung in der regulatorischen Nachberechnung erfasst nur die dort berechneten Strom- und Emissionsgrößen. Dadurch behalten Batterieinhalt und unbekannter Anfangsbestand die Werte, auf deren Grundlage das CO₂-Konto seine Vollständigkeit ausweist. Bei Huelva D0 mit 1.300.000 kg/Jahr hatte der frühere Export solche Restwerte in 2 Stunden von S2 und 24 Stunden von S3 auf Null gesetzt. Der gespeicherte Prüfnachweis dokumentiert die Abweichungen. [Prüfprotokoll des ursprünglichen Auftrags](../outputs_h2/gui_runs/20261205_074049UTC_a8d4eaf44707/runs/000_D0/runs/baseline/validation/validation_checks.csv)
+
 ### Technischer Abschluss des Batterie-GUI-Anschlusses, 21.10.2026
 
 Der Anschluss ist installiert. Die laufende Oberfläche zeigt unter **Analyse → Neu berechnen** die aktivierte, abwählbare Batterieoption einschließlich vorläufiger Geldbasis und Finanzierung. Neue EU-Analyse- und Sensitivitätsaufträge übernehmen die Batterie in die native Auslegungs- und Betriebsoptimierung. Die Stundenansicht **Betrieb → Batterie & CO₂-Konto** stellt die zugehörigen Kurven, Tabelle und CSV bereit; alte Fälle ohne Batterie enthalten dadurch keine nachträglich erfundenen Batterieergebnisse.
@@ -967,3 +972,66 @@ Der frühere lokale Checkpoint bleibt unter `codex/local-checkpoint-20261026-bef
 erhalten. Der öffentliche Snapshot wird auf den vorhandenen Remote-Stand aufgebaut,
 damit ausgeschlossene Daten auch nicht über die bisher ungepushte Commit-Historie
 übertragen werden. Keine Änderung der Bewertungsmethode oder Modellannahmen.
+
+### GUI-H₂-Nenner: CSV-Rundungsfehler behoben, 03.11.2026
+
+**Eigene Softwarekorrektur, keine neue wissenschaftliche Annahme oder
+Jahresoptimierung.** Die aktive Direct-Bewertung verweigerte im gespeicherten
+Hamburger Auftrag `20261102_212331UTC_0488076aa1e0` die Detailansicht
+„H₂-Produktion & Speicher“. Betroffen waren S0, S1 und S2 (D0, Modelljahr 2023).
+Die native `summary.csv` enthält jeweils `100000000.00000003` kg/Jahr;
+Pandas liest daraus `100000000.00000004`. Der bisherige exakte Vergleich der
+Gleitkommazahlen behandelte diese Differenz von rund `1,49e-8` kg fälschlich
+als abweichenden H₂-Nenner.
+
+`gui/result_loader.py` verwendet für diesen Vergleich jetzt die bereits in
+`reassess_h2_grid_emissions.py` festgelegte absolute `H2_TOL = 1e-4` kg.
+Die Toleranz wurde nicht verändert; es wird keine mengenabhängige relative
+Toleranz eingeführt. Positive/negative Unendlichkeit und Abweichungen über dieser
+bestehenden Grenze bleiben gesperrt. Für die eigentliche Direct-Nachrechnung
+wird weiterhin der Originalwert aus der nativen CSV verwendet. Quellen-,
+Zeitachsen-, Szenario- und Inputhashprüfungen bleiben erhalten.
+
+Ein ergänzender Regressionstest deckte auf, dass Pandas ganzzahlig gespeicherte
+Emissionskennzahlen als `int64` einlesen kann. Vor dem Eintragen neu bewerteter,
+gegebenenfalls gebrochener Kennzahlen werden ausschließlich die beiden
+operativen Ausgabespalten in der GUI-Kopie auf Gleitkommazahlen gebracht.
+Die native Summary-Kopie und die Originaldateien bleiben erhalten.
+
+**Ausgeführte Prüfung:** 25 Tests in `tests/test_gui_dynamic_emissions.py`
+bestanden, darunter CSV-Rundung bei 100 Millionen kg, unveränderter
+Originalnenner, ganzzahlige native Emissionsspalten, gesperrte Abweichungen
+von ±0,001 kg und +1 kg sowie nicht endliche Auswahlwerte. Die übrigen
+Tests prüfen weiterhin Quellen-/Zeitbindung, Szenario-/Inputidentität und
+unveränderte Archivansichten. Dies sind Softwaretests, keine empirische
+Validierung der Modellannahmen.
+
+Zusätzlich wurden die gespeicherten S0–S2-Fälle des genannten Auftrags mit
+je 8.760 Stunden lesend geladen, die vorhandenen Direct-Arithmetikprüfungen
+ausgeführt und die Stunden- sowie Jahreskennzahlengrafiken erstellt. Der
+vollständige installierte Streamlit-Einstieg wurde per AppTest auf denselben
+Auftrag und S0 geschaltet: „Betrieb → H₂-Produktion & Speicher“, 168 Stunden
+ab 10.02.2023, einschließlich PNG-, SVG- und CSV-Export, ohne die gemeldete
+Sperre oder GUI-Ausnahme. Auftragsabgabe wurde im Test ausdrücklich gesperrt.
+Alle 24 überwachten Dateien unter dem gespeicherten
+Auftrag blieben laut SHA-256 unverändert. Keine neue Optimierung und keine
+nachträgliche Änderung nativer Kosten, Auslegung, Lieferung oder regulatorischer
+Ergebnisse.
+
+Nachweise: [Testbericht](../outputs_h2/gui_validation/h2_denominator_20261103/regression.xml),
+[Fall-, GUI- und Hashprüfung](../outputs_h2/gui_validation/h2_denominator_20261103/saved_results_verification.json),
+[geprüfter GUI-Grafikexport](../outputs_h2/gui_validation/h2_denominator_20261103/actual_gui_h2.png),
+[ausgeführtes Lesetestskript](../outputs_h2/gui_validation/h2_denominator_20261103/verify_saved_results.py).
+Der ursprüngliche Validatorbericht des gespeicherten Auftrags wurde nicht
+umgeschrieben. Die neuen Nachweise betreffen das Laden und Darstellen.
+
+Ausgeführte Befehle aus dem OneDrive-Arbeitsverzeichnis (Testausgaben in
+`denominator_fix_work`, Python-Importpfad auf das tatsächliche Repository):
+
+```powershell
+$env:PYTHONPATH='C:\Forschungsarbeit\Opt_H2_Meric-h2'
+$env:TEMP=Join-Path (Get-Location) 'annual_demand_work\runtime_tmp'
+$env:TMP=$env:TEMP
+& 'C:\Forschungsarbeit\Opt_H2_Meric-h2\.venv-gui\Scripts\python.exe' -B -m pytest 'C:\Forschungsarbeit\Opt_H2_Meric-h2\tests\test_gui_dynamic_emissions.py' -q -x -p no:cacheprovider --basetemp denominator_fix_work\test_tmp_02 --junitxml denominator_fix_work\regression.xml
+& 'C:\Forschungsarbeit\Opt_H2_Meric-h2\.venv-gui\Scripts\python.exe' -B 'denominator_fix_work\verify_saved_results.py'
+```

@@ -76,15 +76,23 @@ def test_namibia_context_does_not_invent_market_or_operating_year(registry):
 
 
 def test_oat_curves_do_not_join_two_solver_results(two_solver_fixture):
-    frame = pd.concat([two_solver_fixture, two_solver_fixture], ignore_index=True)
+    # Explicit display fixture with an own reference for each solver. Native
+    # receipt columns must not misrepresent these artificial sensitivity rows.
+    columns = ["study_id", "site_id", "scenario_id", "demand_profile", "solver_name", "lcoh_eur_per_kg_h2"]
+    display = two_solver_fixture[[name for name in columns if name in two_solver_fixture]].copy()
+    frame = pd.concat([display, display, display], ignore_index=True)
     frame["sensitivity_parameter"] = "electrolyzer_capex_factor"
-    frame["sensitivity_value"] = [.75, .75, 1.25, 1.25]
+    frame["sensitivity_value"] = [.75, .75, 1., 1., 1.25, 1.25]
     frame["__collection"] = "Single deliberate two-solver label fixture"
+    frame["baseline_context_sha256"] = "synthetic-display-contract-" + frame.solver_name
+    frame["case_id"] = "synthetic-" + frame.solver_name + "-" + frame.sensitivity_value.astype(str)
+    with pytest.raises(ValueError, match="Eigene Basis fehlt"):
+        plotting.oat_curve_figure(frame.loc[frame.sensitivity_value.ne(1.)], parameter="electrolyzer_capex_factor")
     figure = plotting.oat_curve_figure(frame, parameter="electrolyzer_capex_factor")
     try:
         lines = figure.axes[0].lines
         assert len(lines) == 2
         assert {line.get_label().split(" · ")[-1] for line in lines} == {"scipy_highs", "gurobi"}
-        assert all(len(line.get_xdata()) == 2 for line in lines)
+        assert all(len(line.get_xdata()) == 3 for line in lines)
     finally:
         plt.close(figure)

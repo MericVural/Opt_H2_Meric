@@ -339,6 +339,7 @@ def discover_inventory(root: str | Path, registry: Any = None) -> dict[str, Any]
             "case_id": case_id, "sensitivity_parameter": parameter, "sensitivity_value": variant,
             "sensitivity_unit": sensitivity_case.get("unit"), "sensitivity_case": sensitivity_case,
             "sensitivity_provenance": sensitivity, "sensitivity_metadata_path": str(sensitivity_metadata_path) if sensitivity_metadata_path else None,
+            "annual_demand_selection": data.get("annual_demand_selection"),
             "registered_references": ref_rows, "validation_reports": validation_reports,
             "summary_path": str(summary_path), "summary_exists": summary_path.is_file(),
             "hourly_path": str(directory / "hourly_operation.csv"), "hourly_exists": (directory / "hourly_operation.csv").is_file(),

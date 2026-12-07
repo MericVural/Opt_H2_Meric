@@ -16,7 +16,7 @@ import pandas as pd
 import pytest
 
 from config_h2 import Scenario, iter_scalar_parameters
-from eu_site_configuration import DEFAULT_EU_DESIGN_PATH, EU_SITE_IDS, load_eu_site_configuration
+from eu_site_configuration import EU_SITE_IDS, load_eu_site_configuration
 from h2_sensitivity_overrides import WACC_COMPONENTS
 import run_h2_sensitivity as sensitivity
 from run_h2_scenarios import run_h2_scenarios
@@ -24,6 +24,7 @@ import run_single_site_h2 as single
 from validate_h2_results import validate_h2_results
 
 SCENARIOS = (Scenario.REFERENCE, Scenario.RED_MONTHLY, Scenario.RED_HOURLY)
+TEST_2024_DESIGN = Path(__file__).resolve().parents[1] / "input_data/h2_eu_case_studies_dynamic.json"
 VARIANTS = (
     ("price_low", "electricity_price_offset_eur_per_mwh", -20., "EUR_2023/MWh"),
     ("price_high", "electricity_price_offset_eur_per_mwh", 20., "EUR_2023/MWh"),
@@ -57,7 +58,7 @@ def write_cases(path: Path, variants=VARIANTS) -> None:
 def write_source(root: Path, site_id: str) -> dict:
     root.mkdir(parents=True)
     design = root / "immutable_design.json"
-    design.write_bytes(DEFAULT_EU_DESIGN_PATH.read_bytes())
+    design.write_bytes(TEST_2024_DESIGN.read_bytes())
     selected = load_eu_site_configuration(site_id, design_path=design)
     year = selected.metadata["historical_year"]
     source, contract, cases = root / "input.csv", root / "input.metadata.json", root / "cases.csv"

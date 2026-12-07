@@ -8,7 +8,7 @@
       "runner_kind": "eu",
       "can_run": true,
       "documentation": "docs/fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md",
-      "design": "input_data/h2_eu_case_studies_2023_dynamic.json",
+      "design": "input_data/h2_eu_case_studies_2023_land_dynamic.json",
       "sites_from_design": true,
       "profiles": [
         "D0",

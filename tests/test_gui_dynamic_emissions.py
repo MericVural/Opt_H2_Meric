@@ -185,3 +185,47 @@ def test_public_registered_views_apply_same_explicit_policy_without_process(case
     function = loader.load_registered_results if kind == "basis" else loader.load_sensitivity_comparisons
     visible = function(registry, "eu_2024", "hamburg_moorburg")
     assert visible.iloc[0].operational_emission_intensity_kg_co2e_per_kg_h2 == 2
+
+
+def large_quantity_case(case):
+    """Reproduce the saved 100-million-kg CSV's adjacent float encodings."""
+    quantity = 100000000.00000003
+    case.native["annual_h2_delivered_kg"] = quantity
+    pd.DataFrame([case.native]).to_csv(case.directory / "summary.csv", index=False)
+    case.metadata["result"]["annual_h2_delivered_kg"] = quantity
+    (case.directory / "run_metadata.json").write_text(json.dumps(case.metadata), encoding="utf-8")
+    case.hourly["h2_demand_kg"] = quantity / len(case.hourly)
+    case.hourly.to_csv(case.directory / "hourly_operation.csv", index=False)
+    # Use the actual GUI/batch parser rather than fabricating the roundoff.
+    selected = pd.read_csv(case.directory / "summary.csv").iloc[0].annual_h2_delivered_kg
+    assert selected != quantity
+    case.row["annual_h2_delivered_kg"] = selected
+    case.original = {p.name:p.read_bytes() for p in case.directory.iterdir()}
+    return quantity
+
+
+def test_csv_quantity_roundoff_keeps_table_detail_and_original_denominator(case, monkeypatch):
+    quantity = large_quantity_case(case)
+    registry = SimpleNamespace(get_site=lambda study, site: case.site)
+    monkeypatch.setattr(loader, "load_registry", lambda *a, **k: registry)
+    visible = assess(case)
+    assert visible.operational_emissions_assessment_status == "evaluated_from_saved_dispatch"
+    bundle = loader.load_result_directory(case.directory, case.root, include_hourly=True,
+                                         emission_context=loader.emission_context(visible))
+    receipt = bundle.provenance["operational_assessment"][0]
+    assert receipt["arithmetic_checks"]["passed"]
+    assert float(receipt["native_summary"][0]["annual_h2_delivered_kg"]) == quantity
+    assert bundle.summary.iloc[0].operational_emission_intensity_kg_co2e_per_kg_h2 == pytest.approx(17568/quantity)
+    np.testing.assert_array_equal(bundle.hourly["S0"].h2_demand_kg, pd.read_csv(case.directory / "hourly_operation.csv").h2_demand_kg)
+    assert {p.name:p.read_bytes() for p in case.directory.iterdir()} == case.original
+
+
+@pytest.mark.parametrize("difference", [0.001, -0.001, 1., float("inf"), -float("inf")])
+def test_large_quantity_does_not_get_a_relative_denominator_allowance(case, difference):
+    quantity = large_quantity_case(case)
+    case.row["annual_h2_delivered_kg"] = quantity + difference
+    visible = assess(case)
+    assert visible.operational_emissions_assessment_status == "blocked"
+    assert "H₂-Nenner" in visible.operational_emissions_assessment_reason
+    assert pd.isna(visible.operational_emission_intensity_kg_co2e_per_kg_h2)
+    assert {p.name:p.read_bytes() for p in case.directory.iterdir()} == case.original

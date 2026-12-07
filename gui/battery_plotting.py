@@ -9,8 +9,11 @@ import matplotlib.dates as mdates
 def battery_operation_figure(data, *, timezone="UTC", title="Betrieb mit Batterie",
                              cumulative=False, generation=False, daily=False):
     groups=list(data.groupby("selection_scenario_id",sort=False))
-    fig,axes=plt.subplots(len(groups),2 if daily else 4,
-        figsize=(12 if daily else 19,3.6*len(groups)+2.1),squeeze=False)
+    if daily:
+        fig, axes = plt.subplots(3 * len(groups), figsize=(9.5, 9.5 * len(groups)))
+        axes = axes.reshape(len(groups), 3)
+    else:
+        fig, axes = plt.subplots(len(groups), 4, figsize=(19, 3.6 * len(groups) + 2.1), squeeze=False)
     for row,(sid,h) in zip(axes,groups,strict=True):
         times=pd.DatetimeIndex(pd.to_datetime(h.timestamp,utc=True)).tz_convert(timezone)
         ends=times+pd.Timedelta(hours=1)
@@ -53,6 +56,21 @@ def battery_operation_figure(data, *, timezone="UTC", title="Betrieb mit Batteri
         ax.set_ylabel("Kumulierte Tagesenergie [MWh]" if cumulative else "Strom je Stunde [MWh]")
         ax.set_title(sid+" · "+("Erzeugung und Flüsse" if generation else "Strombus und Prozessbedarf"))
         ax.legend(loc="upper center",bbox_to_anchor=(.5,-.31),ncols=2,fontsize=8,frameon=False)
+        if daily:
+            battery_flows = row[1]
+            for column, label, color in supply[3:5]:
+                flow = flows[column]
+                if cumulative:
+                    battery_flows.plot(pd.DatetimeIndex([times[0], *ends]),
+                        np.r_[0, flow.cumsum()], label=label, color=color)
+                else:
+                    battery_flows.step(points, np.r_[flow, flow[-1]], where="post",
+                        label=label, color=color)
+            battery_flows.axhline(0, color="#64748b", linewidth=.6)
+            battery_flows.set_ylabel("Kumulierte Tagesenergie [MWh]" if cumulative else "Energie je Stunde [MWh]")
+            battery_flows.set_title("Batterie laden und entladen")
+            battery_flows.legend(loc="upper center", bbox_to_anchor=(.5, -.31),
+                fontsize=8, frameon=False)
         bat=row[-1]
         bat.plot(ends,h.battery_energy_mwh,color="#7e22ce",label="Gesamter Batterieinhalt")
         bat.plot(ends,h.battery_qualified_energy_mwh,color="#15803d",linestyle="--",label="Davon zeitlich zugeordnet")
@@ -83,7 +101,7 @@ def battery_operation_figure(data, *, timezone="UTC", title="Betrieb mit Batteri
         "Der zugeordnete Bestand ist ein RED-Zeitkorrelationskonto mit Verlusten, kein Nachweis vollständiger RFNBO-Konformität.\n"
         "Gespeicherter Ausschnitt; keine Jahreshochrechnung. Bestände bleiben auch bei kumulierter Tagesenergie Stundenendwerte.",
         fontsize=9,va="bottom")
-    fig.tight_layout(rect=(0,.16,1,.95),h_pad=6)
+    fig.tight_layout(rect=(0,.11 if daily else .16,1,.95), h_pad=3 if daily else 6)
     return fig
 
 

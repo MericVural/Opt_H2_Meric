@@ -19,6 +19,8 @@ import streamlit as st
 from gui.case_study_registry import load_registry, contained_path
 from gui import model_adapter, jobs, gui_utils, result_loader, plotting, sensitivity_design, analysis_contracts
 from gui.analysis_intent import ANALYSES, SCENARIO_LABELS, PROFILE_LABELS, request_scope, selection_errors, defaults_for
+from gui.result_labels import SOLVERS, distinct_option_labels, saved_result_label
+from gui import result_visibility
 
 PAGES=['Analyse','Sensitivitätsanalyse','Vergleich','Quellen','Export']
 YEAR_LABELS={'study_operation_year':'Betriebsjahr','profile_index_year':'Technisches Indexjahr',
@@ -79,11 +81,13 @@ def base_kwargs(site,profile,scenarios,solver):
         kwargs.update(uniform_wacc_percent=100*float(p['value']),uniform_wacc_source=p.get('source'),source_note=p.get('note',''))
     return kwargs
 
-def build_analysis_plan(site,profiles,scenarios,solver,variants,compare_solvers=False,battery_enabled=False):
+def build_analysis_plan(site,profiles,scenarios,solver,variants,compare_solvers=False,battery_enabled=False,annual_h2_delivery_kg=None,manual_limits=None):
     plans=[]
     for backend in (['scipy-highs','gurobi'] if compare_solvers else [solver]):
         for profile in profiles:
             kw=base_kwargs(site,profile,scenarios,backend)
+            kw['annual_h2_delivery_kg']=annual_h2_delivery_kg
+            kw['manual_limits']=manual_limits
             if battery_enabled:
                 kw["design_json"]=model_adapter.select_battery_design(REPO,site,True)
             if variants:
@@ -260,12 +264,9 @@ def sensitivity_table(registry,site):
     return result_loader.load_sensitivity_comparisons(registry,site.study_id,site.site_id)
 
 def sensitivity_collection_label(family):
-    row=family.iloc[0];details=[]
-    pf=next((c for c in ('demand_profile','profile') if c in family),None)
-    if pf:details.append('Lieferprofile '+', '.join(sorted(family[pf].dropna().astype(str).unique())))
-    if 'solver_name' in family:details.append('Solver '+', '.join(sorted(family.solver_name.dropna().astype(str).unique())))
+    row=family.iloc[0]
     count=saved_count(row,'__collection_execution_count')
-    return ' · '.join([str(row['__collection']),*details])+(f' · {count} identische Versuchsreihen' if count>1 else '')
+    return saved_result_label(family)+(f' · {count} identische Versuchsreihen' if count>1 else '')
 
 def open_daily_analysis(site,row):
     """Transfer the exact saved result, without requesting a new calculation."""
@@ -344,7 +345,11 @@ def saved_count(row,name,default=1):
     return int(value) if value is not None and pd.notna(value) else default
 
 def saved_case_label(row):
-    parts=[str(row[k]) for k in ('site_id','scenario_id','profile','solver_name','case_id') if k in row and pd.notna(row[k]) and str(row[k])]
+    parts=[saved_result_label(pd.DataFrame([row]),include_site=True,include_case=True)]
+    battery_capacity = row.get('battery_energy_capacity_mwh')
+    if pd.notna(battery_capacity) and float(battery_capacity) > 0:
+        capacity_label = f'{float(battery_capacity):.2f}'.replace('.', ',')
+        parts.append(f'Batterie {capacity_label} MWh')
     copies=saved_count(row,'__execution_count')
     if copies>1:
         parts.append(f'{copies} identische Ausführungen')
@@ -352,7 +357,6 @@ def saved_case_label(row):
         bound=[item.get('validation_evidence',{}) for item in saved_copies(row) if str(item.get('__result_directory'))==chosen]
         passed=any(v.get('status')=='passed' and v.get('covers_selected_result') is True and v.get('source_comparison_hash_matches') is True for v in bound)
         parts.append('validiert' if passed else 'nicht vollständig validiert')
-    elif pd.notna(row.get('source_label')):parts.append(str(row['source_label']))
     return ' · '.join(parts)+f' · {float(row.lcoh_eur_per_kg_h2):.4f} EUR/kg'
 
 def show_saved_origins(frame,title='Gespeicherte Ausführungen und Herkunft'):
@@ -368,6 +372,7 @@ def show_saved_origins(frame,title='Gespeicherte Ausführungen und Herkunft'):
             evidence=copy.get('validation_evidence') or {}
             status=evidence.get('status','nicht zugeordnet')
             records.append({'Sammlung':collection,'GUI-Auftrag':copy.get('gui_job_id',''),
+                **({'Laufname': copy['gui_run_name']} if copy.get('gui_run_name') else {}),
                 'Exportordner':path,'Gespeicherter Laufstatus':copy.get('gui_job_state',''),
                 'Unabhängiger Prüfnachweis':status,'Quellentabelle':source})
     if not records:return
@@ -375,21 +380,56 @@ def show_saved_origins(frame,title='Gespeicherte Ausführungen und Herkunft'):
         st.caption('Alle Originaldateien bleiben gespeichert. Der Prüfnachweis gehört jeweils zur einzelnen Ausführung; er wird nicht auf andere Kopien übertragen.')
         st.dataframe(pd.DataFrame(records).fillna(''),hide_index=True,width='stretch')
 
+def _remove_saved_selection(frame):
+    try:
+        keys = result_visibility.hide_results(REPO, frame)
+        if keys:
+            st.session_state['_removed_result_keys'] = keys
+        from gui.research_workspace import read_cases
+        read_cases.clear()
+    except (OSError, ValueError, KeyError) as exc:
+        st.session_state['_result_removal_error'] = str(exc)
+
+
+def _undo_saved_removal():
+    try:
+        result_visibility.restore_results(REPO, st.session_state.get('_removed_result_keys', []))
+        st.session_state.pop('_removed_result_keys', None)
+        from gui.research_workspace import read_cases
+        read_cases.clear()
+    except (OSError, ValueError) as exc:
+        st.session_state['_result_removal_error'] = str(exc)
+
+
+def saved_result_removal_notice():
+    if error := st.session_state.pop('_result_removal_error', None):
+        st.warning(error)
+    if st.session_state.get('_removed_result_keys'):
+        st.success('Aus der Ergebnisliste gelöscht. Die Ergebnisdateien bleiben archiviert.')
+        st.button('Letztes Löschen rückgängig machen', key='undo_result_removal', on_click=_undo_saved_removal)
+
+
+def remove_saved_results_button(frame, key, label='Fall aus Liste löschen'):
+    if not frame.empty and '__result_directory' in frame:
+        st.button(label, key=key+':remove', on_click=_remove_saved_selection, args=(frame.copy(),),
+            help='Entfernt nur diese Auswahl einschließlich ihrer angezeigten identischen Ausführungen. Ergebnisdateien und Einstellungen bleiben erhalten.')
+
+
 def pick_result(frame,identity,label='Gespeicherten Ergebnisfall wählen'):
     if frame.empty:
         st.info('Keine passenden gespeicherten Ergebnisse.');return None
     frame=frame.reset_index(drop=True)
     records={saved_case_id(row):row for _,row in frame.iterrows()}
-    def display(result_id):
-        return saved_case_label(records[result_id])
+    labels = distinct_option_labels({key: saved_case_label(row) for key, row in records.items()})
     widget_key=identity+':result_v2'
     previous=st.session_state.get(widget_key)
     if previous not in records:
         match=next((key for key,row in records.items() if any(str(copy.get('__result_directory'))==previous for copy in saved_copies(row))),None)
         if match is None:st.session_state[widget_key]=next(iter(records))
         else:st.session_state[widget_key]=match
-    selected=st.selectbox(label,list(records),format_func=display,key=widget_key)
+    selected=st.selectbox(label,list(records),format_func=labels.__getitem__,key=widget_key)
     row=records[selected]
+    remove_saved_results_button(pd.DataFrame([row]),identity)
     if saved_count(row,'__execution_count')>1:
         st.caption(f'{saved_count(row,"__execution_count")} nachweislich identische gespeicherte Ausführungen werden als ein Ergebnisfall angezeigt. Kennzahlen und nativer Export verwenden die ausgewählte repräsentative Ausführung.')
     show_saved_origins(pd.DataFrame([row]))
@@ -428,22 +468,108 @@ def zip_result(path):
             if file.is_file():archive.write(file,arcname=name)
     return memory.getvalue()
 
-@st.fragment(run_every='3s')
-def progress_panel(job_dir):
+def progress_panel(job_dir, compact=False):
+    """Terminal jobs need no polling; result navigation must not restart a job."""
     try:
-        state=jobs.read_status(job_dir)
-        st.write('**Laufstatus:**',state.get('status','unbekannt'))
-        total=int(state.get('total_runs',state.get('planned_runs',0)))
-        done=int(state.get('completed_runs',state.get('completed',0)))
-        if total:st.progress(min(1.0,done/total),text=f'{done} / {total} Fälle abgeschlossen')
-        for field in ('current_case','solver','elapsed_seconds','message','error'):
-            if state.get(field) is not None:st.write(field+':',state[field])
-        if state.get('status') in ('failed','error','interrupted'):st.error(state.get('error','Der Lauf wurde nicht erfolgreich beendet.'))
-        elif state.get('status') in ('completed','succeeded'):st.success('Optimierungen abgeschlossen. Den unabhängigen Validierungsstatus im Ergebnis prüfen.')
-        st.json(state,expanded=False)
+        state = jobs.read_status(job_dir)
+        if state.get('status') in ('queued', 'running'):
+            _live_progress_panel(job_dir, compact)
+        else:
+            _render_progress_state(state, compact)
+    except (OSError, ValueError) as exc:
+        st.error(str(exc))
+
+
+@st.fragment(run_every='3s')
+def _live_progress_panel(job_dir, compact=False):
+    state = jobs.read_status(job_dir)
+    if state.get('status') not in ('queued', 'running'):
+        st.rerun()
+    _render_progress_state(state, compact)
+
+
+def _render_progress_state(state, compact=False):
+    status = state.get('status', state.get('state', 'unknown'))
+    total = int(state.get('total_runs', state.get('total_cases', 0)))
+    solved = int(state.get('completed_runs', state.get('completed_cases', 0)))
+    infeasible = int(state.get('infeasible_cases', 0))
+    processed = int(state.get('processed_cases', solved))
+    solver_optimal = sum(row.get('solver_status') == 'optimal' for row in state.get('case_progress', []))
+    solver_optimal = max(solved, solver_optimal)
+    outcomes = state.get('case_outcomes', [])
+    labels = {'queued':'Wartet auf Start', 'running':'Fälle werden berechnet',
+        'completed':'Bearbeitung abgeschlossen', 'completed_with_infeasible':'Bearbeitung abgeschlossen · nicht alle Fälle lösbar',
+        'failed':'Auftrag vorzeitig beendet', 'error':'Auftrag vorzeitig beendet', 'interrupted':'Auftrag unterbrochen',
+        'process_unknown':'Prozessstatus nicht prüfbar'}
+    if not compact:
+        if state.get('run_name'):
+            st.text(state['run_name'])
+        st.write('**Laufstatus:**', labels.get(status, status))
+        if total:
+            st.progress(min(1., processed/total), text=f'{processed} / {total} Fälle bearbeitet · {solver_optimal} optimal · {solved} vollständig gespeichert · {infeasible} nicht lösbar')
+    if status == 'process_unknown':
+        st.warning(state.get('process_warning', state.get('evidence_warning', 'Prozessstatus nicht prüfbar.')))
+    observation = state.get('process_observation', {})
+    if observation.get('worker_missing'):
+        st.warning('Der native Rechenprozess läuft weiter, aber der GUI-Worker fehlt. Eine automatische Abschlussprüfung ist nicht gesichert.')
+    if not compact and state.get('elapsed_seconds') is not None:
+        st.caption(f"Verstrichene Auftragszeit: {state['elapsed_seconds']/3600:.2f} h · einschließlich Standby, keine CPU-Rechenzeit.")
+    progress_rows = state.get('case_progress', [])
+    if progress_rows:
+        phases = {'pending':'Noch nicht gestartet', 'not_recorded':'Start nicht protokolliert',
+            'input_validation':'Eingaben prüfen', 'solving':'Solver rechnet', 'exporting':'Ergebnisse schreiben',
+            'postprocessing':'Optimal gelöst · Ergebnisse aufbereiten',
+            'postprocessing_failed':'Optimal gelöst · Ergebnisaufbereitung fehlgeschlagen',
+            'completed':'Fall beendet', 'interrupted':'Prozess unterbrochen',
+            'solving_failed':'Solver beendet ohne optimalen Export', 'exporting_failed':'Ergebnisübernahme fehlgeschlagen',
+            'input_validation_failed':'Eingabeprüfung fehlgeschlagen'}
+        exports = {'complete':'Vollständig gespeichert', 'not_started':'Noch nicht begonnen',
+                   'not_recorded':'Nicht nachgewiesen', 'writing':'Wird geschrieben',
+                   'failed':'Fehlgeschlagen', 'not_applicable':'Kein Lösungsexport',
+                   'incomplete_after_interruption':'Nach Unterbrechung unvollständig'}
+        solver_labels = {'unknown_after_interruption':'Endstatus nach Unterbrechung unbekannt',
+                         'unknown':'Nicht protokolliert', 'not_started':'Noch nicht gestartet'}
+        with st.expander('Fallstatus S0–S3 · Start, Solver und Ergebnisübernahme', expanded=not compact):
+            st.dataframe(pd.DataFrame([{
+                'Standort / Profil': ' / '.join(str(row.get(key) or '') for key in ('site_id','profile_id')),
+                'Fall': row['case_id'], 'Szenario': jobs.SCENARIO_IDS.get(row['scenario'], row['scenario']),
+                'Bearbeitung': phases.get(row['phase'], row['phase']),
+                'Start (UTC)': row.get('started_at_utc') or 'Nicht protokolliert',
+                'Ende (UTC)': row.get('finished_at_utc') or 'Nicht protokolliert',
+                'Solverstatus': solver_labels.get(row['solver_status'], row['solver_status']),
+                'Zielfunktion [€/Jahr]': row.get('objective_eur_per_year'),
+                'MIP-Lücke [%]': 100 * row['optimality_gap_fraction'] if row.get('optimality_gap_fraction') is not None else None,
+                'Ergebnisdateien': exports.get(row['export_status'], row['export_status'])
+            } for row in progress_rows]), hide_index=True)
+            st.caption('Solverstatus und gespeicherte Dateien ersetzen keine unabhängige Ergebnisprüfung. Historische Start- und Endzeiten werden nicht rückwirkend erfunden.')
+    if state.get('case_outcomes_recovered'):
+        st.caption('Fallzahlen aus nachträglich eingelesenen nativen Fallnachweisen.')
+    for item in outcomes:
+        if item.get('solver_status') == 'infeasible':
+            site_label = {'hamburg_moorburg':'Hamburg–Moorburg', 'huelva_la_rabida':'Huelva–La Rábida'}.get(item.get('site_id'), item.get('site_id', ''))
+            case_label = 'Basisfall' if item.get('case_id') == 'baseline' else item.get('case_label', item.get('case_id', ''))
+            solver = SOLVERS.get(item.get('solver'), item.get('solver'))
+            context = ' · '.join(str(value) for value in (site_label, item.get('profile_id'), case_label, solver) if value)
+            st.warning(jobs.infeasibility_message(item.get('scenario')) + (' (' + context + ')' if context else ''))
+    if outcomes and any(item.get('solver_status') == 'infeasible' for item in outcomes):
+        st.caption('Solverstatus: infeasible. Die Aussage gilt für alle gewählten Vorgaben zusammen; eine isolierte Einzelursache ist damit nicht nachgewiesen. Für diese Fälle gibt es keine Kosten- oder Betriebsergebnisse.')
+    if status == 'completed_with_infeasible':
+        st.info(f'Alle {total} angeforderten Fälle wurden bearbeitet: {solved} optimal gelöst, {infeasible} nicht lösbar. Vorhandene Ergebnisse bleiben auswertbar.')
+    elif status in ('failed','error','interrupted'):
+        if state.get('solver_status') == 'infeasible':
+            st.info('Dieser ältere Auftrag wurde beim ersten nicht lösbaren Fall abgebrochen. Spätere Fälle wurden nicht berechnet. Bereits gespeicherte Ergebnisse bleiben auswertbar.')
+        elif state.get('error_type') == 'PermissionError':
+            st.error('Der Hintergrundauftrag wurde wegen eines Dateizugriffsfehlers beendet. '
+                     'Die betroffene Datei steht in den Auftragsdetails.')
+        else:
+            st.error(state.get('error', 'Der Auftrag wurde nicht vollständig beendet.'))
+    elif status in ('completed','succeeded') and not compact:
+        st.success('Berechnung abgeschlossen. Den unabhängigen Prüfstatus bei jedem Ergebnis beachten.')
+    with st.expander('Auftragsdetails und natives Laufprotokoll'):
+        st.json(state, expanded=False)
         if state.get('log_tail'):
-            with st.expander('Natives Laufprotokoll'):st.code(state['log_tail'],language=None)
-    except (OSError,ValueError) as exc:st.error(str(exc))
+            st.code(state['log_tail'], language=None)
+
 
 def navigate(page):
     st.session_state['navigation']=page
@@ -630,7 +756,7 @@ def selected_chart(frame,identity,title):
     chart=st.selectbox('Diagrammtyp',['Balkendiagramm','Liniendiagramm','Gruppierte Balken','Gestapelte Kosten'],key=identity+':chart_type')
     metric=None if chart=='Gestapelte Kosten' else valid_selectbox('Kennzahl',options,format_func=metric_label,key=identity+':metric')
     if chart=='Gestapelte Kosten':st.caption('Kostenbestandteile je geliefertem kg H₂; negative Netzimportkosten bleiben sichtbar.')
-    labels={saved_case_id(row):saved_case_label(row) for _,row in frame.iterrows()}
+    labels=distinct_option_labels({saved_case_id(row):saved_case_label(row) for _,row in frame.iterrows()})
     defaults=analysis_contracts.controlled_scenario_defaults(frame)
     if not defaults:defaults=list(labels)[:1]
     case_key=identity+':cases'
@@ -680,7 +806,7 @@ def render_daily_electricity(frame,site,identity,*,selected_row=None):
         basis=st.radio('Stromgrößen',['Direktversorgung','Erzeugung und Netzbezug'],
                        horizontal=True,key=identity+':daily_basis')
         if basis=='Direktversorgung':
-            st.caption('Direkt genutzter Solar-/Windstrom und Netzbezug versorgen den elektrischen Anlagenbedarf. Kumulative Energie zählt ab Tagesbeginn in MWh.')
+            st.caption('Der Strombus zeigt direkt genutzten Solar- und Windstrom, Netzbezug und vorhandene Batterieflüsse. Die kumulierte Energie zählt ab Tagesbeginn in MWh.')
         else:
             st.caption('Gesamte Solar-/Winderzeugung einschließlich Überschüssen und der Netzbezug werden getrennt dargestellt. Ihre Summe ist kein Anlagenstrombedarf.')
         daily=plotting.daily_electricity_frame(bundle,day=day,scenario_id=scenario,timezone=timezone,basis=basis)
@@ -695,6 +821,14 @@ def render_daily_electricity(frame,site,identity,*,selected_row=None):
         a.metric('Solarenergie des Tages',f'{totals.cumulative_pv_mwh:,.2f} MWh')
         b.metric('Windenergie des Tages',f'{totals.cumulative_wind_mwh:,.2f} MWh')
         c.metric('Netzbezug des Tages',f'{totals.cumulative_grid_mwh:,.2f} MWh')
+        if 'cumulative_battery_charge_mwh' in totals:
+            capacity = row.get('battery_energy_capacity_mwh')
+            if pd.notna(capacity) and float(capacity) == 0:
+                st.info('Für diesen Fall hat der Solver 0 MWh Batteriekapazität gewählt.')
+            else:
+                charging, discharging = st.columns(2)
+                charging.metric('Batterieladung des Tages', f'{totals.cumulative_battery_charge_mwh:,.2f} MWh')
+                discharging.metric('Batterieentladung des Tages', f'{totals.cumulative_battery_discharge_mwh:,.2f} MWh')
         st.download_button('Tagesdaten als CSV herunterladen',daily.to_csv(index=False).encode('utf-8-sig'),
                            f'tagesstrom_{site.site_id}_{scenario}_{day.isoformat()}.csv','text/csv',key=identity+':daily_download')
         with st.expander('Stundenwerte des ausgewählten Tages'):
@@ -754,6 +888,8 @@ def inline_job_results(job_dir,site,identity):
         if status in ('failed','error','interrupted'):
             st.error(state.get('error','Der Lauf wurde nicht vollständig beendet.'))
             st.caption('Bereits gespeicherte native Fälle werden mit ihrem eigenen Prüfnachweis angezeigt. Der Auftrag bleibt als unvollständig gekennzeichnet.')
+        elif status == 'completed_with_infeasible':
+            _render_progress_state(state, compact=True)
         else:st.success('Berechnung abgeschlossen · Prüfnachweise stehen bei jedem Ergebnisfall.')
         try:
             frame=result_loader.load_job_results(job_dir,REPO)
@@ -932,7 +1068,7 @@ def comparison_view(registry):
     studies=st.multiselect('Fallstudien im Vergleich',list(registry.studies),default=list(registry.studies),format_func=lambda k:registry.studies[k].label,key='comparison_studies')
     comp=comp[comp.study_id.isin(studies)]
     if comp.empty:return
-    labels={r['__choice_id']:r.study_label+' · '+saved_case_label(r) for _,r in comp.iterrows()}
+    labels=distinct_option_labels({r['__choice_id']:r.study_label+' · '+saved_case_label(r) for _,r in comp.iterrows()})
     selected=st.multiselect('Gespeicherte Ergebnisfälle nebeneinander vergleichen',list(labels),default=[],format_func=lambda k:labels[k],key='comparison_cases_v2')
     chosen=comp[comp['__choice_id'].isin(selected)].copy()
     if chosen.empty:
@@ -1000,6 +1136,7 @@ def legacy_main():
     page=st.sidebar.radio('Bereich',PAGES,key='navigation')
     st.sidebar.caption('Einstellungen → Berechnen → Ergebnisse auf derselben Seite')
     st.title(page)
+    saved_result_removal_notice()
     a,b=st.columns(2)
     study_id=a.selectbox('Fallstudie',list(registry.studies),format_func=lambda k:registry.studies[k].label,key='study_selection')
     study=registry.studies[study_id]

@@ -1,0 +1,437 @@
+{
+  "schema_version": 1,
+  "sites": [
+    {
+      "site_id": "hamburg_moorburg",
+      "label": "Hamburg–Moorburg",
+      "coordinate": {
+        "crs": "EPSG:4326",
+        "latitude": 53.488,
+        "longitude": 9.949,
+        "provenance": "Representative analyst-selected point on former Moorburg power plant land; not an official surveyed electrolyzer pad",
+        "source_ids": [
+          "moorburg_project"
+        ]
+      },
+      "country_code": "DE",
+      "bidding_zone": "DE_LU",
+      "calendar_timezone": "Europe/Berlin",
+      "generation_mix_scope": "National domestic net-generation reference including all producer groups; DE",
+      "weather_grid_observed_in_sample": {
+        "latitude": 53.5,
+        "longitude": 10.0,
+        "api_elevation_m": 10.0,
+        "source": "processed ERA5 via Open-Meteo",
+        "not_plant_coordinate": true
+      },
+      "real_wacc_fraction_per_year": {
+        "pv": 0.013,
+        "wind_onshore": 0.013,
+        "electrolyzer": 0.033,
+        "compressor": 0.033,
+        "h2_storage": 0.033
+      },
+      "regulatory_uncovered_electricity_factor_kg_co2e_per_mwh": 357.48,
+      "operational_reference_scope": "Hamburg-Moorburg; national DE reference",
+      "operational_dynamic_release_id": "electricitymaps-direct-consumption-2023-de-snapshot-20260210-v1",
+      "land_use": {
+        "schema_version": "land-use-1",
+        "site_id": "hamburg_moorburg",
+        "pv": {
+          "enabled": false,
+          "available_area_ha": null,
+          "specific_area_ha_per_mw": null,
+          "capacity_basis": null,
+          "area_basis": null,
+          "provenance": {}
+        },
+        "wind": {
+          "enabled": false,
+          "available_area_ha": null,
+          "specific_area_ha_per_mw": null,
+          "capacity_basis": null,
+          "area_basis": null,
+          "provenance": {}
+        },
+        "overlap_policy": "unresolved",
+        "overlap_evidence": null,
+        "overlap_approval_reference": null
+      }
+    },
+    {
+      "site_id": "huelva_la_rabida",
+      "label": "Huelva–La Rábida / Palos de la Frontera",
+      "coordinate": {
+        "crs": "EPSG:4326",
+        "latitude": 37.184329,
+        "longitude": -6.894507,
+        "provenance": "Official PRTR reference coordinate of existing La Rabida refinery complex PRTR1482; not a surveyed future electrolyzer pad",
+        "source_ids": [
+          "huelva_coordinate",
+          "huelva_hydrogen_project"
+        ]
+      },
+      "country_code": "ES",
+      "bidding_zone": "ES",
+      "calendar_timezone": "Europe/Madrid",
+      "generation_mix_scope": "National domestic net-generation reference including all producer groups; ES including islands, applied as proxy to mainland Huelva",
+      "weather_grid_observed_in_sample": {
+        "latitude": 37.25,
+        "longitude": -7.0,
+        "api_elevation_m": 17.0,
+        "source": "processed ERA5 via Open-Meteo",
+        "not_plant_coordinate": true
+      },
+      "real_wacc_fraction_per_year": {
+        "pv": 0.036,
+        "wind_onshore": 0.031,
+        "electrolyzer": 0.0535,
+        "compressor": 0.0535,
+        "h2_storage": 0.0535
+      },
+      "regulatory_uncovered_electricity_factor_kg_co2e_per_mwh": 194.76,
+      "operational_reference_scope": "Huelva-La Rabida / Spanish mainland; national ES including islands reference",
+      "operational_dynamic_release_id": "electricitymaps-direct-consumption-2023-es-snapshot-20260210-v1",
+      "land_use": {
+        "schema_version": "land-use-1",
+        "site_id": "huelva_la_rabida",
+        "pv": {
+          "enabled": false,
+          "available_area_ha": null,
+          "specific_area_ha_per_mw": null,
+          "capacity_basis": null,
+          "area_basis": null,
+          "provenance": {}
+        },
+        "wind": {
+          "enabled": false,
+          "available_area_ha": null,
+          "specific_area_ha_per_mw": null,
+          "capacity_basis": null,
+          "area_basis": null,
+          "provenance": {}
+        },
+        "overlap_policy": "unresolved",
+        "overlap_evidence": null,
+        "overlap_approval_reference": null
+      }
+    }
+  ],
+  "time": {
+    "historical_year": 2023,
+    "year_basis": "local calendar year at each site",
+    "resolution_hours": 1,
+    "storage_timezone": "UTC",
+    "interval_semantics": "start, [t,t+1h)",
+    "start_utc_inclusive": "2022-12-31T23:00:00Z",
+    "end_utc_exclusive": "2023-12-31T23:00:00Z",
+    "expected_hours": 8760,
+    "monthly_grouping": "site local timezone",
+    "demand_profile_grouping": "site local timezone",
+    "dst": "Preserve distinct UTC hours; local spring day23h and autumn day25h",
+    "leap_years": "Actual local-year hours retained: 8760 in 2023",
+    "reject_positional_year_remapping": true,
+    "foresight": "Perfect knowledge of historical full-year exogenous inputs; no operational market forecast",
+    "S2_interpretation": "Policy what-if with historical 2023 data; not a forecast or retrospective certification",
+    "source_weather_year": 2023,
+    "source_market_year": 2023,
+    "dst_start_local_date": "2023-03-26",
+    "dst_end_local_date": "2023-10-29",
+    "annualization_basis": "historical_calendar_year",
+    "annual_hours": 8760
+  },
+  "weather": {
+    "provider": "Open-Meteo Historical Weather API",
+    "underlying_dataset": "ECMWF ERA5",
+    "processed_not_raw_ERA5": true,
+    "query_options": {
+      "models": "era5",
+      "cell_selection": "land",
+      "wind_speed_unit": "ms",
+      "timezone": "UTC"
+    },
+    "elevation_policy": "Provider DEM elevation correction retained; record actual API elevation and grid per retrieval",
+    "field_mapping": {
+      "temperature_2m": {
+        "target": "temp_air",
+        "unit": "degC",
+        "scale": 1
+      },
+      "surface_pressure": {
+        "target": "pressure",
+        "unit": "Pa",
+        "scale": 100
+      },
+      "wind_speed_10m": {
+        "target": "wind_speed",
+        "unit": "m/s",
+        "scale": 1
+      },
+      "shortwave_radiation": {
+        "target": "ghi",
+        "unit": "W/m2",
+        "scale": 1
+      },
+      "direct_normal_irradiance": {
+        "target": "dni",
+        "unit": "W/m2",
+        "scale": 1
+      },
+      "diffuse_radiation": {
+        "target": "dhi",
+        "unit": "W/m2",
+        "scale": 1
+      }
+    },
+    "radiation_time_semantics": "Value at source t is previous-hour mean [t-1h,t); assign source(t+1h) to model interval starting t",
+    "instantaneous_field_policy": "Temperature, wind, pressure: interpolate source observations at interval boundaries to interval midpoint in Step19; no blanket1h shift",
+    "pv_solar_geometry_policy": "Use midpoint t+30min for interval [t,t+1h); preserve interval-start timestamps in final CSV",
+    "wind_policy": "Retain existing onshore V90/2000 package,80m hub and documented10m wind extrapolation; no offshore inference",
+    "solar_crosscheck_optional": "PVGIS5.3 historical, not its TMY; not an interchangeable six-field source without pressure/DNI verification",
+    "source_ids": [
+      "weather_api",
+      "weather_underlying"
+    ],
+    "full_year_coverage_verified": true
+  },
+  "electricity_cost": {
+    "unit": "real EUR2023/MWh",
+    "price_basis": "Hourly historical 2023 day-ahead wholesale price",
+    "DE_indicator": "User-supplied SMARD DE/LU hourly CSV",
+    "ES_indicator": "User-supplied Ember Spain hourly EUR/MWhe export",
+    "grid_tariff_adder_eur_per_mwh_baseline": 0.0,
+    "excluded": [
+      "grid tariffs",
+      "electricity taxes and levies",
+      "procurement margins",
+      "fixed power charges"
+    ],
+    "interpretation": "Comparative wholesale-cost LCOH case, not actual delivered site tariff; zero adders are a system boundary assumption, not proof of exemption",
+    "negative_prices": "retain",
+    "price_sensitivity_eur_per_mwh_offset": [
+      -20,
+      20
+    ],
+    "ES_adjustment_note": "Supplied wholesale series used as provided; no unprovided end-user charges or gas-cap adjustment inserted.",
+    "source_ids": [
+      "DE_price",
+      "ES_price",
+      "ES_market_scope"
+    ],
+    "source_price_year": 2023,
+    "target_real_price_year": 2023,
+    "hourly_aggregation": "One supplied hourly value per verified UTC interval; no reaggregation",
+    "price_deflator": {
+      "status": "same_source_and_target_year",
+      "source_price_year": 2023,
+      "reference_price_year": 2023,
+      "multiplier": 1.0,
+      "formula": "price_EUR2023 = supplied nominal_price_EUR2023"
+    }
+  },
+  "operational_grid_emissions": {
+    "unit": "kg_CO2e/MWh",
+    "quantity": "Provider-reported Direct flow-traced consumption-grid contribution",
+    "method": "electricitymaps_provider_direct_grid_contribution",
+    "provider": "Electricity Maps",
+    "reference_year": 2023,
+    "application_year": 2023,
+    "source_registry": "input_data/h2_dynamic_factor_releases.json",
+    "release_ids": {
+      "hamburg_moorburg": "electricitymaps-direct-consumption-2023-de-snapshot-20260210-v1",
+      "huelva_la_rabida": "electricitymaps-direct-consumption-2023-es-snapshot-20260210-v1"
+    },
+    "ready_for_model": true,
+    "hourly_dynamic_factor_release": true,
+    "temporal_resolution": "hourly",
+    "interval_semantics": "interval_start",
+    "model_hours": 8760,
+    "storage_timezone": "UTC",
+    "released_inputs": "outputs_h2/eu_case_studies/historical_2023/local_sources_20261025/inputs",
+    "source_refs": [
+      "Q028",
+      "Q029",
+      "Q030",
+      "Q031",
+      "Q032"
+    ],
+    "quality_policy": "Original flags retained: DE 8736 SourceNotEstimated +24 SourceEstimated explicitly accepted 2026-10-25; ES 8760 SourceNotEstimated",
+    "effect_on_dispatch": "Operational reporting only; no CO2 objective, price or cap introduced",
+    "limitations": [
+      "Provider-reported Direct metric in published gCO2eq/kWh units; European regional factors use EU-ETS CO2 data and do not establish a fully complete multi-gas inventory.",
+      "No full H2 product LCA: own renewable infrastructure, plant construction and upstream pathways are outside this grid-only assessment; no regulatory certification inferred.",
+      "Transmission/distribution loss and CHP treatment follow provider limits; no unprovided correction factor added.",
+      "DE source zone is not relabelled DE_LU; provider-reference geography is not a plant measurement.",
+      "Comparisons with existing EEA-static or GGC values combine method/source and temporal differences; they do not isolate a pure time-resolution effect.",
+      "Snapshot naming is preserved but internal provider factor/version details are not independently supplied; interpretation is limited accordingly."
+    ],
+    "complete_h2_lca": false
+  },
+  "regulatory_grid_emissions": {
+    "separate_from_operational_series": true,
+    "annual_country_default_source": "2023/1185 AnnexC TableA electricity2020",
+    "factor_reference_year": 2020,
+    "DE_gco2e_per_MJ_electricity": 99.3,
+    "ES_gco2e_per_MJ_electricity": 54.1,
+    "conversion_g_per_MJ_to_kg_per_MWh": 3.6,
+    "purpose": "Electrical partial diagnostic using the documented 2020 regulatory factors; distinct from historical 2023 operational emissions.",
+    "qualified_renewable_electricity_factor": 0.0,
+    "threshold_kg_co2e_per_kg_h2": 3.384,
+    "external_assumptions": [
+      "additionality evidence",
+      "geographical correlation",
+      "exclusive renewable allocation"
+    ],
+    "low_price_exception": "disabled",
+    "certification_claim": false,
+    "source_ids": [
+      "regulatory_emissions",
+      "regulatory_correlation"
+    ],
+    "implementation_status": "Existing regulatory equations and constants retained; no new certification claim.",
+    "input_column": "regulatory_grid_emission_factor",
+    "updating_caveat": "Annex C preceding Table A requires national table values until newer data for the prescribed intensity method are available; regulatory applicability/update remains to be checked before certification. EEA direct generation factors are not an automatic method-equivalent replacement."
+  },
+  "financing": {
+    "rate_type": "real after-tax annual discount-rate proxy",
+    "reference_year": 2021,
+    "appendix_publication_year": 2023,
+    "rates_vary_hourly": false,
+    "cost_price_year": 2023,
+    "no_inflation_conversion": true,
+    "H2_rule": "(country_PV_real_WACC+country_onshore_wind_real_WACC)/2+0.02",
+    "H2_premium_fraction": 0.02,
+    "mean_convention": "Unweighted and fixed before optimization",
+    "H2_components": [
+      "electrolyzer",
+      "compressor",
+      "h2_storage"
+    ],
+    "sensitivity_uniform_shift_fraction": [
+      -0.01,
+      0.01
+    ],
+    "tax_scope": "Real after-tax WACC is adopted as an effective discount / capital-recovery proxy for every component. Corporate income tax, depreciation tax shields, VAT and levered cash flows are not modelled. Therefore the result is a technical-economic annualized LCOH, not a tax-consistent investor cash-flow valuation or quoted financing offer. No second tax shield or blanket WACC/(1-tax) gross-up is applied.",
+    "interpretation": "Existing real after-tax 2021 benchmarks applied as explicit proxy to 2023. Not an observed 2023 financing quote; no inflation conversion of interest rates. Source-supported replacement not established from local evidence.",
+    "source_ids": [
+      "WACC",
+      "hydrogen_risk_premium"
+    ],
+    "existing_defaults_active_until_step20": false,
+    "temporal_financing_proxy": true,
+    "application_year": 2023
+  },
+  "hydrogen_demand": {
+    "annual_kg": 3650000,
+    "unit": "kg/h",
+    "scope": "Same synthetic prescribed delivery at both sites; not observed port demand",
+    "normalization": "annual_kg*weight_t/sum(weight)",
+    "holidays": "not separately modelled",
+    "profiles": {
+      "D0": {
+        "weight": "1 every hour"
+      },
+      "D1": {
+        "weight": "1 if08<=local_hour<20 every day else0"
+      },
+      "D2": {
+        "weight": "1 ifMonday-Friday and08<=local_hour<20 else0"
+      }
+    },
+    "not_optimized_or_shiftable": true,
+    "annual_volume_preserved_on_year_change": true,
+    "calendar_2023_active_hours": {
+      "D0": 8760,
+      "D1": 4380,
+      "D2": 3120
+    }
+  },
+  "technology": {
+    "base": "Existing Brandt2024 EUR2023 component package",
+    "electrolyzer": "PEM",
+    "wind": "onshore",
+    "delivery_pressure_bar": 300,
+    "water_price_eur_per_m3": 3.74,
+    "water_scope": "Shared literature assumption, not actual local tariff; retain until evidenced change",
+    "transport_between_sites": false
+  },
+  "experiments": {
+    "scenarios": [
+      "S0",
+      "S1",
+      "S2"
+    ],
+    "base_runs": 6,
+    "additional_demand_runs": 12,
+    "additional_economic_runs": 48,
+    "total_planned_runs": 66,
+    "one_factor_at_a_time": true,
+    "economic_factors": {
+      "price_offset_eur_per_mwh": [
+        -20,
+        20
+      ],
+      "real_wacc_shift_fraction": [
+        -0.01,
+        0.01
+      ],
+      "electrolyzer_capex_multiplier": [
+        0.75,
+        1.25
+      ],
+      "electrolyzer_specific_energy_multiplier": [
+        0.9,
+        1.1
+      ]
+    },
+    "uncertainty_not_forecast_or_confidence_interval": true,
+    "scope_role": "Historical Step24 experiment matrix retained; active common OAT matrix is recorded in common_case_sensitivity_progress"
+  },
+  "sources": {
+    "moorburg_project": "https://hghh.eu/en",
+    "huelva_coordinate": "https://prtr-es.miteco.gob.es/Informes/fichacomplejo.aspx?Id_Complejo=1316",
+    "huelva_hydrogen_project": "https://www.juntadeandalucia.es/boja/2025/131/BOJA25-131-00001-8974-01_00322573.pdf",
+    "weather_api": "https://open-meteo.com/en/docs/historical-weather-api",
+    "weather_underlying": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-timeseries?tab=download",
+    "DE_price": "Q033: user-supplied Bundesnetzagentur | SMARD.de DE/LU hourly CSV",
+    "ES_price": "Q065: user-supplied Ember Spain hourly CSV; exact source URL/retrieval metadata not supplied",
+    "ES_market_scope": "https://www.sistemaelectrico-ree.es/en/2023/spanish-electricity-system/markets/average-final-price",
+    "WACC": "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2023/May/IRENA_Cost_of_financing_renewable_power_Appendix_2023.pdf",
+    "hydrogen_risk_premium": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41560-024-01511-z/MediaObjects/41560_2024_1511_MOESM1_ESM.pdf",
+    "regulatory_emissions": "https://eur-lex.europa.eu/eli/reg_del/2023/1185/oj/eng",
+    "regulatory_correlation": "https://eur-lex.europa.eu/eli/reg_del/2023/1184/2024-06-10/eng"
+  },
+  "decision_date": "2026-10-25",
+  "status": "active_2023_local_inputs_original_estimation_flags_preserved",
+  "consumed_by_current_model": true,
+  "purpose": "Active local 2023 EU data basis. Existing parameter values retained with explicit source years; full WACC/battery harmonization remains unresolved.",
+  "parameter_year_consistency": {
+    "technology_price_year": 2023,
+    "wacc_reference_year": 2021,
+    "battery_price_year": null,
+    "complete_harmonization": false,
+    "decision_file": "input_data/h2_eu_2023_parameter_decision.json",
+    "status": "existing_values_retained_after_local_source_review_no_complete_harmonization"
+  },
+  "configuration_extension": {
+    "schema_version": "phase-a-land-1",
+    "base_design": {
+      "file": "input_data/h2_eu_case_studies_2023_dynamic.json",
+      "sha256": "83e6b157374eda90fb6571b66401eec4aae2c28acceee4a9662e135ce013a574"
+    },
+    "status": "technical_support_only_real_land_parameters_unreleased"
+  },
+  "common_land_use": {
+    "schema_version": "common-land-use-1",
+    "enabled": false,
+    "common_pv_area_ha": null,
+    "common_wind_area_ha": null,
+    "common_pv_specific_area_ha_per_mwp_dc": null,
+    "common_wind_specific_area_ha_per_mw": null,
+    "comparison_kind": null,
+    "geographic_scope": "industrial_sites_only",
+    "geographic_rule": null,
+    "availability_reference_year": null,
+    "approval_reference": null
+  }
+}

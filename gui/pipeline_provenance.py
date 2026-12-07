@@ -37,7 +37,7 @@ def _planned_command(plan: dict) -> list[str]:
     command = [plan["model_python"], str(Path(plan["repo_root"]) / "run_h2_sensitivity.py"),
                "--input", plan["input"]["path"], "--cases", plan["cases"]["path"],
                "--output-dir", plan["output_directory"], "--solver", plan["solver"],
-               "--scenarios", *plan["scenarios"]]
+               "--scenarios", *plan["scenarios"], *plan.get("runner_flags", [])]
     if plan.get("native_eu_site"):
         command.extend(["--eu-site", plan["native_eu_site"], "--eu-design", plan["design"]["path"],
                         "--require-separate-emission-factors"])
@@ -46,6 +46,10 @@ def _planned_command(plan: dict) -> list[str]:
     if plan.get("uniform_wacc_fraction") is not None:
         command.extend(["--base-uniform-real-wacc", str(plan["uniform_wacc_fraction"]),
                         "--base-wacc-source", plan["uniform_wacc_source"]])
+    if plan.get("annual_h2_delivery_kg") is not None:
+        command.extend(["--annual-h2-delivery-kg", str(plan["annual_h2_delivery_kg"])])
+    if plan.get("manual_limits_file"):
+        command.extend(["--manual-limits", plan["manual_limits_file"]["path"]])
     return command
 
 
@@ -252,7 +256,15 @@ def build_run_provenance(root: Path, directory: Path, metadata: dict) -> dict:
                     result["native_command"], _ = read(command_path, role="native_command")
                     try:
                         expected_command = _planned_command(selected)
-                        result["native_command_matches_plan"] = (result["native_command"].get("argv") == expected_command
+                        actual_command = result["native_command"].get("argv")
+                        if "runner_flags" not in selected and isinstance(actual_command, list):
+                            # Older plans did not persist these workflow-only switches.
+                            # Keep them visible as observed, while still comparing every
+                            # model argument, input path, solver and requested scenario.
+                            workflow_flags = {"--continue-on-infeasible", "--solver-output"}
+                            result["legacy_runner_flags"] = [arg for arg in actual_command if arg in workflow_flags]
+                            actual_command = [arg for arg in actual_command if arg not in workflow_flags]
+                        result["native_command_matches_plan"] = (actual_command == expected_command
                                                                   and result["native_command"].get("shell") is False)
                     except (KeyError, TypeError, ValueError) as exc:
                         result["native_command_matches_plan"] = False

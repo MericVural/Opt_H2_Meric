@@ -167,7 +167,7 @@ def test_gui_current_year_battery_design_and_archives_are_separate():
     site=registry.get_site('eu_2023','hamburg_moorburg')
     assert site.year_roles['study_operation_year']==2023
     assert site.year_roles['market_price_year']==2023
-    assert select_battery_design(local.ROOT,site,True).name=='h2_eu_case_studies_2023_battery_dynamic.json'
+    assert select_battery_design(local.ROOT,site,True).name=='h2_eu_case_studies_2023_land_battery_dynamic.json'
     old=registry.get_site('eu_2024','hamburg_moorburg')
     assert old.year_roles['study_operation_year']==2024
     assert old.profiles['D0'].path!=site.profiles['D0'].path

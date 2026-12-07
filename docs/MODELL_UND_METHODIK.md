@@ -5,8 +5,7 @@
 
 **Aktiver EU-Stand 19.10.2026:** Auf ausdrücklichen Nutzerauftrag ersetzen stündliche Electricity-Maps-Direct-Faktoren die bisherigen statischen Betriebsreferenzen für Hamburg und Huelva. Sechs D0/D1/D2-Inputs sind aktiv; Runner und Validator prüfen den registrierten Quellenvertrag. Aktive GUI-Ansichten bewerten gespeicherte Betriebspläne mit derselben Reihe und erhalten ihre Originaldaten. Kostenoptimierung und regulatorische Faktoren bleiben unverändert. Direct-Netzstrombeitrag mit dokumentierten Grenzen, keine vollständige H₂-LCA. Einzelheiten und tatsächliche Prüfungen stehen in [DYNAMISCHE_EMISSIONEN.md](DYNAMISCHE_EMISSIONEN.md#aktive-integration).
 
-**Stand: 4. Oktober 2026.** Dieses Dokument beschreibt den tatsächlich vorhandenen
-standortunabhängigen Kern. Geplante Erweiterungen sind ausdrücklich gekennzeichnet.
+**Grundfassung vom 04.10.2026, mit Nachträgen.** Für den Arbeitsstand vom 07.11.2026 gelten der LP-/MILP-Kern in Abschnitt 1 und die am 02.11.2026 dokumentierte frei wählbare Jahresliefermenge. Geplante Erweiterungen sind ausdrücklich gekennzeichnet.
 Forschungsfrage und Reihenfolge stehen im [Masterplan](FORSCHUNGSARBEITSPLAN.md);
 konkrete Daten und Ergebnisse stehen in den [Fallstudien](fallstudien/README.md).
 
@@ -23,7 +22,7 @@ getrennt. Die [Bedienung](gui/GUI_BEDIENUNGSANLEITUNG.md) dokumentiert diese Ein
 Der Standard ohne Batterie ist ein lineares Optimierungsmodell (LP). Bei ausdrücklich
 konfigurierter Batterie verwendet der Kern ein MILP mit binärem Lade-/Entladeausschluss.
 Beide bestimmen gleichzeitig Anlagenkapazitäten und
-stündlichen Betrieb. Es minimiert die annualisierten Kosten zur Erfüllung einer
+stündlichen Betrieb. Beide minimieren die annualisierten Kosten zur Erfüllung einer
 vorgegebenen H2-Abnahme. Unterschiedliche Stromkorrelationsregeln werden bei
 gleichen Eingaben verglichen; Sensitivitäten verändern gezielt einzelne Einflüsse.
 
@@ -62,7 +61,7 @@ Druckgleichungen oder ein detaillierter Verdichtungsprozess werden nicht gelöst
 | PEM | MW-Kapazität, konstanter spezifischer Strombedarf, variable Produktion |
 | Kompressor | MW-Kapazität, proportionaler Strombedarf und H2-Verlust vor Speicherung |
 | Druckspeicher | Nutzbare kg-Kapazität und zyklischer Stundenfüllstand |
-| Batterie (optional) | Getrennte MW-/MWh-Dimensionierung, Originalgleichungen und zusätzliches Herkunftskonto; aktive EU-Fälle bis zur Kostenklärung ohne Batterie |
+| Batterie (optional) | Getrennte MW-/MWh-Dimensionierung mit Lade-/Entladeausschluss und Herkunftskonto. In EU-Läufen wählbar, mit vorläufiger Batteriepreisgrundlage EUR 2025 |
 | H2-Abnahme | Vorgegebene Lieferung je Stunde; vollständig zu erfüllen |
 | Wasser | Bedarf proportional zur Produktion; Kosten, keine Wasserverfügbarkeitsrestriktion |
 
@@ -686,7 +685,7 @@ Konfidenzintervalle.
 
 - Kontinuierliche Kapazitäten, konstanter PEM-Verbrauch und perfekte Voraussicht
   ersetzen keine detaillierte Anlagenplanung oder Betriebsprognose.
-- Netzanschluss-, Export-, Flächen- und Wasserverfügbarkeitsgrenzen fehlen.
+- Netzanschluss-, Export- und Wasserverfügbarkeitsgrenzen fehlen. Flächengrenzen sind seit Phase A optional verfügbar; im aktiven Basisfall bleiben sie deaktiviert.
 - Netz-/PPA-Zusatzkosten und Erlöse werden nicht automatisch ergänzt.
 - H2-Abnahme ist exogen; das Modell optimiert Produktion und Speicherung,
   keinen Absatzmarkt oder frei verschiebbaren Liefervertrag.
@@ -766,3 +765,195 @@ Die ursprünglichen CAPEX von 560 EUR/kWh Energie und 100 EUR/kW Leistung wurden
 
 Neue EU-Berechnungen bieten eine aktivierte, abwählbare Batterieoption für gemeinsame Auslegungs- und Betriebsoptimierung. Das separate Paket `input_data/h2_eu_case_studies_battery_dynamic.json` verwendet die genehmigten H₂-Finanzierungssätze und die vorläufigen Original-CAPEX; Batterie EUR 2025 und übrige Modellkosten EUR 2023 bleiben sichtbar getrennt. Bestehende Standortinputs und Ergebnisse bleiben erhalten. Unter **Betrieb → Batterie & CO₂-Konto** stehen Stundenkurven, Tabelle und CSV bereit. Fachmethodik und Aussagegrenzen des Kontos: `docs/DYNAMISCHE_EMISSIONEN.md` (im Dokumentationsordner `DYNAMISCHE_EMISSIONEN.md`). Frühere Abschnitte ohne aktivierten GUI-Anschluss sind historische Entwicklungsstände. Die technische Prüfung ist im zugehörigen Nachweis dokumentiert; kein vollständiger wissenschaftlicher Jahreslauf wird dadurch behauptet.
 
+
+
+## Frei gewählte H₂-Jahresliefermenge (02.11.2026)
+
+Die Jahresliefermenge kann vor einer normalen Optimierung frei vorgegeben werden.
+Sie ist eine feste Eingangsgröße. Die installierte PEM-Leistung bleibt eine
+Optimierungsvariable; Kapazitäten und Stundenbetrieb werden für jeden Fall neu
+kostenminimal bestimmt. Technik, Kosten, Stromversorgungskriterien, Batterie-
+und H₂-Speichergleichungen werden durch diese Bedienerweiterung nicht geändert.
+
+Aus dem geprüften **Originalprofil** folgt bei vollständigem Jahr
+`Q_ref = sum(D_ref,t * dt)`. Der bestehende stündliche Eingangsvertrag prüft die
+UTC-Zeitachse und `dt = 1 h`. Die explizite Eingabe `Q_wunsch > 0` muss endlich sein.
+Mit `f_basis = Q_wunsch / Q_ref` wird `D_basis,t = f_basis * D_ref,t` gebildet.
+`h2_sensitivity_overrides.apply_hourly_demand_multiplier` ist der gemeinsame
+Skalierungspfad für diese Basiswahl und die bisherige `h2_demand_multiplier`-
+Sensitivität; er verwendet `apply_sensitivity_override` und
+`scaled_demand_profile`. D0 bleibt konstant; D1/D2 behalten sämtliche
+Lieferfenster und Nullstunden. Alle übrigen CSV-Spalten bleiben erhalten.
+Die Jahresmengentoleranz beträgt `rtol=1e-12`, `atol=1e-6 kg`.
+
+Der aktuelle GUI-Fall ist **EU 2023 mit 8.760 Stunden**. Der historische
+2024-Kalender mit 8.784 Stunden und Namibia mit seiner vorhandenen TMY-Zeitachse
+werden nach ihrem eigenen Vertrag behandelt. Die Erweiterung aktiviert keine
+historische Studie erneut. Bei kurzen Softwaretests gilt die bereits vorhandene
+Annualisierung `Jahresstunden / modellierte Stunden`; die Referenz ist dann die
+annualisierte Summe dieses Testzeitraums. Dies ist kein empirischer Jahreslauf.
+Bei einem vollständigen Jahr ist dieser Faktor exakt 1. Es gibt keine ungeprüfte
+Division der Eingabe durch pauschal 8.760 oder 8.784 Stunden.
+
+Eine zusätzliche Nachfragesensitivität `f_OAT` bezieht sich auf die gewählte
+Basis: `D_Fall,t = D_ref,t * f_basis * f_OAT`. Ohne Nachfrageintervention gilt
+`f_OAT=1`; Preis-, Finanzierungs- und Technikvarianten ändern die gewählte
+Nachfragebasis nicht. Das Originalprofil wird pro Auftrag gelesen und niemals
+durch den skalierten Export ersetzt. Bereits abgeleitete Fall-CSVs werden als
+Quelle einer neuen expliziten Basiswahl abgewiesen.
+
+`annual_demand_selection` bindet Ziel, tatsächlich geprüfte Referenzsumme,
+Basisfaktor, Zeitschritt, Kalenderstunden und Annualisierung. Auftragsplan und
+native Kommandozeile (`--annual-h2-delivery-kg`) speichern die Wahl. Jeder Fall
+erhält eine eigene CSV und einen SHA-256-gebundenen Quellenvertrag mit originalem
+Elterninput, ursprünglicher Basiskonfiguration und separatem OAT-Eingriff. Beim
+Legacy-Input ohne Faktor-Sidecar wird ein Hashnachweis mit unverändertem
+`legacy_shared_factor` und leerer Liste getrennter Quellen angelegt; keine
+Emissionsquelle oder getrennte Faktorreihe wird ergänzt.
+
+Der Einzelrunner wendet die Basiskonfiguration nach der Standortwahl genau einmal
+an und prüft den Mengenvertrag vor dem Solver. Der unabhängige Ergebnisvalidator
+rekonstruiert Referenzsumme, Basis-/OAT-Faktoren und erwartete Stundenwerte selbst,
+prüft übrige Spalten und Konfiguration sowie angeforderte/erfüllte Jahresmenge.
+Er verwendet dafür keinen Skalierungshelfer des Runners. Vorhandene Bilanz- und
+Quellenprüfungen bleiben aktiv. CSVs enthalten `selected_annual_h2_delivery_kg`,
+`annual_h2_requested_kg`, `annual_h2_delivered_kg`,
+`base_h2_demand_multiplier`, `oat_h2_demand_multiplier` und
+`effective_h2_demand_multiplier`. Ohne explizite Eingabe bleibt die bisherige
+Nachfrage unverändert. Alte Exporte erhalten keine erfundene Nutzereingabe.
+
+Die Eingabefreiheit fügt weder Größendegression noch eine Bestandsanlagenrestriktion
+hinzu. Explizite Jahresmengen werden neu optimiert; native Wiederverwendung einer
+alten Basis wird zusammen mit dieser Option abgewiesen. Wissenschaftliche
+Aussagegrenzen und Jahresrollen gelten weiterhin. [Technische Abnahme und
+ausgeführte Tests](gui/GUI_JAHRESMENGE_ABNAHME.md).
+
+
+## Phase A — optionale getrennte Flächenrestriktionen (13.11.2026)
+
+**Aktueller technischer Stand:** `ModelConfig.land_use` (`h2_land_use.py`) ergänzt ausschließlich die beiden Ungleichungen
+
+\[
+K_{PV}\,a_{PV}\leq A_{PV,max},\qquad K_{Wind}\,a_{Wind}\leq A_{Wind,max}.
+\]
+
+Sie werden bei `enabled=true` zusätzlich zu den bestehenden Erzeugungs-, Strom-, H₂-, Speicher- und Szenariogleichungen in **beiden** Solverpfaden von `opt_hydrogen_functions.py` aufgebaut. Ohne aktivierte Budgets werden keine zusätzlichen Solverzeilen eingefügt. Im bisherigen Modus bleiben Kapazitäten und stündlicher Betrieb Entscheidungsvariablen. Die Erweiterung vom 14.11.2026 ergänzt eine optionale feste PEM-Leistung und direkte PV-/Windleistungsgrenzen (siehe neuen Abschnitt unten); eine vollständig fixierte Gesamtanlage ist weiterhin nicht implementiert. Ohne Batterie bleibt das Modell LP, mit dem bisherigen binären Lade-/Entladeausschluss MILP.
+
+### Parametervertrag
+
+Alle Felder liegen je Standort unter `sites[].land_use` in den beiden aktiven Designs `input_data/h2_eu_case_studies_2023_land_dynamic.json` und `input_data/h2_eu_case_studies_2023_land_battery_dynamic.json`; der vorhandene EU-Loader liest sie. Historische Designs ohne diesen Block bleiben deaktiviert.
+
+| Codefeld, jeweils Präfix `land_use.pv` oder `land_use.wind` | Einheit / zulässige Bedeutung | Aktive Basis Hamburg und Huelva |
+|---|---|---|
+| `enabled` | Boolean, je Technologie unabhängig | `false` |
+| `available_area_ha` | ha; endlich, ≥ 0; Nullbudget ist eine echte Restriktion | `null` |
+| `specific_area_ha_per_mw` | ha/MW; endlich, > 0 | `null` |
+| `capacity_basis` | PV `MWp_DC`; Wind `MW_rated` | `null`, bei Aktivierung zwingend |
+| `area_basis` | PV `total_pv_site`; Wind `total_wind_park` | `null`, bei Aktivierung zwingend |
+| `provenance.status` | `user_approved` oder ausdrücklich `synthetic_test` bei Aktivierung | kein Freigabestatus |
+| `provenance.area_source`, `specific_area_source` | Quellen-ID und exakte Fundstelle für beide Zahlen | fehlen; keine Ersatzwerte |
+| `provenance.area_reference_year`, `specific_area_reference_year` | getrennte Bezugsjahre | fehlen |
+| `provenance.geographic_boundary`, `limitations`, `approval_reference` | Gebiet, Grenzen/Unsicherheit und dokumentierte Freigabe | fehlen |
+
+Zusätzlich: `land_use.site_id` bindet das Objekt an den Standort. Bei gleichzeitig aktiven Budgets verlangt `overlap_policy` entweder `separate_areas` mit `overlap_evidence` oder `approved_co_use` zusätzlich mit `overlap_approval_reference`. Dies dokumentiert die externe Prüfung; der Solver führt selbst keine GIS-Verschneidung durch. Fehlende Werte, falsche Leistungs-/Flächendefinitionen oder fehlende Freigabefelder führen vor Optimierung zum Fehler. Ein Freigabetext im JSON ersetzt keine tatsächlich erteilte Nutzerzustimmung.
+
+**PV-Einheit im vorhandenen Code geprüft:** `calculate_renewable_yield.py`, Funktion `pv_profile_generator_tmy`, berechnet `kWp = Impo * Vmpo / 1000`, dann AC-Leistung mit `pvlib.inverter.sandia` und normiert mit `ac_mod/kWp`. Die optimale PV-Leistung entspricht daher MWp **DC**, obwohl das Exportfeld aus Kompatibilitätsgründen `pv_capacity_mw` heißt. Windprofile werden auf die Turbinen-Nennleistung normiert. Es erfolgt keine angenommene AC/DC-Umrechnung. Ein Flächenwert aus reiner Modul-/Fundamentfläche passt nicht ohne belegte Umrechnung zum Gesamtflächenbudget.
+
+### Ergebnisse und unabhängige Prüfung
+
+`summary.csv` enthält je Technologie `*_land_enabled`, `*_available_area_ha`, `*_used_area_ha`, `*_remaining_area_ha`, `*_area_utilization_percent`, `*_area_binding` sowie `land_use_status`. Nutzung = Kapazität × spezifischer Flächenbedarf; Rest = Budget − Nutzung; Auslastung = 100 × Nutzung / Budget. Bei deaktivierter Restriktion bleiben die flächenbezogenen Zahlen und das Bindungsflag leer; bei aktivem Nullbudget ist die Prozentzahl undefiniert und bleibt leer. Bindend bedeutet |Rest| ≤ 10⁻⁶ × max(1, Budget in ha), eine numerische Auslastungskennzeichnung, kein Schattenpreis-/Kausalnachweis.
+
+Die bereits vorhandenen MW-, kg-, EUR/a- und EUR/kg-Ergebnisse bleiben erhalten. Ergänzt sind `annual_grid_import_mwh`, `annual_h2_produced_t`, `annual_h2_delivered_t`. Annualisierung wie bisher, t = kg/1.000. `run_metadata.json` sichert den vollständigen `land_use`-Vertrag und `land_use_results`; die Standortspezifikation und Design-SHA bleiben gebunden. Nachfrage-/Kosten-Sensitivitäten übernehmen dieselben Budgets und enthalten sie im Basissnapshot. Die GUI-Vergleichsidentität berücksichtigt aktive Flächenbudgets, sodass begrenzte und unbegrenzte Fälle nicht als identische Konfiguration gruppiert werden. Die GUI-Auftragssicherung kopiert die neuen Module und das unveränderte, ausgewählte Design in den Auftragsordner.
+
+`h2_land_use_validation.py`, aufgerufen vom bestehenden `validate_h2_results.py`, rechnet aus gespeicherten Parametern, Kapazitäten und Stundeninput selbst nach: Dimension/Freigabevertrag, Standort-/Designbindung, Grenzen, Nutzung/Rest/Prozente/Bindung, Übereinstimmung der Metadaten, Kapazität × Kapazitätsfaktor × Zeitschritt sowie Jahresnetzbezug und H₂-Tonnen. Es importiert keine Optimierungs- oder Flächenberichtshelfer. Altresultate ohne Flächenvertrag werden nicht nachträglich um erfundene Zahlen ergänzt.
+
+Ein Solverstatus „infeasible“ erzeugt nur in einem neuen/leeren Laufordner `infeasibility.json` mit Konfiguration und `validated_input.csv`; keine fiktiven Kapazitäten oder LCOH. Bestehende Ergebnisdateien werden bei einem solchen Fehler nicht überschrieben. Der Nachweis benennt aktive Budgets, bestätigt aber keine isolierte Ursache. Im damaligen Stand brach der Stapelläufer beim ersten nicht lösbaren Fall ab. Seit 15.11.2026 verwenden neue GUI-Aufträge die unten dokumentierte fallweise Fortsetzung; fehlgeschlagene Fälle erhalten weiterhin keine künstlichen Ergebniswerte.
+
+### Kosten, Netz und Aussagegrenzen
+
+CAPEX bleiben 921 / 1.779,50 / 1.297 / 4.577,50 EUR 2023/kW für PV/Wind/PEM/Kompressor und 733,50 EUR 2023/kg H₂-Speicher. OPEX, WACC, Lebensdauern, technische Parameter und Kostenformeln sind unverändert. Die optionale Batterie behält ihre vorläufige EUR-2025-Kostenbasis, bisherigen Grenzen und Zustandsgleichungen. Es gibt keine neuen Flächen-, Grundstücks-, Erschließungs- oder Netzanschlusskosten und keine neue Netzleistungsrestriktion.
+
+Die frühere Aussage „Flächengrenzen fehlen“ gilt weiter für deaktivierte Basisfälle; bei Aktivierung gilt nun die obige Ergänzung. Netzimport bleibt in S0–S2 ohne eigene Anschlussleistungsgrenze; S1/S2 verlangen weiterhin ihre monatliche/stündliche EE-Mengenkorrelation, S3 sperrt Netzimport. Absolute Flächenbudgets durchbrechen die zuvor beschriebene homogene Nachfrageskalierung. Steigende Nachfrage kann Budgetbindung, Mix-/Netzänderung, höhere LCOH oder Unlösbarkeit hervorrufen; keines dieser Ergebnisse folgt automatisch. Insbesondere kann S0 auf Netzstrom ausweichen. Kostenproportionalität aus unbegrenzten Fällen ist keine industrielle Skaleneffektaussage.
+
+**Keine wissenschaftliche Aktivierung:** Alle realen Standortwerte bleiben offen und deaktiviert. Recherche/Quellen Q078–Q087 und Freigabeentscheidungen stehen in der [EU-Fallstudie](fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md). Künstliche kurze Regressionen sind Softwareprüfungen und keine Standort-/Jahresergebnisse.
+
+
+**Quellenbindung korrigiert, 14.11.2026:** Die ursprünglichen Designs `h2_eu_case_studies_2023_dynamic.json` und `h2_eu_case_studies_2023_battery_dynamic.json` bleiben byteidentisch zum Vorzustand. Insbesondere ist das erste Design Bestandteil der SHA-gebundenen Aufbereitung der vorhandenen 2023-Inputs. Phase A verwendet deshalb neue Versionen `h2_eu_case_studies_2023_land_dynamic.json` und `h2_eu_case_studies_2023_land_battery_dynamic.json` (jeweils in `input_data/`). CLI-Standard, aktive EU2023-Registry und Batterieauswahl wählen diese Versionen; ihre Metadaten nennen Originalpfad und Originalhash. Eingabe-CSV, Aufbereitungsbericht und Quellenvalidator werden nicht geändert. Alle bisherigen Zahlen bleiben identisch; ergänzt sind ausschließlich deaktivierte Flächenverträge und Versionsherkunft.
+
+
+**Abschlussprüfung 14.11.2026:** 417 Tests im installierten Modell bestanden (0 Fehler/0 übersprungen); isolierte Streamlit-Flächenansicht zusätzlich bestanden. Nur künstliche Solverfälle und reale Quellenvorprüfungen, keine wissenschaftliche Jahresoptimierung. Dateiliste und Grenzen stehen in der EU-Fallstudie, Abschnitt „Technischer Abschluss Phase A“; technische Belege unter `docs/literatur/materialien/phase_a_20261114/`.
+
+**Altmodell weiterhin separat aufrufbar:** `C:\Forschungsarbeit\Opt_H2_Meric-h2\H2-Altmodell starten.cmd` startet die geprüfte Kopie `C:\Forschungsarbeit\H2_Altmodell_20261112` auf `http://127.0.0.1:8511/`. Der bisherige Startweg auf Port 8510 bleibt für die Entwicklung. Die Kopie enthält den gesicherten Modell-/GUI-Code vor Phase A, eigene Eingaben und eigene Ergebnisordner; zukünftige Phase-A-Änderungen werden dort nicht eingespielt. Vollständige Hash-/Herkunftsliste: `_version_control/snapshot_manifest.json` in der Kopie. Die GUI-Umgebung ist kopiert, nutzt aber weiterhin die bestehende gemeinsame Conda-Umgebung `h2-model`.
+
+
+## Phase A: Gemeinsame Flächen im Standortvergleich (14.11.2026)
+
+Auf Nutzerauftrag ist in beiden aktiven EU-2023-Designs `common_land_use` mit den vier Feldern `common_pv_area_ha`, `common_wind_area_ha`, `common_pv_specific_area_ha_per_mwp_dc` und `common_wind_specific_area_ha_per_mw` vorbereitet. Alle Zahlen bleiben `null`, `enabled=false`. Die räumliche Abgrenzung ist ausdrücklich auf die jeweiligen Industrieareale beschränkt; ein gemeinsames Verfügbarkeitsjahr ist noch offen.
+
+`load_eu_land_use` validiert beide Standorte und leitet nach späterer Freigabe identische `AreaBudget`-Grenzen ab. Die vorhandenen Ungleichungen `K*a <= A` und sämtliche Kosten-/Betriebsgleichungen bleiben unverändert. Quellen- und Freigabeangaben, gleiche Faktorquellen/Jahre und Überschneidungsregeln werden geprüft; aktive gemeinsame Verträge werden in der bestehenden Flächenprovenienz und damit der Fall-/Sensitivitätsidentität mitgeführt. Die unabhängige Exportvalidierung rekonstruiert den Vertrag aus dem hashgebundenen Design ohne Import des Konfigurationsladers. Der Batterieadapter verhindert einen Wechsel zu abweichenden gemeinsamen Budgets.
+
+`standardized_scenario` bezeichnet eine ausdrücklich genehmigte Vergleichsannahme. `verified_local_availability` verlangt zusätzlich lokale Flächen-, Planungs- und Nutzungsrechtsnachweise beider Standorte und eine gemeinsame Obergrenze unterhalb beider lokaler Werte. Formale Metadatenvalidierung ersetzt keine Prüfung der Belege. Gleichheit der Flächen isoliert weder Wetter- noch Preiseffekte, da Wetter, Preise und WACC standortspezifisch unverändert bleiben. Andere Vergleichsparameter müssen gleich ausgewählt werden.
+
+Ergebnisse der Recherche, konkrete nur hypothetische Planungsalternative und nicht geschlossene Nachweislücken stehen in der [EU-Fallstudie, gemeinsame Industrieareal-Budgets](fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md#phase-a-gemeinsame-industrieareal-budgets--entscheidungsvorlage-14112026). Ein realisierbares positives PV-/Wind-Flächenpaar ist nicht belegt. Keine Optimierungen; 43 neue Konfigurationsprüfungen. Keine neue Gelände-, Grundstücks-, Erschließungs- oder Netzanschlusskostenposition.
+
+
+## Phase A: Manuelle PV-/Windgrenzen und feste PEM-Leistung (15.11.2026)
+
+**Autorisierter Methodenwechsel, keine numerische Freigabe:** Zusätzlich zum unveränderten bisherigen Auslegungsmodus kann ein gemeinsamer standardisierter Vergleich gewählt werden. Nur die PEM-Leistung wird dabei exakt fixiert. PV, Wind, Kompressor, H₂-Speicher und der stündliche Betrieb bleiben im Rahmen ihrer jeweiligen Grenzen optimierbar. Es handelt sich weder um eine vollständig feste Gesamtanlage noch um einen Nachweis lokaler Flächenverfügbarkeit.
+
+Die bestehende `ModelConfig.land_use`/`LandUseConfig` wird erweitert; die vorhandenen `AreaBudget`-Verträge bleiben der einzige Flächenpfad. Die GUI-Namen werden einmal auf diesen Vertrag abgebildet:
+
+| GUI-/JSON-Feld | Effektives Konfigurationsfeld | Einheit / Bedeutung |
+|---|---|---|
+| `max_pv_area_ha` | `land_use.pv.available_area_ha`, `enabled` | ha gesamte PV-Anlagenfläche |
+| `pv_specific_area_ha_per_mw` | `land_use.pv.specific_area_ha_per_mw` | ha/MWp DC; strikt positiv bei aktiver Fläche |
+| `max_pv_capacity_mw` | `land_use.max_pv_capacity_mw` | MWp DC; unabhängige Leistungsobergrenze |
+| `max_wind_area_ha` | `land_use.wind.available_area_ha`, `enabled` | ha Gesamtwindpark, einschließlich Abständen |
+| `wind_specific_area_ha_per_mw` | `land_use.wind.specific_area_ha_per_mw` | ha/MW Nennleistung; keine Fundamentfläche |
+| `max_wind_capacity_mw` | `land_use.max_wind_capacity_mw` | MW; unabhängige Leistungsobergrenze |
+| `fixed_pem_capacity_mw` | `land_use.fixed_pem_capacity_mw` | MW tatsächlich installierte PEM-Leistung |
+
+Deaktivierung wird durch `None`/`null` dargestellt, niemals durch null MW oder null ha. Eine numerische Null ist eine echte Restriktion. Negative, boolesche, nicht endliche oder fehlende aktive Werte werden zurückgewiesen. Eine direkte Leistungsgrenze benötigt keinen Flächenfaktor. Bei beiden aktiven Grenzen gilt:
+
+\[
+K_{PV}a_{PV}\le A_{PV,max},\quad K_{PV}\le K_{PV,max},\qquad
+K_{Wind}a_{Wind}\le A_{Wind,max},\quad K_{Wind}\le K_{Wind,max},\qquad
+K_{PEM}=K_{PEM,fixed}.
+\]
+
+Die effektive Obergrenze je EE-Technologie ist das Minimum der tatsächlich aktivierten Grenzen; fehlt jede Grenze, bleibt sie unbeschränkt. PV- und Windflächen werden weder summiert noch automatisch doppelt genutzt. Bei beiden aktiven Budgets sind eine ausdrückliche Überschneidungsannahme und ihre Begründung erforderlich. Unverändert gilt stündlich `0 <= E_PEM,t <= K_PEM * dt`; es werden keine Mindestlast, Rampe, Wirkungsgradkurve oder zusätzlichen Netzanschlussgrenzen eingeführt.
+
+**Kosten:** Die vorhandene Zielfunktion und beide Kostenberechnungspfade bleiben unverändert. Für jede Nachfrage gilt vollständig
+`C_PEM,capex,a = K_PEM,fixed * CAPEX_PEM,EUR/MW * CRF(WACC_PEM, Lebensdauer)` und
+`C_PEM,opex_fix,a = K_PEM,fixed * OPEX_PEM,EUR/(MW*a)`.
+Kein Auslastungs- oder Nachfragefaktor reduziert diese Jahresfixkosten. Die Annualisierung kurzer künstlicher Tests betrifft weiterhin die zeitabhängigen Mengen/Kosten; die vollen jährlichen Kapital- und Fixkosten bleiben erhalten. Ein vollständiges historisches Jahr hat Annualisierungsfaktor eins. LCOH = gesamte Jahreskosten / tatsächlich gelieferte Jahresmenge.
+
+CAPEX/OPEX, WACC, Lebensdauern und physikalische Koeffizienten bleiben unverändert. Insbesondere bleiben die vorhandenen PV-/Wind-/PEM-/Kompressor-CAPEX 921/1.779,50/1.297/4.577,50 EUR2023/kW sowie 733,50 EUR2023/kg H₂-Speicher bestehen; Batterie und ihre vorläufige EUR2025-Basis bleiben separat. Standort-WACC, Wetter und Strompreise behalten ihre bestehenden Quellen und Jahresrollen.
+
+**Gemeinsamer Vertrag und Freigabe:** `manual-plant-limits-1` enthält die sieben Eingaben sowie `comparison_kind=standardized_scenario`, `geographic_scope=industrial_sites_only`, `assumption_reference`, `overlap_policy` und `overlap_evidence`. Die GUI verlangt im neuen Modus eine feste PEM-Leistung und eine gemeinsame positive Jahresnachfrage. Profile, Szenarien, Solver und Varianten werden für beide ausgewählten Standorte gleich übertragen. Die Standortprüfung liest auch den jeweils anderen Standort und weist widersprüchliche aktive Designwerte zurück. Bereits freigegebene aktive Flächengrenzen können nicht still ersetzt oder deaktiviert werden; sie müssen mit der manuellen Eingabe übereinstimmen. Originaldesigns und ihre Nachweise werden nicht überschrieben. Ein manueller Flächenkoeffizient wird als gewählte Annahme (`user_scenario`), nicht als Literaturfaktum oder erfundenes Quellenjahr behandelt.
+
+**Speicherung:** Der GUI-Auftrag friert eine `manual_limits.json` je Ausführungsplan samt SHA256 ein; beide Dateien haben denselben Inhalt. Die native CLI übergibt `--manual-limits <Pfad>`. Der Standortloader bindet Datei und Hash, speichert die effektiven Felder im vorhandenen `land_use`-Block sowie den gemeinsamen Vertrag als `manual_comparison` und `input.eu_site_configuration.manual_limits`. Alternativ kann ein ausdrücklich bearbeitetes Design den gemeinsamen Wurzelblock `common_plant_limits` enthalten; ein widersprechender Datei-Override wird abgewiesen. Im ausgelieferten Design bleibt dieser neue Modus inaktiv. Sensitivitäts-Basissnapshots und Vergleichsidentitäten enthalten die aktiven Grenzen; der deaktivierte Modus behält seine bisherige Identität.
+
+**Export und Prüfung:** Zusätzlich zu den bisherigen Kapazitäten, Kosten, Mengen und Flächen werden direkte und effektive Leistungsobergrenzen, ihre Auslastung, `fixed_pem_capacity_mw`, `pem_capacity_mode`, `electrolyzer_full_load_hours` und `electrolyzer_utilization_percent` gespeichert. Volllaststunden = annualisierte PEM-Strommenge / installierte PEM-Leistung; Auslastung = Volllaststunden / Kalenderjahresstunden. Bei einer Nullgrenze bleibt eine undefinierte Prozentzahl leer. Der unabhängige Validator rekonstruiert gemeinsame Vorgaben und Dateihashes, beide Standorte, Gleichheit/Leistungsgrenzen, Dispatch, Flächennutzung, Volllaststunden und vollständige jährliche PEM-Fixkosten ohne Import der Optimierungs-/Konfigurationshelfer. Die bisherigen Energie-, H₂-, Kosten-, Quellen- und Sensitivitätsprüfungen bleiben aktiv.
+
+**Unlösbarkeit:** Eine unzureichende feste PEM-Leistung kann trotz unbegrenztem Netzbezug unlösbar sein. Solver melden `infeasible`; der Runner schreibt den bestehenden gesonderten Nachweis mit aktiver Konfiguration, ohne künstliche Kapazitäten oder LCOH. Neue GUI-Aufträge setzen seit 15.11.2026 die übrigen angeforderten Fälle nach einem belegten `infeasible` fort. Ohne das neue CLI-Flag gilt weiterhin der Abbruch beim ersten unlösbaren Fall. Nicht berechnete oder unlösbare Fälle werden nicht als erfolgreiche Vergleichszeilen ausgegeben.
+
+**Aussagegrenzen:** Im freien, unbegrenzten Modell bleibt die bisherige homogene Nachfrageskalierung relevant. Feste PEM-Leistung und absolute EE-Grenzen ändern diese Versuchsanordnung: Auslastung, Fixkosten je kg und Engpässe können nachfrageabhängig werden. S0 kann weiterhin unbegrenzt Netzstrom beziehen; S1/S2 behalten zusätzliche monatliche/stündliche EE-Mengenbedingungen, S3 verbietet Netzimport. Es existiert keine vollständige Standortflächenbilanz für PEM, Kompressor, H₂-Speicher oder Batterie. Manuelle Budgets belegen keine Genehmigung, Grundstücksrechte oder tatsächliche lokale Verfügbarkeit. Literaturkandidaten bleiben ohne explizite Zahlenwahl deaktiviert.
+
+<a id="methodik-block-b"></a>
+
+## Kontrollgrößen und lokale Flächengrenzen im Hamburger Vergleich
+
+Block B verwendet die Hamburger Referenzaufgabe aus Block A (20 MW PEM, 1.000.000 kg H₂/Jahr, D0, Stromregeln S0–S3). Das Untersuchungsmerkmal ist die am ehemaligen Kraftwerksstandort verfügbare Fläche je Technologie. Die Flächenbedarfe von 1,106 ha/MWp DC und 16,05 ha/MW bleiben als gemeinsame Szenariowerte erhalten. Auch Wetter, Preise, WACC, Technik, Batterieoption und direkt gesetzte Leistungsgrenzen sind bei einem Vergleich zum jeweiligen A-Fall konstant zu halten. Die wirksame Leistungsgrenze ist jeweils die kleinere aus der direkten MW-Grenze und dem Quotienten aus verfügbarer Fläche und spezifischem Flächenbedarf. Eine zusätzliche Flächengrenze kann daher ohne Wirkung bleiben, wenn die direkte Leistungsgrenze bereits strenger ist. [Hamburger Fall und Eingabebelege](fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md#block-b-hamburg)
+
+Das Baufeld der Elektrolyse hat die Bezugsgröße MW PEM. Das PV-Potenzial der historischen Freiräumungsvariante hat die Bezugsgröße MWp DC. Nur ein datierter Nachweis der nutzbaren PV- bzw. Windparkfläche innerhalb derselben Arealgrenze kann die lokalen Budgets belegen. Offene Hektarangaben liefern keine Zahl für die Restriktion. [Quellen und Flächendefinitionen](Quellen.md#block-b-hamburg-quellen)
+
+**Jahresenergiebilanz bei unlösbaren Stromregeln.** Eine notwendige Bedingung für S1/S2 folgt durch Summation der monatlichen bzw. stündlichen Mengenkorrelationen. Für S3 folgt sie aus der physischen Strombilanz ohne Netzimport. Bei zyklischem H₂-Speicher benötigt die Jahreslieferung mindestens Liefermenge × spezifischen PEM-Strombedarf. Dem steht als großzügige Obergrenze die Summe der stündlichen PV- und Windprofile bei maximal erlaubter installierter Leistung gegenüber. Die Batterie kann Energie zeitlich verschieben, ihr anrechenbarer Anfangsbestand ist null. Ist schon der reine PEM-Mindestbedarf größer als die EE-Obergrenze, reicht die Jahresenergie für diese drei Fälle nicht aus. Im umgekehrten Fall bleibt die Machbarkeit in den einzelnen Monaten und Stunden zu prüfen. [Anwendung auf den gespeicherten A+-Lauf](fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md#a-plus-hamburg)
+
+## Behandlung unlösbarer Fälle und reine GUI-Auswahl (15.11.2026)
+
+Die beauftragte Änderung betrifft Auftragssteuerung und Darstellung, nicht die zulässige Lösungsmenge oder Zielfunktion. Der Runner fängt ausschließlich den nativen `HydrogenModelInfeasibleError` mit neu geschriebenem, zum Fall passenden Nachweis ab. Technische Fehler bleiben Fehler. Für S1/S2 heißt die Meldung, dass kein Betrieb sämtliche gewählten Eingaben und die modellierten monatlichen/stündlichen EE-Bedingungen zugleich erfüllt; eine isolierte Ursache oder vollständige RFNBO-Bewertung folgt daraus nicht.
+
+`case_outcomes.json` unterscheidet `optimal` und `infeasible` mit Fall-/Szenarioidentität und Hashbindung. Nur optimale Fälle erhalten Kosten-, Kapazitäts- und Dispatch-Ergebniszeilen. Ist die Basis eines Szenarios unlösbar, können dennoch lösbare Nachfragevarianten gespeichert werden; relative Änderungen zu dieser fehlenden Basis bleiben undefiniert. Sind alle Fälle unlösbar, bleibt die Ergebnistabelle leer. Der unabhängige Validator prüft die vorhandenen optimalen Exporte unverändert; ein nur wegen fehlender/nachweislich unlösbarer Kern-Szenarien unvollständiger Vergleich wird ausdrücklich teilweise ausgewiesen, nicht als vollständige Abnahme umgedeutet.
+
+Die GUI-Löschfunktion ändert ausschließlich die Sichtbarkeit gespeicherter Fälle. Originalinputs, native Ergebnisse, unlösbare Fallnachweise, Auftragsstatus und Prüfberichte bleiben erhalten. Ausgeblendete Fälle sind aus den normalen Ergebnisauswahlen entfernt; dies ändert weder ein historisches Experiment noch dessen ursprünglich angeforderte Fallzahl. CAPEX, OPEX, WACC, Technik, Wetter-/Preisdaten und alle Anlagen-/Flächengleichungen wurden in diesem Schritt nicht geändert. Keine wissenschaftlichen Jahresoptimierungen ausgeführt.

@@ -78,7 +78,7 @@ class StatusTests(unittest.TestCase):
         self.assertTrue(failures)
         self.assertEqual(gui_utils.read_json(self.path),{'state':'new'})
 
-    def worker_with_locked_progress(self,returncode):
+    def worker_with_locked_progress(self,returncode, *, outcome_locked=False):
         status={'state':'queued','total_cases':1,'completed_cases':0}
         gui_utils.atomic_json(self.path,status)
         cases=self.root/'cases.csv';cases.write_text('fixture',encoding='utf-8')
@@ -87,12 +87,17 @@ class StatusTests(unittest.TestCase):
               'cases':{'path':str(cases),'sha256':gui_utils.sha256(cases)},'optimization_count':1}
         gui_utils.atomic_json(self.root/'plan.json',{'execution_plans':[plan],'source_receipts':[]})
         (self.root/'plan.sha256').write_text(gui_utils.sha256(self.root/'plan.json'),encoding='ascii')
-        process=Mock(returncode=returncode)
+        process=Mock(returncode=returncode, pid=99999999)
         process.poll.side_effect=[None,None,returncode]
         def write(path,value):
             if value.get('state')=='running' and value.get('current_case'):raise locked()
             gui_utils.atomic_json(path,value)
+        def read_outcomes(plan, *, require_complete=False, retry_read=False):
+            if outcome_locked and not (require_complete or retry_read):
+                raise locked()
+            return []
         with patch.object(jobs,'atomic_json',side_effect=write),patch.object(jobs,'preflight_plan'), \
+             patch.object(jobs,'_case_outcomes',side_effect=read_outcomes), \
              patch.object(jobs,'_command',return_value=['unused']), \
              patch.object(jobs.subprocess,'Popen',return_value=process),patch.object(jobs.time,'sleep'), \
              patch.object(jobs,'_completed',return_value=[self.root/'runs/baseline']), \
@@ -106,6 +111,27 @@ class StatusTests(unittest.TestCase):
         self.assertEqual(status['completed_cases'],1)
         self.assertEqual(status['validation_status'],'passed')
         validate.assert_called_once()
+
+    def test_manifest_read_lock_does_not_abandon_runner_or_validation(self):
+        status,validate=self.worker_with_locked_progress(0, outcome_locked=True)
+        self.assertEqual(status['state'],'completed')
+        self.assertEqual(status['completed_cases'],1)
+        validate.assert_called_once()
+
+    def test_final_manifest_read_retries_then_checks_contents(self):
+        plan={'output_directory':str(self.root)}
+        with patch.object(jobs,'read_json',side_effect=[locked(), locked(), {'schema_version':'invalid'}]) as read, \
+             patch.object(jobs.time,'sleep'):
+            with self.assertRaisesRegex(ValueError,'Fallstatusvertrag'):
+                jobs._case_outcomes(plan, require_complete=True)
+            self.assertEqual(read.call_count,3)
+
+    def test_persistent_final_manifest_lock_still_fails(self):
+        plan={'output_directory':str(self.root)}
+        with patch.object(jobs,'read_json',side_effect=locked()) as read, patch.object(jobs.time,'sleep'):
+            with self.assertRaises(PermissionError):
+                jobs._case_outcomes(plan, require_complete=True)
+            self.assertEqual(read.call_count,10)
 
     def test_native_failure_remains_failed_even_when_progress_was_locked(self):
         status,validate=self.worker_with_locked_progress(1)

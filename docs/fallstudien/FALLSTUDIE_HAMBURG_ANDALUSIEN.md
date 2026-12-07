@@ -1,5 +1,52 @@
 # Fallstudie Hamburg–Moorburg und Huelva–La Rábida
 
+<a id="block-b-hamburg"></a>
+
+## Block B Hamburg – verfügbare Flächen auf dem ehemaligen Kraftwerksareal
+
+**Stand 01.12.2026.** Der lokale Vergleich übernimmt aus Block A 20 MW feste PEM-Leistung, 1.000.000 kg H₂/Jahr mit gleichmäßiger Lieferung (D0) und die Stromregeln S0–S3. Der Hamburger Referenzplan führt 1,106 ha/MWp DC für PV und 16,05 ha/MW für Wind als manuelle Vergleichsannahmen. Seine standardisierten Budgets von 55,3 ha PV und 96,3 ha Wind beschreiben die Vergleichsaufgabe. Im Block B soll allein der Wechsel auf belegte lokale Flächen untersucht werden. Direkt gesetzte Leistungsobergrenzen (50 MWp PV bzw. 6 MW Wind), Wetter-/Preisjahr 2023, WACC und Anlagenparameter gehören dabei zu den Kontrollgrößen. Die vier Stromregeln bezeichnen den vorgesehenen Versuchsraum für B. [Gespeicherte Hamburger Vergleichseingaben vom 28.11.2026](../../outputs_h2/gui_runs/20261128_110138UTC_c5f6e4e1212f/evidence/profile_000/manual_limits.json) · [Auftragsplan mit Jahresmenge und Stromregeln](../../outputs_h2/gui_runs/20261128_110138UTC_c5f6e4e1212f/plan.json) · [Vergleichsmethodik](../MODELL_UND_METHODIK.md#methodik-block-b)
+
+| Standortangabe | Wert und Herleitung | Aussage für die Modellgrößen |
+|---|---|---|
+| Hamburg Green Hydrogen Hub (HGHH), IEA-Projektreferenz 900 | IEA-Ausgabe GHR2026, Status `FID/Construction`, Projektjahr 2027, Kapazitätsfeld 14,99307692 kt H₂/Jahr (rund 14.993 t/Jahr). Der Betreiber nennt 100 MW PEM und erwartet rund 10.000 t/Jahr ab dem geplanten kommerziellen Start Ende 2027. | Das IEA-Kapazitätsfeld und die erwartete Betreiberproduktion sind getrennte Projektangaben. Der öffentliche IEA-Eintrag enthält keine Hektarwerte für einzelne Anlagenkomponenten. Die 100 MW sind auch in der älteren, bei der IEA veröffentlichten Projektpräsentation belegt. [Q095, Q096, Q098](../Quellen.md#block-b-hamburg-quellen) |
+| Baufeld des HGHH | Betreiberangabe 16.000 m² = 1,60 ha. Eigene Rechnung 16.000 m² / 100 MW = **160 m²/MW PEM** (0,016 ha/MW). | Projektbezogene Fläche einschließlich der Nebenanlagen. Dieser Quotient beschreibt das konkrete Baufeld. Eine Übertragung auf die EE-Flächen oder eine proportionale Skalierung auf 20 MW wäre eine zusätzliche Annahme. [Q097](../Quellen.md#block-b-hamburg-quellen) |
+| Flächenbeanspruchung im Umweltverfahren | 7.500 m² (= 0,75 ha), davon 7.000 m² bereits überbaut. Die Vorprüfung bezieht sich auf den Antrag für maximal 105 MW am Standort Moorburger Schanze 2, Flurstück 2147. | Vorhabenfläche gemäß Umweltprüfung und Baufeld gemäß Betreiber haben unterschiedliche Abgrenzungen. Aus Addition oder Differenz ergibt sich kein freies Grundstück. Der dort beschriebene EE-Strombezug erstreckt sich auf Norddeutschland und Nordwesteuropa. [Q099, S. 1 und 3](../Quellen.md#block-b-hamburg-quellen) |
+| Freiflächen-PV bei vollständiger Freiräumung | Die Tilia-Studie von 2021 nennt für die damaligen drei Teilgrundstücke 18,0 ha / 21,6 MWp, 7,0 ha / 8,4 MWp und 1,5 ha / 1,8 MWp. Zusammen 26,5 ha / 31,8 MWp = **0,833 ha/MWp** (gerundet). | Der Quotient ist aus einer historischen Planungsvariante errechnet. Sie setzt ein vollständig freigeräumtes Gelände voraus. Wie viel PV neben dem heutigen Hub Platz findet, bleibt offen. [Q078, § 2.4.4, S. 23–24](../Quellen.md#block-b-hamburg-quellen) |
+| Windparkfläche innerhalb des Areals | Der Hafenmasterplan prüfte 43 potenzielle Anlagenstandorte im Hafen. „Moorburg“ und „Moorburg Ost“ zählen auf der Ergebniskarte zu keinem der sieben hervorgehobenen Standorte. | Die Zählung liefert weder eine nutzbare Hektarzahl noch einen Nachweis von 0 ha Windparkfläche auf dem Kraftwerksareal. [Q092, Folien 22–23](../Quellen.md#block-b-hamburg-quellen) |
+
+**Offene Eingaben.** Für `max_pv_area_ha` fehlen ein datierter Plan der neben dem Hub nutzbaren PV-Flächen und der Nachweis der Nutzungsrechte. Für `max_wind_area_ha` fehlen örtlich zugeordnete Windstandorte mit abgegrenzter Parkfläche, Abstandsflächen und den zugehörigen Planungs- und Nutzungsnachweisen. Beide Budgets bleiben wissenschaftlich offen. Die Szenarioflächen aus A und A+ dienen als Vergleichswerte. Aus diesem Quellenstand wird kein lokales B-Ergebnis abgeleitet.
+
+<a id="a-plus-hamburg"></a>
+
+## Block A+ Hamburg – Ergebnis des gespeicherten Großanlagenfalls
+
+Am 01.12.2026 bearbeitete Gurobi vier Basisfälle für `hamburg_moorburg`, Lieferprofil D0 und die 8.760 Stunden des lokalen Modelljahrs 2023. Der Auftrag enthält das optionale Batteriedesign, **100 MW feste PEM-Leistung** und **10.000.000 kg H₂/Jahr**. Die manuell gewählten Grenzen umfassen 300 ha PV bei 2,22 ha/MWp DC und höchstens 135 MWp sowie 1.455 ha Windpark bei 19,4 ha/MW und höchstens 75 MW. Die Provenienz lautet `standardized_scenario`. Die 300 und 1.455 ha sind Eingaben dieses Großanlagenvergleichs. [Eingefrorene Anlagengrenzen](../../outputs_h2/gui_runs/20261201_000027UTC_27d0c306913c/evidence/profile_000/manual_limits.json) · [Hamburger Auftragsplan](../../outputs_h2/gui_runs/20261201_000027UTC_27d0c306913c/plan.json)
+
+| Stromregel | Nativer Status | Befund |
+|---|---|---|
+| S0 · wirtschaftliche Referenz | `optimal` | Die gesamte Jahresmenge wurde geliefert. Im Export stehen 4,8265 EUR/kg H₂ und 282,83 GWh physischer Netzimport (gerundet). [S0-Ergebnis](../../outputs_h2/gui_runs/20261201_000027UTC_27d0c306913c/runs/000_D0/runs/baseline/reference/summary.csv) |
+| S1 · monatliche EE-Mengenkorrelation | `infeasible` | Kein Betrieb erfüllt zugleich Lieferpflicht, Ausbaugrenzen und die monatliche Zuordnung. [S1-Nachweis](../../outputs_h2/gui_runs/20261201_000027UTC_27d0c306913c/runs/000_D0/runs/baseline/red_monthly/infeasibility.json) |
+| S2 · stündliche EE-Mengenkorrelation | `infeasible` | Kein Betrieb erfüllt diese Eingaben mit stündlicher Zuordnung. [S2-Nachweis](../../outputs_h2/gui_runs/20261201_000027UTC_27d0c306913c/runs/000_D0/runs/baseline/red_hourly/infeasibility.json) |
+| S3 · ohne Netzimport | `infeasible` | Die Lieferung ist im netzfreien Betrieb unlösbar. S3 ist ein eigener physischer Vergleichsfall. [S3-Nachweis](../../outputs_h2/gui_runs/20261201_000027UTC_27d0c306913c/runs/000_D0/runs/baseline/off_grid/infeasibility.json) |
+
+**Nachrechnung aus den gespeicherten Stundenwerten.** Die Summen der Kapazitätsfaktoren über die 8.760 Intervalle von je einer Stunde entsprechen 1.114,94 Volllaststunden für PV und 2.153,42 für Wind. Selbst bei vollem erlaubtem Ausbau ergeben sich höchstens 150,52 GWh PV und 161,51 GWh Wind. Die Summe aus den ungerundeten Werten beträgt **312,02 GWh/Jahr**. Allein 10.000.000 kg × 52,5 kWh/kg ergeben **525,00 GWh** für die Elektrolyse. Bereits vor Verdichtung und H₂-Verlusten fehlen **mindestens 212,98 GWh/Jahr** (gerundet). Der H₂-Speicher bilanziert zyklisch. Die Batterie verschiebt Energie und kann auf dem EE-Konto keinen Anfangsbestand anrechnen. Damit reicht die gesamte Jahresmenge schon für die notwendige Bedingung von S1 und S2 sowie die physische Versorgung in S3 nicht aus. Der Befund gilt für die gewählten Größen, Wetterdaten und Stromregeln. Eine allgemeine rechtliche RED-/RFNBO-Bewertung des Standorts folgt daraus nicht. [Stundenprofile](../../outputs_h2/gui_runs/20261201_000027UTC_27d0c306913c/runs/000_D0/runs/baseline/reference/validated_input.csv) · [Spezifischer PEM-Strombedarf im Lauf](../../outputs_h2/gui_runs/20261201_000027UTC_27d0c306913c/runs/000_D0/runs/baseline/reference/run_metadata.json) · [Stromkorrelation und H₂-Bilanz](../../outputs_h2/gui_runs/20261201_000027UTC_27d0c306913c/evidence/code/opt_hydrogen_functions.py) · [Batteriebilanz](../../outputs_h2/gui_runs/20261201_000027UTC_27d0c306913c/evidence/code/h2_battery.py)
+
+**Prüfstatus.** Der Auftragsstatus lautet `completed_with_infeasible`. Alle vier Fälle wurden bearbeitet. Nur S0 besitzt eine Kosten- und Betriebstabelle. Der gespeicherte Validator weist 106 von 107 bestandenen Prüfungen aus. Ausschließlich `core_scenarios_present` ist negativ, weil S1 und S2 keine zulässigen Ergebniszeilen haben. Die Hashes des Auftragsplans, der S0-Zusammenfassung, aller drei Infeasibilitätsnachweise, der validierten Eingabe und der geprüften Vergleichstabelle wurden abgeglichen. [Fallstatus](../../outputs_h2/gui_runs/20261201_000027UTC_27d0c306913c/runs/000_D0/case_outcomes.json) · [Auftragsstatus](../../outputs_h2/gui_runs/20261201_000027UTC_27d0c306913c/status.json) · [Teilprüfbericht](../../outputs_h2/gui_runs/20261201_000027UTC_27d0c306913c/runs/000_D0/runs/baseline/validation/validation_report.json) · [Einzelprüfungen](../../outputs_h2/gui_runs/20261201_000027UTC_27d0c306913c/runs/000_D0/runs/baseline/validation/validation_checks.csv)
+
+<a id="d0-november-2026"></a>
+## Gespeicherte D0-Aufträge vom 2. und 3. November 2026
+
+Für das Modelljahr 2023 wurde an beiden Standorten eine H₂-Nachfrage von **100.000.000 kg/Jahr** mit Profil D0 vorgegeben. Jeder der aufgeführten Fälle umfasst 8.760 Stunden und meldet SciPy/HiGHS als MILP-Solver.
+
+| Standort | Auftrag erstellt | Gespeicherte Szenarien | Lokale Nachweise |
+|---|---|---|---|
+| Hamburg–Moorburg | 02.11.2026 | S0–S2 | [Ergebnistabelle](../../outputs_h2/gui_runs/20261102_212331UTC_0488076aa1e0/runs/000_D0/runs/baseline/scenario_comparison.csv) · [Prüfbericht](../../outputs_h2/gui_runs/20261102_212331UTC_0488076aa1e0/runs/000_D0/runs/baseline/validation/validation_report.json) |
+| Huelva–La Rábida | 03.11.2026 | S0–S3 | [Ergebnistabelle](../../outputs_h2/gui_runs/20261103_004721UTC_5d86ba5b010c/runs/000_D0/runs/baseline/scenario_comparison.csv) · [Prüfbericht](../../outputs_h2/gui_runs/20261103_004721UTC_5d86ba5b010c/runs/000_D0/runs/baseline/validation/validation_report.json) |
+
+Am 07.11.2026 wurden Auftragsplan, Plan-Prüfsumme, Ergebniszeilen und die gespeicherten Validatorberichte abgeglichen. Beide Berichte weisen bestandene Prüfungen aus und sind über die Prüfsumme an die jeweilige Szenarientabelle gebunden. Die Ergebnisdateien dokumentieren den Laufzeitpunkt im November 2026 und das modellierte Betriebsjahr 2023.
+
+### Frühere Projektstände
+
 **2023-Umstellung vom 25.10.2026:** Die aktuelle EU-Studie verwendet jetzt die vom Nutzer bereitgestellten lokalen Wetter-, Preis- und Electricity-Maps-Dateien für 2023. Sechs D0/D1/D2-Eingaben mit je 8.760 Stunden sind aktiv; 2024 bleibt historisch und Namibia erhalten. Die 24 deutschen Provider-Schätzstunden wurden ausdrücklich unverändert freigegeben und bleiben gekennzeichnet. Technikpreise: EUR2023; WACC: weiterhin belegter 2021-Proxy; optionale Batterie: weiterhin vorläufig EUR2025. Die beigefügte Quellenübersicht und lokalen Belege tragen keine vollständige WACC-/Batterieharmonisierung auf 2023. **243 Tests bestanden**, GUI-Standard und Schätzstatus geprüft; keine neuen 2023-Jahresoptimierungen. [Umstellung, Quellen und Grenzen](../DYNAMISCHE_EMISSIONEN.md#modelljahr-2023).
 
 
@@ -9,10 +56,9 @@
 
 Die folgenden Abnahmen und numerischen Tabellen aus Oktober2026 behalten ihren historischen Quellen-/Codestand; sie werden durch die neue GUI-Bewertung nicht rückwirkend umetikettiert.
 
-**Aktuelle vergleichende Untersuchung · Stand: 6. Oktober 2026.**
+**Historischer Entwicklungsstand der EU-Studie am 6. Oktober 2026.**
 
-Schritt 18 ist methodisch abgeschlossen. Auf ausdrücklichen Nutzerwunsch ist
-die aktive Zeitbasis jetzt **historisches 2024** mit allen **8.784 Stunden**.
+Bei Abschluss von Schritt 18 verwendete diese Ausbaustufe das **historische Modelljahr 2024** mit allen **8.784 Stunden**.
 **Schritte 19–22 sind umgesetzt:** tatsächliche Wetter-/Preisquellen 2024,
 statische Betriebsreferenzen ebenfalls 2024, Länder-WACC und sechs vollständige
 D0/D1/D2-Inputs. Jahreslieferung je Profil: 3.650.000 kg H2; Volljahrannualisierung 1.
@@ -1531,3 +1577,311 @@ erneute Internetinstallation aller Pakete wurde nicht ausgeführt.
 [Einrichtung auf einem anderen Rechner](../gui/GUI_UEBERGABE.md),
 [Übergabeprüfungen](../../gui/handoff_validation.json).
 Ältere Abnahmeabschnitte dokumentieren den ursprünglichen Projektstand.
+
+
+## Phase A — Flächenbegrenzte Neuauslegung: Entscheidungsvorlage 13.11.2026
+
+**Status: Recherchewerte sind keine freigegebenen Modellwerte.** Die aktiven EU-2023-Designs behalten beide Flächenrestriktionen deaktiviert; die vier Standortbudgets und spezifischen Faktoren bleiben `null`. Historische Wetter-/Preisdaten 2023 definieren kein Grundstücks-Verfügbarkeitsjahr. Für spätere Läufe ist das Planungs-/Verfügbarkeitsjahr separat festzulegen.
+
+### Zuerst geprüfte Flächen- und Parametertabelle
+
+| Standort / Parameter | Belegter Quellenwert / Einheit | Fundstelle, Jahr | Räumliche und sachliche Grenze | Freigegebener Modellwert / Unsicherheit |
+|---|---|---|---|---|
+| Hamburg `pv.available_area_ha` | 180.000 / 70.000 / 15.000 m² = 18 / 7 / 1,5 ha; Summe 26,5 ha (eigene Einheitenumrechnung) | Q078, §2.4.4, S. 23–24; Stand 2021 | Teilgrundstücke Vattenfall / Stromnetz Hamburg / HPA, Abb. 2.6; vollständige Freiräumung vorausgesetzt | **BELEG FEHLT für aktuell verfügbar**. Potenzial unter Rückbaubedingung, keine heute gesicherte Nettofläche. Q080 dokumentiert Wasserstoffbau. |
+| Hamburg `pv.specific_area_ha_per_mw` | Aus Q078 rechnerisch 26,5 ha / 31,8 MWp = 0,833333… ha/MWp | Q078, gleiche Tabelle, 2021 | Impliziter Kennwert der dortigen Konversionsalternative | `null`; technische Layoutbasis und heutige Übertragbarkeit offen. Kein ausgewählter Default. |
+| Hamburg `wind.available_area_ha` | Kein belegter Standortwert | Q079, F02/23, Verfahrensseite mit Beteiligung 2024 | 764 ha betreffen Änderungsbereiche ganz Hamburgs | `null`; keine belegte geeignete, genehmigungsfähige und verfügbare Moorburger Parkfläche. Nicht als 0 ha interpretieren. |
+| Huelva `pv.available_area_ha` | Kein belegter PV-Nettoflächenwert; historische Gesamtareale ca. 240 ha (2009) bzw. 270 ha (2015) | Q081 §1; Q082 §1.2 S. 6–7 | Belegtes Raffinerieareal La Rábida, bereits industriell genutzt | `null`; Flächenangaben verschiedener Jahre/Abgrenzungen nicht gleichsetzen oder als freies Budget verwenden. |
+| Huelva `wind.available_area_ha` | Kein belegter Standortwert | Q081 §2; Q086/Q087 als Prüfzugänge | Keine abgegrenzte Windparkfläche beim Modellpunkt | `null`; Schutzgebiets-/Infrastruktur-/Verfügbarkeitsprüfung fehlt. |
+| Beide: Vergleich für `pv.specific_area_ha_per_mw` | Fixed tilt: 0,87 MWdc/ha → 1/0,87 ≈ 1,1494 ha/MWdc; tracking: 0,59 MWdc/ha → ≈ 1,6949 ha/MWdc (eigene Reziprokrechnung aus gerundeten Quellenwerten) | Q084, §IV; Publikation 2022, Benchmark 2019 | Empirische US-Anlagen, direkte polygonbasierte Fläche, verschiedene Aufständerung | `null`; bestehendes Modell hat feste Neigung 35°, keine Nachführung. Totalareal, Wege/Reserven und Übertragbarkeit auf beide Standorte fehlen. |
+| Beide: Vergleich für `wind.specific_area_ha_per_mw` | 34,5 ha/MW Gesamtparkfläche | Q085 Tab. 1, S. 10, 2009 | Kapazitätsgewichteter US-Datensatz von 161 Gesamtparkflächen | `null`; keine standortspezifische Freigabe. Dauerhafte direkte Eingriffsfläche 0,3 ha/MW ist **kein** Parkflächenersatz. |
+
+**Potenzialstufen:** Theoretisch ist die geografische Bruttofläche; technisch geeignet ist die nach Technologie/Layout nutzbare Teilfläche; planungsrechtlich zulässig setzt die Prüfung der einschlägigen Planung/Genehmigungen voraus; tatsächlich verfügbar verlangt zusätzlich belegte Nutzungsrechte und keine anderweitige Bindung. Für keinen Standort wurde aus den geprüften Quellen die vollständige Kette bis zur tatsächlich verfügbaren Nettofläche nachgewiesen.
+
+**Ausschlüsse und Konkurrenz:** Moorburg: bestehende/weitergenutzte Kraftwerksinfrastruktur und HGHH-Bau berücksichtigen (Q078/Q080); Windplanung Q079 nicht pauschal auf das Kraftwerksgelände übertragen. La Rábida: Raffinerieanlagen und H₂-Genehmigung Q083 berücksichtigen. Q081 benennt unter anderem Estero de Domingo Rubio, Lagunas de Palos y Las Madres und Marismas del Odiel im Umfeld. Daraus folgt noch keine vermessene Ausschlussfläche am Modellpunkt. Q086/Q087 bieten die nötigen Umwelt-/Planungsebenen; Eigentumsrechte, Sicherheitsabstände, aktuelle Belegung und geometrische Überschneidungen wurden nicht nachgewiesen.
+
+**Geografische Entscheidung offen:** Die vorhandenen Modellkoordinaten sind Erzeugungsprofil-Referenzpunkte, keine Flächenpolygone. Festzulegen ist, ob nur das jeweilige Industriegrundstück oder externe EE-Standorte untersucht werden sollen. Externe Flächen mit denselben Punkt-Wetterprofilen zu rechnen wäre eine zusätzliche zu genehmigende Annahme. Keine Suchradien, Puffer, Ausschlussquoten oder GIS-Flächen wurden erfunden. PV und Wind benötigen entweder belegte getrennte Teilflächen oder eine ausdrücklich genehmigte, fachlich begründete gemeinsame Nutzung; zwei Budgets allein beweisen keine Überschneidungsfreiheit.
+
+### Entscheidung vor Aktivierung
+
+1. Für Hamburg und Huelva jeweils Untersuchungsgrenze (Polygon/Flurstücke), Verfügbarkeitsjahr und lokale/externe EE-Abgrenzung festlegen.
+2. Pro Technologie verfügbare Nettofläche und Nutzungsrechte belegen; bestehende/geplante Nutzungen und Ausschlüsse nachvollziehbar abziehen.
+3. Spezifische Faktoren mit passender Flächendefinition und Kapazitätsbasis auswählen und begründen: PV **ha/MWp DC**, Wind **ha/MW Nennleistung**, jeweils Gesamtanlagen-/Parkfläche. Die obigen Vergleichswerte sind noch keine Aktivierungsvorlage mit vollständig belegten Inputs.
+4. Überschneidungen prüfen und getrennte Zuordnung oder begründete gemeinsame Nutzung ausdrücklich freigeben.
+5. Erst danach genaue Zahlen, Quellen/Fundstellen, verbleibende Annahmen und geplante Jahresläufe ausdrücklich freigeben. Bis dahin ausschließlich gekennzeichnete künstliche Softwaretests.
+
+
+**Quellenbindung korrigiert, 14.11.2026:** Die ursprünglichen Designs `h2_eu_case_studies_2023_dynamic.json` und `h2_eu_case_studies_2023_battery_dynamic.json` bleiben byteidentisch zum Vorzustand. Insbesondere ist das erste Design Bestandteil der SHA-gebundenen Aufbereitung der vorhandenen 2023-Inputs. Phase A verwendet deshalb neue Versionen `h2_eu_case_studies_2023_land_dynamic.json` und `h2_eu_case_studies_2023_land_battery_dynamic.json` (jeweils in `input_data/`). CLI-Standard, aktive EU2023-Registry und Batterieauswahl wählen diese Versionen; ihre Metadaten nennen Originalpfad und Originalhash. Eingabe-CSV, Aufbereitungsbericht und Quellenvalidator werden nicht geändert. Alle bisherigen Zahlen bleiben identisch; ergänzt sind ausschließlich deaktivierte Flächenverträge und Versionsherkunft.
+
+
+### Technischer Abschluss Phase A — 14.11.2026
+
+**Prüfung im tatsächlich installierten Modellverzeichnis:** 417 Tests bestanden, keine Fehler, keine übersprungenen Tests. Getestete Bereiche: neue Flächenfunktion; deaktivierte Altmodell-Reproduktion; beide Solver; S0–S3 mit/ohne Batterie; niedrige/hohe Nachfrage und Unlösbarkeit; CSV-/Metadaten-Manipulationen; unabhängige Energie-/Kostenprüfung; EU-Quellenbindung; Sensitivitäten; GUI-Adapter/Formular und vollständiger eingefrorener Auftragsweg. Wissenschaftliche Jahresoptimierungen: **0**. Reale 2023-Zeitreihen wurden für Quellen-/Kalender-/Auftragsvorprüfungen gelesen, nicht für neue wissenschaftliche Ergebnisse optimiert.
+
+Zusätzlich bestand die isolierte Streamlit-Ergebnisansicht „Flächen“ mit künstlichen Werten. Dabei waren die unveränderten Kennzahlkarten, Vergleichsbeschreibung und Detailansicht durch Testdoubles ersetzt; Grafik und Flächentabelle liefen im echten Streamlit-AppTest. Die künstliche Vergleichsgrafik wurde visuell geprüft. Der vorhandene Entwicklungsserver auf Port 8510 wurde nicht neu gestartet; eine interaktive Browserabnahme wird nicht behauptet. Der zusätzliche Altmodell-Start auf Port 8511 ist unten gesondert belegt.
+
+**Aufgetretene und behobene Prüfprobleme:** Die erste Integration änderte eine SHA-gebundene Original-Design-Datei. Die Quellenprüfung wies dies korrekt zurück; die Originaldateien wurden anschließend bytegenau wiederhergestellt und separate Phase-A-Versionen eingeführt. Windows MAX_PATH verhinderte lange Test-Auftragskopien; die Abschlussprüfung verwendet einen neuen kurzen temporären Ordner. Die Sandbox blockierte das lokale Socketpaar von Streamlit; AppTest/Abschlussprüfung liefen deshalb außerhalb dieser Sandbox. Ein anschließender Lauf endete mit 351 bestandenen und zwei fehlgeschlagenen Tests: Ein Test setzte nichtleere historische Sammlungen voraus; eine künstliche OAT-Reihe enthielt keine eigene Basis. Die Testdaten wurden an die bestehenden Verträge angepasst; vorhandene Resultate werden weiter geprüft, eine fehlende OAT-Basis bleibt ein Fehler. Die gezielte Prüfung dieser beiden Testmodule bestand anschließend mit 11 Tests. Diese früheren Fehlversuche sind keine bestandenen Abschlussprüfungen. Die Schutzprüfungen und Quellenvalidierung wurden nicht abgeschwächt.
+
+**Unverändert nachgewiesen:** vollständiges `h2_battery.py`, ursprüngliche EU2023-Designs, bestehende Designwerte, Technik-Defaults sowie Kosten-, Annuitäten-, Stundenbilanz- und Emissionsfunktionen. Alle tatsächlich verfügbaren Standortflächen/Faktoren bleiben unbekannt und deaktiviert. Quellen-/Freigabeentscheidung siehe obige Tabelle; keine gemeinsame Fläche oder Netzgrenze angenommen.
+
+**Separat aufrufbares Altmodell:** Der vor Phase A gesicherte Modell-/GUI-Code liegt unter `C:\Forschungsarbeit\H2_Altmodell_20261112`. Ausgangsdateien wurden anhand der vor dem Umbau erfassten Hashes wiederhergestellt, weitere Eingaben/Quellen/Ergebnisse unabhängig kopiert. Originale Ergebnisdateien und ihre Metadaten wurden nicht umgeschrieben; ein eigener Pfad-Alias-Vertrag ordnet absolute Archivverweise den kopierten Dateien zu. Ausgenommen sind Git-Verweise, Caches, laufende Serverdaten und neue Phase-A-Dateien. Der sichtbare Altmodell-Hinweis und Port 8511 betreffen nur den Startweg. Die vollständige Dateiliste mit Herkunft und SHA256 steht dort unter `_version_control/snapshot_manifest.json`.
+
+Aufruf aus dem Entwicklungsverzeichnis: `H2-Altmodell starten.cmd`; direkter Aufruf in der Kopie: `H2-Modell starten.cmd`. Altmodell: `http://127.0.0.1:8511/`; Entwicklung: bisheriger Startweg auf Port 8510. Neue Altmodell-Aufträge schreiben in den eigenen `outputs_h2`-Ordner. Geprüft wurden acht künstliche Altmodell-Vergleichslösungen S0–S3 mit/ohne Batterie, vier reale EU-Quellenvorprüfungen ohne Optimierung, das Lesen kopierter gespeicherter Aufträge sowie der eigene GUI-Start. Die kopierte GUI-Umgebung behält ihren vorhandenen Bezug auf die gemeinsame Conda-Umgebung `h2-model`; es handelt sich nicht um ein vollständig isoliertes Betriebssystem-/Umgebungsabbild. Die Altmodellkopie wird bei weiterer Phase-A-Entwicklung nicht verändert.
+
+Änderungsumfang vor den beiden Prüfnachweisdateien: **34 Dateien**. Neue Nachweise: `docs/literatur/materialien/phase_a_20261114/verification.json` und `final_tests.xml`.
+
+| Tatsächlich geänderte/neu angelegte Datei (Repository-relativ) | Zweck |
+|---|---|
+| `config_h2.py` | Optionaler LandUseConfig-Vertrag; bestehende Technikwerte unverändert |
+| `docs/FORSCHUNGSARBEITSPLAN.md` | Bestehende Projektdokumentation fortgeschrieben |
+| `docs/MODELL_UND_METHODIK.md` | Bestehende Projektdokumentation fortgeschrieben |
+| `docs/Quellen.md` | Bestehende Projektdokumentation fortgeschrieben |
+| `docs/README.md` | Bestehende Projektdokumentation fortgeschrieben |
+| `docs/fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md` | Bestehende Projektdokumentation fortgeschrieben |
+| `docs/gui/GUI_BEDIENUNGSANLEITUNG.md` | Bestehende Projektdokumentation fortgeschrieben |
+| `docs/gui/GUI_README.md` | Bestehende Projektdokumentation fortgeschrieben |
+| `eu_site_configuration.py` | Standortgebundener Loader, Freigabeprüfung, neuer Versionsstandard |
+| `gui/analysis_contracts.py` | Aktive Budgets in der Vergleichsidentität |
+| `gui/case_studies.json` | Aktives EU2023-Design auf neue Phase-A-Version verweisen |
+| `gui/jobs.py` | Infeasible-Status/Nachweis für fehlgeschlagene Aufträge |
+| `gui/model_adapter.py` | Vorprüfung, neue Batterieversion und gleiche Flächen beim Batteriewechsel |
+| `gui/pipeline_display_data.py` | Neue Design-Dateien als Parameterdateien erkennen |
+| `gui/plotting.py` | Flächenvergleich und Kennzahlbezeichnungen |
+| `gui/research_workspace.py` | Ansicht Flächen in Analyse und Standortvergleich |
+| `h2_land_use.py` | Neue Parameterprüfung und Flächenkennzahlen |
+| `h2_land_use_validation.py` | Neue unabhängige Nachrechnung gespeicherter Flächen und Kapazitäten |
+| `h2_sensitivity_overrides.py` | Widersprüche im Flächen-Basisvertrag abweisen |
+| `input_data/gui_configurations/hamburg_moorburg_2023.json` | Reiner GUI-Konfigurationssnapshot; neuer Designbezug, unveränderte Skalare |
+| `input_data/gui_configurations/huelva_la_rabida_2023.json` | Reiner GUI-Konfigurationssnapshot; neuer Designbezug, unveränderte Skalare |
+| `input_data/h2_eu_case_studies_2023_land_battery_dynamic.json` | Neue versionierte Phase-A-Konfiguration; reale Budgets false/null |
+| `input_data/h2_eu_case_studies_2023_land_dynamic.json` | Neue versionierte Phase-A-Konfiguration; reale Budgets false/null |
+| `opt_hydrogen_functions.py` | Zusätzliche getrennte Ungleichungen in Gurobi und HiGHS |
+| `run_h2_sensitivity.py` | Flächen im Basissnapshot und bei Wiederverwendung erhalten |
+| `run_single_site_h2.py` | Metadaten/CSV einschließlich Tonnen/Netzbezug und Infeasibilitätsnachweis |
+| `tests/fixtures/land_use_legacy_synthetic.json` | Acht vor Erweiterung gesicherte künstliche Vergleichslösungen |
+| `tests/test_eu_local_2023.py` | Neue aktive Batterie-Konfigurationsversion |
+| `tests/test_land_use.py` | Neue synthetische Regressions-, Grenz-, Quellen- und Integrationsprüfungen |
+| `tests/test_model_adapter.py` | Aktives EU2023 statt veralteter Ausführungsannahme EU2024 |
+| `validate_h2_results.py` | Flächenprüfung in vorhandene Validierung einbinden |
+| `tests/test_native_summary_enrichment.py` | Leere historische Sammlungen zulassen; vorhandene Resultatzeilen weiter gegen native CSV prüfen |
+| `tests/test_plotting_solver_labels.py` | Künstliche OAT-Testreihe mit eigener Basis pro Solver; fehlende Basis weiterhin abweisen |
+| `H2-Altmodell starten.cmd` | Gesichertes Altmodell separat auf Port 8511 öffnen |
+
+[Maschinenlesbarer Prüfnachweis](../literatur/materialien/phase_a_20261114/verification.json) mit Testaufruf, Arbeitsverzeichnis, Umgebungsoptionen und Dateihashes · [JUnit-Einzeltestnachweise](../literatur/materialien/phase_a_20261114/final_tests.xml).
+
+**Verbleibende Grenzen:** Geografische Nettoflächen-/Verfügbarkeits- und Überschneidungsprüfung steht aus; keine wissenschaftliche Parameterfreigabe. Der vorhandene Stapelläufer stoppt am ersten unlösbaren Fall. Neustart des Entwicklungsservers 8510 und interaktive Browserabnahme sind nicht Bestandteil dieses Nachweises; neue Module erscheinen in einem bereits laufenden Entwicklungsserver erst nach Neustart. Keine feste Anlagenkonfiguration (Phase B).
+
+
+## Phase A: Gemeinsame Industrieareal-Budgets — Entscheidungsvorlage 14.11.2026
+
+**Beauftragt:** Ein kontrollierter Vergleich mit gleicher maximaler PV-Fläche, gleicher maximaler Windparkfläche und gleichen spezifischen Flächenbedarfen an beiden Standorten. **Räumliche Nutzerentscheidung:** ausschließlich die jeweiligen Industrieareale Moorburg und La Rábida; keine externen EE-Projektflächen, Umgebungspuffer oder stadtweiten Potenziale. **Nicht freigegeben:** numerische Flächenbudgets, Flächenfaktoren, ein Verfügbarkeitsjahr und neue Optimierungen. Die folgende Recherche ist eine Vorlage, keine Aktivierung.
+
+### Vorbereitete gemeinsame Parameter und Wirkung
+
+In beiden aktiven EU-2023-Designs steht ein identischer, deaktivierter Wurzelblock `common_land_use` mit Schema `common-land-use-1`:
+
+| Exakter Parameter | Gespeicherter Wert | Einheit / Wirkung nach Freigabe |
+|---|---|---|
+| `enabled` | `false` | Keine gemeinsame Restriktion aktiv |
+| `common_pv_area_ha` | `null` | ha gesamte zugewiesene PV-Anlagenfläche |
+| `common_wind_area_ha` | `null` | ha gesamte zugewiesene Windparkfläche einschließlich Abständen |
+| `common_pv_specific_area_ha_per_mwp_dc` | `null` | ha/MWp DC |
+| `common_wind_specific_area_ha_per_mw` | `null` | ha/MW Nennleistung |
+| `geographic_scope` | `industrial_sites_only` | Nutzerentscheidung, keine Grundstücksvermessung |
+| `comparison_kind` | `null` | Später `standardized_scenario` oder `verified_local_availability` |
+| `geographic_rule`, `availability_reference_year`, `approval_reference` | jeweils `null` | Gemeinsame Abgrenzung, zeitlicher Bezug und ausdrückliche Freigabe noch erforderlich |
+
+`h2_land_use.load_eu_land_use` prüft vor Rückgabe eines Standorts beide Datensätze. Bei späterer Aktivierung werden die vier gemeinsamen Zahlen in die bisherigen `AreaBudget`-Objekte übernommen. Bereits eingetragene, widersprüchliche Standortzahlen werden zurückgewiesen. Quellen-, Jahres-, Freigabe- und Überschneidungsnachweise bleiben zwingend. Für `verified_local_availability` sind zusätzlich je Technologie und Standort `locally_available_area_ha`, `local_availability_evidence`, `planning_evidence` und `rights_evidence` erforderlich; das gemeinsame Budget darf den jeweiligen belegten lokalen Wert nicht überschreiten. Das ist eine formale Nachweisprüfung, keine automatische fachliche Bestätigung der verlinkten Unterlagen.
+
+Damit gelten an beiden Orten dieselben aus Flächen abgeleiteten Grenzen `K_PV,max = common_pv_area_ha / common_pv_specific_area_ha_per_mwp_dc` und `K_Wind,max = common_wind_area_ha / common_wind_specific_area_ha_per_mw`. Die bereits vorhandenen Solverungleichungen werden unverändert benutzt. Es werden keine weiteren technischen Grenzwerte erfunden. Die vorhandenen Batteriegrenzen bleiben 3.000 MW und 3.000 MWh; beim gemeinsamen Design wird Gleichheit des Batteriepakets außer Standort-WACC/Provenienz geprüft. Elektrolyseur-/Speicherleistung und Netzbezug erhalten keine neuen Obergrenzen. S3 sperrt Netzbezug weiterhin nach der bestehenden Gleichung.
+
+Wetter-/Preisreihen 2023, Profilkoordinaten und Länder-WACC bleiben unverändert. Ein gemeinsames Flächenbudget macht den Vergleich deshalb nicht zum isolierten Wetterexperiment: Strompreise und Finanzierung bleiben weitere Standortunterschiede. Gleiche Nachfrage, Lieferprofile, Szenarien und Batterieoption müssen für spätere Paarvergleiche zusätzlich gleich ausgewählt werden. Bestehende Sensitivitäten sind davon getrennte Eingriffe.
+
+### Geprüfte spezifische Flächenbedarfe
+
+| Quelle / Fundstelle | Originalbefund und eigene Umrechnung | Eignung und Grenze für den gemeinsamen Parameter |
+|---|---|---|
+| Q088, Wirth/Fraunhofer ISE, Fassung 11.11.2026, §16, gedruckte S. 40–41 | Rund 1 MWp/ha, entsprechend rund **1,0 ha/MWp DC** | Kandidat für einen standardisierten PV-Vergleich. Beschrieben sind moderne Module, ca. 22 % Wirkungsgrad und meist 20–25° Neigung; kein detaillierter Flächenplan für unsere Standorte. Das gespeicherte Profilmodell verwendet `Sharp_NDQ235F4__2013_` und 35° (`calculate_renewable_yield.py`). Die gemeinsame Verwendung als vereinfachter Flächenkoeffizient bei unverändertem Profil ist eine neue, noch nicht genehmigte Annahme. Keine Behauptung technischer Identität. |
+| Q084, Bolinger/Bolinger 2022, §II.B, Abb. 2 und §IV | 2019-Median fixed tilt 0,87 MWdc/ha; eigener Kehrwert **1,149425… ha/MWdc** | Explizite DC-Basis und feste Aufständerung, aber direkte Array-Polygonfläche. Kein geeigneter unveränderter Ersatz für `total_pv_site`; kein erfundener Zuschlag zur Gesamtfläche. |
+| Q089, Franz/Dumke 2025, Abstract, Study setting, Data quality, Fig. 13/Tab. 3 | 2022-Median 14 m²/kW = **1,4 ha/MW**, eigene Einheitenumrechnung | 107 europäische Anlagen 2006–2022; umzäunte Anlagenfläche einschließlich Infrastruktur. Die Autoren weisen ausdrücklich eine uneinheitlich dokumentierte Nennleistungs-/STC-Basis aus. Deshalb **nicht ungeprüft als 1,4 ha/MWp DC deklarieren**; kein ausgewählter Modellwert. |
+| Q090, Kelm/Stauch/ZSW 02.06.2025, S. 1 und 3, Abb. 3 | 2024-Neuanlagen **0,88 ha/MW**; 2022 0,95 ha/MW | Deutscher empirischer Vergleich auf Basis bereinigter/hochgerechneter Registerdaten; kein Nachweis derselben Modultechnik oder der lokalen Industrieareal-Eignung. Kein Modellwert. |
+| Q085, Denholm et al. 2009, §3 und Tab. 1, gedruckte S. 5 und 10 | Gesamtparkfläche **34,5 ha/MW**, kapazitätsgewichtet; berichtete Streuung ±22,4 ha/MW, 161 Parks | Literaturkandidat für standardisierte Windparkflächen, ausdrücklich keine reine Fundamentfläche. US-Projekte nach 2000 mit mehr als 20 MW; **kein belastbarer Auslegungsfaktor für eine einzelne Industrie-WEA oder den Nachweis ihrer Zulässigkeit**. Die Streuung ist kein freigegebenes Sensitivitätsband. |
+
+Kein Koeffizient wurde aktiviert. Von Literaturwert, umgerechnetem Wert, vorgeschlagenem Szenariowert und tatsächlich verwendetem Modellwert ist jeweils ausdrücklich zu unterscheiden. Ein einheitlicher empirischer Faktor ist eine Standardisierung, kein Beweis identischer Verschattung, Parkgeometrie oder standörtlicher Genehmigungsfähigkeit.
+
+### Was innerhalb der Industrieareale tatsächlich belegt ist
+
+**Moorburg:** Q078 §2.4.4, gedruckte S. 23–24 (PDF-S. 36–37), nennt 180.000 m²/21,6 MWp für das damalige Vattenfall-Grundstück, 70.000 m²/8,4 MWp für Stromnetz Hamburg und 15.000 m²/1,8 MWp für HPA. Daraus folgen rechnerisch 18,0/7,0/1,5 ha und zusammen 26,5 ha. Die ausdrückliche Voraussetzung ist ein vollständig freigemachtes Grundstück. Diese Alternative ist kein aktueller Restflächenplan neben Elektrolyse, Speichern und Infrastruktur. Q080 dokumentiert bereits begonnene HGHH-Hochbauarbeiten. Keine Fläche wird von uns mit geschätzten Abschlägen als verfügbar erklärt.
+
+**Moorburg/Wind:** Q093, amtliche Auswertung vom 11.06.2025, S. 7–8, behandelt Hafenflächen gesondert; die fehlende Einbeziehung in F02/23 ist kein pauschales Windverbot. Q079 zeigt inzwischen Behördenbeteiligung Juni/Juli 2026. Q092, Masterplan vom 26.04.2024, veröffentlicht 30.05.2025, untersucht 43 Standorte im gesamten Hafen. Die Ergebnisfolie 22 nennt sieben grundsätzlich aussichtsreiche Standorte, jedoch keinen Standort mit der Bezeichnung Moorburg/Moorburg Ost. Die Karten sind keine Flächenzusage innerhalb des Kraftwerksareals. Folie 23 grenzt insbesondere Risiko-, Immissions-, Nachbar-/Mieter-, Radar- und Erschließungsfragen aus. **Ein positiver verfügbarer Windparkflächenwert für das definierte Areal ist nicht nachgewiesen; auch ein tatsächlicher Wert von null ist nicht nachgewiesen.**
+
+**La Rábida:** Die direkt vom Betreiber heruntergeladene Q091 ist die *Declaración Medioambiental 2025*, April 2026. §1.2, gedruckte S. 4, nennt ca. 240 ha Industriekomplex; §5.10, S. 35, nennt 230 ha belegte Fläche, davon 173,57 ha für produktive Tätigkeiten und in der Tabelle 173,5 ha versiegelte Fläche. Die Differenz 230 − 173,57 = 56,43 ha ist lediglich eine eigene Subtraktion und **keine verfügbare PV-/Windfläche**: Serviceflächen, bestehende Reserven, Abstände und Nutzungsrechte sind damit nicht geklärt. Die 240-/230-ha-Angaben sind nicht eigenmächtig harmonisiert. Die externen 34,6 ha Naturschutzfläche zählen nicht zum verfügbaren Industrieareal. Q094 dokumentiert 2026 begonnenen Bau von Onuba. Der Bescheid-Hinweis Q083 ist ein H₂-Genehmigungskontext und kein PV-/Wind-Flächennachweis.
+
+**Quellenversion:** Der Web-Reader lieferte unter derselben Q091-URL noch den Text der Erklärung 2024/April 2025. Maßgeblich für diese Vorlage ist das direkt gelesene PDF 2025/April 2026 mit SHA256 `2440e7297aca6c875b2970143af97ba71d84219a8e011339c985fb312c4970bc`. Aktuelle Befunde werden nicht mit der älteren Web-Vorschau vermischt. Q081/2009 und Q082/2015 bleiben historische Belege, keine heute bestätigten Flächen.
+
+### Konkrete Planungsalternative und Freigabegrenze
+
+**Ein quellenbelegtes, heute an beiden Industriearealen realisierbares positives PV-/Wind-Flächenpaar lässt sich aus den geprüften Unterlagen nicht bestimmen.** Insbesondere wäre `min(26,5 ha, 240 ha)` keine zulässige Berechnung: Die Zahlen haben unterschiedliche Flächen- und Verfügbarkeitsdefinitionen.
+
+Als ausdrücklich **hypothetische, nicht aktivierte Planungsalternative** lässt sich ein PV-Vergleich formulieren:
+
+| Gemeinsamer Parameter | Vorschlag nur zur Diskussion | Begründung / noch erforderliche Annahme |
+|---|---|---|
+| `common_pv_area_ha` | **18,0 ha je Standort** | Größenanker aus dem früheren Vattenfall-Teilgrundstück in Q078, nicht aus den zusätzlich genannten HPA-/Stromnetzflächen. Die Reservierung derselben 18 ha für PV an beiden Industriearealen ist nicht nachgewiesen und wäre eine ausdrücklich zu genehmigende Vergleichsannahme. |
+| `common_pv_specific_area_ha_per_mwp_dc` | **1,0 ha/MWp DC** | Standardisierter Koeffizient auf Grundlage Q088; Übertragung auf unveränderte Profile ausdrücklich als Annahme. Rechnerische Grenze wäre an beiden Orten 18 MWp DC, kein Optimierungsergebnis. |
+| `common_wind_area_ha` | **0 ha ausschließlich als bewusst gewählte Variante ohne Windausbau** | Eigene Szenarioentscheidung, **kein Literaturwert über örtliche Nichtverfügbarkeit**. Diese Variante beantwortet keine Frage zum optimalen PV-/Windmix. Keine Empfehlung, fehlende Winddaten durch null zu ersetzen. |
+| `common_wind_specific_area_ha_per_mw` | **34,5 ha/MW nur als dokumentierter Literaturkandidat** | Q085. Bei einer ausdrücklich freigegebenen Nullfläche erzwingt jeder positive Faktor dieselbe Nullkapazität; daraus entsteht keine Validierung des Faktors für industrielle Einzelanlagen. |
+
+Diese Alternative ist **nicht der Nachweis des ursprünglich gewünschten realisierbaren PV-/Wind-Vergleichs**. Wenn beide Technologien positiv ausbaubar bleiben sollen, bleibt `common_wind_area_ha` bis zu einem belastbaren lokalen Nachweis offen; es wird keine positive Zahl erfunden. Die Alternative darf ohne gesonderte Freigabe weder als Eingabe noch als Ergebnisgrundlage verwendet werden.
+
+### Noch benötigte lokale Nachweise
+
+1. Rechtsverbindlich bzw. betreiberseitig bestätigte Grenzen beider Industrieareale/Flurstücke und ein gemeinsames Verfügbarkeitsjahr; keine Ableitung aus den bestehenden Wetterkoordinaten.
+2. Je Standort ein kartierter Bestand und zukünftige Belegung durch H₂-Anlage, Speicher, optionale Batterie, Bestandsanlagen, Verkehrs-/Rettungswege, technische Abstände und reservierte Projekte; danach tatsächlich zuweisbare PV-Teilflächen.
+3. Für Wind: konkrete Turbinenstandorte, zulässige Anlagengeometrie, Abstände/Schall, Betriebs- und Störfallverträglichkeit, Artenschutz, Luftfahrt/Radar sowie Nutzungsrechte. Allgemeine Parkflächenkennwerte ersetzen diese Prüfung nicht.
+4. Gleicher Nachweisgrad an beiden Orten: tatsächlich verfügbare und für die konkrete Nutzung zulässige Flächen. Die deutschen und spanischen Verfahren werden nicht als identisches Recht behandelt. Die gemeinsame geografische Regel lautet jeweils Industrieareal; die örtlichen Zulässigkeitsnachweise bleiben getrennt.
+5. PV und Wind räumlich disjunkt nachweisen oder eine konkrete Doppelnutzung freigeben. Erst danach gilt je Technologie `A_common <= min(A_Hamburg,nutzbar, A_Huelva,nutzbar)`. Separate Minima allein beweisen noch nicht die gleichzeitige Realisierbarkeit beider Budgets.
+
+Die bestehende Optimierung enthält keine gesamte Standortflächenbilanz für Elektrolyseur, H₂-Speicher und Batterie. Deren Flächenbedarf muss daher vorab bei den verfügbaren EE-Budgets berücksichtigt sein; ein nachträglich beliebig wachsender H₂-Anlagenkomplex wird durch zwei EE-Flächengrenzen nicht automatisch baulich realisierbar. CAPEX/OPEX für Grundstücke oder Erschließung werden durch diesen Schritt nicht ergänzt.
+
+### Technische Vorbereitung und Prüfung
+
+Neue Prüfung: 43 Konfigurations-/Metadatenprüfungen bestanden, **kein Optimierungsaufruf**. Abgedeckt: vier gleiche Parameter in beiden Standorten, erhaltene übrige Modellparameter und Standort-WACC, Batteriepaket, fehlende/ungültige Werte, Abweichung des anderen Standorts, Unterscheidung Szenario/lokaler Nachweis sowie unabhängige Exportbindung. Die frühere 417-Test-Abnahme bleibt ein historischer Nachweis der ursprünglichen Phase A; sie wurde für diesen Auftrag nicht erneut ausgeführt.
+
+Die ursprünglichen EU-Designs, Wetter-/Preisquellen, `config_h2.py`, `h2_battery.py`, `calculate_renewable_yield.py` und `opt_hydrogen_functions.py` bleiben unverändert. Das separat aufrufbare Altmodell wird nicht bearbeitet. Gemeinsame Eingaben und bisherige Standortbudgets bleiben deaktiviert/null. Der spätere gemeinsame Betrieb und dessen numerische Solverabnahme sind erst nach Zahlenfreigabe und eigenständiger Rechenfreigabe vorgesehen.
+
+
+## Manuelle Anlagengrenzen und feste PEM-Leistung — technische Abnahme 15.11.2026
+
+Der vorhandene Phase-A-Pfad ist um getrennt aktivierbare direkte PV-/Windleistungsgrenzen und `K_PEM = fixed_pem_capacity_mw` erweitert. Die GUI erfasst einen gemeinsamen Vertrag für Hamburg und Huelva einschließlich gleicher Jahresnachfrage/Profile. PV-/Windflächen, Leistungsgrenzen und spezifische Flächenbedarfe bleiben getrennt; der strengere aktive Grenzwert gilt. Null ist eine echte Grenze. Es wurden keine konkreten Zahlen voreingestellt oder aktiviert.
+
+Die PEM-Leistung bleibt über Nachfragevarianten exakt gleich. Vollständige jährliche CAPEX-Annuität und fixe OPEX bleiben auch bei Teilnutzung erhalten; der stündliche Betrieb bleibt variabel. Kostenfunktionen, bestehende Technikparameter, Standort-WACC, historische Quellen, S0–S3 und Batterieparameter bleiben unverändert. Die drei bestehenden Annuitäten-/Kostenfunktionen wurden zusätzlich per AST mit dem Vorzustand verglichen und sind unverändert.
+
+Gemeinsame manuelle Vorgaben sind standardisierte Szenarioannahmen, kein Beleg örtlicher Flächenverfügbarkeit. Vorhandene Flächenverträge und ihre Quellen-/Freigabemetadaten bleiben erhalten; aktive Widersprüche werden abgewiesen. `manual_limits.json` wird mit dem GUI-Auftrag und SHA256 gesichert, an die native CLI weitergegeben und im effektiven Konfigurations-/Ergebnisvertrag gespeichert. Die unabhängige Prüfung rekonstruiert Quellenbindung, beide Standorte, Flächen-/Leistungsgrenzen, feste PEM, Auslastung und vollständige PEM-Jahresfixkosten. Alte Fälle ohne neue Vorgaben behalten ihre bisherige Vergleichsidentität und ihr Optimierungsverhalten.
+
+**Erfolgreiche Tests:** Abschließende Abnahme **197 bestanden, 0 fehlgeschlagen, 0 übersprungen**; zuvor **319 bestandene Regressionstests** für GUI, Konfiguration, Sensitivitäten, Quellenbindung und Batterie. Die beiden GUI-Tests sind in beiden Gruppen enthalten; die Zahlen werden nicht als disjunkte Gesamtzahl addiert. Frühere 159 bestandene Kernprüfungen sind zusätzlich dokumentiert. Die erweiterte Zwischenprüfung fand zwei Fälle mit einer zu strengen Wiederladeprüfung älterer Designs; diese wurde korrigiert und die vollständige abschließende Gruppe erneut erfolgreich geprüft.
+
+Solveraufrufe verwendeten kurze **künstliche 24-Stunden-Fixtures**; reale EU-Jahresinputs wurden ausschließlich lesend vorgeprüft. Der vollständige eingefrorene GUI-Auftrag einschließlich nativer CLI, sechs künstlicher Fälle, Export, unabhängigem Validator und erneutem Laden der Ergebnisfelder ist bestanden. Kein wissenschaftlicher Jahreslauf, keine lokale Flächenfreigabe, keine neue Parameterannahme durch die Implementierung. Warnungen betreffen Bibliotheksabkündigungen bzw. DataFrame-Fragmentierung, keine fehlgeschlagene Modellprüfung.
+
+**Prüfbefehle:** Interpreter `.venv-gui/Scripts/python.exe -B -m pytest`, Arbeitsverzeichnis `C:/Forschungsarbeit/Opt_H2_Meric-h2`, Flags `-q -p no:cacheprovider`, jeweils eigener temporärer Testordner. Exakte Selektionen, Pfade, Laufzeiten, Zwischenbefund und JUnit-Nachweise stehen in [verification.json](../literatur/materialien/phase_a_20261114/manual_limits/verification.json), [abschließende Tests](../literatur/materialien/phase_a_20261114/manual_limits/verified_tests.xml) und [Regression](../literatur/materialien/phase_a_20261114/manual_limits/regression_tests.xml).
+
+**Tatsächlich geänderte Quell-/Test-/Dokumentationsdateien (28):**
+
+- `README.md`
+- `docs/FORSCHUNGSARBEITSPLAN.md`
+- `docs/MODELL_UND_METHODIK.md`
+- `docs/Quellen.md`
+- `docs/README.md`
+- `docs/fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md`
+- `docs/gui/GUI_BEDIENUNGSANLEITUNG.md`
+- `docs/gui/GUI_NEUAUFBAU_PLAN.md`
+- `docs/gui/GUI_README.md`
+- `eu_site_configuration.py`
+- `gui/app.py`
+- `gui/jobs.py`
+- `gui/model_adapter.py`
+- `gui/pipeline_provenance.py`
+- `gui/plant_limits_ui.py`
+- `gui/plotting.py`
+- `gui/research_workspace.py`
+- `gui/result_labels.py`
+- `gui/result_loader.py`
+- `gui/sensitivity_design.py`
+- `h2_land_use.py`
+- `h2_land_use_validation.py`
+- `opt_hydrogen_functions.py`
+- `run_h2_scenarios.py`
+- `run_h2_sensitivity.py`
+- `run_single_site_h2.py`
+- `tests/test_manual_limits_gui.py`
+- `tests/test_manual_plant_limits.py`
+
+Zusätzlich angelegte technische Nachweise: vier JUnit-XML-Dateien und `verification.json` im oben verlinkten bestehenden Phase-A-Materialordner. Keine weitere Markdown-Datei wurde neu angelegt. Beide READMEs, Forschungsplan, Methodik, EU-Fallstudie, Quellenregister sowie die drei betroffenen GUI-Dokumente sind fortgeschrieben; keine Behauptung einer vollständigen Prüfung aller Projektdokumente.
+
+**Erhaltung:** 14 geschützte Dateien wurden gegen die vor Eingriff erfassten SHA256 geprüft, darunter `config_h2.py`, `h2_battery.py`, Erzeugungsprofile, ursprüngliche und aktuelle EU-Designs, Altmodell-Starter und zentrale Dateien/Manifest der separat aufrufbaren Altmodell-Kopie. Alle unverändert. Die Implementierung schreibt keine historischen Zeitreihen oder Ergebnisdateien um.
+
+**Offene Entscheidungen und Grenzen:** Die numerischen GUI-Eingaben, ihre wissenschaftliche Szenariobegründung, konkrete Nachfragestufen und eine wissenschaftliche Rechenfreigabe bleiben offen. Reale Flächenverfügbarkeit und Genehmigungen bleiben gesondert nachzuweisen. Netzimport hat in S0–S2 weiterhin keine eigene Anschlussleistungsgrenze; S1/S2 behalten ihre EE-Mengenregeln, S3 verbietet Netzimport. Es gibt keine vollständige Standortflächenbilanz für PEM, Kompressor, H₂-Speicher und Batterie. Bei `infeasible` erzeugt der bestehende Stapelläufer den gesonderten Nachweis ohne LCOH und stoppt; spätere Fälle werden nicht berechnet.
+
+<a id="auftragsdiagnose-20261206"></a>
+
+## Einmalige Diagnose fehlender S2-/S3-Ergebnisse am 06.12.2026
+
+**Prüfumfang:** Dateien um 10:38 MEZ, einmalige Windows-Prozess- und Ressourcenaufnahme ab 10:38:53 MEZ. Keine fortlaufende Überwachung, kein Eingriff in die fünf Aufträge, kein GUI-Neustart und keine neue wissenschaftliche Jahresoptimierung. Maßgeblich sind die gespeicherten Pläne und Originalinputs, nicht der Auftragsname oder heutige GUI-Defaults. Die folgenden Aussagen gelten für diese Aufnahme; sie beschreiben keinen späteren Livezustand.
+
+| Auftrags-ID | Gespeicherte Konfiguration | Belegter technischer Zustand | S2 / S3 | Verwertbare Ergebnisse |
+|---|---|---|---|---|
+| `20261205_080307UTC_be0a6f959bec` | Hamburg A, 2.000.000 kg/Jahr | Worker und nativer Runner PID 4280 vorhanden, CPU aktiv; letzter bestätigter Fall S1 | S2 ohne Ergebnis, gemäß serieller Reihenfolge mutmaßlich in Bearbeitung; S3 nachfolgend, kein Startbeleg | S0 und S1 optimal, vollständige Originalexports |
+| `20261205_224241UTC_8986d1a1a791` | Huelva A, 1.500.000 kg/Jahr | Worker und nativer Runner PID 5708 vorhanden, CPU aktiv; letzter bestätigter Fall S1 | S2 ohne Ergebnis, gemäß serieller Reihenfolge mutmaßlich in Bearbeitung; S3 nachfolgend, kein Startbeleg | S0 und S1 optimal, vollständige Originalexports |
+| `20261205_232818UTC_360cb018f1bb` | Hamburg A+, 15.000.000 kg/Jahr | Worker und nativer Runner PID 9592 vorhanden, CPU aktiv; letzter bestätigter Fall S1 | S2 ohne Ergebnis, gemäß serieller Reihenfolge mutmaßlich in Bearbeitung; S3 nachfolgend, kein Startbeleg | S0 und S1 optimal, vollständige Originalexports |
+| `20261205_235456UTC_0c7cf60bba3c` | Huelva A+, 15.000.000 kg/Jahr | Worker und nativer Runner PID 7948 vorhanden, CPU aktiv; letzter bestätigter Fall S1 | S2 ohne Ergebnis, gemäß serieller Reihenfolge mutmaßlich in Bearbeitung; S3 nachfolgend, kein Startbeleg | S0 und S1 optimal, vollständige Originalexports |
+| `20261204_191404UTC_0d4d48316d29` | Huelva A, 2.000.000 kg/Jahr | Unterbrochen; kein zugehöriger Prozess. Windows-Neustart am 05.12., 07:17:56 MEZ; gespeichertes `running` veraltet | S2 ohne bestätigten Solver-Endstatus; S3 nachfolgend, kein Startbeleg | S0 und S1 optimal, vollständige Originalexports |
+
+Alle fünf Pläne verlangen D0, Gurobi, aktivierte Batterie und S0 → S1 → S2 → S3 mit 8.760 Stunden. Die Originaleingaben für Block A setzen 20 MW PEM, 49,9 MWp PV / 85,329 ha und 50 MW Wind / 802,5 ha. A+ setzt 100 MW PEM, 500 MWp PV / 855 ha und 455,4 MW Wind / 7.309,17 ha. Tatsächlich gespeichert sind 1,71 ha/MWp PV und 16,05 ha/MW Wind, getrennte Flächen. Diese Werte werden hier als konkrete gespeicherte Vergleichsvorgaben identifiziert; daraus folgt keine neue wissenschaftliche Freigabe oder bestätigte lokale Flächenverfügbarkeit.
+
+**Grenze der Statusbelege:** Die alten Runner protokollieren keine Fallstarts und schreiben nach S1 keinen Solverfortschritt. `native.log` enthält jeweils nur die Gurobi-Lizenzinitialisierung. Deshalb sind der genaue S2-Start, sein interner Solverzustand, eine zulässige Zwischenlösung, Schranke und MIP-Lücke nicht belegt. Es gibt keinen S2-/S3-Export, Infeasibilitätsnachweis oder protokollierten Zeitlimit-/Export-/Validierungsfehler. Ein aktiver, CPU-verbrauchender nativer Runner nach S1 stützt die Zuordnung zu S2, ersetzt aber keinen protokollierten Fallstart. Fehlende S3-Ergebnisse sind durch die serielle Reihenfolge erklärbar; S3 wird erst nach Rückkehr aus S2 aufgerufen.
+
+**Laufzeit und Ressourcen:** Der Rechner besitzt sechs physische Kerne und zwölf logische Prozessoren. Die einmalige Aufnahme zeigt 100 % CPU-Auslastung. Die vier nativen Prozesse belegen zusammen etwa 10,84 logische CPU-Kerne (Windows-Zähler 254/295/265/270 %, jeweils 100 % pro Kern). Ihre privaten zugesicherten Speicherbereiche summieren sich auf etwa 38,78 GiB; diese Zahl ist kein residenter RAM-Verbrauch. Verfügbarer physischer Speicher lag während der aufeinanderfolgenden Einzelabfragen zwischen rund 0,52 und 1,42 GiB bei insgesamt rund 14,78 GiB. Systemweit waren etwa 53,88 von 56,04 GiB zugesichert; 1.781 Seiten-Leseoperationen/s belegen aktive Speicher-Einlagerung. CPU-Konkurrenz und erheblicher Speicherdruck sind damit beobachtet. Ihr jeweiliger kausaler Anteil an der S2-Laufzeit oder die Beschleunigung bei weniger parallelen Aufträgen wurde nicht experimentell bestimmt.
+
+Beim Hamburger 2-Mio.-Auftrag umfasst die verstrichene Auftragszeit den belegten Standby vom 05.12., 13:31:09 bis 21:16:45 MEZ, rund 7 h 46 min. Sie ist keine aktive Solver- oder CPU-Zeit. Die übrigen drei aktiven Aufträge wurden nach diesem Standby gestartet.
+
+**Modellstruktur als plausible Erklärung:** Das unveränderte Batteriemodell enthält je Jahresfall 8.760 binäre Lade-/Entladeentscheidungen. S1 und S2 enthalten außerdem das EE-Qualifikationskonto; S2 bindet die EE-Mengen je Stunde statt in zwölf Monatssummen. Batterie- und H₂-Speicherzustände koppeln die Stunden. Diese Struktur kann die ganzzahlige Suche gegenüber S0/S1 erschweren; ohne Solverprotokoll ist kein konkreter Suchengpass nachgewiesen. Das Batterie-CO₂-Konto ist eine nachgeschaltete Dispatchbewertung und fügt dem Optimierer weder zusätzliche Ganzzahlvariablen noch einen CO₂-Preis hinzu. Seine Gleichungen bleiben unverändert.
+
+**Originaldateien und Nachprüfung:** Je Auftrag sind Plan-Hash, Falltabelle und alle 68 eingefrorenen Quellen-/Codebelege geprüft; 85 unveränderliche Dateien je Auftrag, insgesamt 425, blieben byteidentisch. Die unabhängige Prüfung wurde mit dem jeweiligen eingefrorenen Validator und separat erzeugten Vergleichstabellen ausgeführt. Je Auftrag bestehen 212/213 Checks. Einzig `core_scenarios_present` bleibt wegen des fehlenden S2 falsch. Somit bestehen sämtliche angewandten S0-/S1-Einzelprüfungen einschließlich Batterie-CO₂-Prüfung; es gibt keine vollständige S0–S2-Abnahme. Die ursprünglichen Auftragsdateien und deren `validation_status=not_run` wurden nicht umgeschrieben. Ein erster Prüfversuch mit dem heutigen Repository-Code statt der eingefrorenen Quellenauflösung meldete zusätzliche Pfadbindungsunterschiede; diese Diagnose ist als ungeeigneter Prüfkontext erhalten, nicht als Fehler der Originalresultate gewertet.
+
+**Ergebnisübernahme:** Ein lesender Wiedergabetest mit der gesicherten Prozessaufnahme lädt bei allen fünf Aufträgen genau S0/S1 über `load_job_results`. Die alte Huelva-Ausführung wird als unterbrochen angezeigt, die vier aktiven als laufend. Es gibt keine vorhandenen S2-/S3-Dateien, die durch einen GUI-Import wiederhergestellt werden könnten. Teilergebnisse behalten ihren unvollständigen Gesamtprüfstatus.
+
+**Separat nur fehlende Fälle:** Der vorhandene native Runner unterstützt die Auswahl `--scenarios red_hourly off_grid` in einem neuen Ausgabeordner. Die vorbereiteten Befehle verwenden das jeweilige eingefrorene Skript, Originalinput, Quellenvertrag, Design, manuelle Grenzen, Falltabelle, Solver und dieselbe Jahresnachfrage. Eine Vorprüfung stoppt unmittelbar vor `optimize_hydrogen_system`: bei allen fünf Aufträgen ist die abgeleitete 8.760-Stunden-CSV byteidentisch zum bisherigen Fallinput; alle 43 skalaren Parameter sowie Batterie- und Flächenverträge stimmen überein. Das ist keine neue Optimierung und keine Machbarkeitsaussage. Getrennte Ausgabeordner vermeiden Überschreiben; parallel noch laufende S2-Rechnungen sollten nicht ohne ausdrückliche Entscheidung doppelt gestartet werden. Keine automatische Wiederaufnahme und kein rückwirkendes Erfolgsstempeln. Befehle und vollständige Prüfsummen: [proposed_missing_runs.json](../literatur/materialien/gui_status_20261206/proposed_missing_runs.json).
+
+Technische Korrekturen und tatsächliche Testbefunde: [GUI-Technik](../gui/GUI_README.md#fallstatus-20261206). Vollständiger Nachweis: [verification.json](../literatur/materialien/gui_status_20261206/verification.json), [gesicherte Auftragsanalyse](../literatur/materialien/gui_status_20261206/saved_audit.json), [Wiedergabetests](../literatur/materialien/gui_status_20261206/saved_loading_checks.json). Keine neuen externen Quellen oder Parameterannahmen.
+
+
+<a id="huelva-neustart-20261206"></a>
+
+## Gesondert freigegebener Neustart Huelva A mit Gurobi (06.12.2026)
+
+Freigegebener Umfang: alle zum Eingriffszeitpunkt laufenden H₂-Aufträge stoppen, den bisherigen Huelva-Fall mit 1.500.000 kg/Jahr aus der GUI-Auswahl entfernen und ausschließlich diesen A-Fall mit Gurobi neu starten. Aktiv war der Hamburger Auftrag `20261206_112034UTC_9aab61c81828` in S2; dessen Worker, Launcher und nativer Runner wurden am 06.12.2026 um 17:33:24 MEZ anhand exakter Prozessidentitäten beendet. Die acht vorhandenen S0-/S1-Ergebnisdateien blieben byteidentisch. Die GUI-Ausblendung betraf den noch sichtbaren S0-Eintrag des Huelva-HiGHS-Auftrags `20261206_125213UTC_aaa12116da96`; die beiden älteren Huelva-1,5-Mio.-Ausführungen waren bereits ausgeblendet. Originalresultate wurden nicht gelöscht.
+
+Neuer Auftrag: **`20261206_164109UTC_cb20b91d477b`**, gestartet **17:42:34 MEZ**, Gurobi, EU2023, D0, 1.500.000 kg H₂/Jahr, Batterie aktiv, S0 → S1 → S2 → S3 nacheinander. Maßgebliche gespeicherte A-Vorgaben: feste PEM-Leistung 20 MW, PV höchstens 49,9 MWp und 85,329 ha, Wind höchstens 50 MW und 802,5 ha; spezifische Flächen 1,71 ha/MWp bzw. 16,05 ha/MW, getrennte Flächen. Diese Werte wurden aus dem vorherigen Huelva-Auftrag übernommen, nicht aus heutigen GUI-Vorgaben abgeleitet. Sie bleiben Vergleichsannahmen und sind keine neue Bestätigung örtlicher Flächenverfügbarkeit.
+
+Die Vorprüfung des tatsächlich erzeugten Jahresinputs stoppte vor dem Optimierer. Alle 8.760 Zeilen ergeben denselben SHA256 `9748c582d7821a098415248cd1f65c06252becd05abf699a9322eeaa5dbf0914`; alle 43 skalaren Parameter sowie Batterie- und Flächenverträge stimmen mit dem bisherigen Huelva-A-Fall überein. Das Optimierermodul änderte sich ausschließlich durch die technische Benachrichtigung/Rohsicherung nach optimalem Solve. Keine Kosten-, WACC-, Modellgleichungs-, Batterie-, RED- oder Toleranzänderung.
+
+**Einmalige Startabnahme um 17:43:56 MEZ:** Nur der neue Huelva-Auftrag war aktiv. S0 und S1 waren optimal, vollständig exportiert und über den GUI-Ergebnisloader geladen; S2 war seit 17:43:42 MEZ gestartet, S3 noch nicht begonnen. Der frühere S1-Verarbeitungsfehler trat im neuen Gurobi-Lauf nicht auf. Dies ist keine Zusicherung über den späteren Verlauf von S2/S3. Die unabhängige Nachprüfung der bereits vorhandenen S0-/S1-Originalexports mit dem eingefrorenen Validator besteht mit 212/213 Checks. Einzig `core_scenarios_present` bleibt wegen des hier noch fehlenden S2 falsch; keine vollständige S0–S2-Abnahme und kein Umschreiben des ursprünglichen Auftragsprüfstatus.
+
+Technischer Nachweis: [verification.json](../literatur/materialien/huelva_restart_20261206/verification.json), [Startabnahme](../literatur/materialien/huelva_restart_20261206/startup_verified.json), [Inputvergleich](../literatur/materialien/huelva_restart_20261206/input_preflight.json), [Teilvalidierung](../literatur/materialien/huelva_restart_20261206/partial_validation.json). Die Status-/Rohsicherung ist in der [GUI-Technik](../gui/GUI_README.md#solvererfolg-20261206) erläutert. Keine fortlaufende Überwachung oder automatische Wiederholung dieses Laufs eingerichtet.
+
+
+<a id="s2-vergleich-10m-20261207"></a>
+
+## S2-Laufzeitvergleich A+ mit 10 Mio. kg/Jahr (07.12.2026)
+
+**Einmalige Diagnose, Prozessabgleich am 07.12.2026 um 00:16:27 MEZ.** Untersucht wurden Hamburg `20261206_202547UTC_f0287f67da5c` und Huelva `20261206_204819UTC_7691be722cfe`. Beide verwenden D0, 8.760 Stunden 2023, Gurobi 13.0.3 und identische numerische A+-Grenzen (100 MW feste PEM-Leistung, 500 MWp PV auf höchstens 855 ha, 455,4 MW Wind auf höchstens 7.309,17 ha; getrennte Flächen). Die jeweils 40 eingefrorenen Codedateien sind hashgeprüft und zwischen den Aufträgen identisch. Eingaben, Pläne, Design, manuelle Grenzen, Quellenmetadaten und Falltabellen wurden gegen ihre gespeicherten Prüfsummen abgeglichen. Die Standortzeitreihen und WACC unterscheiden sich; dies ist kein isolierter Wettervergleich. Vollständige Prüfsummen, Parameterdifferenzen und die untersuchten Logabschnitte: [Diagnosenachweis](../literatur/materialien/gui_status_20261206/comparison_10m_20261207.json).
+
+| Auftrag | Belegter Zustand beim Abgleich | S2 | S3 und verwertbare Ergebnisse |
+|---|---|---|---|
+| Hamburg `20261206_202547UTC_f0287f67da5c` | Abgeschlossen; gespeicherter Validator 424/424 Checks bestanden | Solverlaufzeit 7.296,497 s (rund 2 h 2 min); optimal innerhalb der Toleranz, MIP-Lücke 0,0092519 % | S0–S3 optimal und vollständig exportiert |
+| Huelva `20261206_204819UTC_7691be722cfe` | Worker 24412 und nativer Solverprozess 7076 anhand Startidentität und Befehlszeile bestätigt | Seit 06.12.2026 21:49:53 MEZ; letzter hier ausgewerteter Logeintrag: 8.762 s, 25.165 untersuchte und 16.755 offene Knoten, zulässige Lösung rund 96,980 Mio. EUR/Jahr, untere Schranke rund 96,939 Mio. EUR/Jahr, gerundete MIP-Lücke 0,04 % | S0/S1 optimal exportiert; S2 noch ohne Ergebnisexport/Validator, S3 noch nicht begonnen |
+
+**Belegte Erklärung und Grenze:** Beide S2-Modelle enthalten vor Presolve 201.488 Nebenbedingungen, 140.167 Variablen und 8.760 binäre Batterie-Lade-/Entladeentscheidungen. Die erste zulässige Huelva-Lösung lag laut Log bei 0,96 % MIP-Lücke, Hamburg bei 0,10 %. Hamburg erreichte nach rund zwei Stunden die im Log ausgewiesene relative Toleranz von `1e-4` = 0,01 %. Huelva hat bereits eine zulässige Lösung, erfüllt dieses Abbruchkriterium mit rund 0,04 % aber noch nicht. Die zeitintensive Phase betrifft die weitere Lösungssuche und den Optimalitätsnachweis. Aus der längeren Laufzeit folgt keine Unlösbarkeit. Ein einzelner Wetter-, WACC- oder Batterieeffekt auf die Laufzeit ist durch diesen Vergleich nicht kausal identifiziert; ein Fertigstellungszeitpunkt lässt sich daraus nicht zusichern.
+
+Bei der einmaligen Ressourcenaufnahme lief nur noch der Huelva-Modellrunner. Rund 3,7 GiB RAM waren laut psutil verfügbar, die folgende Windows-Abfrage zeigte 33 % gesamte CPU-Auslastung, 3.616 MiB verfügbaren RAM und 15 Seitenlesevorgänge/s. Damit ist eine aktuelle starke RAM-/Parallelkonkurrenz nicht belegt; frühere Belastung lässt sich aus dieser Momentaufnahme nicht ausschließen. Die beiden S2-Zeiträume überlappten zuvor. CPU-Auslastung allein ist kein Stillstandsnachweis.
+
+**Ergebnisübernahme:** Der eingefrorene Optimierer führt Rohsicherung und nachfolgende Exporte erst nach `GRB.OPTIMAL` aus. Eine im laufenden Solver vorhandene zulässige Lösung ist deshalb noch keine gespeicherte oder unabhängig validierte S2-Ergebnisdatei. S3 folgt im Auftrag erst nach S2. Im untersuchten Abschnitt ist weder ein bestätigtes `infeasible` noch ein Export-/Validierungsfehler belegt. Keine laufenden Aufträge, Solverparameter, Modellgleichungen oder Originalergebnisse wurden für diese Diagnose verändert. Keine Optimierung und kein neuer Softwaretestlauf; ausgeführt wurden Datei-/Hash-/Konfigurationsprüfungen und das Lesen des vorhandenen Hamburger Validatorberichts.
+
+
+<a id="a-plus-15m-abbruch-20261207"></a>
+
+## Verbleib der A+-Aufträge mit 15 Mio. kg/Jahr (07.12.2026)
+
+**Einmaliger Prozessabgleich am 07.12.2026 um 00:28:55 MEZ:** Hamburg `20261205_232818UTC_360cb018f1bb` und Huelva `20261205_235456UTC_0c7cf60bba3c` besitzen keine zugehörigen Worker-/Solverprozesse mehr. Die originalen `status.json` stehen unverändert auf `running`; die korrigierte Statusauswertung ordnet beide als `interrupted` ein. Ihre Pläne bestätigen jeweils 15 Mio. kg/Jahr, D0, Gurobi, 100 MW feste PEM-Leistung, 500 MWp PV und 455,4 MW Wind mit den gespeicherten getrennten A+-Flächen. [Technischer Nachweis](../literatur/materialien/gui_status_20261206/comparison_15m_20261207.json).
+
+| Auftrag | Letzter bestätigter Fall | S2 / S3 | Verwertbare Ergebnisse |
+|---|---|---|---|
+| Hamburg `20261205_232818UTC_360cb018f1bb` | S1 optimal, Metadaten vom 06.12.2026 00:30:53 MEZ | Keine Ergebnisverzeichnisse oder Solver-Endstatus; S2 war nach der seriellen Reihenfolge mutmaßlich in Bearbeitung, für S3 fehlt ein Startbeleg | S0/S1 vollständig vorhanden und durch Ergebnis-/Inputhashes bestätigt |
+| Huelva `20261205_235456UTC_0c7cf60bba3c` | S1 optimal, Metadaten vom 06.12.2026 00:58:49 MEZ | Keine Ergebnisverzeichnisse oder Solver-Endstatus; S2 war nach der seriellen Reihenfolge mutmaßlich in Bearbeitung, für S3 fehlt ein Startbeleg | S0/S1 vollständig vorhanden und durch Ergebnis-/Inputhashes bestätigt |
+
+**Unterbrechung:** Am 06.12.2026 um 10:38 MEZ waren die nativen Prozesse 9592 (Hamburg) und 7948 (Huelva) noch CPU-aktiv. Eine gesicherte Aufnahme vom selben Tag um 17:23 MEZ fand beide bereits nicht mehr. Die Windows-Ereignisse belegen dazwischen das um 12:04:51 MEZ angeforderte Ausschalten (User32 1074), das Herunterfahren des Betriebssystems um 12:05:05 MEZ (Kernel-General 13) und den erneuten Betriebssystemstart um 12:05:29 MEZ (Kernel-General 12). Dies ist ein konkretes Unterbrechungsereignis im Abbruchzeitraum. Der genaue Prozessendzeitpunkt und ob die Solver bereits kurz vor dem Ausschalten beendet wurden, sind nicht dokumentiert. Die gefilterte Application-Ereignissuche ergab in diesem Zeitraum keine Python-/Gurobi-Absturzmeldung; daraus folgt kein Ausschluss anderer Abbruchursachen.
+
+**Warum die Rechnung zuvor lange dauerte:** Die historische Aufnahme vom 06.12.2026 zeigt vier parallele Modellrunner, 100 % CPU-Auslastung, je nach Teilabfrage nur rund 0,52–1,42 GiB freien RAM und 1.781 Seiten-Leseoperationen/s. Damit sind CPU-Konkurrenz und erheblicher Speicherdruck für diese damaligen Aufträge belegt. Zusätzlich erfordern die gespeicherten 15-Mio.-Ergebnisse bei 100 MW PEM rund 7.914,57 Volllaststunden bzw. 90,35 % Jahresauslastung, gegenüber 60,23 % bei den späteren 10-Mio.-Fällen. Der geringere zeitliche Spielraum kann die stündliche Stromkorrelation mit Batterie-/H₂-Speicherung erschweren. Eine quantitative oder isolierte kausale Erklärung der Solverlaufzeit folgt daraus nicht.
+
+**Nicht rekonstruierbar:** Beide alten `native.log` enthalten nur 135 Byte Lizenzinitialisierung. Solverfortschritt und Fallstarts waren noch nicht aktiviert. Eine bereits gefundene S2-Zwischenlösung, Schranke oder MIP-Lücke lässt sich daher rückwirkend nicht angeben; insbesondere ist die spätere 0,04-%-Lücke des Huelva-10-Mio.-Laufs kein Nachweis für diese beiden Aufträge. Es gibt keinen bestätigten S2-Infeasibilitäts-, Zeitlimit-, Export- oder Validierungsfehler. Fehlende S2-Dateien lassen sich nicht durch einen GUI-Import wiederherstellen. Die unveränderten Originaleingaben erlauben grundsätzlich eine gesonderte Neuberechnung nur der fehlenden Fälle; hier wurde kein Lauf gestartet.
+
+**Integrität und Abnahme:** Alle 85 archivierten unveränderlichen Dateien und 68 Quellen-/Codebelege je Auftrag wurden erneut erfolgreich gegen die gespeicherten SHA256 geprüft. Damit bleiben auch die früheren S0-/S1-Nachweise zuordenbar: je Auftrag 212/213 eingefrorene Validatorchecks bestanden, einzig `core_scenarios_present` wegen fehlendem S2 nicht bestanden. Dies ist keine vollständige S0–S2-Abnahme und kein neuer Test-/Validatorlauf. Originalstatus, Originalergebnisse und laufende andere Aufträge blieben unverändert.

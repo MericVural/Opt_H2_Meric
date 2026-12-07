@@ -87,13 +87,15 @@ Jeder für die wissenschaftliche Aussage relevante Eingangsparameter soll mindes
 
 Unterscheide strikt **publizierten Originalwert**, **selbst berechneten/umgerechneten Wert** und **gewählten Szenariowert**. Eine eigene EEA-/Eurostat-Umrechnung ist keine direkt von der EEA publizierte Zahl. Zeitreihen dürfen nur mit geprüfter Zeitdefinition, UTC-/Ortszeitumrechnung, Sommerzeitbehandlung, Kalenderabdeckung und Einheit zusammengeführt werden. Negative historische Strompreise nicht ohne methodische Begründung entfernen oder kappen. Keine fehlenden Faktoren durch unbelegte Nullen ersetzen.
 
-Im aktiven EU-Kontext sind ausdrücklich **verschiedene Jahresrollen** zu unterscheiden: historische Wetter-/Marktdaten 2024 mit 8.784 Stunden, reale Geldbasis EUR 2023, dokumentierter Finanzierungsproxy 2021 und gesonderte normative/regulatorische Referenzen. Eine gemeinsame Jahresangabe darf diese Rollen nicht still vereinheitlichen. Namibia ist eine historische Referenz mit anderen Wetter-/Kalender-/Preis- und Finanzierungsgrundlagen; Vergleiche müssen das offenlegen.
+Im aktiven EU-Kontext sind ausdrücklich **verschiedene Jahresrollen** zu unterscheiden: historische Wetter-/Marktdaten 2023 mit 8.760 Stunden, Technikbasis EUR 2023, dokumentierter Finanzierungsproxy 2021, vorläufige Batteriepreisgrundlage EUR 2025 und gesonderte normative/regulatorische Referenzen. Die archivierte EU-Studie 2024 umfasst 8.784 Stunden. Eine gemeinsame Jahresangabe darf diese Rollen nicht still vereinheitlichen. Namibia ist eine historische Referenz mit anderen Wetter-/Kalender-/Preis- und Finanzierungsgrundlagen; Vergleiche müssen das offenlegen.
 
 Speichere Provenienz passend zur bestehenden Repository-Struktur und nutze bereits vorhandene Quellenverträge, Metadaten und Hashes. **Das projektweite Register `Quellen.md` ist ab jetzt verpflichtend und bündelt die externe Quellenübersicht.** Bestehende Quellenverträge/Metadaten/Hashes bleiben als detaillierte, technische Originalnachweise erhalten; `Quellen.md` verweist darauf und ersetzt sie nicht.
 
+Ein Anwendungsbeispiel zur Flächenprovenienz bieten die [Moorburger Standortnachweise](fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md#block-b-hamburg). Die Angaben betreffen das Baufeld der Elektrolyse, die Umweltvorprüfung, eine mögliche Freiflächen-PV-Variante oder die verfügbare Windparkfläche. Der [A+-Fall](fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md#a-plus-hamburg) zeigt die Zuordnung manueller Vergleichswerte und nativer Solverstatus zu einem konkreten Auftrag.
+
 ## 8. Modell- und Untersuchungsdesign
 
-Grundlage ist das implementierte **deterministische lineare Kostenoptimierungsmodell (LP)** mit stündlicher Auflösung und perfekter Voraussicht. Funktionsbezogene Referenz: **1 kg gasförmiger H₂ am Ausgang des 300-bar-Druckspeichers**. Komponenten und Systemgrenzen nicht stillschweigend ändern; Einzelheiten stehen in `MODELL_UND_METHODIK.md`.
+Grundlage ist das **deterministische Kostenoptimierungsmodell** mit stündlicher Auflösung und perfekter Voraussicht. Ohne Batterie ist es ein LP. Mit konfigurierter Batterie führt der binäre Lade-/Entladeausschluss zu einem MILP. Funktionsbezogene Referenz: **1 kg gasförmiger H₂ am Ausgang des 300-bar-Druckspeichers**. Komponenten und Systemgrenzen nicht stillschweigend ändern; Einzelheiten stehen in `MODELL_UND_METHODIK.md`.
 
 Vor einer neuen fachlichen Untersuchung schriftlich festlegen (**jede dafür neu benötigte Annahme vorher explizit zur Entscheidung vorlegen**):
 

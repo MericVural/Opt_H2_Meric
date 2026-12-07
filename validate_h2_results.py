@@ -153,6 +153,10 @@ def validate_h2_results(
             raise ValueError(f"{summary_path} muss genau eine Zeile enthalten.")
         summary_row = summary.iloc[0]
         parameters = metadata.get("model_parameters", {})
+        from h2_land_use_validation import check_land_use_export
+        for name, value, limit, passed in check_land_use_export(summary_row, metadata, hourly, validated_input):
+            _add_check(checks, scenario=scenario, check_id=name, value=value, limit=limit,
+                       passed=passed, detail="Independent reconstruction from saved land configuration, capacity and dispatch.")
         _check_sensitivity_contract(checks, scenario, validated_input, metadata, parameters, validated_input_path)
         correlation_timezone = _check_temporal_calendar_contract(checks, scenario, metadata, batch_metadata)
         annualization_factor = _check_annualization_contract(
@@ -646,7 +650,7 @@ def _check_emission_factor_contract(
         value=float(factors_finite), limit="= 1", passed=bool(factors_finite),
         detail="Fehlende oder ungültige Faktoren dürfen nicht als null behandelt werden.",
     )
-    if separate:
+    if separate or input_metadata.get("emission_factor_metadata"):
         receipt_ok = _independent_source_contract_matches(input_metadata, summary_row, validated_input)
         _add_check(
             checks, scenario=scenario, check_id="emission_factor_source_contract_hash",
@@ -758,7 +762,11 @@ def _independent_source_contract_matches(input_metadata: dict, summary_row: pd.S
             return False
         if contract.get("emission_factor_mode") == "regulatory_only" and "grid_emission_factor" in raw_input.columns:
             return False
-        required_numeric = ["pv_capacity_factor", "wind_capacity_factor", "electricity_price", "h2_demand", "regulatory_grid_emission_factor"]
+        required_numeric = ["pv_capacity_factor", "wind_capacity_factor", "electricity_price", "h2_demand"]
+        if contract.get("emission_factor_mode") != "legacy_shared_factor":
+            required_numeric.append("regulatory_grid_emission_factor")
+        elif "regulatory_grid_emission_factor" in raw_input.columns or contract.get("emission_factor_sources") != {}:
+            return False
         if "grid_emission_factor" in validated_input.columns:
             required_numeric.append("grid_emission_factor")
         for column in required_numeric:
@@ -851,10 +859,37 @@ def _check_sensitivity_contract(
         source = json.loads(Path(parent["metadata_path"]).read_text(encoding="utf-8"))
         input_ok = input_ok and source.get("input_sha256") == parent["sha256"] and source.get("emission_factor_sources") == metadata["input"].get("emission_factor_sources")
         input_ok = input_ok and source.get("emission_factor_mode") == metadata["input"].get("emission_factor_mode")
+        selection = metadata.get("annual_demand_selection")
+        input_ok = input_ok and selection == child_contract.get("annual_demand_selection")
+        base_factor = 1.0
+        baseline = json.loads(Path(snapshot_receipt["path"]).read_text(encoding="utf-8"))
+        base_parameters = baseline["model_parameters"]
+        original = pd.read_csv(parent["path"], dtype=str, keep_default_na=False)
+        if selection is not None:
+            step = float(base_parameters["study.time_step_hours"]["value"])
+            hours = float(base_parameters["study.annual_hours"]["value"])
+            period_kg = float(pd.to_numeric(original.h2_demand).sum()) * step
+            reference = period_kg * hours / (len(original) * step)
+            target = selection["requested_annual_kg"]
+            base_factor = selection["multiplier"]
+            input_ok = input_ok and all(not isinstance(v, bool) and isinstance(v, (int, float))
+                and np.isfinite(v) and v > 0 for v in (target, reference, base_factor))
+            input_ok = input_ok and selection.get("schema_version") == "1.0" and selection.get("operation") == "multiply_hourly_h2_demand_preserve_profile"
+            input_ok = input_ok and np.isclose(base_factor, target / reference, rtol=1e-12, atol=0)
+            for key, expected in {"reference_period_kg": period_kg, "reference_annual_kg": reference,
+                                  "time_step_hours": step, "modeled_hours": len(original)*step,
+                                  "annual_hours": hours, "annualization_factor": hours/(len(original)*step)}.items():
+                input_ok = input_ok and np.isclose(selection.get(key, float("nan")), expected, rtol=1e-12, atol=1e-6)
         parent_context = {key: source[key] for key in (
             "site_id", "country_code", "calendar_timezone", "historical_year", "price_year",
             "annualization_basis", "annual_hours", "expected_hours", "demand_profile",
         ) if key in source}
+        if selection is not None and "demand_profile" in parent_context:
+            profile = dict(parent_context["demand_profile"])
+            for quantity in ("annual_kg", "kg_per_active_hour"):
+                if quantity in profile:
+                    profile[quantity] *= base_factor
+            parent_context["demand_profile"] = profile
         if record.get("parameter") == "h2_demand_multiplier" and "demand_profile" in parent_context:
             profile = dict(parent_context["demand_profile"])
             for quantity in ("annual_kg", "kg_per_active_hour"):
@@ -877,7 +912,9 @@ def _check_sensitivity_contract(
                 expected = pd.to_numeric(original[column])
                 if column == "electricity_price" and intervention == "electricity_price_offset_eur_per_mwh": expected = expected + record["value"]
                 elif column == "electricity_price" and intervention == "electricity_price_eur_per_mwh": expected = pd.Series(record["value"], index=expected.index)
-                elif column == "h2_demand" and intervention == "h2_demand_multiplier": expected = expected * record["value"]
+                elif column == "h2_demand":
+                    expected = expected * base_factor
+                    if intervention == "h2_demand_multiplier": expected = expected * record["value"]
                 same = np.allclose(pd.to_numeric(data[column]), expected, rtol=1e-12, atol=1e-12, equal_nan=True)
                 input_ok = input_ok and same
             else:
@@ -885,6 +922,8 @@ def _check_sensitivity_contract(
         config_ok = _sha256(Path(snapshot_receipt["path"])) == snapshot_receipt["sha256"]
         baseline = json.loads(Path(snapshot_receipt["path"]).read_text(encoding="utf-8"))
         base_parameters = baseline["model_parameters"]
+        from h2_land_use_validation import active_land_identity
+        config_ok = config_ok and active_land_identity(baseline) == active_land_identity(metadata)
         base_battery = baseline.get("battery")
         actual_battery = metadata.get("battery")
         if base_battery is None:
@@ -910,7 +949,10 @@ def _check_sensitivity_contract(
                       for key, item in accepted["model_parameters"].items()}
             config_ok = config_ok and actual == base_parameters and accepted["input"]["sha256"] == parent["sha256"]
             config_ok = config_ok and accepted.get("battery") == base_battery
+            config_ok = config_ok and active_land_identity(accepted) == active_land_identity(baseline)
         expected_values = {key: item["value"] for key, item in base_parameters.items()}
+        expected_values["study.h2_demand_kg_per_day"] *= base_factor
+        selected_base_values = dict(expected_values)
         value = record.get("value")
         targets = {
             "electrolyzer_capex_eur_per_kw": "technologies.electrolyzer.capex_eur_per_kw",
@@ -956,8 +998,8 @@ def _check_sensitivity_contract(
         elif intervention not in ("baseline", "electricity_price_offset_eur_per_mwh", "electricity_price_eur_per_mwh"):
             config_ok = False
         config_ok = config_ok and all(0 <= expected_values[key] < 1 for key in wacc_keys)
-        changed = {key: {"base_value": base_parameters[key]["value"], "applied_value": expected_values[key], "unit": base_parameters[key]["unit"]}
-                   for key in expected_values if base_parameters[key]["value"] != expected_values[key]}
+        changed = {key: {"base_value": selected_base_values[key], "applied_value": expected_values[key], "unit": base_parameters[key]["unit"]}
+                   for key in expected_values if selected_base_values[key] != expected_values[key]}
         config_ok = config_ok and changed == record.get("changed_scalar_parameters") and set(parameters) == set(base_parameters)
         for key, expected in expected_values.items():
             actual = parameters.get(key, {})
@@ -971,11 +1013,12 @@ def _check_sensitivity_contract(
         site = metadata["input"].get("eu_site_configuration")
         if isinstance(site, dict):
             config_ok = config_ok and baseline.get("eu_design_sha256") == site.get("design_sha256")
+            config_ok = config_ok and site.get("annual_demand_selection") == selection
             if override is not None:
                 config_ok = config_ok and site.get("sensitivity_override") == override
                 if intervention == "h2_demand_multiplier":
                     annualization = site.get("annualization", {})
-                    baseline_target = base_parameters["study.h2_demand_kg_per_day"]["value"] * base_parameters["study.annual_hours"]["value"] / 24
+                    baseline_target = selected_base_values["study.h2_demand_kg_per_day"] * base_parameters["study.annual_hours"]["value"] / 24
                     config_ok = config_ok and np.isclose(float(annualization.get("baseline_annual_h2_delivery_kg", float("nan"))), baseline_target, rtol=1e-12, atol=1e-9)
                     config_ok = config_ok and np.isclose(float(annualization.get("annual_h2_delivery_kg", float("nan"))), baseline_target * value, rtol=1e-12, atol=1e-9)
                     config_ok = config_ok and annualization.get("demand_multiplier") == value
@@ -1092,7 +1135,7 @@ def _check_annualization_contract(
     ok = explicit or not requires_contract
     def same_number(value: object, expected: float) -> bool:
         try:
-            return not isinstance(value, bool) and np.isfinite(float(value)) and abs(float(value)-expected) <= 1e-9
+            return not isinstance(value, bool) and np.isfinite(float(value)) and np.isclose(float(value), expected, rtol=1e-12, atol=1e-9)
         except (TypeError, ValueError):
             return False
     if basis == "historical_calendar_year":
@@ -1148,6 +1191,16 @@ def _check_annualization_contract(
                          and canonical_hours == hours and set(local.dt.year) == {year})
             original_target = float(design["hydrogen_demand"]["annual_kg"])
             target = original_target
+            selection = metadata.get("annual_demand_selection")
+            if selection is not None:
+                base_multiplier = selection.get("multiplier")
+                selection_ok = (not isinstance(base_multiplier, bool) and isinstance(base_multiplier, (int, float))
+                                and np.isfinite(base_multiplier) and base_multiplier > 0
+                                and site.get("annual_demand_selection") == selection)
+                target = original_target * base_multiplier if selection_ok else float("nan")
+                selection_ok = selection_ok and same_number(site.get("annualization", {}).get("reference_annual_h2_delivery_kg"), original_target)
+                original_target = target  # Any OAT multiplier is relative to the selected basis.
+                source_ok = source_ok and selection_ok
             override = metadata.get("sensitivity_override")
             if isinstance(override, dict) and override.get("parameter") == "h2_demand_multiplier":
                 multiplier = override.get("value")
@@ -1165,6 +1218,9 @@ def _check_annualization_contract(
                     same_number(_parameter_value(parameters, "study.h2_demand_kg_per_day"), target / (hours / 24)),
                 ))
                 source_ok = source_ok and demand_ok
+            if selection is not None:
+                source_ok = source_ok and same_number(site.get("annualization", {}).get("annual_h2_delivery_kg"), target)
+                source_ok = source_ok and same_number(_parameter_value(parameters, "study.h2_demand_kg_per_day"), target / (hours / 24))
             if modeled_hours == hours:
                 source_ok = source_ok and abs(float(validated_input["h2_demand"].sum())-target) <= HYDROGEN_TOLERANCE_KG
                 source_ok = source_ok and (pd.to_datetime(validated_input["timestamp"], utc=True).iloc[0] == pd.Timestamp(time["start_utc_inclusive"]))
@@ -1182,6 +1238,27 @@ def _check_annualization_contract(
     _add_check(checks, scenario=scenario, check_id="annualization_factor_independent",
                value=abs(float(summary["annualization_factor"])-expected_factor), limit="<= 1e-9", passed=bool(factor_ok),
                detail="Annualisierung = unabhängig ermittelte Jahresstunden / tatsächliche modellierte Stunden.")
+    selection = metadata.get("annual_demand_selection")
+    if selection is not None or "annual_h2_requested_kg" in summary:
+        quantity_ok = True
+        try:
+            override = metadata.get("sensitivity_override") or {}
+            oat_factor = override["value"] if override.get("parameter") == "h2_demand_multiplier" else 1.0
+            requested = float(validated_input["h2_demand"].sum()) * step * expected_factor
+            selected_target = selection["requested_annual_kg"] if selection else requested / oat_factor
+            base_factor = selection["multiplier"] if selection else 1.0
+            for field, expected in {"annual_h2_requested_kg": requested,
+                    "selected_annual_h2_delivery_kg": selected_target,
+                    "annual_h2_delivered_kg": requested,
+                    "base_h2_demand_multiplier": base_factor, "oat_h2_demand_multiplier": oat_factor,
+                    "effective_h2_demand_multiplier": base_factor * oat_factor}.items():
+                quantity_ok = quantity_ok and np.isclose(float(summary[field]), expected, rtol=1e-12, atol=1e-6)
+            quantity_ok = quantity_ok and np.isclose(selected_target * oat_factor, requested, rtol=1e-12, atol=1e-6)
+        except (KeyError, TypeError, ValueError):
+            quantity_ok = False
+        _add_check(checks, scenario=scenario, check_id="annual_delivery_selection",
+                   value=float(bool(quantity_ok)), limit="rtol=1e-12; atol=1e-6 kg", passed=bool(quantity_ok),
+                   detail="Gewählte Basis, zusätzlicher OAT-Faktor, Stundenlieferung und tatsächlich erfüllte Jahresmenge stimmen überein.")
     return expected_factor
 
 

@@ -1,5 +1,40 @@
 # H₂-Forschungswerkstatt – Bedienungsanleitung
 
+## Freie Jahresmenge vor dem Start (02.11.2026)
+
+1. **Analyse** öffnen, Standort und Lieferprofil wählen; beispielsweise
+   **Anlage auslegen** oder **Stromregeln vergleichen**.
+2. **Neu berechnen** wählen. Im bestehenden Formular steht sichtbar
+   **Gewünschte H₂-Jahresliefermenge [kg/Jahr]**. Die Vorgabe stammt aus dem
+   geprüften Originalprofil; aktuell EU 2023: 3.650.000 kg/Jahr.
+3. Die gewünschte positive Zahl ohne Tausendertrennzeichen eingeben, z. B.
+   `2345678,91` oder `2345678.91`. Es gibt keine Beschränkung auf Prozentstufen.
+   Leere, ungültige, nicht endliche, negative und Nullwerte sperren den Start.
+4. Profil, Szenarien, Solver und Batterie wie bisher wählen. Die Startübersicht
+   zeigt Originalmenge, gewählte Basismenge und Nachfragefaktor je Profil.
+5. **Untersuchung jetzt berechnen** startet neue Optimierungen. Die PEM-Leistung
+   wird weiterhin kostenoptimal bestimmt. Vorhandene Ergebnisse bleiben erhalten.
+
+Bei mehreren Standorten gibt es ein Feld je Standort; die Menge gilt jeweils für
+alle gewählten Profile. Ein Standort-/Profilwechsel bekommt seinen eigenen
+Eingabekontext. Unter **Sensitivitätsanalyse** gilt dasselbe Basisfeld: 100 % ist
+die neu gewählte Basismenge, ein zusätzlicher Faktor 1,25 bedeutet 125 % davon.
+Die Lieferfenster von D0/D1/D2 ändern sich durch die Mengeneingabe nicht.
+
+Im Ergebnis zeigt **H₂-Lieferauftrag und optimierte Anlage** gewählte Basismenge,
+vorgegebene Fallmenge, erfüllte Jahreslieferung, Profil, tatsächliche Faktoren,
+Anlagenkapazitäten, LCOH und Jahreskosten. Tabellen-/native Exporte enthalten
+dieselben Mengenangaben. **Rechenweg dieser Ausführung** zeigt den gespeicherten
+Auftrag und seine konkrete Nachfrageskalierung. Alte Ergebnisse bleiben lesbar;
+fehlende historische Eingabefelder werden nicht rückwirkend ergänzt.
+
+Die aktive EU-Studie bleibt 2023; historische 2024- und Namibia-Bezüge behalten
+ihren Kalender. Gespeicherte Aufträge bewahren die Wahl auch nach einem erneuten
+Öffnen der GUI. Ein abgebrochener Modellprozess wird weiterhin nicht automatisch
+fortgesetzt; ein neuer Auftrag muss bewusst gestartet werden. Ein expliziter
+neuer Mengenauftrag verwendet keine alte Lösung als skalierbares Ergebnis.
+[Prüfnachweis und Grenzen](GUI_JAHRESMENGE_ABNAHME.md).
+
 **2023-Umstellung vom 25.10.2026:** Die aktuelle EU-Studie verwendet jetzt die vom Nutzer bereitgestellten lokalen Wetter-, Preis- und Electricity-Maps-Dateien für 2023. Sechs D0/D1/D2-Eingaben mit je 8.760 Stunden sind aktiv; 2024 bleibt historisch und Namibia erhalten. Die 24 deutschen Provider-Schätzstunden wurden ausdrücklich unverändert freigegeben und bleiben gekennzeichnet. Technikpreise: EUR2023; WACC: weiterhin belegter 2021-Proxy; optionale Batterie: weiterhin vorläufig EUR2025. Die beigefügte Quellenübersicht und lokalen Belege tragen keine vollständige WACC-/Batterieharmonisierung auf 2023. **243 Tests bestanden**, GUI-Standard und Schätzstatus geprüft; keine neuen 2023-Jahresoptimierungen. [Umstellung, Quellen und Grenzen](../DYNAMISCHE_EMISSIONEN.md#modelljahr-2023).
 
 
@@ -22,10 +57,10 @@ Die Auswahl von Fallstudie und Standort gilt für den jeweiligen Bereich. **Verg
 ## 2. Kosten der Stromregeln untersuchen
 
 1. **Analyse → Stromregeln vergleichen** wählen.
-2. Fallstudie **EU-Vergleich 2024** und Standort auswählen.
+2. Fallstudie **EU-Vergleich 2023** und Standort auswählen.
 3. Unter **Untersuchung einstellen · Lieferprofil & Stromregeln** das Profil und die Szenarien festlegen. Vorgabe: D0 und S0/S1/S2.
 4. **Ergebnisse auswerten** zeigt gespeicherte Ergebnisse. **Ergebnisstand & ausgeführter Solver** erlaubt die Wahl einer anderen vorhandenen Ausführung.
-5. Die LCOH-Karten zeigen die Szenarioergebnisse. **Modellbefund** nennt die tatsächliche Differenz von S2 gegenüber S1. Die Kennzeichnung darunter erklärt, ob ein gemeinsamer nativer Vergleichskontext belegt ist.
+5. LCOH-Karten, Diagramme, Tabellen und CSV-Exporte zeigen die verfügbaren Fälle in der Reihenfolge **S0 → S1 → S2 → S3**. **Modellbefund** nennt die tatsächliche Differenz von S2 gegenüber S1. Die Kennzeichnung darunter erklärt, ob ein gemeinsamer nativer Vergleichskontext belegt ist.
 6. Zwischen **Kosten**, **Auslegung**, **Netz & Emissionen** und **Betrieb** wechseln.
 
 Für eine neue Rechnung **Neu berechnen** wählen. Das oben gewählte Profil
@@ -102,7 +137,7 @@ Nach einem Start zeigt die App den Auftrag und dessen Fortschritt. **Ergebnisse 
 
 ## 9. Quellen, Prüfungen und Downloads
 
-**Quellen** enthält Wetter, Preise, Emissionsfaktoren, Technik, WACC, Nachfrage, Eingabeverträge und Hashnachweise. Betriebs-/Marktjahr 2024, Geldbasis EUR 2023 und WACC-Quelle 2021 werden nicht zu einem einzigen „Datenjahr“ zusammengezogen. Namibia bleibt historisch und nur eingeschränkt mit EU 2024 vergleichbar.
+**Quellen** enthält Wetter, Preise, Emissionsfaktoren, Technik, WACC, Nachfrage, Eingabeverträge und Hashnachweise. Für EU 2023 werden Betriebs-/Marktjahr 2023, Technikpreisjahr 2023, Finanzierungsjahr 2021 und das vorläufige Batteriepreisjahr 2025 ausgewiesen. Die historische EU-Studie 2024 und Namibia verwenden ihre eigenen Jahresrollen.
 
 Jede Ergebnisansicht besitzt **Diese Grafik herunterladen**: PNG, SVG und exakte Grafikdaten als CSV. **Daten, Quellen & Modellprüfung** enthält die vollständige Ergebnistabelle; per **Prüfnachweis und native Dateien eines Falls laden** werden die zugehörigen Nachweise, ZIP und Metadaten geladen. Das verhindert unnötiges Laden großer Betriebsdateien bei jeder Einstellung.
 
@@ -115,9 +150,9 @@ Die ältere PDF-Anleitung vom 5. Oktober bleibt ausdrücklich historisch. Maßge
 
 Bei **Neu berechnen** ist für EU-Standorte **Batterie in Auslegung und Betrieb optimieren** ausgewählt. Abwählen erzeugt einen Fall ohne Batterie. Der Solver bestimmt Energieinhalt, Leistung und Stundenbetrieb gemeinsam mit der H₂-Anlage; eine wirtschaftlich optimale Kapazität von null ist zulässig. Ladung aus Netz sowie PV/Wind ist möglich. Die Original-CAPEX werden vorläufig mit Preisstand 2025 verwendet; die übrige Kostenbasis ist EUR 2023. Dieser Unterschied wird vor dem Start und am Ergebnis angezeigt. Batterie-WACC: Hamburg 3,30 %, Huelva 5,35 % real pro Jahr.
 
-Im Diagramm **Strombus und Prozessbedarf** werden PV (gelb), Wind (türkis), Netzimport (rot) und Batterieentladung (grün) als gestapelte Stundenflächen gezeigt. Batterieladung erscheint als violetter Stromabfluss unterhalb der Nulllinie; der Prozessbedarf bleibt schwarz gestrichelt. Die vier Teilbilder für Strombus, Produktion/Lieferung, Druckspeicher und Batteriebestand bleiben erhalten. Kumulierte Tagesenergie und die Ansicht der gesamten Erzeugung behalten ihre bisherige Darstellung.
+Im Diagramm **Strombus und Prozessbedarf** werden PV (gelb), Wind (türkis), Netzimport (rot) und Batterieentladung (grün) als gestapelte Stundenflächen gezeigt. Batterieladung erscheint als violetter Stromabfluss unterhalb der Nulllinie; der Prozessbedarf bleibt schwarz gestrichelt. Die vier Teilbilder für Strombus, Produktion/Lieferung, Druckspeicher und Batteriebestand bleiben erhalten. Die Tagesgrafik zeigt die Lade- und Entladeflüsse zusätzlich auf einer eigenen Achse und beziffert die Tagessummen. Die Fallauswahl nennt eine installierte Batterie in MWh. Bei einer optimierten Kapazität von 0 MWh weist die Tagesansicht darauf hin.
 
-Nach einer neuen Rechnung: **Ergebnisse auswerten → Betrieb → Batterie & CO₂-Konto**, berechneten Fall und Stundenausschnitt wählen. Die Grafik und Tabelle zeigen Lade-/Entlademengen, Netzladungsanteil, Ladestundenfaktor, bekannte Emissionszugänge/-abgänge/-verluste und Bestände. Unbekannte Anfangsenergie ist gesondert ausgewiesen; leere vollständige CO₂-Werte bedeuten unbekannt, nicht emissionsfrei. Der CSV-Download enthält die exakten Stunden samt Fallbezug. Das EE-Zeitkorrelationskonto bleibt eine gesonderte Zuordnung. Ohne Batterie oder bei älteren Exporten erscheint ein Hinweis statt erfundener Kontowerte. Methodik: [Dynamische Emissionen](../DYNAMISCHE_EMISSIONEN.md).
+Unter **Ergebnisse auswerten → Betrieb** den berechneten Fall wählen. Bei einem gespeicherten Vergleich kann **S3 dieses Auftrags anzeigen** den passenden netzfreien Fall ergänzen, wenn S3 im Stromregelfilter fehlt. Für die Zuteilung von Netzstromemissionen **Batterie & CO₂-Konto** und den Stundenausschnitt wählen. Die Grafik und Tabelle zeigen Lade-/Entlademengen, Netzladungsanteil, Ladestundenfaktor, bekannte Emissionszugänge/-abgänge/-verluste und Bestände. Unbekannte Anfangsenergie ist gesondert ausgewiesen; leere vollständige CO₂-Werte bedeuten unbekannt, nicht emissionsfrei. Der CSV-Download enthält die exakten Stunden samt Fallbezug. Das EE-Zeitkorrelationskonto bleibt eine gesonderte Zuordnung. Ohne Batterie oder bei älteren Exporten erscheint ein Hinweis statt erfundener Kontowerte. Methodik: [Dynamische Emissionen](../DYNAMISCHE_EMISSIONEN.md).
 
 
 
@@ -244,3 +279,114 @@ Rohdateien und fehlende historische Codefassungen werden nicht ersetzt.
 
 [Achtteilige Dateisammlung](../../Pipeline_Dateien/START_HIER.html) · [fehlende Originale / erforderliche Beschaffung](../../Pipeline_Dateien/Acht_Schritte/FEHLENDE_ORIGINALE.md). Die Dateisammlung vom 23.10. erhält eine neue Leserführung; physische Dateien, Ergebnisse und aktive Rechenpfade bleiben erhalten.
 
+<a id="lesbare-ergebnisauswahl-03112026"></a>
+
+## Läufe benennen und gespeicherte Ergebnisse auswählen
+
+Unter **Analyse** oder **Sensitivitätsanalyse** wählen Sie **Neu berechnen**.
+Unter **Ihre Untersuchung vor dem Start** können Sie im Feld **Laufname (optional)**
+einen Namen eingeben, etwa `Block A+ – Hamburg`. Der Name gilt für alle
+Standorte, Szenarien und Varianten dieses Auftrags.
+
+Im Menü **Gespeicherter Vergleichsstand** erscheint der eigene Name zuerst.
+Danach folgen die gespeicherte H₂-Jahresmenge, das Lieferprofil, die Szenarien,
+der ausgeführte Solver und das Berechnungsdatum in UTC. Auch Wiederholungen
+mit gleichen Eingaben sind als benannte Aufträge einzeln auswählbar. Bei
+älteren Läufen und bei leerem Namensfeld beginnt der Eintrag wie bisher mit
+der H₂-Jahresmenge. Ein älterer Eintrag sieht beispielsweise so aus.
+
+> H₂-Nachfrage: 100.000.000 kg/Jahr · D0: rund um die Uhr · S0/S1/S2 (3/3 Szenarien) · HiGHS (MILP) · 02.11.2026 21:23 UTC
+
+Die Einzelfallauswahl in Betrieb, Vergleich und Export sowie gespeicherte
+Sensitivitätsreihen verwenden dieselben Mengenangaben. Bei mehreren Mengen
+steht ausdrücklich ein Bereich mit „mehrere Mengen“. Jede Sensitivitätsvariante
+zeigt ihre eigene Menge; die gewählte Basisnachfrage wird nicht an ihre Stelle
+gesetzt. D1/D2 behalten ihre tatsächlich bezeichneten Lieferfenster.
+
+**Nachfrage und Lieferung unterscheiden:** Neue Exporte enthalten
+`annual_h2_requested_kg`. Wenn dieses Feld im historischen Ergebnis fehlt,
+wird die gespeicherte `annual_h2_delivered_kg` ausdrücklich als **H₂-Lieferung**
+angezeigt. Fehlen beide Angaben, steht **H₂-Jahresmenge nicht belegt**;
+die aktuelle Eingabe für eine neue Rechnung wird dafür nicht verwendet.
+Die Anzeige rundet auf bis zu drei Nachkommastellen in kg; sehr kleine Mengen
+behalten eine von null verschiedene Darstellung. Originalwerte bleiben in
+den Ergebnisdateien und Tabellen erhalten.
+
+Laufkennung, Exportpfad und Prüfnachweise bleiben unter **Gespeicherte
+Ausführungen und Herkunft** bzw. **Ergebnisdetails** verfügbar. Die internen
+Auswahlschlüssel und die Trennung verschiedener Daten-/Konfigurationsstände
+bleiben unverändert. [Technischer Prüfnachweis](GUI_JAHRESMENGE_ABNAHME.md#lesbare-mengenangaben-in-der-ergebnisauswahl-03112026).
+
+
+## Ergebnisansicht Flächen — Phase A, 13.11.2026
+
+Unter **Analyse → gespeichertes Ergebnis → Flächen** und im vorhandenen **Vergleich → EU-Standorte bei gleicher Aufgabe → Flächen** stehen PV und Windpark in getrennten Diagrammen. Budget und genutzte Fläche werden in ha gezeigt, einschließlich Auslastung und Bindungskennzeichen. Die Tabelle enthält Leistung, Restfläche und Status. CSV-/Diagrammexport verwendet die ausgewählten gespeicherten Fälle. Künstliche Prüfwerte sind als solche gekennzeichnet; deaktivierte oder nicht dokumentierte Flächen werden nicht als null dargestellt.
+
+Die Auswahl oder das Öffnen der Grafik startet keine Optimierung. Historische Läufe werden nicht mit heutigen Flächenannahmen nachträglich bewertet. Die aktive Konfiguration bleibt EU2023; ältere Beschreibungen von EU2024 sind historische Entwicklungsstände. Die beiden aktuellen Designs enthalten deaktivierte Standortbudgets und leere Werte. Eine Aktivierung erfordert eine ausdrücklich genehmigte Standortkonfiguration mit vollständigem Quellen-/Freigabevertrag; es gibt keinen voreingestellten Flächenwert oder automatisch aktivierenden GUI-Schalter.
+
+Aktive Budgets gehören zur Vergleichsidentität und werden mit dem Auftrag eingefroren. Meldet der Solver Unlösbarkeit, zeigt der Auftrag einen Fehler mit einem gesonderten Infeasibilitätsnachweis; dieser weist keine isolierte Ursache nach. Kostenparameter, Batterie und die bisherigen Grafik-/Exportpfade bleiben erhalten. Ein bereits laufender Server lädt wegen `fileWatcherType=none` neue Pythonmodule erst nach einem gezielten Neustart. Es wurde im Rahmen dieser Erweiterung kein laufender GUI-Server beendet oder wissenschaftlicher Auftrag gestartet.
+
+
+**Quellenbindung korrigiert, 14.11.2026:** Die ursprünglichen Designs `h2_eu_case_studies_2023_dynamic.json` und `h2_eu_case_studies_2023_battery_dynamic.json` bleiben byteidentisch zum Vorzustand. Insbesondere ist das erste Design Bestandteil der SHA-gebundenen Aufbereitung der vorhandenen 2023-Inputs. Phase A verwendet deshalb neue Versionen `h2_eu_case_studies_2023_land_dynamic.json` und `h2_eu_case_studies_2023_land_battery_dynamic.json` (jeweils in `input_data/`). CLI-Standard, aktive EU2023-Registry und Batterieauswahl wählen diese Versionen; ihre Metadaten nennen Originalpfad und Originalhash. Eingabe-CSV, Aufbereitungsbericht und Quellenvalidator werden nicht geändert. Alle bisherigen Zahlen bleiben identisch; ergänzt sind ausschließlich deaktivierte Flächenverträge und Versionsherkunft.
+
+
+**Abschlussprüfung 14.11.2026:** 417 Tests im installierten Modell bestanden (0 Fehler/0 übersprungen); isolierte Streamlit-Flächenansicht zusätzlich bestanden. Nur künstliche Solverfälle und reale Quellenvorprüfungen, keine wissenschaftliche Jahresoptimierung. Dateiliste und Grenzen stehen in der EU-Fallstudie, Abschnitt „Technischer Abschluss Phase A“; technische Belege unter `docs/literatur/materialien/phase_a_20261114/`.
+
+**Altmodell weiterhin separat aufrufbar:** `C:\Forschungsarbeit\Opt_H2_Meric-h2\H2-Altmodell starten.cmd` startet die geprüfte Kopie `C:\Forschungsarbeit\H2_Altmodell_20261112` auf `http://127.0.0.1:8511/`. Der bisherige Startweg auf Port 8510 bleibt für die Entwicklung. Die Kopie enthält den gesicherten Modell-/GUI-Code vor Phase A, eigene Eingaben und eigene Ergebnisordner; zukünftige Phase-A-Änderungen werden dort nicht eingespielt. Vollständige Hash-/Herkunftsliste: `_version_control/snapshot_manifest.json` in der Kopie. Die GUI-Umgebung ist kopiert, nutzt aber weiterhin die bestehende gemeinsame Conda-Umgebung `h2-model`.
+
+
+## Gemeinsame Anlagengrenzen und feste PEM-Leistung — 15.11.2026
+
+1. Unter **Analyse** oder **Sensitivitätsanalyse → Neu berechnen** die gewünschten EU-Standorte auswählen. Für den direkten Vergleich Hamburg und Huelva gemeinsam markieren; Lieferprofile und Stromregeln gelten gemeinsam.
+2. Im Bereich **Anlagen- und Flächenbegrenzungen** den Modus **Gemeinsame Grenzen mit fester PEM-Leistung** wählen. Der bisherige kostenoptimale Modus bleibt verfügbar.
+3. Für PV und Wind die Flächen- und Leistungsgrenze jeweils separat einschalten und selbst Werte eingeben. Flächen erfordern einen positiven spezifischen Flächenbedarf. Alle neuen Zahlenfelder starten leer; null MW/ha sperrt den entsprechenden Ausbau tatsächlich.
+4. Die **fest installierte PEM-Leistung [MW]** eingeben. Sie bleibt über alle Nachfragevarianten identisch und trägt vollständig ihre jährliche CAPEX-Annuität und fixen OPEX. Der stündliche Betrieb bleibt variabel.
+5. Das Vergleichsszenario benennen/begründen. Bei zwei aktiven Flächenbudgets ausdrücklich getrennte Flächen oder eine begründete gemeinsame Nutzung wählen. Manuelle Szenarioflächen sind keine lokal nachgewiesenen Flächen.
+6. Eine **gemeinsame H₂-Jahresliefermenge** eintragen. Bei der Mengenanalyse beziehen sich die ausgewählten Prozentstufen auf diese Basis. Die GUI zeigt alle Vorgaben, effektive EE-Leistungsobergrenzen und Fallzahl vor dem Start. Ungültige oder widersprüchliche Eingaben sperren den Start.
+7. Erst **Untersuchung jetzt berechnen** startet einen wissenschaftlichen Auftrag. Die Softwareabnahme selbst hat keine wissenschaftlichen Jahresoptimierungen ausgeführt und keine konkreten Vorgaben aktiviert.
+
+**Hamburg auswählen und den Lauf lesen.** Ein Ergebnis mit „1 optimal, 3 nicht lösbar“ kann einen vollständig abgearbeiteten Viererauftrag bezeichnen. Im gespeicherten A+-Fall hat nur S0 eine Kosten- und Betriebstabelle. Für S1/S2 gilt die Meldung für die modellierte EE-Zuordnung, für S3 für die Versorgung ohne Netzimport. Beim geplanten Block B sind die lokalen PV- und Windhektar offen. Ein ausgeschaltetes Flächenbudget setzt keine Flächenrestriktion, eine aktivierte Grenze von 0 ha sperrt die Technologie. Das manuelle Formular kennzeichnet Zahlen als standardisiertes Szenario. [A+-Nachweise](../fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md#a-plus-hamburg) · [Stand der Block-B-Eingaben](../fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md#block-b-hamburg)
+
+Unter gespeicherten Ergebnissen zeigt **Anlagengrenzen** die Vorgaben, tatsächlich installierten Leistungen, Flächen-/Leistungsauslastung, PEM-Volllaststunden, H₂-Lieferung, Netzbezug, Kosten und Solverstatus. Die Nachfragesensitivität enthält ebenfalls diese Tabelle; CSV und native Metadaten sichern die fallbezogenen Werte. Vergleiche weisen unterschiedliche Grenzen aus. Alte Ergebnisse werden nicht mit heutigen Vorgaben ergänzt. Unterschiedliche EE-Auslegungen bei verschiedenen Nachfragen sind erlaubt; ihre Grenzen und die feste PEM-Leistung bleiben gleich.
+
+Der native Auftrag sichert `manual_limits.json`, Design, Originalinputs und Modellcode mit Hashes. Ein nachweislich nicht erfüllbarer Fall erzeugt einen Infeasibilitätsnachweis ohne LCOH. Seit 15.11.2026 setzen neue GUI-Aufträge die übrigen Fälle fort; echte technische Fehler bleiben Abbrüche. Ältere bereits abgebrochene Aufträge werden nicht nachträglich vervollständigt. Bereits aktive freigegebene Designgrenzen dürfen nicht durch widersprechende GUI-Werte überschrieben werden. Quellen-/Freigabemetadaten bleiben im Originaldesign erhalten.
+
+Netzbezug ist in S0–S2 weiterhin nicht durch eine Anschlussleistung begrenzt; die Regeln von S1/S2 bleiben aktiv, S3 sperrt Netzimport. EE-Flächenbudgets bilden keinen vollständigen Flächenplan für die übrigen Komponenten. Es wurden keine Kosten, WACC oder Datenquellen geändert. Das separat aufrufbare Altmodell bleibt erhalten.
+
+## Szenarienmeldungen und Ergebnisliste (15.11.2026)
+
+Neue GUI-Aufträge melden für S1 die nicht erfüllbaren monatlichen und für S2 die nicht erfüllbaren stündlichen EE-Kriterien **unter den gemeinsam gewählten Eingaben**. Danach werden die übrigen angeforderten Szenarien, Varianten und Standorte weiter bearbeitet. Die Meldung beweist keine isolierte Ursache. S0/S3 besitzen passende eigene Meldungen; technische Solver-, Eingabe- oder Exportfehler werden weiterhin als Fehler angezeigt. Es entstehen keine künstlichen Kosten- oder Betriebswerte für unlösbare Fälle.
+
+Wenn Windows den Fallstatus beim Aktualisieren kurz sperrt, wird die Fortschrittsanzeige nach dem nächsten erfolgreichen Lesezugriff aktualisiert. Der Hintergrundauftrag prüft den endgültigen Fallstatus vor der Validierung. Liegen nach einem Dateizugriffsfehler weitere verifizierbare native Fallnachweise vor, zeigt die GUI die daraus ermittelte Fallzahl und den technischen Abbruch gemeinsam an.
+
+Am Ende stehen die Anzahl bearbeiteter, optimal gelöster und nicht lösbarer Fälle getrennt. „Abgeschlossen mit nicht lösbaren Fällen“ bedeutet keine vollständige unabhängige Validierung aller Szenarien. Gespeicherte optimale Ergebnisse lassen sich weiterhin öffnen. Nach **Ergebnisse dieses Auftrags laden** bleibt die Ansicht beim Wechsel zwischen **Betrieb**, **Flächen**, **Anlagengrenzen** und **Kosten** erhalten. Der ältere Auftrag `20261114_234710UTC_2f41f8497515` enthält weiterhin nur das tatsächlich gespeicherte S0-Ergebnis und den S1-Unlösbarkeitsnachweis; S2/S3 wurden dort nicht nachträglich berechnet.
+
+Berechnete Einträge aus einem Dropdown entfernen:
+
+1. Unter **Ergebnisstand & ausgeführter Solver** den **Gespeicherten Vergleichsstand** wählen und **Vergleichsstand aus Liste löschen** anklicken. Entfernt werden die in dieser Auswahl enthaltenen Szenarien/Fälle.
+2. An einer Einzelfallauswahl entfernt **Fall aus Liste löschen** nur den gewählten Fall; **Versuchsreihe aus Liste löschen** entfernt die ausgewählte gespeicherte Sensitivitätsreihe. Angezeigte identische Ausführungen gehören zur jeweiligen Auswahl.
+3. Die Einträge bleiben auch nach erneutem Öffnen der GUI ausgeblendet. Andere Fälle und sämtliche Einstellungen, einschließlich PEM-Leistung, Solver und Flächengrenzen, bleiben erhalten.
+4. **Letztes Löschen rückgängig machen** stellt die zuletzt entfernte Auswahl innerhalb derselben Sitzung wieder her. Die Originaldateien bleiben immer archiviert; die Funktion löscht keine Berechnungsnachweise vom Datenträger. Auftragsprotokolle bleiben zur Nachvollziehbarkeit sichtbar.
+
+Die Bedienprüfung verwendet gespeicherte Ergebnisse bzw. synthetische Testablagen und startet beim Laden, Löschen oder Wechseln einer Ansicht keine Optimierung. Technische Testnachweise: `docs/literatur/materialien/phase_a_20261114/gui_case_outcomes/verification.json`.
+
+<a id="fallstatus-20261206"></a>
+
+## Fallstatus, unterbrochene Aufträge und Teilergebnisse (06.12.2026)
+
+Die Fallübersicht zeigt für jeden angeforderten Fall S0–S3 Start und Ende in UTC, Bearbeitungsphase, Solverstatus und Zustand der Ergebnisdateien. `optimal` kann bei einem anschließenden Exportfehler neben „Ergebnisübernahme fehlgeschlagen“ stehen. Ein protokolliertes Zeitlimit ist keine bestätigte Unlösbarkeit. Bei bestätigtem `infeasible` bleibt die eigene Szenariomeldung erhalten; die übrigen ausgewählten Fälle werden weiterbearbeitet. Der unabhängige Prüfstatus bleibt davon getrennt.
+
+Ein gespeichertes `running` wird beim Lesen mit den zugehörigen Prozessen abgeglichen. Fehlen Worker und nativer Rechenprozess, erscheint der Auftrag als unterbrochen. Ist eine Prozessidentität nicht prüfbar, wird dies ausdrücklich angezeigt. Läuft der native Prozess nach Verlust des Workers weiter, weist die GUI auf die nicht gesicherte automatische Abschlussprüfung hin. Das Lesen ändert keine historische Statusdatei und startet keine Berechnung. Alte Fallzeiten bleiben „Nicht protokolliert“; sie werden nicht aus Dateireihenfolgen erfunden. Die verstrichene Auftragszeit kann Standby enthalten und ist keine CPU-Rechenzeit.
+
+**Ergebnisse dieses Auftrags laden** liest vorhandene vollständige Teilergebnisse auch bei unterbrochenen Aufträgen. Bei vorhandenen Fallnachweisen werden deren Identität und Hashbindung geprüft. Ein einzelnes `summary.csv` ohne vollständige native Exportdateien wird nicht mehr als auswertbarer Fall angeboten. Fehlende S2-/S3-Dateien können dadurch nicht wiederhergestellt werden.
+
+Neue GUI-Aufträge aktivieren das Solverprotokoll und schreiben Fallereignisse unmittelbar in `native.log` sowie `case_progress.json`. Bereits eingefrorene Aufträge behalten ihren damaligen Code. Die installierte Korrektur wird in einem bereits laufenden GUI-Server mit `fileWatcherType=none` erst nach einem gezielten Neustart geladen. Für die Abnahme wurde kein produktiver Server neu gestartet. [Einmaliger Befund der fünf Dezember-Aufträge](../fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md#auftragsdiagnose-20261206).
+
+
+## Optimale Teilergebnisse während eines Auftrags (06.12.2026)
+
+Die Fallübersicht meldet einen bestätigten optimalen Solverabschluss sofort und zeigt den protokollierten Zielfunktionswert sowie die MIP-Lücke. „Optimal gelöst“ und „Vollständig gespeichert“ sind getrennte Angaben. Sobald die vier Ergebnisdateien eines Falls vollständig vorliegen, lässt sich dieser Fall über **Ergebnisse dieses Auftrags laden** öffnen, während spätere Fälle noch rechnen. Die unabhängige Ergebnisprüfung kann dabei noch ausstehen.
+
+„Optimal gelöst · Ergebnisaufbereitung fehlgeschlagen“ bedeutet, dass der Solver erfolgreich war, aber die nachgelagerte Verarbeitung abgebrochen ist. Bei neuen Aufträgen bleiben die Rohlösung und ihr Hashnachweis im Fallordner erhalten. Daraus werden keine ungeprüften Betriebsdiagramme als vollständiges Ergebnis ausgegeben. Ein historischer Solverlog allein ersetzt keine fehlende exportierte Stundenreihe.
+
+Der neue Auftrag heißt **A · Huelva · 1.500.000 kg/Jahr · Gurobi · Neustart 06.12.2026** (`20261206_164109UTC_cb20b91d477b`). Die bisherigen Huelva-Einträge derselben Nachfrage sind aus der Ergebnisauswahl ausgeblendet; ihre Originaldateien bleiben erhalten. [Laufnachweis](../fallstudien/FALLSTUDIE_HAMBURG_ANDALUSIEN.md#huelva-neustart-20261206).

@@ -88,8 +88,9 @@ def _battery_identity(metadata):
     return result
 
 
-def _configuration_digest(parameters, battery):
-    return _digest(parameters if battery is None else {'parameters': parameters, 'battery': battery})
+def _configuration_digest(parameters, battery, land=None):
+    value = parameters if battery is None else {'parameters': parameters, 'battery': battery}
+    return _digest(value if land is None else {'configuration': value, 'land_use': land})
 
 
 def _contained(root, raw):
@@ -116,7 +117,9 @@ def native_contract_fields(metadata, row, directory, root, *, input_cache=None):
     if not _present(operation):
         operation = "unchanged" if family_parameter == "baseline" else OPERATIONS.get(parameter, "replace_baseline_scalar")
     battery = _battery_identity(metadata)
-    fields = {"__native_configuration_sha256": _configuration_digest(params, battery),
+    from h2_land_use import land_use_identity
+    land = land_use_identity(metadata)
+    fields = {"__native_configuration_sha256": _configuration_digest(params, battery, land),
         "__native_calendar_sha256": _digest(metadata.get("model_calendar", {})),
         "__native_software_sha256": _digest(metadata.get("software", {})),
         "__native_input_sha256": raw_input.get("sha256"),
@@ -165,7 +168,7 @@ def native_contract_fields(metadata, row, directory, root, *, input_cache=None):
         fields['battery_cost_price_year'] = battery['provenance'].get('price_year')
         fields['battery_cost_basis_status'] = battery['provenance'].get('status')
         fields['battery_real_wacc_fraction'] = battery['real_wacc_fraction']
-    fields["__baseline_configuration_sha256"] = _configuration_digest(baseline_params, baseline_battery)
+    fields["__baseline_configuration_sha256"] = _configuration_digest(baseline_params, baseline_battery, land)
     if parameter in SCALAR_PATHS:
         fields["__native_base_value"] = baseline_params.get(SCALAR_PATHS[parameter], {}).get("value")
     receipt = provenance.get("baseline_configuration", {})
@@ -177,7 +180,10 @@ def native_contract_fields(metadata, row, directory, root, *, input_cache=None):
             snapshot = json.loads(snapshot_path.read_text(encoding="utf-8-sig"))
             # Validate the reconstructed values against the original snapshot.
             expected = _parameters(snapshot)
-            if _configuration_digest(expected, _battery_identity(snapshot)) != fields["__baseline_configuration_sha256"]:
+            selection = metadata.get("annual_demand_selection")
+            if selection:
+                expected["study.h2_demand_kg_per_day"]["value"] *= selection["multiplier"]
+            if _configuration_digest(expected, _battery_identity(snapshot), land_use_identity(snapshot)) != fields["__baseline_configuration_sha256"]:
                 raise ValueError("Native Variante passt nicht zur gesicherten Basiskonfiguration.")
             fields["__baseline_receipt_sha256"] = receipt["sha256"]
         except (OSError, ValueError, KeyError) as exc:

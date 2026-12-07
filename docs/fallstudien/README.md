@@ -8,7 +8,9 @@ Schritte stehen im [Masterplan](../FORSCHUNGSARBEITSPLAN.md).
 | Fallstudie | Region | Rolle | Zeitbasis | Status | Datei |
 |---|---|---|---|---|---|
 | Namibia | Südwestafrika | Historischer Entwicklungs- und Validierungsfall | TMY-Monate 2007–2016; technischer UTC-Index 2025 | Jahresfälle und Sensitivitäten gerechnet und historisch abgenommen | [Namibia](FALLSTUDIE_NAMIBIA.md) |
-| Hamburg / Huelva | Deutschland / andalusische Küste, Spanien | Aktuelle vergleichende Untersuchung | Tatsächliches lokales Schaltjahr 2024, 8.784 Stunden | Schritte 19–25 fachlich abgeschlossen; 132 eindeutige EU-Kombinationen nach Ergänzung; Manuskriptentwurf | [Hamburg und Andalusien](FALLSTUDIE_HAMBURG_ANDALUSIEN.md) |
+| Hamburg / Huelva | Deutschland / andalusische Küste, Spanien | Aktuelle vergleichende Untersuchung | Lokales Modelljahr 2023, 8.760 Stunden | Frei wählbare H₂-Jahresnachfrage. D0-Aufträge mit je 100.000.000 kg/Jahr für Hamburg und Huelva gespeichert und geprüft | [Hamburg und Andalusien](FALLSTUDIE_HAMBURG_ANDALUSIEN.md) |
+
+Für Hamburg dokumentiert die [Auswertung A+](FALLSTUDIE_HAMBURG_ANDALUSIEN.md#a-plus-hamburg) den Großanlagenlauf mit S0 als zulässiger Lösung und S1–S3 als unlösbaren Fällen. Der [Standortvergleich Block B](FALLSTUDIE_HAMBURG_ANDALUSIEN.md#block-b-hamburg) enthält die Moorburger Flächenquellen und den offenen Nachweis nutzbarer Flächen für PV und Wind.
 
 Die beiden europäischen Anlagen werden getrennt optimiert. Namibia bleibt als
 reproduzierbare Entwicklungshistorie erhalten; seine Annahmen werden nicht
@@ -26,7 +28,7 @@ Koordinaten, Raster, Jahr, Preise, Faktoren, WACC und Abnahmeprofile werden für
 jeden neuen Fall ausdrücklich begründet. Allgemeine Modellgleichungen werden
 verlinkt und nicht für jede Fallstudie erneut ausgeschrieben.
 
-**Stand: 4. Oktober 2026.**
+## Historische EU-Ergebnisse und Projektphasen ab 4. Oktober 2026
 
 Die EU-Fortführung in Schritt 19 ergänzt ein reproduzierbares Faktoren-/KWK-Audit,
 den vollständigen Spanien-Tagesenergievergleich und die technische Faktortrennung.
